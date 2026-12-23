@@ -1,12 +1,12 @@
 # RocketNeuro
 
-[Baixar para Windows x64](https://github.com/EricKingGit/RocketNeuro/releases/latest/download/RocketNeuro-win-x64.zip) · [Baixar a versão web](https://github.com/EricKingGit/RocketNeuro/releases/latest/download/RocketNeuro-web.zip) · [Como contribuir](CONTRIBUTING.md)
+[Baixar para Windows x64](https://github.com/EricKingGit/RocketNeuro/releases/latest/download/RocketNeuro-win-x64.zip) · [Como contribuir](CONTRIBUTING.md)
 
 Aplicativo de estudo individual para Windows x64. Também funciona como uma página HTML local. O programa corrige respostas, exibe as pistas do enunciado, organiza revisões e permite exportar um backup.
 
 **Windows** — Extraia o ZIP inteiro e abra `RocketNeuro/RocketNeuro.exe`. O aplicativo requer o WebView2 Runtime e o .NET Framework 4.8. O executável não possui assinatura digital.
 
-**Web** — Abra `index.html` em uma pasta local ou publique a página com HTTPS. O ZIP inclui um `.htaccess` para uma pasta exclusiva no Apache. O estudo e os backups funcionam no navegador, sem cadastro. A versão web não inclui os conectores de IA ou o OCR do Windows.
+**Web** — Gere a página HTML a partir do código-fonte seguindo as instruções abaixo. O estudo e os backups funcionam no navegador, sem cadastro. A versão web não inclui os conectores de IA ou o OCR do Windows.
 
 Na visão geral (Órbita), escolha a prova e inicie um treino. Use o mapa de estudos (Atlas) para selecionar um tema. Na sessão de questões (Pulsar), use os números para navegar, marque dúvidas e ative o modo foco para ocultar a navegação. A [galeria interativa](docs/design/index.html) demonstra o fluxo com dados fictícios.
 
@@ -21,15 +21,6 @@ python -B -X utf8 app/gerar.py --html
 ```
 
 Abra `entregas/web/index.html` no navegador. Esse modo usa apenas a biblioteca padrão do Python e os arquivos do repositório. Funciona offline. Os conectores de IA do Windows são opcionais.
-
-## Publicar na HostGator pelo cPanel
-
-1. Use um subdomínio com uma pasta exclusiva e vazia, separada dos outros sites. Confira o diretório em **Domínios**. Não extraia na raiz de outro site. As regras restringem o acesso aos demais arquivos nessa árvore.
-2. Em **Gerenciador de arquivos → Configurações**, exiba os arquivos ocultos. Se a pasta já tiver um `.htaccess`, preserve uma cópia fora da área pública e confira as regras antes de substituir.
-3. Envie **RocketNeuro-web.zip** à pasta do subdomínio e escolha **Extrair** nela mesma. Verifique se `index.html` e `.htaccess` ficaram na raiz, com permissão 0644. Exclua o ZIP do servidor.
-4. Com o certificado válido, ative **Forçar redirecionamento HTTPS** em **Domínios**, se disponível. Teste o endereço com HTTP e confirme que termina em HTTPS. Confira se o aplicativo abre, inicia um treino e exporta um backup. Não use ferramentas que reescrevam o JavaScript da página, pois a política de segurança verifica seu conteúdo.
-
-O pacote não requer PHP, banco de dados ou uma pasta com permissão de escrita pelo aplicativo. O HTML bloqueia conexões de dados e só permite os scripts incorporados verificados e os módulos locais em memória usados para PDF. No Apache, as restrições de caminhos e os cabeçalhos adicionais dependem de `mod_rewrite`, `mod_headers` e das permissões do provedor. Verifique os cabeçalhos da página após o envio. Em caso de erro 500, confira o log de erros e restaure a configuração anterior. Nunca coloque backups, provas pessoais ou arquivos de configuração privados na hospedagem.
 
 ## Estudar no celular e no computador
 
@@ -167,7 +158,7 @@ python -B -X utf8 app/gerar.py --zip
 python -B -X utf8 testes/pacotes.py --zip
 ```
 
-Anexe `entregas/RocketNeuro-win-x64.zip` e `entregas/RocketNeuro-web.zip` à versão correspondente no GitHub Releases. Preserve os nomes para manter os links de download. Os arquivos gerados ficam fora do controle de versão.
+Anexe apenas `entregas/RocketNeuro-win-x64.zip` à versão correspondente no GitHub Releases. Preserve o nome para manter o link de download do Windows. Mantenha o pacote de hospedagem somente no computador local. Os arquivos gerados ficam fora do controle de versão.
 
 ### Licença e contribuições
 
