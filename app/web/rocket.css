@@ -63,6 +63,11 @@ body .orbit .hero .bright:hover{color:#081b41;background:#c9edff}
 .rnChart i{display:block;background:color-mix(in srgb,var(--bright) 53%,var(--card));width:70%;max-width:30px;border-radius:5px 5px 1px 1px}
 .rnChart button:last-child i,.rnChart button:hover i{background:linear-gradient(#86baff,#477aff)}
 .rnExtras{margin-top:16px}
+.rnCommunity{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.rnCommunity a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}
+.rnCommunity a:last-child,.rnCommunity a:hover,.rnCommunity a:focus-visible{background:var(--tint);color:var(--sea)}
+.rnCommunity a:hover{text-decoration:underline}
+@media(max-width:540px){.rnCommunity a{width:100%}}
 @media(min-width:951px){
  body:is([data-v="1"],[data-v="2"]) #nav{position:static;width:100%;min-height:76px;border:0;border-bottom:1px solid var(--line);padding:10px 3%;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
  body:is([data-v="1"],[data-v="2"]) :is(.logo,nav,.base){display:flex;margin:0}

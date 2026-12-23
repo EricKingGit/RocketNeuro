@@ -78,7 +78,11 @@ function home(){
  <div class="dashboard"><article><div class="spread"><h2>Desempenho por tema</h2><button class="plain" aria-label="Mapa de estudos" data-click="go atlas">${ic('ArrowUpRight')}</button></div>
  ${topics().map(({name,i,accuracy,hits,tries,done,scored})=>`<button class="rnArea" style="--c:${colors[i%5]}" data-click="rocket.atlas ${i}" title="${done} de ${scored.length} vistas · ${tries} tentativas"><i>${ic(symbol(i),17)}</i><span>${h(name)}</span>${bar(hits,tries)}<b>${accuracy}</b>${ic('ChevronRight',15)}</button>`).join('')}
  </article>${week()}</div>
- ${classCard()}<div class="spread rnExtras"><button class="plain" data-click="study">${cert.id==='AB-100'?'Plano de 7 dias':'Material de estudo'} ${ic('ArrowRight')}</button><button id="auditLink" class="plain" data-click="auditView">Avaliar os bancos ${ic('ArrowRight')}</button></div></div>`
+ ${classCard()}<div class="spread rnExtras"><button class="plain" data-click="study">${cert.id==='AB-100'?'Plano de 7 dias':'Material de estudo'} ${ic('ArrowRight')}</button><button id="auditLink" class="plain" data-click="auditView">Avaliar os bancos ${ic('ArrowRight')}</button></div>
+ <footer class="rnCommunity" aria-label="Apoie o RocketNeuro">
+ <a href="https://github.com/EricKingGit/RocketNeuro" target="_blank" rel="noopener noreferrer">${ic('GitHub')} Contribuir no GitHub</a>
+ <a href="https://github.com/sponsors/EricKingGit" target="_blank" rel="noopener noreferrer">${ic('Coffee')} Pagar um café</a>
+ </footer></div>`
 }
 
 // Até cinco temas por órbita. Evita uma página com um único planeta em bancos de seis temas.

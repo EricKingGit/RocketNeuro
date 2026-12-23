@@ -10,7 +10,7 @@ using Microsoft.Web.WebView2.WinForms;
 using System.Reflection;
 [assembly: AssemblyTitle("RocketNeuro")]
 [assembly: AssemblyDescription("Treinos individuais de certificação")]
-[assembly: AssemblyVersion("1.5.1.0")]
+[assembly: AssemblyVersion("1.5.2.0")]
 [assembly: AssemblyProduct("RocketNeuro")]
 internal sealed partial class RocketNeuro : Form {
     const string Home = "https://estudo.rocketneuro.invalid/RocketNeuro.html";

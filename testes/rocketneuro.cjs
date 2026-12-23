@@ -81,6 +81,13 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
      if([1440,390].includes(width))await p.screenshot({path:`work/rn-${name}-${width}-${theme}.png`,fullPage:true})
     };
     await nav('home');await check('orbita');
+    for(const [name,dest] of [['Contribuir no GitHub','EricKingGit/RocketNeuro'],['Pagar um café','sponsors/EricKingGit']]){
+     const link=p.getByRole('link',{name,exact:true});
+     assert.ok(await link.isVisible());
+     assert.equal(await link.getAttribute('href'),'https://github.com/'+dest);
+     assert.equal(await link.getAttribute('target'),'_blank');
+     assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
+    }
     if(width===1440||width===390){
      for(const section of ['setup','catalog','review','study','labs','manage']){
       await nav(section);assert.deepEqual(await palette(),expected,section+' '+theme);
