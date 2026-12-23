@@ -1,0 +1,226 @@
+B1|34|A aplicação já tem identidade e não pode salvar segredos.|DefaultAzureCredential e funções mínimas de dados|A identidade entra e a função permite.
+B2|34|Combinar busca literal e semântica com link para a política.|Busca híbrida, reordenação semântica, trecho e URL|Recupere a prova junto com o endereço.
+B3|23|Acima de 500 euros é preciso o aval do supervisor.|Pausar o fluxo antes de chamar a API de reembolso|Passou de 500? Pare para aprovar.
+B4|234|Reconstruir o caminho, as fontes e a aprovação.|Spans correlacionados, IDs dos trechos e decisão do revisor|Caminho, prova e assinatura.
+B5|13|Manter o histórico dentro de cada sessão do cliente.|Conversation por sessão|Mesmo atendimento, mesma conversa.
+B6|12|Descrever para acessibilidade apenas o que aparece na imagem.|Modelo multimodal com instruções para texto alternativo|Descreva o que vê.
+B7|23|Extrair campos e preservar o documento em Markdown.|Analisador personalizado com esquema e origem dos campos|Uma análise pode devolver campos e conteúdo.
+B8|345|Buscar códigos literais, conceitos e reordenar os resultados.|Busca textual, vetorial e reordenação semântica|Palavra, sentido e ordem.
+B9|12|Uma foto de terceiro traz uma ordem suspeita.|Prompt Shields e isolamento do texto não confiável|A foto é evidência, não autoridade.
+B10|234|Caminho de rede, resolução de nomes e identidade precisam de proteção.|Endpoints e DNS privados, acesso público desativado e RBAC|Rede privada também precisa de DNS privado.
+B11|3456|Pouca memória, raciocínio complexo, imagem e texto, vetorização.|Modelo pequeno, LLM de raciocínio, multimodal e embedding|Escolha o modelo pela tarefa.
+B12|3456|Picos, capacidade reservada, GPU dedicada e processamento sem urgência.|Standard, Provisioned, Managed compute e Batch|A demanda define a capacidade.
+B13|2345|A região define onde processar e a reserva define a capacidade.|Global e Data Zone corretos, as duas afirmações de reserva incorretas|Regional Standard não reserva capacidade.
+B14|23|O serviço limita chamadas durante picos.|Backoff com jitter, limite de tentativas e revisão da cota|Em picos, distribua as novas tentativas.
+B15|12|Autenticar um contêiner em produção.|Identidade gerenciada via DefaultAzureCredential e função mínima|A carga de trabalho usa a própria identidade.
+B16|123|Ataque ao prompt, conteúdo nocivo e ação inadequada.|Prompt Shields, análise de texto e imagem, Task adherence|Separe instrução, conteúdo e ação.
+B17|23|O auditor precisa reconstruir a execução.|Versões, parâmetros validados e IDs das fontes e resultados|Guarde o que rodou, o que fez e o que leu.
+B18|2|Medir a saúde de um agente RAG em produção.|Qualidade da resposta, busca, segurança e operação|Responde bem, busca bem, é seguro e funciona?
+B19|23|Evitar publicar uma mudança sem teste.|Versionar, testar, avaliar e condicionar a promoção|Publique só o que passou.
+B20|12|Definir uma função para que as chamadas sejam confiáveis.|Nome e finalidade claros, esquema restrito e validação no servidor|Descreva a função e valide os dados.
+B21|1|Ordenar o ciclo de chamada de função.|Oferecer, validar, executar, devolver o resultado e responder|O modelo pede e a aplicação executa.
+B22|234|Ordem fixa, troca dinâmica entre especialistas e aprovação humana.|Sequential, Group chat e Human in the loop|Fila, grupo ou aprovação.
+B23|13|Especialistas interagem até resolver o chamado.|Group chat com papéis e condição de término|Um grupo também precisa saber quando parar.
+B24|23|Fundamentar a resposta nas fontes recuperadas.|Trechos coerentes, fontes identificáveis e recusa sem prova|Sem evidência, admita a falta de informação.
+B25|12|A extração deve se repetir no mesmo formato.|Temperatura baixa e esquema restrito|Temperatura reduz variação e esquema fixa o formato.
+B26|123|Afirmação sem apoio, resposta fora do tema e conteúdo nocivo.|Groundedness, Relevance e Safety|Compare com a fonte, a pergunta e a política.
+B27|1|Separar o tempo gasto em cada etapa.|Spans correlacionados do OpenTelemetry|Um cronômetro por etapa.
+B28|13|Reduzir custo sem prejudicar pedidos difíceis.|Roteamento com modelo pequeno e escalonamento|Tarefa fácil começa pequena.
+B29|12|Revisar o próprio texto sem entrar em ciclo.|Avaliar o rascunho com critérios e limitar revisões|Reflita com uma regra de parada.
+B30|12|Abrir o projeto sem gravar chave no código.|Endpoint de projeto e DefaultAzureCredential|Endereço e identidade.
+B31|12|Só lembrar o que pertence à sessão atual.|Conversation da sessão|Terminou a sessão, terminou o contexto.
+B32|345|Saídas externas exigem cuidado e o modelo não decide permissões.|Aprovar ações críticas e validar fora do modelo sem dar Owner|Cada ferramenta recebe só o necessário.
+B33|12|Economizar sem remover capacidades essenciais.|Modelo menor validado, contexto enxuto e medição de tokens|Meça antes e depois de cortar.
+B34|23|O resultado precisa sempre respeitar o esquema.|Saída estruturada com validação|JSON válido pode ter campos errados.
+B35|1|Editar só a área do logotipo.|Foto original, máscara e instrução de edição|Contorne o que pode mudar.
+B36|15|Traduzir uma ligação está fora da geração visual.|Criação, referência e edição de vídeo são válidas|Tradução de chamada pertence à fala.
+B37|23|Julgar o limite vermelho apenas pelo que a foto mostra.|Enviar imagem e pergunta a um modelo multimodal|A conclusão precisa estar visível.
+B38|12|Vincular a fala e a descrição a cada momento do vídeo.|Analisador de vídeo do Content Understanding|A cena precisa de um horário.
+B39|2345|Transcrever, falar, traduzir a fala e controlar pausas.|STT, TTS, Speech translation e SSML|Ouvir, falar, traduzir e dirigir a voz.
+B40|12|A voz precisa pronunciar um nome e fazer uma pausa.|SSML com phoneme e break|Phoneme dá o som e break dá a pausa.
+B41|23|Traduzir enquanto a pessoa ainda fala.|Speech translation no Speech SDK|Áudio ao vivo pede tradução de fala.
+B42|12|O texto já foi extraído e não há áudio.|Translator Text|O texto já está pronto para traduzir.
+B43|23|Transformar opiniões dos clientes em informações organizadas.|Entidades e temas, resumo e JSON estruturado|Extraia, resuma e organize.
+B44|12|Manter seções fixas e citar cláusulas.|Prompt com exemplos, esquema, cláusulas e testes|Dê o molde e a evidência.
+B45|1|Ordenar ingestão e consulta no RAG.|Conectar, dividir, vetorizar, indexar, consultar e recuperar|Prepare o acervo antes de perguntar.
+B46|3456|Classificar palavras e vetores, fundir listas e reordenar.|BM25, HNSW, RRF e rerankerScore|RRF mistura as listas antes da reordenação.
+B47|23|Ler PDFs digitalizados sem perder tabelas.|OCR, análise de layout e extração de campos|Ler, localizar e nomear.
+B48|1|Organizar o enriquecimento da busca.|Fonte, indexador, skillset e projeção no índice|Leia antes de enriquecer.
+B49|2|Conservar títulos e tabelas simples em texto.|Markdown|O texto continua legível e estruturado.
+B50|23|Limitar o impacto de ações autônomas indevidas.|Privilégio mínimo, aprovação e validação externa|Limite poder, confirme ações, valide entradas.
+B51|345|Proteger o caminho, as permissões e a auditoria.|Rede e DNS privados, identidade mínima e rastros correlacionados|Por onde, quem e como rastrear.
+B52|23|Pagamentos acima do limite exigem aprovação e repetição segura.|Aprovação antes do pagamento e chave de idempotência|Autorize uma vez e pague uma vez.
+B53|25|Verificar dano na foto sem obedecer a ordens embutidas.|Moderação visual e detecção de injeção indireta|Texto lido pelo OCR não vira ordem.
+B54|13|Transcrever gravações à noite e separar os falantes.|Batch com diarização e marcas de tempo|Quem falou e quando?
+B55|34|O revisor precisa de campos estáveis e da localização da prova.|Esquema, confiança por campo, origem e layout|Valor, confiança e prova.
+B56|12|Processar na UE com atraso previsível em carga estável.|Data Zone Provisioned|Zona limita o lugar e reserva sustenta a carga.
+B57|34|Identificar a operação e confirmar mudanças.|OpenAPI com operationId, conexão segura e validação antes da ação|Identifique, autentique e confirme.
+B58|13|Só afirmar o estado da luz se a imagem permitir.|Modelo multimodal e nova foto quando houver dúvida|Se não dá para ver, peça outra foto.
+B59|34|Reconhecer durante a fala e depois traduzir.|Capturar, reconhecer, traduzir e sintetizar se preciso|Primeiro entenda a fala.
+B60|34|Buscar códigos exatos e usar a revisão vigente do manual.|Busca híbrida, pré-filtro e reordenação semântica|Filtre a versão e procure por código e sentido.
+B61|2345|Classificação simples, texto com imagem, capacidade estável e região.|Modelo pequeno, multimodal, Provisioned e Data Zone|Separe necessidade do modelo e da implantação.
+B62|12|Descobrir em qual etapa a campanha ficou lenta.|Trace com spans de pai e filho|Siga a árvore de chamadas.
+B63|23|O produto deve continuar reconhecível depois da edição.|Imagem de origem com input_fidelity alta|Preservar semelhança pede fidelidade.
+B64|23|Preparar o texto para revisão da campanha.|Tom e sentimento, nomes e avisos, resumo localizado|Observe o tom, os fatos e a síntese.
+B65|34|Ligar dados de cada cena ao trecho do vídeo.|Análise de vídeo com tempos, transcrição e fontes|Cada cena recebe um intervalo.
+B66|123|Há 240 mil, 160 mil em uso e um pedido de 100 mil TPM.|Liberar ou obter mais 20 mil TPM|Sobram 80 mil e faltam 20 mil.
+B67|3456|Mundo, zona, região e capacidade dedicada.|Global, Data Zone, Regional e Provisioned|Os três primeiros dizem onde e o último quanto reservar.
+B68|23|A cota extra depende da disponibilidade do serviço.|Capacidade oportunista, sem garantia e com cobrança|A folga pode acabar e o uso custa.
+B69|2345|Ataque direto, documento hostil, dano visual e ação precoce.|Escudo de usuário, escudo de documento, Analyze Image e Task adherence|Identifique de onde vem o risco.
+B70|123|Apenas consultar a cota da assinatura.|Cognitive Services Usages Reader na assinatura|Ver uso é uma tarefa de leitura.
+B71|12|Controlar a promoção de uma nova versão.|Versionamento, avaliação, liberação gradual e reversão|Teste, avance aos poucos e saiba voltar.
+B72|23|Reduzir conteúdo nocivo e bloqueios desnecessários.|Testar limites com casos adversos e normais e monitorar|Meça o que escapa e o que bloqueia demais.
+B73|2|Acompanhar a entrada dos dados e a busca.|Estado da ingestão, atualização, vetores e relevância|Entrou, atualizou, vetorizou e encontrou?
+B74|2|Conectar um servidor externo de ferramentas.|Conexão aprovada, permissão mínima e revisão das ações|Servidor confiável ainda precisa de limites.
+B75|2|As operações da API não aparecem para seleção.|Conferir operationId único por operação|Cada operação precisa de nome próprio.
+B76|2|O modelo já propôs uma chamada de função.|Ler, validar, executar, devolver o resultado e obter a resposta|A proposta inicia a validação.
+B77|13|O servidor pode ter criado o item antes da falha de rede.|Reutilizar a chave de idempotência|Uma intenção, uma chave.
+B78|12|Conseguir localizar outra vez o texto citado.|IDs estáveis com versões, envio das fontes e validação das citações|Cite somente a fonte enviada.
+B79|2345|Avaliar busca, apoio, atendimento ao pedido e dano.|Retrieval, Groundedness, Relevance e Safety|Trecho, fonte, pergunta e segurança.
+B80|12|Separar classificação simples de raciocínio difícil.|Roteamento por complexidade e confiança|Escale os casos difíceis.
+B81|2|A API exige conformidade com o esquema.|Saída estruturada, validação e tratamento de recusa|Valide antes de entregar.
+B82|23|Ordem fixa e troca de responsável são padrões diferentes.|Sequência para ordem fixa e handoff para transferência, com proteções comuns|Mais agentes só quando agregam valor.
+B83|12|Investigar custo e atraso após uma nova versão.|Spans, tokens, duração e erros, versões dos componentes|Compare versões pelo que cada chamada consumiu.
+B84|12|Escolher a família de imagens para uma implantação nova.|Modelo GPT-image compatível|A data muda o catálogo.
+B85|1|A imagem precisa manter um fundo transparente.|Fundo transparent e formato PNG|PNG preserva o canal alfa.
+B86|2|Identificar o que entra, como editar e o que volta.|Texto e imagem, máscara com prompt e saída base64|Entrada, edição e saída.
+B87|2345|Verificar danos, instruções ocultas e evidência visual.|Moderar, usar proteção contra injeção e descrever só o visível|Marca-d’água não assegura conteúdo seguro.
+B88|2345|Microfone ao vivo, um arquivo, muitos arquivos e vocabulário próprio.|Real-time, Fast, Batch e Custom Speech|A urgência e o volume separam os modos.
+B89|24|Reconhecer poucos nomes novos sem treinar.|Phrase list no reconhecedor|Poucos nomes pedem uma lista.
+B90|12|Controlar como a voz fala o texto.|SSML para pronúncia, pausas e parâmetros da voz|SSML dirige a locução.
+B91|12|Traduzir o arquivo completo preservando a estrutura.|Document Translation|Se o arquivo entra inteiro, traduza o documento.
+B92|13|Cada trecho deve carregar os dados do documento de origem.|Index projections|Cada filho recebe o ID do pai.
+B93|12|Campos estruturados precisam de prova para revisão.|fieldSchema, confiança e origem, conteúdo estruturado|O que extrair, onde conferir e como apresentar.
+B94|2|Restringir documentos antes de escolher os vizinhos vetoriais.|preFilter|Before lembra o prefixo pre.
+B95|1|Respeitar a estrutura durante a ingestão.|Ler, aplicar Document Layout, gerar embeddings e projetar|Divida pela estrutura antes de vetorizar.
+B96|12|A aplicação tem identidade própria e não pode salvar chaves.|Yes, com DefaultAzureCredential e Foundry User no cenário|A identidade entra sem chave salva.
+B97|13|Bloquear uma ordem maliciosa escondida em documento.|Yes, analisar prompt e documento com Prompt Shields|Procure o ataque também na fonte.
+B98|13|É preciso deduzir campos e a proposta só usa formulário pronto.|No|Formulário padrão não cobre a inferência pedida.
+B99|12|Criar o recurso Foundry na tarifa Standard.|--kind AIServices e --sku S0|Tipo AIServices, tarifa S zero.
+B100|13|Reunir projetos e ferramentas em um recurso.|Microsoft Foundry com kind AIServices|Um recurso, vários serviços.
+B101|12|Criar e testar agentes só no projeto de suporte.|Foundry User, ID iniciado por 53ca6127, e $projectScope|A função diz o quê e o escopo diz onde.
+B102|12|Apenas usar um agente específico.|Foundry Agent Consumer no agente|Consumir um só agente pede escopo individual.
+B103|13|O token foi obtido e o acesso foi negado.|Conferir função RBAC e escopo do chamador|403 com token válido aponta para autorização.
+B104|12|Projetos diferentes devem reutilizar uma conexão.|Conexão no recurso comum e permissões por projeto|Compartilhe a conexão e limite as funções.
+B105|14|Dar acesso temporário sem assinar com a chave da conta.|SAS de delegação de usuário com Entra, leitura por 15 minutos|A delegação dispensa a chave da conta.
+B106|1|Fechar o acesso público aos recursos.|Configurar endpoints e DNS privados, testar e fechar acesso público|Abra o caminho privado antes de fechar o público.
+B107|12|Ler o endereço do projeto em variável de ambiente.|FOUNDRY_PROJECT_ENDPOINT e DefaultAzureCredential|Endereço no ambiente e identidade na credencial.
+B108|23|Aproveitar o cliente de projeto e usar o modelo implantado.|get_openai_client e FOUNDRY_MODEL_NAME|Obtenha o cliente e informe o modelo.
+B109|12|O objeto JSON precisa declarar seus campos.|object e properties|O tipo é object e a lista de campos fica em properties.
+B110|23|Analisar a pergunta e os trechos externos.|Versão 2024-09-01 e campo documents no exemplo|Pergunta em userPrompt e fontes em documents.
+B111|13|O token não venceu e o agente nega a interação.|Atribuir Foundry Agent Consumer no escopo apropriado|Permissão de consumir libera a interação.
+B112|23|Um trecho recuperado foi marcado como ataque.|Excluir o trecho, registrar e usar só evidências confiáveis|Detectou o ataque? Tire a fonte da resposta.
+B113|23|Pico de tráfego causou limitação de chamadas.|Respeitar Retry-After e usar backoff com jitter e limite|Se o servidor pedir espera, respeite.
+B114|234|Nome ausente, autenticação inválida e requisições demais.|Rever nome da implantação, credencial e intervalo de tentativa|Nome, identidade e ritmo.
+B115|12|A edição é restrita à região do arquivo de máscara.|edits e mask|Edits é a operação e mask é a área.
+B116|13|A máscara deve corresponder às dimensões da foto.|1024 × 1024|Mesmo tamanho, pixel por pixel.
+B117|1|Localizar o momento exato no vídeo.|Analisador de vídeo com marcas de tempo e fonte|Guarde o intervalo junto da evidência.
+B118|234|Revisar as condições para edição, saída e máscara.|Inpainting é possível, URL não é obrigatória e a máscara deve ser compatível|A máscara acompanha as dimensões da imagem.
+B119|12|Identificar o formato do áudio e o idioma da fala.|en-US e audio/wav com PCM a 16000 Hz|16 kHz são 16000 Hz.
+B120|23|Chave e destino pertencem a regiões diferentes.|Usar o endpoint do recurso de West Europe|A chave acompanha a região do recurso.
+B121|12|Milhares de gravações longas podem ser processadas à noite.|Transcrição em lote|Arquivo guardado e sem urgência pede Batch.
+B122|2|Extrair campos de faturas comuns.|Document Intelligence com prebuilt invoice|Fatura padrão pede modelo pronto.
+B123|23|É preciso inferir dados sem rotular exemplos antes.|Analisador Content Understanding com esquema|Descreva o campo a deduzir.
+B124|2|Analisar estrutura e tabelas na API indicada.|prebuilt-layout e versão 2024-11-30|Layout identifica a estrutura.
+B125|2|A solicitação foi aceita e o resultado virá depois.|Consultar Operation-Location e verificar Succeeded|202 confirma o recebimento.
+B126|2|O perfil vetorial já foi declarado.|searchable true e vectorSearchProfile my-hnsw-profile|Reutilize o nome exato do perfil.
+B127|12|Manter o código com pontuação inteiro em um token.|CustomAnalyzer com keyword_v2|Keyword mantém a chave inteira.
+B128|23|Um campo sem filtro agora precisa controlar o acesso.|Criar campo filtrável e recarregar ou reconstruir o índice|O filtro exige uma definição compatível.
+B129|13|Há exemplos rotulados com variações visuais.|Modelo neural personalizado do Document Intelligence|Com rótulos, vale avaliar o treino.
+B130|23|O sistema precisa automatizar e a pessoa precisa conferir.|Esquema tipado, confiança, origem e conteúdo da mídia|Automação usa campos e revisão usa provas.
+B131|23|Reaproveitar o agente e a conversa em novos turnos.|conversations.create, conversation e agent_reference|Um ID para o histórico e uma referência para o agente.
+B132|12|A aplicação só chama o agente e lê o índice.|Foundry Agent Consumer e Search Index Data Reader|Invocar e ler pedem duas funções.
+B133|34|Enviar imagem e instrução pela API Responses.|input_text, input_image e detalhe high|Na entrada de Responses, lembre de input.
+B134|24|Definir campos por descrição sem exemplos rotulados.|Content Understanding com esquema e resultado detalhado|Explique o campo e peça a origem.
+B135|23|Transcrever em lote separando falantes.|2025-10-15, contentUrls e diarizationEnabled no exemplo|Diarização indica quem falou.
+B136|12|Faturas padrão com pouca configuração.|Document Intelligence com prebuilt invoice|Comece pelo modelo pronto.
+B137|23|Executar com argumentos e devolver o resultado da mesma chamada.|function_call, arguments e function_call_output|Mantenha o mesmo call_id.
+B138|23|Compartilhar a conexão e restringir a atuação ao projeto.|Conexão no recurso, Foundry User no projeto e acesso mínimo ao Search|Conexão comum, privilégio local.
+B139|123|Editar o fundo, manter o produto e permitir transparência.|edits, high e png|Edite com fidelidade e preserve o canal alfa.
+B140|23|O crítico revisa uma vez e duas pessoas autorizam a publicação.|Limitar a revisão e esperar ambas as aprovações|O crítico opina e os responsáveis autorizam.
+B141|12|Autenticar no endpoint do projeto com token.|https://ai.azure.com/.default, openai/v1 e api_key com provedor|Neste cliente, api_key recebe o provedor.
+B142|12|Apenas consultar cotas na assinatura.|Cognitive Services Usages Reader e /subscriptions/$subscriptionId|Consulta de uso pede Reader.
+B143|23|A repetição automática está desligada e houve limitação.|HttpResponseError, 429 e Retry-After|Capture o erro e leia a espera.
+B144|12|Pedir quatro níveis e parar ao detectar item bloqueado.|haltOnBlocklistHit e FourSeverityLevels|Halt para a análise e Four indica os níveis.
+B145|12|Filtrar o identificador exato sem análise textual.|Edm.String, searchable false e filterable true|Identificador serve de filtro.
+B146|1|Criar um agente de prompt com nome e versão.|PromptAgentDefinition com instructions e create_version|Defina as instruções e crie uma versão.
+B147|12|Manter o histórico independente de uma resposta.|conversations.create e parâmetro conversation|O histórico pertence à conversa.
+B148|12|Mostrar cada pedaço do texto assim que chega.|responses, stream e delta|O fluxo entrega deltas.
+B149|23|Forçar a saída a seguir exatamente o esquema.|text.format, json_schema e strict true|Strict exige conformidade.
+B150|12|Limitar valores e proibir campos adicionais.|object, enum e additionalProperties false|Enum limita valores e false fecha os campos extras.
+B151|13|A imagem veio codificada e deve virar bytes.|generate, b64_json e b64decode|Gere, leia e decodifique.
+B152|13|Mostrar texto parcial enquanto o microfone continua ativo.|SpeechRecognizer, recognizing e start_continuous_recognition|Recognizing indica que a fala ainda continua.
+B153|12|Traduzir texto com uma chave regional.|translate, 3.0 e Ocp-Apim-Subscription-Region|Chave regional pede a região no cabeçalho.
+B154|13|Avaliar qualidade e segurança de interações reais.|Continuous evaluation|Acompanhe uma amostra em produção.
+B155|23|O engenheiro tem acesso e a regra de avaliação não.|Dar a função à identidade gerenciada do projeto|Dê permissão a quem executa a regra.
+B156|12|O recurso em prévia precisa cumprir um compromisso de produção.|Validar limites e aprovar explicitamente o risco|Prévia exige decisão de risco.
+B157|12|A carga é imprevisível e ainda não há uma média estável.|Começar por consumo e monitorar|Meça antes de reservar.
+B158|13|Existe rota privada, mas o nome aponta para IP público.|DNS privado vinculado à rede virtual|A rota leva e o DNS aponta.
+B159|13|Detectar a queda da nota e achar a causa.|Avaliação contínua e rastros correlacionados|A nota alerta e o rastro explica.
+B160|23|Recriar a imagem e auditar a autorização.|Versão, parâmetros, fontes, prompt e aprovação|Guarde a receita e quem aprovou.
+B161|12|Consultar estoque é leitura e comprar muda dados.|Restringir esquema e identidade e exigir aprovação para comprar|A compra precisa de autorização.
+B162|23|O mesmo código usa identidade local e gerenciada no Azure.|Importar e instanciar DefaultAzureCredential|Uma classe para dois ambientes.
+B163|14|Identidade de aplicação recebe função só no projeto.|ServicePrincipal e Foundry User|Identifique a carga e limite o escopo.
+B164|13|A ferramenta só pode aceitar os argumentos revisados.|additionalProperties = false|Obrigatório exige e false impede extras.
+B165|2|Publicar um agente alterado com controle de qualidade.|Preparar dados, avaliar, decidir e publicar com monitoramento|Avalie antes de promover.
+B166|345|Queda de qualidade, atraso e autoria da aprovação.|Avaliação contínua, traces e trilha de auditoria|Nota, tempo e assinatura.
+B167|23|Preferências que duram precisam ficar isoladas por cliente.|Escopo {{$userId}} e identidade do usuário|A memória durável tem dono.
+B168|13|O pedido só vale enquanto a conversa estiver aberta.|Estado da conversa atual|Se termina no atendimento, fica na sessão.
+B169|12|Os manuais são anexos e ainda não estão no índice.|File Search com armazenamento vetorial anexado|Arquivo enviado pelo usuário lembra File Search.
+B170|12|A ferramenta de busca já existe e precisa ser usada.|tool_choice = required|Configurada não significa obrigatória.
+B171|1|Duas operações usam o mesmo identificador.|Dar operationId único e descrição precisa a cada uma|Uma operação, um nome.
+B172|13|A próxima etapa sempre depende da anterior.|Sequential workflow|Cada etapa espera a anterior.
+B173|13|Converter uma variável local em maiúsculas.|Upper(Local.Var01)|Local encontra e Upper transforma.
+B174|12|Uma pessoa precisa aprovar a solicitação de pagamento.|Mostrar destino e argumentos antes de chamar a ferramenta|A aprovação vem antes do dinheiro sair.
+B175|3|Precisamos testar a transferência entre especialistas.|Definir papéis, condições e contexto transferido|Quem recebe, quando e com quais dados?
+B176|2|A chamada da ferramenta tem parâmetros incorretos.|Tool input accuracy e Task adherence na trajetória|Inspecione o caminho até a resposta.
+B177|2|Dados do usuário permanecem entre sessões.|Isolamento por pessoa, consulta e exclusão de memória|Dê à memória um dono e uma saída.
+B178|13|A API deve ser fácil de chamar com segurança.|IDs únicos, descrições precisas, autenticação e esquema restrito|Nomeie bem e limite as entradas.
+B179|12|Cada pessoa precisa de um escopo de memória separado.|{{$userId}} e atraso de 300 segundos no exemplo|O usuário define o dono e o atraso define quando atualizar.
+B180|12|Conectar a busca de arquivos ao acervo vetorial já preparado.|file_search e ID vs_abc123 no exemplo|A ferramenta precisa saber em qual acervo buscar.
+B181|12|Pelo menos uma chamada é obrigatória.|tool_choice = required|Required exige alguma ferramenta.
+B182|234|Sessão atual, preferência futura e manual enviado.|Conversation, memória por usuário e File Search|Conversa, pessoa e arquivo.
+B183|2|O conector ficou fora da foto.|Informar que não é visível e solicitar nova foto|Fora do quadro, fora da evidência.
+B184|1|Só o céu pode mudar.|Imagem de origem e máscara sobre o céu|Contorne o céu.
+B185|1|A imagem chega em texto codificado.|Decodificar base64 e gravar bytes|Decodifique antes de salvar.
+B186|2|O texto alternativo deve se apoiar no que é visível.|Descrever o essencial e indicar o que não dá para verificar|Diga o que importa e o que dá para ver.
+B187|12|Há dano visual e uma ordem escrita escondida.|Moderação visual e Prompt Shields de documento|Examine a foto e a ordem separadamente.
+B188|12|Converter a resposta codificada em bytes.|b64_json e b64decode|Leia o campo e decodifique.
+B189|234|Interpretar imagem, mudar uma região e classificar dano.|Modelo multimodal, máscara e moderação de imagem|Ver, editar e proteger.
+B190|1|A mesma mensagem alterna entre dois idiomas.|Dividir e traduzir por idioma de origem|Um idioma por trecho.
+B191|12|O modelo de reconhecimento personalizado venceu.|Endpoint volta à base local e lote que cita o expirado recebe 4xx|Ao vivo volta à base e o lote explícito falha.
+B192|12|Localizar dados pessoais e ocultar os valores.|Detecção de PII e saída redigida com dados mascarados|Encontre e oculte.
+B193|12|Evitar enviar dados pessoais aos registros de diagnóstico.|Detectar PII antes dos logs e guardar só o necessário|Proteja antes de registrar.
+B194|12|Detectar PII e usar o texto que o serviço já mascarou.|recognize_pii_entities e redacted_text|A operação detecta e o campo devolve.
+B195|1|O trecho já está separado e é francês.|translate com origem fr|O trecho já está pronto para traduzir.
+B196|2|Traduzir uma mensagem com trechos em idiomas diferentes.|Separar, identificar, traduzir e remontar|Monte o texto novamente na ordem original.
+B197|12|Dividir o texto e criar um vetor para cada pedaço.|Text Split e Azure OpenAI Embedding|Corte antes de vetorizar.
+B198|2|O indexador deve disponibilizar imagens normalizadas.|imageAction = generateNormalizedImages|A ação produz as imagens que o OCR vai ler.
+B199|12|Diferentes mídias devem seguir um esquema único.|Content Understanding multimodal|Várias mídias, um esquema.
+B200|2|Usar vetores compatíveis no índice e na consulta.|Skillset na entrada e vetorizador compatível na consulta|Documento e pergunta usam o mesmo espaço vetorial.
+B201|12|Gerar vetores depois da divisão do conteúdo.|SplitSkill e AzureOpenAIEmbeddingSkill|Primeiro divida e depois vetorize cada trecho.
+B202|23|Levar o conteúdo da fonte à busca vetorial.|Ler, dividir, vetorizar e projetar|Cada vetor precisa de um trecho.
+B203|234|Preparar imagens para OCR, campos para a API e texto para leitura.|normalized_images, JSON e Markdown|Imagem, dados e leitura.
+B204|12|Separar idiomas misturados antes de traduzir.|Dividir em trechos com a origem correta|Uma origem por trecho.
+B205|123|Modelo personalizado vencido em dois modos de uso.|Ao vivo volta à base e lote com modelo expirado falha|Confira se o lote cita o modelo vencido.
+B206|23|O número do caso deve sumir ao terminar o atendimento.|Estado da conversa atual|O caso dura uma conversa.
+B207|23|Diagnosticar atrasos sem enviar dados pessoais crus.|Ocultar PII e manter IDs e spans de tempo|Guarde os tempos e proteja as pessoas.
+B208|23|Há um acervo comum e um anexo temporário.|Azure AI Search para o acervo e File Search para o PDF|Acervo é da empresa e anexo é do caso.
+B209|12|O lote deve omitir a referência vencida.|if not model_expired e chave model|Só envie o modelo se ainda for válido.
+B210|234|Nota caiu, busca lenta ou vocabulário ficou genérico.|Avaliação contínua, span de busca e validade do Custom Speech|Qualidade, duração e validade.
+B211|12|A pergunta trata da traseira e a foto só mostra a frente.|Solicitar evidência do freio traseiro|A frente não prova o estado da traseira.
+B212|2|Apenas o fundo deve ser substituído.|Foto aprovada e máscara no fundo|Deixe a bicicleta fora da máscara.
+B213|23|Preparar imagens normalizadas antes do OCR.|imageAction = generateNormalizedImages|A preparação vem antes da leitura.
+B214|34|A publicação exige identidade separada e versão aprovada.|Restringir credenciais ao publicador e exigir revisão da versão|Quem gera não publica sozinho.
+B215|34|Excluir material suspeito e buscar só conteúdo válido.|Excluir ataques e usar busca híbrida com filtros|Remova o risco e selecione as fontes válidas.
+B216|2|O fundo do recorte deve ser transparente.|background transparent e output_format png|Peça transparência e grave em PNG.
+B217|23|Manuais digitalizados exigem leitura de imagens.|Normalizar, aplicar OCR, dividir, vetorizar e projetar|Do papel à busca, leia antes de vetorizar.
+B218|12|O fluxo separa o texto e informa cada idioma de origem.|Yes|Separar por idioma evita mistura.
+B219|23|Os dados brutos entram no registro antes da detecção.|No|Oculte os dados antes do log.
+B220|13|O fluxo pausa e aguarda o responsável autorizar.|Yes|Aprovação primeiro, alteração depois.
+B221|23|O filtro de autorização vem antes da pontuação vetorial.|Yes|Filtre o cliente antes de escolher os vizinhos.
+B222|23|Uma nota alta de busca está sendo tratada como autorização.|No|Relevância não concede permissão.
+B223|12|Há avaliação da amostra e rastros para investigar.|Yes|A nota detecta e o rastro explica.
+B224|23|A máscara permite editar apenas o fundo.|Yes|O que fica fora da máscara é preservado.
+B225|12|O gerador recebeu a credencial que não deveria ter.|No|Autoavaliação não autoriza publicação.
+B226|123|Versão aprovada, proteção contra repetição e aval humano.|Yes|Publique só a versão aprovada e apenas uma vez.

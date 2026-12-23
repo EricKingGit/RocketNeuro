@@ -1,0 +1,74 @@
+{
+  "verificados": {
+    "E21": "a2a",
+    "E48": "conta",
+    "E51": "router",
+    "E52": "router",
+    "E67": "eval",
+    "E71": "fallback",
+    "E90": "mcp",
+    "E92": "a2a",
+    "E93": "computer",
+    "E161": "local",
+    "E162": "local",
+    "E163": "filter",
+    "E191": "mcp",
+    "E194": "voice",
+    "E208": "rls",
+    "E239": "sample"
+  },
+  "fontes": {
+    "local": [
+      "Onde os dados são processados",
+      "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/deployment-types"
+    ],
+    "filter": [
+      "Filtros de acesso por documento",
+      "https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search"
+    ],
+    "voice": [
+      "Configuração de voz",
+      "https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-configuration"
+    ],
+    "sample": [
+      "Amostragem no Application Insights",
+      "https://learn.microsoft.com/en-us/azure/azure-monitor/app/sampling"
+    ],
+    "rls": [
+      "RLS no Power BI",
+      "https://learn.microsoft.com/en-us/power-bi/service-admin-rls"
+    ]
+  },
+  "discussao": {
+    "E25": "Cobrir 60% dos requisitos não garante que seja possível ou econômico implementar os demais por extensão.",
+    "E33": "Dados privados também podem ser processados com modelos existentes em ambiente controlado. Compare as alternativas antes de treinar do zero.",
+    "E38": "A técnica sugerida depende do modelo. Para contas exatas, valide o resultado com uma ferramenta de cálculo.",
+    "E45": "Dataverse oferece integração. A arquitetura de dados depende de quais aplicativos Dynamics 365 participam do processo.",
+    "E48": "A economia anual é 4 × €60 mil menos €50 mil de operação. O prazo é 200 ÷ 190 × 12 = 12,63 meses. A fonte calcula esse valor, mas marca 10 meses por proximidade. Nenhuma opção expressa o prazo calculado.",
+    "E52": "O banco destaca uma implementação personalizada. O Foundry também oferece model router nativo. Confira os modelos e as opções disponíveis.",
+    "E76": "O nome e a disponibilidade do controle dependem da versão do Power Apps e da experiência de autoria.",
+    "E79": "Frases de gatilho ajudam, mas nenhum classificador garante ausência de ambiguidade em decisões críticas.",
+    "E80": "A questão pressupõe suporte simultâneo a várias intenções. Confirme a capacidade da integração usada antes de selecionar a opção.",
+    "E96": "Justificar a escolha de uma fonte com evidências é diferente de exibir o raciocínio interno de um modelo. Não conte com a opção descrita.",
+    "E99": "A descrição do recurso e do momento da validação de lançamentos precisa ser confirmada para a versão em uso.",
+    "E104": "O cenário de suporte interno não identifica quais agentes ou ofertas de autoatendimento estão disponíveis.",
+    "E121": "A taxa de fallback mede falhas de encaminhamento. Ela não mede diretamente a confiança de uma resposta.",
+    "E122": "Com o mesmo volume, o atraso pode aumentar na busca, no modelo ou numa ferramenta. O enunciado não isola a causa.",
+    "E144": "Manter dois ambientes é compatível com blue-green. A migração por porcentagens também caracteriza uma liberação canário. A redação mistura os critérios.",
+    "E149": "A ausência de explicação indica um problema de transparência. A análise jurídica depende das normas aplicáveis e do caso concreto.",
+    "E154": "Políticas de conectores ajudam a controlar dados. Verifique também quem possui permissões para criar e publicar no ambiente.",
+    "E157": "Filtros de saída e limites de uso, isoladamente, não garantem sigilo dos dados de treinamento.",
+    "E161": "A região do recurso sozinha não comprova onde ocorre o processamento. Verifique o tipo de implantação e todos os serviços envolvidos.",
+    "E162": "A localização do recurso e um contrato não bastam para demonstrar conformidade. A geografia de processamento também depende da implantação.",
+    "E167": "O escopo da auditoria varia por serviço. Confirme quais eventos realmente chegam ao log selecionado.",
+    "E181": "A elegibilidade de provedores e modelos para roteamento muda por região e versão.",
+    "E193": "A resposta assume uma modalidade de implantação sem especificar todas as opções disponíveis para o modelo.",
+    "E197": "A integração de plugins e canais depende da oferta e da versão do Copilot. Revalide antes de decorar o mecanismo.",
+    "E199": "O banco cita um número de versão específico. Ele não comprova por si só que os demais requisitos de reunião estejam atendidos.",
+    "E211": "Condições de cobrança e licenciamento mudam. Compare a oferta contratada com a documentação vigente.",
+    "E219": "A ação exata para desligar uma chamada depende da integração com o canal de voz.",
+    "E220": "Para definir acesso e cobrança, confira as regras atuais de licença para o canal e as fontes escolhidas.",
+    "E226": "Baixar a temperatura pode ajudar na consistência, mas só isso não garante uma decisão de aprovação reprodutível.",
+    "E238": "O par de serviços não garante por si só inferência dentro de uma única região. Valide a modalidade de implantação."
+  }
+}

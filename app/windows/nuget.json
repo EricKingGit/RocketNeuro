@@ -1,0 +1,74 @@
+[
+  {
+    "id": "Microsoft.Identity.Client",
+    "version": "4.84.2",
+    "dll": "lib/net472/Microsoft.Identity.Client.dll",
+    "sha256": "a5830133086b59ffee21535fa2fdd1a66100165911f9fa6c91458c7fa1e55353"
+  },
+  {
+    "id": "Microsoft.IdentityModel.Abstractions",
+    "version": "8.14.0",
+    "dll": "lib/net472/Microsoft.IdentityModel.Abstractions.dll",
+    "sha256": "6e40aecf55a3e7a37e2c758bbc728b702b4846a04afb7939bc3daa7c1ef15ca9"
+  },
+  {
+    "id": "System.Diagnostics.DiagnosticSource",
+    "version": "6.0.1",
+    "dll": "lib/net461/System.Diagnostics.DiagnosticSource.dll",
+    "sha256": "5e2f30ad48d5962a33fff4cf423147a9c57f406853aa74df51c96db0d95c089e"
+  },
+  {
+    "id": "System.Formats.Asn1",
+    "version": "8.0.1",
+    "dll": "lib/net462/System.Formats.Asn1.dll",
+    "sha256": "99acbf5a0f9eb269b5375e244131b81123018be19028fa7466bac1a3fa3a3973"
+  },
+  {
+    "id": "System.Text.Json",
+    "version": "6.0.10",
+    "dll": "lib/net461/System.Text.Json.dll",
+    "sha256": "5228d88747711631629cc3d24c9a1bf7aa1a464366f96b1afbb15f83a9919ec7"
+  },
+  {
+    "id": "System.Text.Encodings.Web",
+    "version": "6.0.0",
+    "dll": "lib/net461/System.Text.Encodings.Web.dll",
+    "sha256": "51e9831c61684081bb39b430465ba155fe8082d42291f1c4a0f2c2ea06c5c91a"
+  },
+  {
+    "id": "System.Runtime.CompilerServices.Unsafe",
+    "version": "6.0.0",
+    "dll": "lib/net461/System.Runtime.CompilerServices.Unsafe.dll",
+    "sha256": "6c41b53e70e9eee298cff3a02ce5acdd15b04125589be0273f0566026720a762"
+  },
+  {
+    "id": "System.Memory",
+    "version": "4.5.5",
+    "dll": "lib/net461/System.Memory.dll",
+    "sha256": "10f43da352a29fb2b3188e4edd4dcf5100194c8b526e4f61fe2e2b5623775a22"
+  },
+  {
+    "id": "System.Buffers",
+    "version": "4.5.1",
+    "dll": "lib/net461/System.Buffers.dll",
+    "sha256": "c30b3dd2c7e2f4cee4b823d692fd42118309b42ab1f5007f923d329a5b0d6b12"
+  },
+  {
+    "id": "System.Numerics.Vectors",
+    "version": "4.5.0",
+    "dll": "lib/net46/System.Numerics.Vectors.dll",
+    "sha256": "a9d49320581fda1b4f4be6212c68c01a22cdf228026099c20a8eabefcf90f9cf"
+  },
+  {
+    "id": "System.Threading.Tasks.Extensions",
+    "version": "4.5.4",
+    "dll": "lib/net461/System.Threading.Tasks.Extensions.dll",
+    "sha256": "a304a963cc0796c5179f9c6b7d8022bbce3b2fa7c029eb6196f631f7b462d678"
+  },
+  {
+    "id": "Microsoft.Bcl.AsyncInterfaces",
+    "version": "6.0.0",
+    "dll": "lib/net461/Microsoft.Bcl.AsyncInterfaces.dll",
+    "sha256": "e3df87fe2170a7e01f0880af59caa8f6eb380b3c40a4f282dfb43912aaf0f895"
+  }
+]

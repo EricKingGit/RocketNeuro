@@ -1,0 +1,132 @@
+"""Gera o HTML independente e os pacotes para Windows. Execute na raiz com python app/gerar.py."""
+from conteudo import *
+from zipfile import ZipFile,ZIP_DEFLATED
+import argparse,base64,hashlib,struct,subprocess,os,urllib.request
+APP=ROOT/'app';WORK=ROOT/'work';OUT=ROOT/'entregas'
+VER='1.0.4402.50'
+URL=f'https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/{VER}/microsoft.web.webview2.{VER}.nupkg'
+DIGEST='ce932a5fc2e49a050839434eec3d31f8ff0b7cb8e2ffcc79cb541b256f4b1f2b'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def identity_libs():
+    files={}
+    notices=[]
+    for spec in js(APP/'windows/nuget.json'):
+        name=spec['id'].lower()
+        ver=spec['version']
+        pkg=name+'.'+ver+'.nupkg'
+        src=Path.home()/'.nuget/packages'/name/ver/pkg
+        if not src.exists():src=WORK/pkg
+        if not src.exists():urllib.request.urlretrieve('https://api.nuget.org/v3-flatcontainer/'+name+'/'+ver+'/'+pkg,src)
+        if sha(src)!=spec['sha256']:raise ValueError('Pacote NuGet divergente: '+name)
+        with ZipFile(src) as z:
+            files[Path(spec['dll']).name]=z.read(spec['dll'])
+            notices.append(spec['id']+' '+ver+' https://www.nuget.org/packages/'+spec['id']+'/'+ver)
+            for entry in z.namelist():
+                if entry.upper() in ('LICENSE.TXT','THIRD-PARTY-NOTICES.TXT'):
+                    files['licencas/'+spec['id']+'-'+entry]=z.read(entry)
+    notices.append('Microsoft.Identity.Client and Microsoft.IdentityModel.Abstractions: MIT, Copyright (c) Microsoft Corporation. All rights reserved.')
+    files['licencas/Dependencias-Microsoft.txt']=('\n'.join(notices)+'\n\n').encode('utf8')+files['licencas/System.Text.Json-LICENSE.TXT']
+    return files
+def icon_frames():
+    """Usa os mesmos PNGs do executável no navegador, sem dependências gráficas."""
+    ico=(APP/'windows'/'RocketNeuro.ico').read_bytes()
+    _,kind,count=struct.unpack_from('<HHH',ico)
+    if kind!=1:raise ValueError('Ícone do RocketNeuro inválido.')
+    frames={}
+    for i in range(count):
+        width,length,offset=struct.unpack_from('<B7xII',ico,6+16*i)
+        frames[width or 256]=ico[offset:offset+length]
+    return frames
+
+def render(dataset):
+    web=APP/'web'
+    # Os dois módulos só são carregados na leitura de PDF. Mantemos o HTML portátil.
+    source=read(web/'index.html')
+    assets=web/'rocket'
+    def uri(name,mime):
+        return 'data:'+mime+';base64,'+base64.b64encode((assets/name).read_bytes()).decode('ascii')
+    styles='\n'.join(read(web/x) for x in ['style.css','temas.css','documentos.css','laboratorios.css','rocket.css'])
+    images=''.join(f'--{p.stem}:url({uri(p.name,"image/webp")});' for p in sorted(assets.glob('*.webp')))
+    source=source.replace('__CSS__',styles.replace('__FONT__',uri('manrope.ttf','font/ttf'))+'\n:root{'+images+'}')
+    notices=[ROOT/'LICENSE',assets/'Manrope-OFL.txt',assets/'Lucide-LICENSE.txt',APP/'vendor/pdfjs/LICENSE']
+    source=source.replace('__NOTICES__','\n'.join(read(p) for p in notices))
+    source=source.replace('__ROCKET__',read(web/'rocket.js').replace('__ROCKET_ICONS__',read(assets/'icons.json')))
+    source=source.replace('__SINAPSE__',uri('sinapse.svg','image/svg+xml'))
+    frames=icon_frames()
+    for size in (16,32,256):
+        image=base64.b64encode(frames[size]).decode('ascii')
+        source=source.replace(f'__ICON_{size}__','data:image/png;base64,'+image)
+    source=source.replace('__MANAGER__','\n'.join(read(web/x) for x in ['bancos.js','gerenciar.js','documentos.js']))
+    source=source.replace('__JS__',read(web/'estudo.js'))
+    source=source.replace('__LABS__',read(CERT/'AZ-104/laboratorios.js')+'\n'+read(web/'laboratorios.js')+'\n'+read(web/'cenarios.js')+'\n'+read(web/'trilhas.js')+'\n'+read(web/'revisao.js'))
+    for token,file in [('__PDFMAIN__','pdf.min.mjs'),('__PDFWORKER__','pdf.worker.min.mjs')]:
+        source=source.replace(token,base64.b64encode((APP/'vendor/pdfjs'/file).read_bytes()).decode())
+    return source.replace('__DATA__',dumps(dataset))
+def native():
+    nu=WORK/'webview2.nupkg'
+    if not nu.exists():urllib.request.urlretrieve(URL,nu)
+    if sha(nu)!=DIGEST:raise ValueError('Verifique a versão do SDK de WebView2 e o SHA-256.')
+    deps=['lib/net462/Microsoft.Web.WebView2.Core.dll','lib/net462/Microsoft.Web.WebView2.WinForms.dll','runtimes/win-x64/native/WebView2Loader.dll','LICENSE.txt','NOTICE.txt']
+    with ZipFile(nu) as z:
+        files={Path(item).name:z.read(item) for item in deps}
+    files.update(identity_libs())
+    files['licencas/PDF.js-5.6.205-Apache-2.0.txt']=(APP/'vendor/pdfjs/LICENSE').read_bytes()
+    for name,b in files.items():
+        if name.endswith('.dll'):(WORK/name).write_bytes(b)
+    csc=Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+    sdk=Path(os.environ['ProgramFiles(x86)'])/'Windows Kits/10/UnionMetadata'
+    contracts=sorted(sdk.glob('10.*/Windows.winmd'))
+    if not contracts:raise RuntimeError('Instale o Windows 10 SDK com UnionMetadata.')
+    refs=['/r:'+str(contracts[-1])]
+    refs+=['/r:System.Net.Http.dll','/r:System.Web.Extensions.dll','/r:System.Runtime.dll','/r:System.Runtime.WindowsRuntime.dll','/r:System.Runtime.InteropServices.WindowsRuntime.dll','/r:work\\Microsoft.Identity.Client.dll','/r:work\\Microsoft.IdentityModel.Abstractions.dll']
+    subprocess.run([str(csc),*refs,'/nologo','/codepage:65001','/optimize+','/target:winexe','/platform:x64','/win32icon:app\\windows\\RocketNeuro.ico','/win32manifest:app\\windows\\RocketNeuro.manifest','/out:work\\RocketNeuro.exe','/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:work\\Microsoft.Web.WebView2.Core.dll','/r:work\\Microsoft.Web.WebView2.WinForms.dll','app\\windows\\Conector.cs','app\\windows\\RocketNeuro.cs'],cwd=ROOT,check=True)
+    return {'RocketNeuro.exe':(WORK/'RocketNeuro.exe').read_bytes(),**{(name if name.endswith('.dll') or name.startswith('licencas/') else 'licencas/WebView2-'+name):v for name,v in files.items()}}
+def create(win,make_zip=False):
+    dataset=catalog();edition=dataset['edition']
+    dest=OUT/edition;dest.mkdir(parents=True,exist_ok=True)
+    htmlfile=render(dataset)
+    if 'contosoA' in htmlfile or any(q['bank']=='A' for e in dataset['exams'] for q in e['qs']):
+        raise ValueError('Material particular detectado. Geração cancelada.')
+    html=htmlfile.encode('utf8')
+    web=OUT/'web'
+    web.mkdir(exist_ok=True)
+    (web/'index.html').write_bytes(html)
+    files={'web/RocketNeuro.html':html,'LICENSE.txt':(ROOT/'LICENSE').read_bytes(),**win}
+    contents=[]
+    for t in dataset['exams']:
+        files['licencas/'+t['id']+'-MIT.txt']=('\n'.join(x[1] for x in t['links'] if x[1].startswith('https://github.com'))+'\n\n'+t['license']).encode('utf-8-sig')
+        contents.append(t['id']+' com '+str(len(t['qs']))+' questões, sendo '+str(sum(bool(q.get('amb')) for q in t['qs']))+' discussões sem nota.')
+    notice='Cada pessoa deve usar o próprio perfil do Windows.'
+    files['ROTEIRO-AZ-104.md']=read(CERT/'AZ-104/ROTEIRO.md').replace('\n','\r\n').encode('utf-8-sig')
+    files['CONECTORES.txt']=read(ROOT/'CONECTORES.txt').replace('\n','\r\n').encode('utf-8-sig')
+    files['LEIA-ME.txt']=('RocketNeuro 1.5 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
+    ordered=sorted(files.items(),key=lambda pair:pair[0]!='RocketNeuro.exe')
+    for path,b in ordered:
+        target=dest/path
+        # As bibliotecas do WebView2 podem estar em uso. Preserve arquivos idênticos.
+        if target.is_file() and target.read_bytes()==b:continue
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_bytes(b)
+    print(dest,contents)
+    if make_zip:
+        path=OUT/'RocketNeuro-win-x64.zip'
+        with ZipFile(path,'w',ZIP_DEFLATED,compresslevel=8) as z:
+            for key,b in files.items():z.writestr('RocketNeuro/'+key,b)
+        with ZipFile(path) as z:assert z.testzip() is None
+        print(path,sha(path),path.stat().st_size)
+        # Apenas a página pública. Nunca empacotar o diretório de trabalho.
+        site=OUT/'RocketNeuro-web.zip'
+        with ZipFile(site,'w',ZIP_DEFLATED,compresslevel=8) as z:
+            z.writestr('index.html',html)
+        print(site,sha(site),site.stat().st_size)
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description='Gera o RocketNeuro para Windows ou navegador.')
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--html',action='store_true',help='Gerar só a versão web, sem compilar o executável.')
+    mode.add_argument('--zip',action='store_true',help='Gerar os pacotes de distribuição para Windows e web.')
+    args=parser.parse_args()
+    WORK.mkdir(exist_ok=True);OUT.mkdir(exist_ok=True)
+    from az104 import portable
+    common={} if args.html else native()
+    if common:(OUT/'AZ-104.rocketneuro').write_text(portable(),encoding='utf8')
+    create(common,args.zip)

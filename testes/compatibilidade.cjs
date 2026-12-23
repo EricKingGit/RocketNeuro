@@ -1,0 +1,27 @@
+// Exercita a separação dos históricos sem depender de uma instalação antiga.
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ try{
+  const p=await browser.newPage(),url='https://estudo.rocketneuro.invalid/RocketNeuro.html',file='entregas/Equipe/web/RocketNeuro.html';
+  p.setDefaultTimeout(8000);
+  await p.route('**/*',r=>r.request().url()===url?r.fulfill({path:path.resolve(file),contentType:'text/html'}):r.abort());
+  await p.goto(url);await p.evaluate(()=>window.rocketNeuroReady);
+  await p.click('nav button:last-child');await p.setInputFiles('#packFile','entregas/AZ-104.rocketneuro');
+  await p.click('#applyBank');await p.waitForSelector('#popup',{state:'hidden'});
+  assert.equal(await p.evaluate(()=>library.get('AZ-104-COMPACT').qs.length),178);
+  // Simula um perfil onde o código da prova particular foi reservado em uma atualização.
+  await p.evaluate(()=>new Promise((resolve,reject)=>{
+    const bank={...library.get('AZ-104-COMPACT'),id:'AZ-104'};
+    const tx=libraryDB.transaction('exams','readwrite');
+    tx.objectStore('exams').put({id:bank.id,bank});
+    tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error)
+  }));
+  await p.reload();await p.evaluate(()=>window.rocketNeuroReady);
+  await p.evaluate(()=>{studyBank('AZ-104');run([cert.qs[0]],'quiz');session.answers=session.q.rows.map(r=>r[2]);confirmPick(false)});
+  await p.reload();await p.evaluate(()=>window.rocketNeuroReady);
+  assert.deepEqual(await p.evaluate(()=>[library.get('AZ-104').qs.length,mainAZ.qs.length,cert.id,state(cert.qs[0]).hits,!!state(mainAZ.qs[0]).tries]),[178,215,'AZ-104',1,false]);
+  await p.click('#homeLabs');await p.selectOption('#courseExam','AZ-104-ROCKETNEURO');assert.equal(await p.locator('[data-lab]').count(),12);
+  console.log('RocketNeuro importou as 178 questões e preservou os históricos separados em caso de colisão de códigos.')
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1})

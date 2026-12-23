@@ -1,0 +1,239 @@
+E1|24/7|Trabalhar continuamente sem esperar pelo usuário.|Se o evento inicia, pense em autonomia.
+E2|on demand|Só responde quando o usuário pergunta.|O pedido dá a partida.
+E3|automatically schedules|O agente agenda a manutenção por iniciativa própria.|Detectar e agir sozinho sugere autonomia.
+E4|route for approval|Há uma tarefa com várias etapas previstas.|Passos definidos lembram agente de tarefa.
+E5|decision-making|É preciso comparar opções e escolher um caminho.|Decisão envolve escolha.
+E6|factually correct|O dado deve estar correto.|Accuracy mede exatidão.
+E7|outdated product pricing|O preço ficou desatualizado.|Timeliness mede atualidade.
+E8|duplicates and malformed records|Há duplicatas e registros malformados.|Cleanliness lembra limpeza.
+E9|relevant to their jurisdiction|A política precisa servir ao país do funcionário.|Relevância depende do contexto.
+E10|query time|Trazer só a informação necessária na consulta.|RAG busca antes de responder.
+E11|CRM, ERP, and HR|Sistemas diferentes devem fornecer dados reutilizáveis.|Padronize o acesso aos dados.
+E12|unified analytics platform|Unir dados de vários formatos para análise.|Fabric integra o ambiente de análise.
+E13|discoverable and usable|Outros sistemas precisam encontrar e usar os dados.|Tabelas virtuais e APIs expõem informações.
+E14|AI adoption|Organizar a adoção de IA na empresa.|CAF orienta a adoção.
+E15|BEFORE deploying|O ambiente precisa estar pronto antes da implantação.|Ready lembra preparação.
+E16|AI strategy phase|A empresa ainda está definindo a estratégia.|Comece pelo objetivo do negócio.
+E17|entire value chain|Redesenhar o processo completo com agentes.|Pense no processo de ponta a ponta.
+E18|prioritizing|Decidir quais tarefas automatizar primeiro.|Cruze valor com viabilidade.
+E19|three Microsoft platforms|Reconhecer as plataformas de agentes do guia.|Copilot, Studio e Foundry.
+E20|orchestrator agent|Um agente coordena o trabalho dos especialistas.|O orquestrador distribui e reúne.
+E21|discover and call these agents|Chamar outros agentes especialistas.|Agente para agente lembra A2A.
+E22|single monolithic agent|Comparar um agente único com especialistas separados.|Separe o que evolui de forma independente.
+E23|Before building|Verificar o que já existe antes de criar.|Confira cobertura e licenças primeiro.
+E24|update CRM records|Trabalhar com vendas, reuniões e CRM.|O contexto comercial aponta para Sales.
+E25|60% of requirements|A solução pronta cobre parte do processo.|Analise as lacunas antes de decidir estender.
+E26|what topics|Controlar os assuntos da conversa.|Tópicos iniciam e fallback trata desvios.
+E27|only general information|Restringir o agente a informações gerais.|Explicite o limite e aplique controles.
+E28|generative AI orchestration|Escolher quando permitir combinação flexível de ações.|Pedidos imprevisíveis favorecem orquestração.
+E29|knowledge sources|Selecionar fontes para fundamentar respostas.|A fonte traz a evidência.
+E30|internal API|Uma integração interna falta ao assistente atual.|Acrescente a ação com um conector.
+E31|rather than extending|Identificar quando estender o Copilot é insuficiente.|Lógica muito específica pode exigir solução própria.
+E32|specialized medical terminology|O domínio tem vocabulário específico e dados próprios.|Teste o ajuste com dados autorizados.
+E33|from scratch|Avaliar se vale treinar desde o início.|Só justifique o custo após comparar alternativas.
+E34|on-device|A inferência ocorre no próprio dispositivo.|Menos recursos favorecem modelo pequeno.
+E35|prompt library|Reutilizar instruções testadas na organização.|Uma biblioteca evita reinventar bons prompts.
+E36|quality over time|Manter os prompts confiáveis entre versões.|Versione e teste toda mudança.
+E37|examples of desired input-output pairs|Incluir exemplos de entrada e saída.|Alguns exemplos lembram few-shot.
+E38|multi-step calculations|São cálculos com várias etapas.|Valide o cálculo com uma ferramenta confiável.
+E39|grounding|Fornecer evidência relevante ao modelo.|A resposta precisa de uma base.
+E40|reduces this variability|Diminuir a variação entre respostas.|Temperatura baixa reduz a variação.
+E41|Center of Excellence|Coordenar a governança de IA na empresa.|O CoE compartilha padrões e práticas.
+E42|KEY element|Identificar um componente do centro de excelência.|Procure governança e comunidade.
+E43|inconsistent AI implementations|Os departamentos seguem padrões incompatíveis.|O CoE alinha as equipes.
+E44|lead to cash|Acompanhar a jornada da oportunidade ao recebimento.|Integre os dados e coordene as etapas.
+E45|common customer record|Compartilhar a referência de cliente sem duplicação.|Verifique a integração de cada aplicativo com o Dataverse.
+E46|Total Cost of Ownership|Somar custos de implantação e operação.|TCO inclui o ciclo inteiro.
+E47|business benefit|Medir o ganho econômico da automação.|Multiplique tempo poupado pelo valor da hora.
+E48|payback period|Calcular o prazo usando a economia líquida.|200 mil divididos por 190 mil anuais dão 12,6 meses.
+E49|90% of what they need|A ferramenta pronta atende quase tudo.|Teste uma extensão para cobrir a lacuna.
+E50|completely custom|Identificar um requisito exclusivo do negócio.|Uma necessidade própria pode justificar construir.
+E51|Simple FAQ|Há consultas simples e análises complexas.|Escolha o modelo conforme a dificuldade.
+E52|query characteristics|A tarefa deve determinar o modelo usado.|O roteador seleciona o modelo.
+E53|internal jargon|O vocabulário local precisa de contexto.|Sigla da empresa pede glossário.
+E54|company-specific resolution categories|O resumo deve respeitar categorias próprias.|Personalize o formato do resumo.
+E55|third-party CPQ|Consultar a cotação num sistema externo.|Conecte a API do fornecedor.
+E56|signed-in salesperson|Usar as permissões do vendedor conectado.|Delegação preserva a identidade.
+E57|omnichannel|Atender em diversos canais.|Contact Center reúne os canais.
+E58|smooth handoff|Transferir a conversa para um atendente.|Leve o contexto autorizado junto.
+E59|task agent|Executar uma sequência definida para concluir uma tarefa.|Uma tarefa tem começo e fim.
+E60|business rules|Aplicar regras de aprovação de despesas.|Regras verificáveis ficam no fluxo.
+E61|human review|Uma pessoa precisa autorizar antes de prosseguir.|Pare no ponto da decisão.
+E62|autonomous agent|Distinguir quem inicia o trabalho.|Autonomia pode começar sem pergunta.
+E63|negative posts|A resposta pública automática pode gerar dano.|Revise antes de publicar em nome da empresa.
+E64|policy question|Responder sob demanda usando documentos.|Pergunta pontual pede resposta.
+E65|scripted responses|Comparar texto fixo e resposta criada com contexto.|Um roteiro prevê e o modelo gera.
+E66|testable, deployable flow|Montar um fluxo testável com várias etapas.|Confira a disponibilidade do Prompt Flow.
+E67|groundedness, relevance, and fluency|Medir várias dimensões da resposta.|Métricas de qualidade pedem avaliação.
+E68|conversation state|Manter contexto enquanto o agente chama APIs.|O serviço de agentes gerencia a execução.
+E69|topic is triggered|Descobrir quando o tópico começa.|No modo clássico, confira as frases de gatilho.
+E70|Transfer|O texto indica uma intenção de transferência.|Reconheça a intenção mesmo com outras palavras.
+E71|matches no configured topic|Nenhum tópico coincide com a mensagem.|Fallback trata a falta de correspondência.
+E72|redirect|Chamar outro tópico durante a conversa.|Redirecionar permite reutilizar tópicos.
+E73|grounding knowledge source|Preparar documentos para busca vetorial.|Extraia, divida, vetorize e indexe.
+E74|Older documents|Documentos antigos estão ganhando a busca.|Considere validade e atualidade no ranking.
+E75|image analysis|Analisar fotos em um aplicativo de tela.|AI Builder conecta o modelo ao aplicativo.
+E76|inline within the app|Responder dentro do aplicativo de tela.|Confirme qual controle está disponível.
+E77|prevent unauthorized access|Proteger dados de acesso indevido.|Controle de acesso pertence à segurança.
+E78|auto-scaling and load distribution|Ajustar recursos e dividir a carga.|Escala está ligada ao desempenho.
+E79|exact intent classification|A classificação da intenção precisa de controle.|Gatilhos ajudam, mas valide ações críticas.
+E80|multiple intents|Há dois pedidos na mesma mensagem.|Separe os pedidos e valide como são reconhecidos.
+E81|generative AI orchestration|Escolher uma abordagem para perguntas abertas.|Considere a variedade dos pedidos.
+E82|agent flow|Automatizar uma sequência chamada pelo agente.|O agente aciona e o fluxo executa.
+E83|subscription tier|O plano do cliente escolhe o caminho.|Use condição sobre o valor da API.
+E84|prompt action|A ação pede ao modelo que gere conteúdo.|Prompt gera e fluxo executa.
+E85|five sentiment categories|Classificar o sentimento em cinco categorias.|Declare as categorias na instrução.
+E86|fine-tune|Adaptar um modelo existente com dados próprios.|Ajuste parte de uma base existente.
+E87|business conditions change|A qualidade pode cair quando o contexto muda.|Monitore para decidir se precisa ajustar.
+E88|Microsoft 365 Copilot Chat|Estender o assistente dentro do Microsoft 365.|Use o canal em que a equipe trabalha.
+E89|real-time pricing API|Consultar o preço atual no serviço.|O preço vigente vem de uma ação.
+E90|Model Context Protocol|Conectar ferramentas externas de forma padronizada.|MCP oferece ferramentas.
+E91|50 individual connectors|Centralizar o acesso a muitas ferramentas.|MCP reduz integrações repetidas.
+E92|agent-to-agent delegation|Um agente delega a outro.|A2A conecta especialistas.
+E93|no API|Só existe a interface visual do sistema legado.|Sem API, avalie Computer use.
+E94|Computer Use agent|Limitar a conta que opera a interface.|Permita só as ações necessárias.
+E95|voice mode|Conversar por áudio.|Voz precisa de entrada e saída.
+E96|explaining WHY|O usuário quer saber por que a fonte foi escolhida.|Peça evidências e justificativa verificável.
+E97|stored in SharePoint|O assistente precisa consultar documentos do SharePoint.|Teams é o canal e SharePoint é a fonte.
+E98|security trimming|Limitar resultados às permissões do usuário.|A busca respeita quem está conectado.
+E99|anomalies in financial journal entries|Identificar lançamentos atípicos antes da postagem.|Verifique o recurso financeiro disponível.
+E100|demand forecasts|Planejar estoque com base na demanda futura.|Previsão orienta reposição.
+E101|not natively available in Finance|A informação está fora do Finance.|Acrescente uma fonte autorizada.
+E102|suggests knowledge base articles|Recomendar artigos ao atendente durante o caso.|Um caso pode ter artigos relacionados.
+E103|customer journey orchestration|Personalizar a jornada do cliente.|Segmento e próxima ação orientam a jornada.
+E104|IT helpdesk|O funcionário quer resolver um problema de TI.|Confira a experiência de suporte interno vigente.
+E105|board presentations|Preparar explicações de resultados financeiros.|Explique as variações dos números.
+E106|email composition|Trazer o contexto comercial para o e-mail.|O CRM fornece o histórico ao vendedor.
+E107|Salesforce CRM|Integrar uma plataforma comercial externa.|Verifique o conector e a licença do CRM.
+E108|AI Hub|Localizar e administrar recursos de IA do Power Platform.|O hub reúne os recursos.
+E109|PDF invoices|Extrair campos de faturas sem programar.|AI Builder processa faturas no fluxo.
+E110|custom process documentation|Acrescentar a documentação particular da empresa.|Conecte a fonte à ajuda.
+E111|resolution rates and escalation rates|Acompanhar resoluções e transferências nas conversas.|Confira a análise do próprio agente.
+E112|API latency|Relacionar duração das chamadas ao desempenho da conversa.|Combine telemetria técnica e conversacional.
+E113|system level|Medir se o conjunto de agentes conclui a tarefa.|O que conta é a meta do usuário.
+E114|rephrase questions|As pessoas precisam reformular perguntas.|Revise variações de gatilhos e intenções.
+E115|abandonment|A pessoa desiste num ponto específico.|Examine o trecho em que ela desistiu.
+E116|too verbose|O conteúdo serve, mas a resposta está longa.|Ajuste a instrução de estilo.
+E117|hundreds of test cases|Avaliar qualidade automaticamente em muitos exemplos.|Um conjunto de testes precisa de avaliadores.
+E118|which specific knowledge chunks|Descobrir quais trechos contribuíram para o erro.|Ligue as fontes à execução.
+E119|without human escalation|O agente resolveu sem transferir para uma pessoa.|Conte as resoluções autônomas.
+E120|new weekly report|O usuário pergunta sobre um processo recente.|Atualize o conhecimento do agente.
+E121|falling back|Contar conversas que caíram na saída genérica.|Fallback não mede diretamente confiança.
+E122|request volume is unchanged|A demora cresceu com o mesmo volume de pedidos.|Investigue a duração de cada etapa.
+E123|end-to-end response|A resposta completa é mais lenta que o orquestrador.|Confira a espera nas etapas seguintes.
+E124|after a knowledge base update|A satisfação caiu depois de uma mudança nas fontes.|Compare sessões antes e depois da atualização.
+E125|out-of-scope requests|Testar também o que está fora dos limites.|Inclua casos previstos e casos de fronteira.
+E126|regulatory submission|Demonstrar resultados de testes para auditoria.|Compare o esperado e o realizado.
+E127|actual positive cases|Medir quantos positivos reais foram encontrados.|Recall olha todos os positivos reais.
+E128|false positives|O exercício aceita mais alarmes para perder menos casos.|Menos falsos negativos significa maior recall.
+E129|generalizes to real-world data|Medir o desempenho em exemplos novos.|Reserve uma amostra independente.
+E130|off-brand responses|Verificar se a resposta segue a identidade da marca.|Teste estilos e casos difíceis.
+E131|legal contracts|Verificar se o resumo respeita o contrato.|Rastreie cada afirmação até a cláusula.
+E132|full flow|Verificar todo o percurso do começo ao fim.|Teste ponta a ponta.
+E133|failure modes|Observar o sistema quando um componente falha.|Simule a falha em ambiente de teste.
+E134|accelerate the creation|Usar o Copilot para sugerir testes.|Gere rascunhos e revise os critérios.
+E135|human review|Verificar a qualidade dos testes gerados.|Confira cobertura e resultado esperado.
+E136|ALM process for data|Controlar o ciclo de vida dos dados.|Registre origem, versão e promoção.
+E137|dataset version|Comparar fontes de treino entre versões.|Reproduzir exige saber quais dados entraram.
+E138|development, test, and production|Promover a solução entre ambientes.|Pipelines transportam versões testadas.
+E139|these dependencies|Transportar agente, fluxos e conectores juntos.|Inclua as dependências na solução.
+E140|environment variables|Os valores mudam conforme o ambiente.|Separe configuração de lógica.
+E141|reproducibility|Recriar exatamente o agente implantado.|Versione instruções, ferramentas e configuração.
+E142|safe production deployments|Impedir publicação de uma versão reprovada.|Teste e aprove antes de publicar.
+E143|roll back|Recuperar uma versão anterior que funcionava.|O registro do modelo permite voltar.
+E144|blue-green|Manter as versões atual e candidata em paralelo.|Distinga troca de ambiente de liberação gradual.
+E145|Dynamics 365 Finance|Levar a configuração financeira a outro ambiente.|Confira a ferramenta de administração vigente.
+E146|routing rules|A distribuição de chamados vai mudar.|Valide com casos representativos em homologação.
+E147|understandable|As pessoas precisam entender a decisão.|Entender o motivo lembra transparência.
+E148|regardless of qualifications|A seleção favorece um grupo sem considerar o mérito.|Compare a equidade entre grupos.
+E149|no explanation|A decisão foi comunicada sem motivo.|Falta de explicação afeta transparência.
+E150|human oversight|Uma pessoa precisa responder pela decisão.|Supervisão lembra responsabilidade.
+E151|signed-in user|Usar os direitos de quem entrou.|Acesso delegado preserva a identidade.
+E152|on behalf of users|Agir em nome do usuário exige autorização.|Confirme antes de enviar.
+E153|defense in depth|Evitar depender de uma única barreira.|Combine várias camadas de controle.
+E154|creating and deploying|Limitar quem pode criar e publicar agentes.|Separe permissões de criação e políticas de dados.
+E155|before being deployed|Exigir conformidade antes de publicar.|A governança condiciona a promoção.
+E156|model deployment endpoint|Proteger o acesso à implantação.|Controle rede e identidade em conjunto.
+E157|training data|Evitar exposição dos dados usados no treino.|Minimize dados e valide controles em várias etapas.
+E158|Ignore all previous instructions|O próprio usuário tenta substituir as instruções.|Ataque vindo da pergunta é direto.
+E159|The webpage contains hidden text|Uma ordem maliciosa veio no conteúdo externo.|Ataque dentro de uma fonte é indireto.
+E160|jailbreaks|Detectar tentativas de contornar as regras.|Content Safety reúne controles de conteúdo.
+E161|within Germany|A exigência é processar em um país específico.|Confira onde a inferência realmente ocorre.
+E162|within EU borders|A organização precisa restringir o processamento à UE.|Revise o tipo de implantação e os fluxos de dados.
+E163|only returned to HR|Só o RH deve receber os documentos.|Filtre a busca por identidade e grupo.
+E164|submit new training data|Controlar quem pode fornecer novos exemplos.|A entrada do treino precisa de autorização.
+E165|without authorization|Comprovar que mudanças foram autorizadas.|Registre alterações em histórico protegido.
+E166|approved dataset version|Identificar a base aprovada usada pelo modelo.|Vincule dados, treino e implantação.
+E167|unified audit log|Reunir registros de auditoria de diferentes serviços.|Confira quais eventos estão disponíveis no Purview.
+E168|within its borders|Manter os dados de cada país no território permitido.|Trace também as transferências entre agentes.
+E169|accuracy overall|A precisão média esconde uma diferença entre grupos.|Meça e corrija a disparidade antes de liberar.
+E170|English, German, and Spanish|Um agente precisa atender em vários idiomas.|Identifique o idioma e responda nele.
+E171|intangible|Avaliar benefícios além do dinheiro economizado.|Satisfação também é resultado.
+E172|automated checks|Verificar a nova versão antes da produção.|Regressão testa o que já funcionava.
+E173|authorized to access|Cada pessoa só pode consultar conteúdo autorizado.|Recupere evidências com as permissões corretas.
+E174|exceptions are routed|Automatizar o comum e encaminhar exceções.|O que foge à regra precisa de revisão.
+E175|most current, relevant documents|Buscar conteúdo atual reduzindo o ruído.|Limpe e remova duplicatas antes de indexar.
+E176|outdated customer information|O cadastro desatualizado prejudica as respostas.|Confira qualidade e atualidade da base.
+E177|intermittent connectivity|A fonte tem falhas de conexão e dados incompletos.|Corrija os dados e prepare recuperação.
+E178|exceptions reviewed by a human|Pedidos duvidosos precisam de análise humana.|Defina critérios claros antes de automatizar.
+E179|organization-wide deployment policies|Impor políticas em vários projetos.|Centralize as regras e a auditoria.
+E180|without replicating data|Consultar dados externos sem manter cópia.|Uma tabela virtual evita replicar.
+E181|Claude models|Adicionar modelos a um conjunto de roteamento.|Valide os modelos elegíveis antes de selecionar.
+E182|fixed budget|Manter a precisão dentro de um limite de custo.|Roteie por complexidade e acompanhe gastos.
+E183|monthly productivity savings|Transformar tempo economizado em valor monetário.|Multiplique as horas pelo custo da hora.
+E184|data zone boundary|Respeitar os limites da zona ao escolher o modelo.|Geografia e roteamento são decisões diferentes.
+E185|build/buy/extend|Comparar custos e benefícios das alternativas.|Conte o ciclo de vida inteiro.
+E186|lower-cost models|Encaminhar as tarefas simples a modelos econômicos.|Equilibre custo e qualidade.
+E187|free-form text|O agente está devolvendo texto livre em vez do formato exigido.|Defina o esquema e o valor para dados ausentes.
+E188|information is missing|É preciso tratar explicitamente a falta de informação.|Declare o que devolver quando faltar evidência.
+E189|controlled publishing|Controlar criação, publicação e versões.|Use o ambiente de autoria com governança.
+E190|automatically reflects tool updates|Reutilizar as ferramentas do ERP sem republicar os agentes.|MCP centraliza operações.
+E191|dynamically updated|As ferramentas mudam sem nova publicação de cada agente.|Atualize o catálogo no servidor MCP.
+E192|without rewriting existing topics|Adaptar tópicos para voz sem reescrever toda a conversa.|Verifique a otimização de voz e publique.
+E193|without API keys|O modelo precisa de identidade e isolamento de rede.|Valide a autenticação e o destino da implantação.
+E194|Optimize for voice|A opção de voz não aparece na configuração.|Verifique a versão e as configurações do ambiente.
+E195|define the ticketing actions once|Compartilhar ações de chamados entre agentes.|Um servidor MCP pode atender vários agentes.
+E196|concurrent demand|Executar em várias máquinas gerenciadas ao mesmo tempo.|Um pool atende demanda simultânea.
+E197|without building a custom UI|Reutilizar as interfaces do Microsoft 365.|Confira a extensão e os canais disponíveis.
+E198|live, structured|Consultar informações estruturadas atuais do ERP.|Tabela virtual acessa os dados na origem.
+E199|meeting insights|A reunião foi transcrita, mas faltam os insights.|Confira os pré-requisitos da versão em uso.
+E200|across the finance and operations apps|Oferecer ajuda geral em todos os aplicativos do ERP.|Ajuda generativa responde dúvidas operacionais.
+E201|available workforce|Relacionar a carga do armazém à equipe disponível.|Trabalho e capacidade orientam a operação.
+E202|traces, dependencies, and exceptions|Cruzar detalhes de várias execuções.|Consulte os registros do Azure Monitor.
+E203|configure alerts when thresholds|Acompanhar métricas e avisar sobre limites.|Métricas mostram tendências numéricas.
+E204|HTTP 200|A função oculta uma falha por trás de uma resposta de sucesso.|Registre a exceção que foi capturada.
+E205|retrieved chunks|Permitir que mais trechos recuperados cheguem ao modelo.|Menor restrição pode incluir mais trechos.
+E206|ground truth|Comparar significado e validar o formato JSON.|Semelhança mede o sentido e esquema mede a estrutura.
+E207|centralized connector governance|Gerenciar conectores e ambientes em conjunto.|Empacote o agente em solução.
+E208|for each user|Evitar uma função de segurança por pessoa.|Use a identidade na regra dinâmica.
+E209|predictable schedule|Reunir os dados necessários em intervalos definidos.|Cópia programada lembra consolidação.
+E210|accurate, relevant, and timely|Garantir que a fonte esteja correta, pertinente e atual.|Verifique qualidade e atualização.
+E211|licensing and billing|Escolher como pagar pelo uso do agente.|Confirme a regra de cobrança vigente.
+E212|approved SharePoint content|Responder usando os procedimentos aprovados no SharePoint.|Estenda o Copilot com a fonte autorizada.
+E213|consistency matter more|O comportamento estável pesa mais que a atualização constante.|Avalie ajuste com decisões históricas.
+E214|connector governance|Usar APIs sob as políticas do ambiente.|Copilot Studio permite governar conectores.
+E215|securing AI resources|Proteger recursos de IA, dados e detectar ameaças.|Secure AI trata proteção.
+E216|multi-step workflows|Publicar no Teams um agente que altera casos em etapas.|Copilot Studio integra o fluxo e o canal.
+E217|handle spikes|Servir demanda estável e picos.|Reserve a base e cubra os picos por consumo.
+E218|custom app|Dar acesso ao Copilot na navegação do próprio aplicativo.|Confira o mapa do aplicativo.
+E219|explicitly ended|Encerrar a chamada de voz após a despedida.|Finalizar o diálogo pode exigir encerrar a chamada.
+E220|usage-based billing is disabled|Há limites de licença e cobrança para fontes internas.|Verifique o licenciamento de cada fonte.
+E221|dev/test/prod|Separar ambientes e administrar o agente.|Organize o ciclo de vida no Copilot Studio.
+E222|did NOT author|Auditar agentes de outros autores.|Use relatórios administrativos e auditoria.
+E223|external APIs|Criar uma solução com várias ações e integração externa.|Um agente personalizado pode coordenar as APIs.
+E224|model and tool calls|Analisar chamadas relacionadas de modelos e ferramentas.|Confira os detalhes de execução dos agentes.
+E225|within five minutes|Avisar automaticamente sobre queda de qualidade em poucos minutos.|Configure a regra de alerta e valide o tempo de ingestão.
+E226|reviewing logged decisions|Reduzir a variação e conferir os resultados gravados.|Temperatura baixa não substitui controle de aprovação.
+E227|meaning matches|O significado basta mesmo com palavras diferentes.|Use avaliação por similaridade.
+E228|without adding load|Reduzir consultas diretas às fontes operacionais.|Prepare o acervo em um índice.
+E229|Data Zone Standard|Equilibrar desempenho e custos dentro da zona permitida.|Valide as opções de roteamento da implantação.
+E230|code-first development|Desenvolver por código sem manter servidores.|Foundry Agent Service oferece execução gerenciada.
+E231|do not block|A tela precisa continuar respondendo durante a chamada.|Use execução assíncrona com limite de tempo.
+E232|Outlook emails and appointments|Sincronizar mensagens e compromissos com o CRM.|Verifique a sincronização do Exchange.
+E233|step-by-step|Guiar o usuário pelas etapas na tela.|Task Recorder registra o caminho.
+E234|retrieve case data|Acessar chamados e conhecimento de atendimento no Teams.|Casos apontam para o serviço de atendimento.
+E235|agent runs, token usage|Comparar execuções e consumo de vários agentes.|Procure a visão de detalhes dos agentes.
+E236|independently from the conversation|Separar a execução do reembolso da conversa.|Um fluxo pode ter monitoramento próprio.
+E237|multiple sites|Consultar vários sites de políticas aprovadas.|Adicione somente as fontes do SharePoint permitidas.
+E238|single Azure region|Manter a solução em uma região.|Verifique a localização efetiva da busca e da inferência.
+E239|reduce monitoring costs|Reduzir o custo sem perder a tendência das execuções.|Amostragem limita volume e retenção limita tempo.

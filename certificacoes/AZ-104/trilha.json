@@ -1,0 +1,96 @@
+{
+  "id": "AZ-104",
+  "titulo": "Microsoft Azure Administrator",
+  "grupos": [
+    [
+      "id",
+      "Identidades e governança",
+      "20–25%"
+    ],
+    [
+      "st",
+      "Armazenamento",
+      "15–20%"
+    ],
+    [
+      "cp",
+      "Computação",
+      "20–25%"
+    ],
+    [
+      "nw",
+      "Redes virtuais",
+      "15–20%"
+    ],
+    [
+      "mn",
+      "Monitoramento e recuperação",
+      "10–15%"
+    ]
+  ],
+  "sobre": "215 questões de estudo da comunidade adaptadas do projeto AZ-104 Trainer. As pistas, interpretações e frases em português foram preparadas no RocketNeuro. A Microsoft não é autora deste simulado.",
+  "meta": "195 itens com nota e 20 discussões. A conferência técnica foi por amostragem. As referências permitem verificar o contexto e as mudanças dos serviços. Pratique também os 12 laboratórios.",
+  "links": [
+    [
+      "Guia da AZ-104",
+      "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104"
+    ],
+    [
+      "AZ-104 Trainer · MIT",
+      "https://github.com/cpowell202/az104-trainer"
+    ],
+    [
+      "Laboratórios oficiais",
+      "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/"
+    ]
+  ],
+  "license": "MIT License\n\nCopyright (c) 2026 The AZ-104 Trainer authors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+  "cases": {
+    "c1": {
+      "title": "Fabrikam Energy",
+      "tabs": [
+        {
+          "label": "Overview",
+          "content": [
+            "Fabrikam Energy is an oil and gas producer headquartered in Denver, Colorado, with 40 field sites across Colorado and Wyoming. It is moving its line-of-business apps to Azure."
+          ]
+        },
+        {
+          "label": "Existing environment",
+          "content": [
+            "One subscription, Sub1, in East US. VNet-Hub (10.10.0.0/16) contains a VPN gateway connected to headquarters. VNet-App (10.20.0.0/16) hosts app VMs. VNet-Data (10.30.0.0/16) hosts SQL VMs. VNet-App and VNet-Data are each peered only to VNet-Hub."
+          ]
+        },
+        {
+          "label": "Requirements",
+          "content": [
+            "1. App VMs must reach SQL VMs. 2. Field engineers must manage VMs without public IPs on the VMs. 3. All new resources must be tagged CostCenter. 4. Production VMs must survive a single datacenter failure with 99.99% SLA. 5. The IT team must only view resources, while the Ops team manages VMs but can't grant access. 6. Minimize administrative effort."
+          ]
+        }
+      ]
+    },
+    "c2": {
+      "title": "Keystone Field Services",
+      "tabs": [
+        {
+          "label": "Overview",
+          "content": [
+            "Keystone Field Services stores inspection photos and reports in Azure Storage and runs a customer portal on Azure App Service."
+          ]
+        },
+        {
+          "label": "Existing environment",
+          "content": [
+            "Storage account kfsdata (general-purpose v2, LRS) with container photos. App Service plan Plan1 on Basic B2 hosting PortalApp. Partners upload photos using account SAS tokens."
+          ]
+        },
+        {
+          "label": "Requirements",
+          "content": [
+            "1. Photos not modified for 60 days move to a cheaper tier; after 1 year, archive them. 2. Data must survive a regional outage and be readable from the secondary region at any time. 3. Partner access must be revocable without rotating account keys. 4. PortalApp releases must be tested in production conditions and swapped live with no downtime. 5. PortalApp must scale automatically on CPU."
+          ]
+        }
+      ]
+    }
+  }
+}

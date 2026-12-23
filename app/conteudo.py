@@ -1,0 +1,104 @@
+"""Monta os cadernos sem executar os scripts das fontes."""
+import json,re
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+CERT=ROOT/'certificacoes'
+def read(p):return p.read_text(encoding='utf-8-sig')
+def js(p):return json.loads(read(p))
+def dumps(o):return json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+def config(path):return js(path/'trilha.json')
+def lines(path):return [s.strip().split('|') for s in read(path).splitlines() if s.strip() and not s.startswith('#')]
+def hints(path):
+    pairs={k:(seq,meaning,result,memo) for k,seq,meaning,result,memo in lines(path)}
+    assert len(pairs)==len(lines(path))
+    return pairs
+def link(t,key):
+    if key=='conta':return []
+    name,url=t['refs'][key]
+    return [[name,url if url.startswith('https:') else 'https://learn.microsoft.com/en-us/'+url]]
+def attach(q,hint,phrases):
+    seq,meaning,result,memo=hint
+    q['clues']=[phrases[int(i)-1] for i in seq]
+    q.update(meaning=meaning,result=result,memo=memo)
+    return q
+def ab(path):
+    t=config(path);t['qs']=[];t['cases']={}
+    def group(n):return next(g[1] for g in t['grupos'] if n<=g[0])
+    lookup=hints(path/'pistas.txt')
+    for k,ref,topic,question,right,b,c,d,why,_ in lines(path/'questoes.txt'):
+        choices=right.split('^')
+        text=question.replace('*','')
+        q=dict(id='P'+str(int(k)),bank='P',tema=group(int(k)),cue=topic,text=text,form='single' if len(choices)==1 else 'multi',rows=[['',choices+[b,c,d],list(range(len(choices)))]],take=why,src=link(t,ref))
+        phrases=[['text',m.group(1)] for m in re.finditer(r'\*([^*]+)\*',question)]
+        t['qs'].append(attach(q,lookup[k],phrases))
+    bank=js(path/'exam-prep.json');review=js(path/'revisao.json')
+    notes={k:(frag,meaning,memo) for k,frag,meaning,memo in lines(path/'pistas-E.txt')}
+    t['refs'].update(review['fontes'])
+    t['links'].append(['Banco Exam-Prep · código-fonte',bank['source']])
+    for n,raw in enumerate(bank['questoes'],1):
+        k='E'+str(n);warn=review['discussao'].get(k,'');frag,meaning,memo=notes[k];text=raw['question'];a=text.lower().index(frag.lower())
+        el=review['verificados'].get(k)
+        right=raw['correctIndex']
+        q=dict(id=k,bank='E',tema={'plan':group(1),'design':group(25),'deploy':group(46)}[raw['domain']],cue=raw['subtopic'],text=text,form='single',rows=[['',raw['options'],[right]]],take=raw['explanation'],src=link(t,el or 'guide'),amb=bool(warn),warning=warn,level=raw['difficulty'],checked=bool(el),clues=[['text',text[a:a+len(frag)]]],meaning=meaning,result=raw['options'][right] if not warn else warn,memo=memo)
+        t['qs'].append(q)
+    t['sobre']=t['sobre'].replace('A distribuição','A distribuição dessas 60 questões')+' O banco complementar tem 239 questões de Eugen Müller. As respostas desse banco são as da fonte, com ressalvas indicadas separadamente.'
+    t['license']=bank['license'];t['audit']=review['verificados']
+    del t['refs']
+    return t
+def ai(path):
+    t=config(path)
+    bank=js(path/'questoes.json')
+    guide=hints(path/'pistas-B.txt')
+    ids={q['id'] for q in bank['qs']}
+    if ids!=set(guide) or any(q['bank']!='B' or not re.fullmatch(r'B[0-9]+',q['id']) for q in bank['qs']):
+        raise ValueError('AI-103: confira os IDs do banco B e das pistas.')
+    if 'contosoA' in bank['cases'] or any(not ids.issuperset(q['rel']) for q in bank['qs']):
+        raise ValueError('AI-103: referência externa ao banco B.')
+    t['cases']=bank['cases']
+    t['license']=read(path/'LICENSE')
+    t['qs']=[attach(q,guide[q['id']],q.pop('phrases')) for q in bank['qs']]
+    return t
+def diagnostico(qs):
+    """Regras de superfície em questões de escolha única com quatro opções."""
+    def tokens(s):
+        return set(re.findall('[a-z0-9]+',s.lower()))
+    result={}
+    for q in qs:
+        if q['form']!='single' or len(q['rows'])!=1:continue
+        _,options,ans=q['rows'][0]
+        if len(options)!=4 or len(ans)!=1:continue
+        stat=result.setdefault(q['bank'],dict(n=0,long=[0,0],short=[0,0],echo=[0,0],pos=[0,0,0,0]))
+        stat['n']+=1
+        stat['pos'][ans[0]]+=1
+        stem=tokens(q['text'])
+        lengths=[len(t.strip()) for t in options]
+        for name,values in [('long',lengths),('short',[-v for v in lengths]),('echo',[len(stem & tokens(t)) for t in options])]:
+            if values.count(max(values))==1:
+                stat[name][0]+=int(values.index(max(values))==ans[0])
+                stat[name][1]+=1
+    return result
+def catalog():
+    exams=[]
+    for p in sorted(CERT.glob('*/trilha.json')):
+        path=p.parent
+        if path.name=='AI-103':t=ai(path)
+        elif path.name=='AB-100':t=ab(path)
+        else:
+            t=config(path)
+            t['qs']=js(path/'questoes.json')
+            t.setdefault('cases',{});t.setdefault('dias',[]);t.setdefault('license','')
+        keys=set()
+        for q in t['qs']:
+            assert re.fullmatch('[A-Z]+[0-9]+',q['id']) and q['id'] not in keys
+            keys.add(q['id'])
+            assert all(q.get(k) for k in ['memo','clues','result','meaning','text','rows','tema']),q['id']
+            for label,options,idx in q['rows']:
+                assert idx and len(set(idx))==len(idx) and all(0<=i<len(options) for i in idx),q['id']
+            for src,url in q['src']:assert url.startswith('https://')
+        t['metrics']=diagnostico(t['qs'])
+        t['metricsScored']=diagnostico([q for q in t['qs'] if not q.get('amb')])
+        exams.append(t)
+    return {'edition':'Equipe','exams':exams}
+if __name__=='__main__':
+    for t in catalog()['exams']:
+        print(t['id'],len(t['qs']),sum(not q.get('amb') for q in t['qs']))

@@ -1,0 +1,323 @@
+/* AZ-104 question bank — original questions written against the Microsoft skills outline (updated Apr 17 2026). */
+window.QB = [];
+(function(){
+const Q = window.QB;
+const S=(d,q,o,a,ex,doc)=>Q.push({d,t:'single',q,o,a,ex,doc});
+const M=(d,q,o,a,ex,doc)=>Q.push({d,t:'multi',q,o,a,ex,doc});
+const Y=(d,q,s,a,ex,doc)=>Q.push({d,t:'yn',q,s,a,ex,doc});
+const O=(d,q,pool,a,ex,doc)=>Q.push({d,t:'order',q,pool,a,ex,doc});
+const X=(d,q,targets,choices,a,ex,doc)=>Q.push({d,t:'match',q,targets,choices,a,ex,doc});
+const D=(d,q,parts,ex,doc)=>Q.push({d,t:'drop',q,parts,ex,doc});
+window.QBH={S,M,Y,O,X,D};
+
+/* ================= IDENTITY & GOVERNANCE ================= */
+const L_ENTRA='https://learn.microsoft.com/entra/fundamentals/how-to-manage-groups';
+const L_RBAC='https://learn.microsoft.com/azure/role-based-access-control/overview';
+const L_POL='https://learn.microsoft.com/azure/governance/policy/overview';
+const L_LOCK='https://learn.microsoft.com/azure/azure-resource-manager/management/lock-resources';
+const L_TAG='https://learn.microsoft.com/azure/azure-resource-manager/management/tag-resources';
+const L_MG='https://learn.microsoft.com/azure/governance/management-groups/overview';
+const L_COST='https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets';
+const L_SSPR='https://learn.microsoft.com/entra/identity/authentication/concept-sspr-howitworks';
+const L_LIC='https://learn.microsoft.com/entra/identity/users/licensing-groups-assign';
+const L_B2B='https://learn.microsoft.com/entra/external-id/what-is-b2b';
+const L_MOVE='https://learn.microsoft.com/azure/azure-resource-manager/management/move-resource-group-and-subscription';
+
+S('id',"Users whose department attribute is \"Sales\" must be added to a group automatically. What should you create?",
+["A Microsoft 365 group with Assigned membership","A security group with Dynamic User membership","A security group with Dynamic Device membership","An administrative unit"],1,
+"Dynamic User membership evaluates a rule like user.department -eq \"Sales\" and adds or removes members on its own. It needs Microsoft Entra ID P1 or P2. Assigned is manual, Dynamic Device targets devices, and administrative units scope admin permissions — they don't add members.",L_ENTRA);
+S('id',"Which group type supports Dynamic Device membership?",
+["Microsoft 365 group","Security group","Distribution list","Both Microsoft 365 and security groups"],1,
+"Only security groups can hold devices, so only security groups support Dynamic Device rules. Microsoft 365 groups are collaboration groups (mailbox, Teams, SharePoint) and contain users only.",L_ENTRA);
+S('id',"You try to assign a Microsoft 365 E3 license to User1 and the assignment fails. You are a License Administrator. What is the most likely cause?",
+["User1 is not in a security group","User1 has no Usage location set","User1 is a guest user","User1 has no manager assigned"],1,
+"A license can't be assigned until the user's Usage location is set, because service availability depends on country. This is one of the most tested Entra licensing facts.",L_LIC);
+S('id',"You want licenses assigned automatically to everyone added to the \"Finance\" group. What is the minimum requirement?",
+["Microsoft Entra ID Free","Microsoft Entra ID P1 (or a plan that includes it)","Microsoft Entra ID P2 only","Azure AD B2C"],1,
+"Group-based licensing requires Entra ID P1 or a suite that includes it (such as Microsoft 365 E3/E5 or Business Premium). P2 also works but isn't the minimum.",L_LIC);
+S('id',"You need to create 300 new user accounts from a spreadsheet using the Entra admin center. What should you use?",
+["Bulk create with the downloadable CSV template","Azure Policy","An ARM template","Microsoft Entra Connect"],0,
+"Users > Bulk operations > Bulk create gives you a CSV template to fill and upload. Entra Connect syncs from on-premises AD, which isn't what's asked.",L_ENTRA);
+S('id',"A user account was deleted 12 days ago. Can you restore it with its group memberships and licenses?",
+["No, deleted users can't be restored","Yes, deleted users can be restored for 30 days","Only if the user was synced from on-premises","Only with Entra ID P2"],1,
+"Deleted users stay in Deleted users for 30 days and restore with most properties. After 30 days they're permanently deleted.",L_ENTRA);
+S('id',"A consultant from Fabrikam needs access to an Azure resource group using their own Fabrikam credentials. What should you do?",
+["Create a new member account in your tenant","Invite them as a B2B guest user","Create a service principal for them","Add them to an administrative unit"],1,
+"B2B collaboration invites an external person as a Guest. They sign in with their own organization's identity, so you don't manage their password.",L_B2B);
+S('id',"Only users assigned specific admin roles should be able to invite guests. Where do you configure this?",
+["Conditional Access","External collaboration settings","Azure Policy","Entra Connect"],1,
+"External Identities > External collaboration settings controls who can invite guests (everyone, members, admins and Guest Inviter role only, or no one).",L_B2B);
+S('id',"You enable SSPR for \"Selected\" users. How many groups can you select?",
+["One","Five","Up to 50","Unlimited"],0,
+"With the Selected scope, SSPR targets a single group. To include more people, nest them in that group or switch to All.",L_SSPR);
+S('id',"SSPR requires 2 authentication methods. User1 has only registered a mobile phone. What happens when User1 tries to reset their password?",
+["The reset succeeds with SMS","User1 can't reset until a second method is registered","User1 is automatically prompted for a security question instead","The policy is ignored for users with one method"],1,
+"When the policy requires two methods, the user must have two registered. With one, the reset is blocked.",L_SSPR);
+S('id',"You configure SSPR to require one method (email). A Global Administrator tries to reset their password with only email. What happens?",
+["It works because the policy requires one method","It fails: administrators always use a stronger two-method policy","It works only from a compliant device","Admins can't use SSPR"],1,
+"Admin accounts always get Microsoft's built-in admin SSPR policy, which requires two methods and doesn't allow security questions, regardless of your user policy.",L_SSPR);
+S('id',"Users are synced from on-premises Active Directory. Passwords changed through SSPR must update on-premises. What do you need?",
+["Password writeback in Entra Connect or Cloud Sync (Entra ID P1)","Pass-through authentication only","A Conditional Access policy","Microsoft Entra Domain Services"],0,
+"Password writeback sends SSPR changes back to AD DS. It's configured in Entra Connect / Cloud Sync and requires Entra ID P1.",L_SSPR);
+S('id',"A help desk team in Pittsburgh should reset passwords only for users in the Pittsburgh office. What should you use?",
+["A custom Azure RBAC role","An administrative unit with a scoped Helpdesk Administrator role","A dynamic group","A resource lock"],1,
+"Administrative units let you scope Entra roles (like Helpdesk Administrator) to a subset of users or devices.",'https://learn.microsoft.com/entra/identity/role-based-access-control/administrative-units');
+S('id',"A user must create and manage all resources in RG1 but must NOT be able to grant access to others. Which role?",
+["Owner","Contributor","User Access Administrator","Reader"],1,
+"Contributor manages everything except role assignments. Owner can also assign roles. User Access Administrator manages access only.",L_RBAC);
+S('id',"A user must manage role assignments in a subscription but must not modify resources. Which built-in role follows least privilege?",
+["Owner","Contributor","Role Based Access Control Administrator","Global Administrator"],2,
+"Role Based Access Control Administrator (or User Access Administrator) manages access without resource management rights. Owner does both. Global Administrator is an Entra role, not Azure RBAC.",L_RBAC);
+S('id',"User1 has Reader on Subscription1 and Contributor on RG2 (inside Subscription1). What can User1 do to a VM in RG2?",
+["Only view it","Manage it (Contributor)","Nothing, conflicting roles cancel out","Assign roles on it"],1,
+"Azure RBAC is additive: effective permissions are the union of all assignments at that scope and above. Contributor wins on RG2.",L_RBAC);
+S('id',"Where can you see every role assignment that gives a specific user access to a storage account?",
+["Storage account > Access control (IAM) > Check access","Entra ID > Sign-in logs","Azure Advisor","Activity log only"],0,
+"Check access shows the user's effective assignments at that resource, including inherited ones.",L_RBAC);
+S('id',"Which statement about deny assignments is true?",
+["Owners bypass deny assignments","Deny assignments block actions even when a role assignment allows them","You create deny assignments in the IAM blade like role assignments","Deny assignments only apply to guests"],1,
+"Deny assignments take precedence over role assignments. You don't create them directly; Azure creates them (for example, managed applications and deployment stacks).",'https://learn.microsoft.com/azure/role-based-access-control/deny-assignments');
+S('id',"Operators must start, stop and restart VMs but not create or delete them. No built-in role matches. What should you do?",
+["Assign Virtual Machine Contributor","Create a custom role with only the needed Actions","Assign Reader plus a resource lock","Use an Entra administrative unit"],1,
+"A custom role (JSON) lists the exact Actions — e.g. Microsoft.Compute/virtualMachines/start/action, restart/action, deallocate/action — plus AssignableScopes. VM Contributor would also allow create/delete.",'https://learn.microsoft.com/azure/role-based-access-control/custom-roles');
+X('id',"Match each custom role property to what it does.",
+["Actions","NotActions","DataActions","AssignableScopes"],
+["Control-plane operations the role allows","Operations subtracted from the allowed Actions","Operations on data inside a resource (e.g., read blobs)","Where the role can be assigned (MG, subscription, RG)"],
+[0,1,2,3],
+"Actions = control plane (manage the resource). NotActions removes items from Actions (it isn't a deny). DataActions = data plane (the contents). AssignableScopes limits where the role can be used.",'https://learn.microsoft.com/azure/role-based-access-control/role-definitions');
+S('id',"A Global Administrator can't see any Azure subscriptions in the portal. What should they do first?",
+["Assign themselves Owner from the subscription IAM blade","Turn on \"Access management for Azure resources\" in Entra ID properties","Purchase Entra ID P2","Create a new management group"],1,
+"Entra roles and Azure RBAC are separate. The elevate-access toggle makes the Global Admin User Access Administrator at root scope (/) so they can grant themselves a role.",'https://learn.microsoft.com/azure/role-based-access-control/elevate-access-global-admin');
+O('id',"Order the Azure scopes from broadest to narrowest.",
+["Resource","Management group","Resource group","Subscription","Tenant root group"],
+["Tenant root group","Management group","Subscription","Resource group","Resource"],
+"Roles and policies assigned higher are inherited lower: Root MG > MG > Subscription > RG > Resource.",L_MG);
+S('id',"What is the difference between Azure RBAC and Azure Policy?",
+["RBAC controls what resources look like; Policy controls who can act","RBAC controls who can act; Policy controls what can be created and how it's configured","They're the same feature","Policy only applies to Entra users"],1,
+"RBAC = who can do what. Policy = rules on the resources themselves, regardless of who's acting.",L_POL);
+S('id',"Resources must only be created in East US and Central US. Which built-in policy and effect?",
+["Allowed locations — Deny","Allowed locations — Audit","Require a tag — Modify","Allowed resource types — Append"],0,
+"Allowed locations with the Deny effect blocks create/update requests outside the list.",L_POL);
+S('id',"You assign an Allowed locations (Deny) policy. VMs already exist in West US. What happens to them?",
+["They are deleted","They are moved to an allowed region","They keep running and show as Non-compliant","They are stopped"],2,
+"Policy never deletes or moves existing resources with Deny. It marks them non-compliant and blocks new non-compliant creates or updates.",L_POL);
+S('id',"You want a report of resources without a CostCenter tag, without blocking deployments. Which effect?",
+["Deny","Audit","DeployIfNotExists","Disabled"],1,
+"Audit records non-compliance in the compliance view but lets the request through.",L_POL);
+S('id',"Every new resource must automatically receive Environment = Prod if the tag is missing. Which effect?",
+["Audit","Deny","Modify","AuditIfNotExists"],2,
+"Modify adds, replaces or removes tags/properties during create or update. (Append is the older option for adding fields.)",L_POL);
+S('id',"Any VM without the Azure Monitor Agent should have it deployed automatically. Which effect?",
+["Modify","DeployIfNotExists","Append","Audit"],1,
+"DeployIfNotExists runs a template deployment when a related resource (here, the extension) is missing.",L_POL);
+S('id',"A Modify policy now tags new resources, but 200 existing resources are still missing the tag. What should you do?",
+["Reassign the policy","Create a remediation task","Delete and recreate the resources","Change the effect to Deny"],1,
+"Remediation tasks fix existing non-compliant resources. They only work with Modify and DeployIfNotExists, and the assignment needs a managed identity with the right permissions.",'https://learn.microsoft.com/azure/governance/policy/how-to/remediate-resources');
+M('id',"Which policy effects support remediation tasks? (Select TWO.)",
+["Audit","Deny","Modify","DeployIfNotExists","Append"],[2,3],
+"Only Modify and DeployIfNotExists can change existing resources through remediation, using the assignment's managed identity.",'https://learn.microsoft.com/azure/governance/policy/how-to/remediate-resources');
+S('id',"You need to assign 15 related policies for a compliance standard as one unit. What do you create?",
+["A management group","An initiative (policy set)","A blueprint lock","A resource group"],1,
+"An initiative groups policy definitions so you assign, track and report on them together.",L_POL);
+S('id',"A policy is assigned to Subscription1, but RG-Lab must not be evaluated. What do you configure?",
+["A resource lock on RG-Lab","An exclusion on the policy assignment","A deny assignment","A tag on RG-Lab"],1,
+"Assignments support exclusions for child scopes such as resource groups or resources.",L_POL);
+S('id',"A ReadOnly lock is applied to RG1, which contains VM1. A user with Owner tries to start VM1. What happens?",
+["VM1 starts because Owner overrides locks","The start fails","VM1 starts but can't be stopped","The lock is removed automatically"],1,
+"Starting a VM is a POST (write-type) operation. ReadOnly blocks it for everyone, including Owners, until the lock is removed.",L_LOCK);
+S('id',"A ReadOnly lock is on storage account st1. A Contributor opens Access keys in the portal. What happens?",
+["The keys are shown","Listing the keys fails","Only key1 is shown","The keys are rotated"],1,
+"Listing keys is a POST operation (listKeys), which ReadOnly blocks. A classic exam trap.",L_LOCK);
+S('id',"You must prevent accidental deletion of a production VNet while still allowing configuration changes. Which lock?",
+["ReadOnly","CanNotDelete","Deny assignment","Azure Policy Deny"],1,
+"CanNotDelete allows reads and modifications but blocks deletion.",L_LOCK);
+S('id',"Which built-in roles can create or delete management locks?",
+["Contributor and Owner","Owner and User Access Administrator","Reader and Contributor","Any user with access to the resource"],1,
+"Lock management requires Microsoft.Authorization/locks/* — granted to Owner and User Access Administrator (not Contributor).",L_LOCK);
+S('id',"RG1 is tagged Dept = IT. You create a VM in RG1. Which tags does the VM have?",
+["Dept = IT","No tags","Dept = IT only after 24 hours","All RG tags plus Created-By"],1,
+"Tags are not inherited. Use the built-in policy \"Inherit a tag from the resource group\" (Modify) to copy them down.",L_TAG);
+S('id',"What is the maximum number of tag name/value pairs on one Azure resource?",["15","50","100","Unlimited"],1,
+"Each resource, resource group or subscription supports up to 50 tags.",L_TAG);
+S('id',"You move VM1 from RG1 to RG2. RG2 has a CanNotDelete lock. What happens?",
+["The move succeeds","The move fails","The VM is copied, not moved","The lock is removed"],1,
+"Moves are blocked when the source or destination resource group has a lock.",L_MOVE);
+S('id',"You need to move resources to a subscription in a different Microsoft Entra tenant. What must happen first?",
+["Nothing, moves across tenants are supported","Transfer the target subscription into the same tenant","Export and re-import the Entra users","Enable cross-tenant sync"],1,
+"Resource moves only work between subscriptions in the same tenant.",L_MOVE);
+S('id',"During a resource move between resource groups, what is true?",
+["Resources are stopped","Both resource groups are locked for create, update and delete until the move finishes","Only the destination group is locked","Resource IDs stay the same"],1,
+"Both groups are locked during the move, but resources keep running. Resource IDs change because the RG is part of the ID.",L_MOVE);
+S('id',"A budget of $1,000/month is reached. What happens to running resources?",
+["They are stopped","They are deallocated","Nothing — budgets only alert, unless you attach an action group that triggers automation","The subscription is disabled"],2,
+"Budgets send alerts. To act, attach an action group (for example, a runbook that shuts down VMs).",L_COST);
+S('id',"Where do you find recommendations to resize underused VMs and buy reservations?",
+["Azure Advisor (Cost)","Azure Policy","Service Health","Activity log"],0,
+"Azure Advisor provides Cost, Security, Reliability, Operational Excellence and Performance recommendations.",'https://learn.microsoft.com/azure/advisor/advisor-overview');
+S('id',"How many levels deep can a management group hierarchy go, not counting the root and subscriptions?",
+["3","6","10","Unlimited"],1,
+"Up to six levels of depth below the root group, excluding the subscription level.",L_MG);
+S('id',"How many parent management groups can a subscription have?",["One","Two","Up to six","Unlimited"],0,
+"Each subscription and management group has exactly one parent.",L_MG);
+S('id',"You manage 12 subscriptions that need the same policies and RBAC. What is the best approach?",
+["Assign them in each subscription","Place the subscriptions under one management group and assign there","Use tags","Create one large resource group"],1,
+"Assignments on a management group are inherited by every subscription beneath it.",L_MG);
+Y('id',"You have a subscription with RG1 (CanNotDelete lock) and RG2 (no lock). User1 has Contributor on the subscription. For each statement, select Yes if it is true.",
+["User1 can modify a VM in RG1.","User1 can delete a storage account in RG1.","User1 can remove the lock on RG1.","User1 can delete a VNet in RG2."],
+[true,false,false,true],
+"CanNotDelete allows changes but blocks deletion. Contributors can't manage locks (Owner/User Access Administrator can). RG2 has no lock, so deletion works.",L_LOCK);
+D('id',"Complete the dynamic membership rule so the group includes users in the IT department located in the United States.",
+[["(user.department ___ \"IT\")",["-eq","-contains","-match"],0],["___ (user.country -eq \"United States\")",["-and","-or","-not"],0]],
+"Use -eq for an exact match and -and so both conditions must be true. -or would include anyone matching either.",'https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership');
+S('id',"Which is the minimum license to create dynamic groups in Microsoft Entra ID?",
+["Free","P1","P2","Governance add-on"],1,"Dynamic membership requires Entra ID P1 for each user who is a member of a dynamic group.",L_ENTRA);
+S('id',"You must prevent users from registering applications in the tenant. Where do you configure this?",
+["Entra ID > User settings","Azure Policy","Subscription IAM","Conditional Access"],0,
+"Entra ID > User settings controls whether users can register applications (and other default user permissions).",'https://learn.microsoft.com/entra/fundamentals/users-default-permissions');
+S('id',"A cost alert should fire when daily spending deviates sharply from normal patterns. Which alert type?",
+["Budget alert","Anomaly alert","Credit alert","Activity log alert"],1,
+"Cost anomaly alerts use detection on daily spend to notify you about unusual changes.",'https://learn.microsoft.com/azure/cost-management-billing/understand/analyze-unexpected-charges');
+
+/* ================= STORAGE ================= */
+const L_RED='https://learn.microsoft.com/azure/storage/common/storage-redundancy';
+const L_TIER='https://learn.microsoft.com/azure/storage/blobs/access-tiers-overview';
+const L_SAS='https://learn.microsoft.com/azure/storage/common/storage-sas-overview';
+const L_FW='https://learn.microsoft.com/azure/storage/common/storage-network-security';
+const L_FILES='https://learn.microsoft.com/azure/storage/files/storage-files-introduction';
+const L_LC='https://learn.microsoft.com/azure/storage/blobs/lifecycle-management-overview';
+const L_SD='https://learn.microsoft.com/azure/storage/blobs/soft-delete-blob-overview';
+const L_OR='https://learn.microsoft.com/azure/storage/blobs/object-replication-overview';
+const L_AZC='https://learn.microsoft.com/azure/storage/common/storage-use-azcopy-v10';
+const L_ENC='https://learn.microsoft.com/azure/storage/common/storage-service-encryption';
+const L_SYNC='https://learn.microsoft.com/azure/storage/file-sync/file-sync-introduction';
+const L_ACCT='https://learn.microsoft.com/azure/storage/common/storage-account-overview';
+
+S('st',"Data must survive the loss of an entire Azure datacenter within the primary region, with no secondary region. Lowest-cost option?",
+["LRS","ZRS","GRS","RA-GZRS"],1,
+"ZRS keeps three copies across availability zones in one region, so it survives a datacenter (zone) failure. LRS keeps all copies in one datacenter. GRS adds a second region, which you don't need.",L_RED);
+S('st',"Data must survive a regional outage, and applications must be able to READ from the secondary region at any time. Which redundancy?",
+["GRS","RA-GRS","ZRS","LRS"],1,
+"RA-GRS (or RA-GZRS) gives a readable secondary endpoint (accountname-secondary). Plain GRS only allows access to the secondary after a failover.",L_RED);
+O('st',"Order the redundancy options from least to most resilient.",
+["GZRS","LRS","GRS","ZRS"],["LRS","ZRS","GRS","GZRS"],
+"LRS: 3 copies, one datacenter. ZRS: 3 zones. GRS: LRS + secondary region. GZRS: ZRS + secondary region. RA- versions add read access to the secondary.",L_RED);
+S('st',"How many copies of data does GRS maintain in total?",["3","6","9","12"],1,
+"Three copies in the primary region (LRS) plus three in the paired secondary region = six.",L_RED);
+S('st',"You need a premium file share for low-latency workloads. Which storage account kind?",
+["Standard general-purpose v2","Premium block blobs","Premium file shares (FileStorage)","Premium page blobs"],2,
+"Premium Azure Files requires a FileStorage (premium file shares) account. General-purpose v2 supports standard file shares only.",L_ACCT);
+S('st',"Which redundancy options are available for premium file shares?",["LRS and ZRS","LRS, GRS, RA-GRS","All options","GRS only"],0,
+"Premium accounts support LRS and ZRS only (no geo-redundancy).",L_RED);
+S('st',"What are the naming rules for a storage account?",
+["3–24 characters, lowercase letters and numbers, globally unique","1–64 characters, hyphens allowed, unique per subscription","3–63 characters, any case, unique per region","Must start with st-"],0,
+"Storage account names are 3–24 lowercase letters and numbers, and globally unique because they form the endpoint URL.",L_ACCT);
+S('st',"Blobs are rarely accessed and must be stored at the lowest cost. They can tolerate retrieval taking hours. Which tier?",
+["Hot","Cool","Cold","Archive"],3,
+"Archive is the cheapest to store but offline: blobs must be rehydrated (up to 15 hours at Standard priority) before reading.",L_TIER);
+X('st',"Match each access tier to its minimum storage duration (early deletion charge applies if removed sooner).",
+["Cool","Cold","Archive"],["30 days","90 days","180 days"],[0,1,2],
+"Cool = 30 days, Cold = 90 days, Archive = 180 days. Hot has no minimum.",L_TIER);
+S('st',"Can you set Archive as the default access tier of a storage account?",
+["Yes","No — Archive can only be set on individual blobs","Only for premium accounts","Only with GRS"],1,
+"The account default tier can be Hot, Cool or Cold. Archive is set per blob (manually or by lifecycle rules).",L_TIER);
+S('st',"A blob in Archive must be readable in under an hour. What do you do?",
+["Change tier to Hot with High rehydrate priority","Copy it to another container","Enable soft delete","Change the account to RA-GRS"],0,
+"Rehydrate with High priority (typically under an hour for objects under 10 GB). Standard priority can take up to 15 hours.",'https://learn.microsoft.com/azure/storage/blobs/archive-rehydrate-overview');
+S('st',"Blobs should move to Cool after 30 days without modification, to Archive after 90 days, and be deleted after 365 days. What should you configure?",
+["Azure Policy","A lifecycle management policy","Object replication","Soft delete"],1,
+"Lifecycle management rules tier or delete blobs based on age (last modified, created, or last accessed if access tracking is on). Policy runs about once a day.",L_LC);
+S('st',"A lifecycle rule must use \"days since last accessed\". What must you enable first?",
+["Versioning","Last access time tracking","Change feed","Soft delete"],1,
+"daysAfterLastAccessTimeGreaterThan requires last access time tracking enabled on the account.",L_LC);
+S('st',"Which blob type is optimized for VHD disk files with random read/write?",["Block blob","Append blob","Page blob","Archive blob"],2,
+"Page blobs store random-access files such as VHDs. Block blobs hold general files; append blobs suit logs.",'https://learn.microsoft.com/rest/api/storageservices/understanding-block-blobs--append-blobs--and-page-blobs');
+S('st',"An external partner needs read access to one container for 7 days. You must NOT share account keys. Most secure SAS type if you can use Entra credentials?",
+["Account SAS","Service SAS","User delegation SAS","Shared access key"],2,
+"A user delegation SAS is signed with Entra credentials instead of the account key, so it's the recommended and most secure SAS. It's for Blob storage (and Data Lake).",L_SAS);
+S('st',"You issued several service SAS tokens for container1 without a stored access policy. You must revoke them immediately. What do you do?",
+["Delete the SAS from the portal","Regenerate the account key used to sign them","Enable soft delete","Change the container's access level to private"],1,
+"A SAS without a policy can only be revoked by rotating the key that signed it (or waiting for expiry). That's why stored access policies are recommended.",L_SAS);
+S('st',"How do stored access policies help with SAS management?",
+["They encrypt the SAS","They let you change or revoke a group of service SAS tokens by editing or deleting the policy","They extend SAS lifetime beyond 7 days","They replace RBAC"],1,
+"A service SAS can reference a stored access policy on the container. Changing the policy's expiry or deleting it revokes every SAS linked to it.",'https://learn.microsoft.com/rest/api/storageservices/define-stored-access-policy');
+S('st',"How many stored access policies can a single blob container have?",["1","5","10","Unlimited"],1,
+"Up to five stored access policies per container, file share, queue or table.",'https://learn.microsoft.com/rest/api/storageservices/define-stored-access-policy');
+S('st',"Why does a storage account have two access keys?",
+["One for read, one for write","So you can rotate one key while apps use the other","One for each region","One for SAS, one for SMB"],1,
+"Rotate key2, switch apps to it, then rotate key1 — no downtime. Better still, store keys in Key Vault or use Entra auth.",'https://learn.microsoft.com/azure/storage/common/storage-account-keys-manage');
+S('st',"You want to force all clients to use Entra ID or SAS signed by Entra and block account-key access. What do you set?",
+["Allow storage account key access = Disabled","Secure transfer required = Enabled","Minimum TLS 1.2","Public network access = Disabled"],0,
+"Disabling Shared Key authorization blocks requests signed with account keys (including account/service SAS).",'https://learn.microsoft.com/azure/storage/common/shared-key-authorization-prevent');
+S('st',"Storage account st1 must accept traffic only from Subnet1 in VNet1, without giving st1 a private IP. What do you configure?",
+["A private endpoint","A service endpoint for Microsoft.Storage on Subnet1 and a VNet rule on the st1 firewall","An NSG on Subnet1","A route table"],1,
+"Service endpoints let the subnet's traffic reach the storage public endpoint over the Azure backbone with the VNet identity. Then the firewall allows that subnet. A private endpoint would give st1 a private IP.",L_FW);
+S('st',"You add your office public IP 10.0.0.25 to a storage firewall IP rule. Why does it fail?",
+["IP rules accept only private ranges","IP rules don't accept private (RFC 1918) addresses","You need a /32 suffix","Firewalls only accept IPv6"],1,
+"Storage IP network rules apply to public IPs only. Private addresses must use VNet rules or private endpoints.",L_FW);
+S('st',"Azure Backup must access a storage account that has firewall rules enabled. What do you allow?",
+["All networks","\"Allow Azure services on the trusted services list to access this storage account\"","A public IP rule for Azure Backup","An NSG rule"],1,
+"The trusted services exception allows specific Microsoft services (such as Azure Backup) through the firewall.",L_FW);
+S('st',"Users on-premises can't mount an Azure file share over SMB, but it works inside Azure. Most likely cause?",
+["Port 445 outbound is blocked by the ISP or firewall","The share is on Hot tier","Soft delete is enabled","The account is ZRS"],0,
+"SMB uses TCP 445, which many ISPs and corporate firewalls block. Use VPN/ExpressRoute or Azure File Sync.",L_FILES);
+X('st',"Match the built-in role to the Azure Files share-level permission it grants.",
+["Storage File Data SMB Share Reader","Storage File Data SMB Share Contributor","Storage File Data SMB Share Elevated Contributor"],
+["Read access","Read, write and delete","Read, write, delete and modify NTFS permissions"],[0,1,2],
+"Share-level access uses these RBAC roles. File and folder permissions inside the share use NTFS ACLs.",'https://learn.microsoft.com/azure/storage/files/storage-files-identity-assign-share-level-permissions');
+S('st',"Hybrid users (synced from AD DS) must access Azure Files with their identities from Entra-joined devices without line of sight to domain controllers. Which identity source?",
+["AD DS authentication","Microsoft Entra Kerberos","Shared key","Entra Domain Services"],1,
+"Microsoft Entra Kerberos lets Entra-joined clients get Kerberos tickets for Azure Files for hybrid identities.",'https://learn.microsoft.com/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable');
+O('st',"Order the steps to deploy Azure File Sync for an on-premises file server.",
+["Create a sync group with the file share as cloud endpoint","Deploy the Storage Sync Service","Add the server endpoint (local path)","Install the File Sync agent and register the server","Create an Azure file share"],
+["Create an Azure file share","Deploy the Storage Sync Service","Install the File Sync agent and register the server","Create a sync group with the file share as cloud endpoint","Add the server endpoint (local path)"],
+"Share → Storage Sync Service → agent + register → sync group (cloud endpoint) → server endpoint.",L_SYNC);
+S('st',"In Azure File Sync, how many cloud endpoints can a sync group contain?",["One","Two","Five","Unlimited"],0,
+"A sync group has exactly one cloud endpoint (an Azure file share) and one or more server endpoints.",L_SYNC);
+S('st',"A file server has limited disk space. Frequently used files must stay local, and cold files should live only in Azure. Which Azure File Sync feature?",
+["Cloud tiering","Soft delete","Object replication","Snapshots"],0,
+"Cloud tiering keeps hot files local and replaces cold files with pointers that recall on access.",L_SYNC);
+S('st',"Deleted blobs must be recoverable for 14 days. What do you enable?",
+["Blob soft delete with 14-day retention","Versioning","Immutable storage","Change feed"],0,
+"Blob soft delete keeps deleted blobs (and overwritten snapshots) for 1–365 days.",L_SD);
+S('st',"Someone deleted an entire container. Which feature would let you restore it?",
+["Blob soft delete","Container soft delete","Lifecycle management","Object replication"],1,
+"Container soft delete protects against deleting the container itself; blob soft delete protects blobs inside existing containers.",'https://learn.microsoft.com/azure/storage/blobs/soft-delete-container-overview');
+S('st',"Each overwrite of a blob must automatically keep the previous version. What do you enable?",
+["Blob versioning","Snapshots","Soft delete","Change feed"],0,
+"Versioning automatically saves the previous state on every write. Snapshots are manual point-in-time copies.",'https://learn.microsoft.com/azure/storage/blobs/versioning-overview');
+M('st',"You configure object replication from st1 to st2. Which features must be enabled? (Select TWO.)",
+["Blob versioning on both accounts","Change feed on the source account","Soft delete on the destination","GRS on the source","Hierarchical namespace on both"],[0,1],
+"Object replication requires versioning on source and destination, and change feed on the source. Hierarchical namespace isn't supported.",L_OR);
+S('st',"You need a read-only, point-in-time copy of an Azure file share before an upgrade. What do you create?",
+["Share snapshot","Blob version","Lifecycle rule","Storage Explorer export"],0,
+"Share snapshots capture the share at a point in time and can be used to restore files.",'https://learn.microsoft.com/azure/storage/files/storage-snapshots-files');
+S('st',"Which command copies a local folder and all subfolders to a blob container with AzCopy?",
+["azcopy copy 'C:\\data' 'https://st1.blob.core.windows.net/c1?<SAS>' --recursive","azcopy sync C:\\data st1","az storage copy --all","Copy-AzBlob -Recursive"],0,
+"azcopy copy <source> <destination> --recursive. Authenticate with a SAS on the URL or azcopy login (Entra ID).",L_AZC);
+S('st',"Which AzCopy command makes a destination match the source, copying only changed files?",["azcopy copy","azcopy sync","azcopy make","azcopy jobs"],1,
+"azcopy sync compares source and destination by last-modified time and copies only what changed (optionally deleting extras).",L_AZC);
+S('st',"Storage data must be encrypted with keys your company controls and can rotate. What do you configure?",
+["Microsoft-managed keys","Customer-managed keys in Azure Key Vault","Azure Disk Encryption","TLS 1.2"],1,
+"Customer-managed keys live in Key Vault or Managed HSM. The vault needs soft delete and purge protection, and the storage account uses a managed identity to reach the key.",L_ENC);
+S('st',"When can you enable infrastructure encryption (double encryption) on a storage account?",
+["Any time","Only when creating the account","Only after enabling CMK","Only for premium accounts"],1,
+"Infrastructure encryption must be enabled at account creation; it can't be turned on later.",'https://learn.microsoft.com/azure/storage/common/infrastructure-encryption-enable');
+S('st',"Is Azure Storage data encrypted at rest by default?",["No, you must enable SSE","Yes, always, with 256-bit AES","Only with GRS","Only for premium"],1,
+"Storage service encryption is always on and can't be disabled. You choose Microsoft-managed or customer-managed keys.",L_ENC);
+S('st',"Records must be stored in a write-once, read-many state for 7 years for compliance. What do you use?",
+["Soft delete","Immutable storage with a time-based retention policy","Archive tier","Lifecycle management"],1,
+"Immutable blob storage (WORM) supports time-based retention and legal holds. Even admins can't delete or modify during retention.",'https://learn.microsoft.com/azure/storage/blobs/immutable-storage-overview');
+Y('st',"You have a general-purpose v2 storage account with LRS. For each statement, select Yes if it is true.",
+["You can change the account to GRS.","You can set the account default tier to Archive.","You can enable infrastructure encryption now.","You can create Azure file shares in the account."],
+[true,false,false,true],
+"GPv2 can switch LRS → GRS. Archive is blob-level only. Infrastructure encryption is creation-time only. GPv2 supports standard file shares.",L_ACCT);
+S('st',"Which tool gives a GUI to browse blobs, manage SAS and upload files across accounts from your desktop?",
+["Azure Storage Explorer","AzCopy","Azure Data Box","Storage Sync Service"],0,
+"Storage Explorer is the desktop GUI (it uses AzCopy under the hood for transfers).",'https://learn.microsoft.com/azure/storage/storage-explorer/vs-azure-tools-storage-manage-with-storage-explorer');
+S('st',"You need to transfer 80 TB to Azure, and the internet link would take months. What should you use?",
+["AzCopy","Azure Data Box","Storage Explorer","Object replication"],1,
+"Azure Data Box ships physical devices for offline bulk transfer.",'https://learn.microsoft.com/azure/databox/data-box-overview');
+D('st',"Complete the SAS design.",
+[["Signed with Entra credentials, Blob only:",["User delegation SAS","Account SAS","Service SAS"],0],["Revocable by deleting a policy on the container:",["Service SAS with stored access policy","Account SAS","User delegation SAS"],0],["Grants access to multiple services (blob, file, queue, table):",["Account SAS","Service SAS","User delegation SAS"],0]],
+"User delegation SAS = Entra-signed, Blob/Data Lake only. Stored access policies work with service SAS. Account SAS spans services.",L_SAS);
+})();

@@ -1,0 +1,369 @@
+(function(){
+const {S,M,Y,O,X,D}=window.QBH; const Q=window.QB;
+
+/* ================= COMPUTE ================= */
+const L_ARM='https://learn.microsoft.com/azure/azure-resource-manager/templates/overview';
+const L_BICEP='https://learn.microsoft.com/azure/azure-resource-manager/bicep/overview';
+const L_AV='https://learn.microsoft.com/azure/virtual-machines/availability';
+const L_VMSS='https://learn.microsoft.com/azure/virtual-machine-scale-sets/overview';
+const L_DISK='https://learn.microsoft.com/azure/virtual-machines/disks-types';
+const L_ACI='https://learn.microsoft.com/azure/container-instances/container-instances-overview';
+const L_ACA='https://learn.microsoft.com/azure/container-apps/overview';
+const L_ACR='https://learn.microsoft.com/azure/container-registry/container-registry-skus';
+const L_APP='https://learn.microsoft.com/azure/app-service/overview-hosting-plans';
+const L_SLOT='https://learn.microsoft.com/azure/app-service/deploy-staging-slots';
+const L_DNSAPP='https://learn.microsoft.com/azure/app-service/app-service-web-tutorial-custom-domain';
+const L_ENCH='https://learn.microsoft.com/azure/virtual-machines/disk-encryption-overview';
+
+O('cp',"Order the top-level sections of an ARM template as they normally appear.",
+["resources","$schema","parameters","outputs","variables","contentVersion"],
+["$schema","contentVersion","parameters","variables","resources","outputs"],
+"$schema and contentVersion first, then parameters (inputs), variables (computed values), resources (what to deploy), outputs (values returned).",L_ARM);
+S('cp',"You redeploy an ARM template to RG1 in Complete mode. RG1 contains a storage account that isn't in the template. What happens?",
+["It's left alone","It's deleted","The deployment fails","It's moved to a new RG"],1,
+"Complete mode makes the RG match the template exactly, deleting resources not defined in it. Incremental (the default) leaves them alone.",'https://learn.microsoft.com/azure/azure-resource-manager/templates/deployment-modes');
+S('cp',"What is the default ARM deployment mode?",["Complete","Incremental","Validate","What-if"],1,
+"Incremental is the default: it adds or updates resources in the template and leaves others untouched.",'https://learn.microsoft.com/azure/azure-resource-manager/templates/deployment-modes');
+S('cp',"You must deploy the same template to dev, test and prod with different VM sizes, without editing the template. What should you use?",
+["Variables","A separate parameters file per environment","Outputs","dependsOn"],1,
+"Parameters accept values at deployment time; a parameters file per environment keeps the template the same.",L_ARM);
+S('cp',"A storage account name in a template must be globally unique and repeatable for the same resource group. Which expression?",
+["uniqueString(resourceGroup().id)","newGuid()","utcNow()","random()"],0,
+"uniqueString() returns a deterministic 13-character hash, so the same RG always produces the same name. newGuid() changes every deployment.",'https://learn.microsoft.com/azure/azure-resource-manager/templates/template-functions-string#uniquestring');
+S('cp',"A VM in a template must be created only after its NIC exists. What do you add to the VM resource?",
+["outputs","dependsOn","condition","copy"],1,
+"dependsOn sets deployment order. (Bicep usually infers dependencies from symbolic references.)",L_ARM);
+S('cp',"You have an existing ARM template and want to convert it to Bicep. Which command?",
+["az bicep build","az bicep decompile","az deployment group export","az bicep publish"],1,
+"decompile converts ARM JSON to Bicep. build compiles Bicep to ARM JSON.",L_BICEP);
+S('cp',"You configured resources in the portal and want a reusable template of RG1. What do you do?",
+["Export template from the resource group","Run az bicep build","Use Azure Advisor","Create an initiative"],0,
+"Resource group > Export template (or from a deployment's history) generates a template you can edit and redeploy.",'https://learn.microsoft.com/azure/azure-resource-manager/templates/export-template-portal');
+S('cp',"Which Azure CLI command deploys a Bicep file to a resource group?",
+["az deployment group create --resource-group RG1 --template-file main.bicep","az group deploy main.bicep","az bicep deploy","New-AzVM -Template main.bicep"],0,
+"az deployment group create (CLI) or New-AzResourceGroupDeployment (PowerShell). Use az deployment sub create for subscription-scope deployments.",L_BICEP);
+D('cp',"Complete the Bicep resource declaration.",
+[["resource stg '___' = {",["Microsoft.Storage/storageAccounts@2023-05-01","storageAccount","Microsoft.Storage"],0],["  name: ___",["stgName","'@stgName'","param.stgName"],0],["  kind: ___",["'StorageV2'","StorageV2","GPv2"],0]],
+"A Bicep resource uses 'Provider/type@apiVersion', references parameters by name (stgName), and string values in single quotes ('StorageV2').",L_BICEP);
+S('cp',"You need 99.99% VM availability SLA within a region. What should you deploy?",
+["One VM with Premium SSD","Two VMs in an availability set","Two or more VMs across availability zones","One VM with a load balancer"],2,
+"Two or more VMs across availability zones = 99.99%. Availability set = 99.95%. Single VM with Premium SSD = 99.9%.",L_AV);
+X('cp',"Match the configuration to its VM SLA.",
+["Single VM, Premium SSD disks","2+ VMs in an availability set","2+ VMs across availability zones"],["99.9%","99.95%","99.99%"],[0,1,2],
+"Remember 9-95-99: single = 99.9, set = 99.95, zones = 99.99.",L_AV);
+S('cp',"What do update domains in an availability set protect against?",
+["Datacenter power failures","Planned maintenance rebooting all VMs at once","Region outages","Disk failures"],1,
+"Update domains are rebooted one at a time during planned maintenance. Fault domains separate power and network hardware (rack failures).",L_AV);
+S('cp',"What are the maximum fault domains and update domains in an availability set?",["2 FD, 5 UD","3 FD, 20 UD","5 FD, 20 UD","3 FD, 3 UD"],1,
+"Up to 3 fault domains (region dependent) and up to 20 update domains (default 5).",L_AV);
+S('cp',"VM1 is already running. You want to add it to availability set AS1. What must you do?",
+["Add it from the VM's Availability blade","Redeploy VM1 into AS1 (recreate it)","Resize VM1","Move VM1 to another region"],1,
+"A VM's availability set is set at creation. To change it, delete the VM (keep disks) and recreate it in the set.",L_AV);
+S('cp',"You resize VM1 but the new size isn't listed. What should you try?",
+["Stop (deallocate) VM1, then resize","Add a data disk","Change the region","Enable boot diagnostics"],0,
+"Sizes not available on the current hardware cluster appear after deallocation, because the VM can move to different hardware.",'https://learn.microsoft.com/azure/virtual-machines/sizes/resize-vm');
+S('cp',"Which disk type can't be used as an OS disk?",["Premium SSD","Standard SSD","Ultra Disk","Standard HDD"],2,
+"Ultra Disks (and Premium SSD v2) are data disks only.",L_DISK);
+S('cp',"You need to increase a data disk from 128 GiB to 256 GiB. Can you later shrink it back?",
+["Yes, any time","No, managed disks can't be shrunk","Only when the VM is deallocated","Only for Standard HDD"],1,
+"You can expand managed disks, but you can't reduce their size.",'https://learn.microsoft.com/azure/virtual-machines/windows/expand-os-disk');
+S('cp',"Data on the VM's temp disk and disk caches must be encrypted at rest, end to end, without using BitLocker in the guest. What do you enable?",
+["Azure Disk Encryption","Encryption at host","Storage service encryption only","Confidential computing"],1,
+"Encryption at host encrypts temp disks and caches on the host. It must be registered on the subscription (EncryptionAtHost feature) before enabling on the VM.",L_ENCH);
+S('cp',"You use Azure Disk Encryption on a Windows VM. Where are the encryption keys stored?",
+["In the VM","In Azure Key Vault (enabled for disk encryption)","In the storage account","In Entra ID"],1,
+"ADE uses BitLocker (Windows) or DM-Crypt (Linux) with keys/secrets in Key Vault, which must be enabled for Azure Disk Encryption and in the same region.",L_ENCH);
+S('cp',"You need to move VM1 from East US to West US. What should you use?",
+["Move to another resource group","Azure Resource Mover (or Azure Site Recovery)","Export template only","Resize"],1,
+"Cross-region moves use Azure Resource Mover (which uses Site Recovery for VMs). Moving between RGs or subscriptions doesn't change region.",'https://learn.microsoft.com/azure/resource-mover/overview');
+S('cp',"You move VM1 to another resource group. Which dependent resources should you move with it?",
+["Nothing, only the VM","Its NIC, disks and (if needed) public IP","Only the OS disk","The whole VNet always"],1,
+"Move the VM with its dependent resources (disks, NIC, public IP). The portal validates dependencies before the move.",'https://learn.microsoft.com/azure/azure-resource-manager/management/move-resource-group-and-subscription');
+S('cp',"After deployment, a script must install IIS on 50 new Windows VMs. What should you use?",
+["Custom Script Extension","Serial console","Boot diagnostics","Azure Advisor"],0,
+"The Custom Script Extension downloads and runs scripts on VMs after deployment.",'https://learn.microsoft.com/azure/virtual-machines/extensions/custom-script-windows');
+S('cp',"A web tier must add VMs automatically when average CPU is above 75% and remove them below 25%. What do you deploy?",
+["Availability set","Virtual Machine Scale Set with autoscale rules","Dedicated host","Proximity placement group"],1,
+"Scale sets support autoscale rules on metrics (scale out / scale in) with minimum, maximum and default instance counts.",L_VMSS);
+S('cp',"A scale set has min 2, max 10, default 2. A scale-out rule adds 1 instance when CPU > 75%. CPU stays at 90% all day. How many instances at most?",
+["2","3","10","Unlimited"],2,"Autoscale never goes above the maximum instance count (10).",'https://learn.microsoft.com/azure/azure-monitor/autoscale/autoscale-best-practices');
+S('cp',"Which scale set upgrade policy applies model changes to instances only when you manually upgrade them?",["Automatic","Rolling","Manual","Immediate"],2,
+"Manual: you choose when to update instances. Automatic upgrades all immediately; Rolling upgrades in batches.",'https://learn.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-upgrade-policy');
+S('cp',"You need a private container registry with geo-replication to two regions. Minimum ACR tier?",["Basic","Standard","Premium","Free"],2,
+"Geo-replication (and private endpoints) require ACR Premium.",L_ACR);
+S('cp',"You need to build a container image in Azure from a Dockerfile without Docker installed locally. Which command?",
+["az acr build","docker push","az container create","az acr import --local"],0,
+"az acr build runs an ACR Task that builds and pushes the image in the cloud.",'https://learn.microsoft.com/azure/container-registry/container-registry-tutorial-quick-task');
+S('cp',"You need to run a container for a short batch job with per-second billing and no orchestration. Simplest service?",
+["Azure Kubernetes Service","Azure Container Instances","App Service Environment","Virtual Machine Scale Sets"],1,
+"ACI runs containers on demand, billed per second, with no cluster to manage.",L_ACI);
+S('cp',"An ACI container runs a nightly job. It must restart if it crashes, but must not restart after it completes successfully. Which restart policy?",["Always","OnFailure","Never","Manual"],1,
+"OnFailure restarts only if the container exits with an error. Never doesn't restart at all; Always restarts even after success.",'https://learn.microsoft.com/azure/container-instances/container-instances-restart-policy');
+S('cp',"Two containers must share a lifecycle, local network and storage on the same host in ACI. What do you deploy?",
+["Two container instances","A container group","A scale set","An App Service plan"],1,
+"A container group schedules containers together on one host, sharing lifecycle, network (localhost) and volumes. Multi-container groups use YAML or ARM.",'https://learn.microsoft.com/azure/container-instances/container-instances-container-groups');
+S('cp',"A containerized API must scale on HTTP traffic and scale to zero when idle, without managing Kubernetes. Which service?",
+["Azure Container Instances","Azure Container Apps","Azure Kubernetes Service","Virtual Machines"],1,
+"Container Apps is serverless with scale rules (HTTP, KEDA events) and scale to zero.",L_ACA);
+S('cp',"What is the lowest App Service plan tier that supports deployment slots and autoscale?",["Free","Basic","Standard","Premium v3"],2,
+"Standard (S1) and above support deployment slots and autoscale. Basic supports manual scale-out only.",L_APP);
+X('cp',"Match the App Service tier to its capability.",
+["Free/Shared","Basic","Standard","Premium v3"],
+["No scale-out, dev/test","Manual scale, custom domains + TLS","Autoscale, 5 slots, backups","More slots and instances, faster hardware"],[0,1,2,3],
+"Free/Shared = dev only. Basic = manual scale. Standard = autoscale + slots. Premium = more of both.",L_APP);
+S('cp',"You must test a new release in production conditions, then switch it live with no downtime and easy rollback. What do you use?",
+["A second App Service plan","Deployment slots with swap","Autoscale","A new resource group"],1,
+"Deploy to a staging slot, warm it, then swap. Swapping back is the rollback.",L_SLOT);
+S('cp',"A connection string must stay with the production slot and NOT move during a swap. What do you configure?",
+["Mark it as a deployment slot setting (sticky)","Store it in the code","Use a different plan","Enable ARR affinity"],0,
+"Deployment slot settings (\"sticky\") stay with the slot during swaps.",L_SLOT);
+S('cp',"You scale an App Service plan from S1 to P1v3. Is this scale up or scale out?",["Scale up","Scale out","Neither","Both"],0,
+"Scale up = bigger tier/hardware. Scale out = more instances.",'https://learn.microsoft.com/azure/app-service/manage-scale-up');
+S('cp',"You map www.contoso.com to an App Service app. Which DNS records are used for verification and mapping?",
+["CNAME to the app's azurewebsites.net name plus a TXT asuid record","Only an MX record","A PTR record","An NS record"],0,
+"For a subdomain, create a CNAME to <app>.azurewebsites.net and a TXT asuid.www record for domain verification. A root domain uses an A record plus TXT asuid.",L_DNSAPP);
+S('cp',"An App Service app must reach a database in a VNet (outbound). What do you configure?",
+["Private endpoint","VNet integration","Service endpoint on the app","Hybrid identity"],1,
+"VNet integration handles outbound traffic from the app into the VNet. Private endpoints handle inbound traffic to the app.",'https://learn.microsoft.com/azure/app-service/overview-vnet-integration');
+Y('cp',"You have an App Service plan on Basic B1 hosting App1. For each statement, select Yes if it is true.",
+["You can add a deployment slot to App1.","You can map a custom domain with TLS to App1.","You can configure autoscale on the plan.","You can scale out manually to 3 instances."],
+[false,true,false,true],
+"Basic supports custom domains/TLS and manual scale-out (up to 3). Slots and autoscale need Standard or higher.",L_APP);
+S('cp',"Which VM pricing option gives deep discounts but can be evicted when Azure needs capacity?",["Reserved instance","Spot VM","Dedicated host","Hybrid Benefit"],1,
+"Spot VMs use spare capacity at a discount but can be evicted with 30 seconds notice.",'https://learn.microsoft.com/azure/virtual-machines/spot-vms');
+S('cp',"A VM won't boot and you can't RDP or SSH. Which feature gives text-based access to the VM's console?",["Run command","Serial console (with boot diagnostics enabled)","Bastion","Network Watcher"],1,
+"Serial console needs boot diagnostics enabled and works even when networking is broken.",'https://learn.microsoft.com/troubleshoot/azure/virtual-machines/windows/serial-console-windows');
+
+/* ================= NETWORKING ================= */
+const L_VNET='https://learn.microsoft.com/azure/virtual-network/virtual-networks-overview';
+const L_PEER='https://learn.microsoft.com/azure/virtual-network/virtual-network-peering-overview';
+const L_UDR='https://learn.microsoft.com/azure/virtual-network/virtual-networks-udr-overview';
+const L_NSG='https://learn.microsoft.com/azure/virtual-network/network-security-groups-overview';
+const L_ASG='https://learn.microsoft.com/azure/virtual-network/application-security-groups';
+const L_BAS='https://learn.microsoft.com/azure/bastion/bastion-overview';
+const L_PE='https://learn.microsoft.com/azure/private-link/private-endpoint-overview';
+const L_SE='https://learn.microsoft.com/azure/virtual-network/virtual-network-service-endpoints-overview';
+const L_DNS='https://learn.microsoft.com/azure/dns/dns-overview';
+const L_PDNS='https://learn.microsoft.com/azure/dns/private-dns-overview';
+const L_LB='https://learn.microsoft.com/azure/load-balancer/load-balancer-overview';
+const L_NW='https://learn.microsoft.com/azure/network-watcher/network-watcher-overview';
+const L_VPN='https://learn.microsoft.com/azure/vpn-gateway/vpn-gateway-about-vpngateways';
+
+S('nw',"Subnet1 is 10.0.1.0/24. How many IP addresses can you assign to resources?",["256","254","251","250"],2,
+"Azure reserves 5 addresses per subnet: network (.0), gateway (.1), two for Azure DNS (.2, .3) and broadcast (.255). 256 − 5 = 251.",L_VNET);
+S('nw',"What is the first usable IP address in subnet 10.0.1.0/24?",["10.0.1.0","10.0.1.1","10.0.1.4","10.0.1.5"],2,
+"The first four (.0–.3) are reserved, so .4 is the first assignable address.",L_VNET);
+S('nw',"VNet1 (10.0.0.0/16) and VNet2 (10.0.0.0/16) must be peered. What happens?",
+["Peering succeeds","Peering fails because address spaces overlap","Azure renumbers VNet2","Only one-way traffic works"],1,
+"Peered VNets can't have overlapping address spaces.",L_PEER);
+S('nw',"VNet1 is peered with VNet2, and VNet2 is peered with VNet3. Can VMs in VNet1 reach VNet3?",
+["Yes, peering is transitive","No, peering is not transitive","Only with global peering","Only for ICMP"],1,
+"Peering isn't transitive. Peer VNet1↔VNet3 directly, or route through an NVA/firewall or gateway in the hub with UDRs.",L_PEER);
+S('nw',"You create a peering from VNet1 to VNet2 only. What is the peering status?",["Connected","Initiated","Disconnected","Failed"],1,
+"A peering shows Initiated until the reverse link (VNet2 → VNet1) is created; then both become Connected. The portal can create both at once.",L_PEER);
+S('nw',"Spoke VNets must use the VPN gateway in the hub VNet to reach on-premises. Which peering settings?",
+["Allow gateway transit on the hub; Use remote gateways on the spokes","Use remote gateways on the hub; Allow gateway transit on the spokes","Allow forwarded traffic only","Global peering"],0,
+"The hub (with the gateway) allows gateway transit; each spoke uses the remote gateway.",L_PEER);
+S('nw',"Can you peer VNets in different Azure regions?",["No","Yes, global VNet peering","Only in paired regions","Only with ExpressRoute"],1,
+"Global VNet peering connects VNets across regions over the Microsoft backbone.",L_PEER);
+S('nw',"All internet-bound traffic from Subnet1 must go through a firewall VM at 10.0.0.4. What do you create?",
+["NSG rule","Route table with 0.0.0.0/0 next hop Virtual appliance 10.0.0.4, associated with Subnet1","Service endpoint","Private DNS zone"],1,
+"A user-defined route overrides the system default route. Also enable IP forwarding on the firewall VM's NIC.",L_UDR);
+X('nw',"Match each UDR next hop type to its use.",
+["Virtual appliance","Virtual network gateway","None","Internet"],
+["Send traffic to a firewall/NVA IP","Send traffic to the VPN gateway","Drop the traffic","Send to the internet (default route)"],[0,1,2,3],
+"Next hop None is a blackhole route. Virtual appliance requires a next hop IP address.",L_UDR);
+S('nw',"Two routes match a destination: 10.0.0.0/16 (system) and 10.0.1.0/24 (user-defined). Which is used for 10.0.1.5?",
+["10.0.0.0/16, system routes win","10.0.1.0/24, longest prefix match","Both, load balanced","Neither"],1,
+"Azure picks the most specific prefix first. For equal prefixes: UDR > BGP > system.",L_UDR);
+S('nw',"A VM is configured as a router (NVA). Packets not addressed to it are dropped. What must you enable in Azure?",
+["Accelerated networking","IP forwarding on the NIC","A public IP","Boot diagnostics"],1,
+"Azure drops traffic not destined for a NIC's own IP unless IP forwarding is enabled on that NIC (and in the guest OS).",L_UDR);
+S('nw',"NSG1 has inbound rules: priority 100 Deny TCP 3389 from Any, priority 200 Allow TCP 3389 from 203.0.113.5. Can 203.0.113.5 connect over RDP?",
+["Yes","No","Only from a jump box","Only after 5 minutes"],1,
+"Rules are processed from lowest number up and stop at the first match. Priority 100 denies first.",L_NSG);
+S('nw',"What is the valid priority range for custom NSG rules?",["1–1000","100–4096","100–65000","0–4096"],1,
+"Custom rules use 100–4096. Default rules use 65000–65500 and can't be deleted (only overridden).",L_NSG);
+S('nw',"An NSG on Subnet1 allows RDP, and an NSG on VM1's NIC denies RDP. Can you RDP to VM1?",["Yes","No","Only from inside the VNet","Only with Bastion"],1,
+"Both NSGs are evaluated. Inbound traffic must be allowed by the subnet NSG and then the NIC NSG.",L_NSG);
+S('nw',"NSGs are stateful. What does that mean?",
+["You must create matching outbound rules for replies","Return traffic for an allowed connection is allowed automatically","Rules expire after one hour","They log every packet"],1,
+"If inbound is allowed, the response is allowed out automatically (and vice versa).",L_NSG);
+S('nw',"Web VMs and DB VMs share a subnet. Only web VMs may reach DB VMs on 1433, without managing IP addresses. What do you use?",
+["Two subnets with UDRs","Application security groups referenced in NSG rules","Service endpoints","Private DNS"],1,
+"ASGs group NICs by role (ASG-Web, ASG-DB); the NSG rule allows ASG-Web → ASG-DB on 1433.",L_ASG);
+S('nw',"Which statement about application security groups is true?",
+["NICs in an ASG can be in any VNet","All NICs in an ASG must be in the same VNet","ASGs replace NSGs","ASGs are only for Linux"],1,
+"NICs in an ASG must belong to the same VNet as the first NIC added.",L_ASG);
+S('nw',"Which Network Watcher tool tells you which NSG rule allowed or denied a specific packet to a VM?",["Next hop","IP flow verify","Packet capture","Topology"],1,
+"IP flow verify tests a 5-tuple and returns allow/deny plus the rule name.",L_NW);
+S('nw',"A VM can't reach the internet, and you suspect a UDR. Which Network Watcher tool shows the route used?",["IP flow verify","Next hop","Connection monitor","VPN troubleshoot"],1,
+"Next hop shows the next hop type and route table used for a destination.",L_NW);
+S('nw',"Where do you see the combined NSG rules applied to a NIC from both subnet and NIC NSGs?",["Effective security rules","Activity log","Service health","Advisor"],0,
+"Effective security rules shows the aggregate rules on a NIC.",L_NSG);
+S('nw',"Admins must RDP/SSH to VMs from the portal over TLS without public IPs on the VMs. What do you deploy?",["VPN gateway","Azure Bastion","NAT gateway","Load balancer"],1,
+"Azure Bastion provides RDP/SSH over 443 in the browser; VMs need no public IP.",L_BAS);
+S('nw',"What subnet requirements does Azure Bastion have?",
+["Named GatewaySubnet, /27","Named AzureBastionSubnet, /26 or larger","Any name, /29","Named BastionSubnet, /24"],1,
+"Bastion must be in a subnet named AzureBastionSubnet, at least /26.",'https://learn.microsoft.com/azure/bastion/configuration-settings');
+S('nw',"Admins want to connect with their native SSH/RDP client through Bastion. Minimum SKU?",["Developer","Basic","Standard","Any SKU"],2,
+"Native client support, IP-based connection and shareable links need Standard or Premium.",'https://learn.microsoft.com/azure/bastion/configuration-settings');
+S('nw',"A storage account must be reachable from the VNet through a private IP, and public access will be disabled. What do you create?",
+["Service endpoint","Private endpoint","NAT gateway","UDR"],1,
+"A private endpoint is a NIC with a private IP in your subnet mapped to the service. Pair it with a private DNS zone (privatelink.blob.core.windows.net).",L_PE);
+S('nw',"After creating a private endpoint for st1 blob, VMs still resolve st1 to its public IP. What's missing?",
+["An NSG","Private DNS zone privatelink.blob.core.windows.net linked to the VNet","A UDR","A service endpoint"],1,
+"Private endpoints rely on DNS. The privatelink zone with an A record, linked to the VNet, makes the name resolve to the private IP.",'https://learn.microsoft.com/azure/private-link/private-endpoint-dns');
+Y('nw',"Compare service endpoints and private endpoints. Select Yes if the statement is true.",
+["A service endpoint gives the PaaS resource a private IP in your subnet.","A private endpoint can be reached from on-premises over VPN.","A service endpoint is enabled on a subnet.","Private endpoints need DNS configuration."],
+[false,true,true,true],
+"Service endpoints keep the public IP and are enabled per subnet. Private endpoints get a private IP, work from peered/on-prem networks, and need DNS.",L_SE);
+S('nw',"You bought contoso.com from a registrar and created a public DNS zone in Azure DNS. What makes Azure DNS authoritative?",
+["Create A records","Update the NS records at the registrar to Azure DNS name servers","Link the zone to a VNet","Enable DNSSEC"],1,
+"Delegation: point the domain's NS records at the registrar to the four Azure DNS name servers shown on the zone.",'https://learn.microsoft.com/azure/dns/dns-delegate-domain-azure-dns');
+S('nw',"VMs in VNet1 must automatically register their hostnames in contoso.internal. What do you configure?",
+["Public DNS zone","Private DNS zone linked to VNet1 with autoregistration enabled","Custom DNS server on each VM","An alias record"],1,
+"A private DNS zone virtual network link with autoregistration creates records for VMs automatically. A VNet can have autoregistration with only one private zone.",L_PDNS);
+S('nw',"You want contoso.com (apex) to point to an Azure public IP and update automatically if the IP changes. Which record?",["CNAME","Alias record","MX","PTR"],1,
+"CNAMEs can't be used at the zone apex. Alias records point to Azure resources and follow IP changes.",'https://learn.microsoft.com/azure/dns/dns-alias');
+S('nw',"What IP do Azure VMs use by default for Azure-provided DNS?",["8.8.8.8","168.63.129.16","10.0.0.1","169.254.169.254"],1,
+"168.63.129.16 is Azure's virtual IP for DNS and health probes. 169.254.169.254 is the instance metadata service.",'https://learn.microsoft.com/azure/virtual-network/what-is-ip-address-168-63-129-16');
+O('nw',"Order the components a packet passes through on a public load balancer.",
+["Backend pool VM","Frontend IP configuration","Load-balancing rule","Health probe confirms backend healthy"],
+["Frontend IP configuration","Load-balancing rule","Health probe confirms backend healthy","Backend pool VM"],
+"Traffic hits the frontend IP, the rule maps frontend port to backend port, the health probe determines healthy targets, and traffic goes to a backend pool member.",L_LB);
+S('nw',"Load balancer backend VMs are healthy, but the probe shows them all down. NSGs allow port 80 from Internet only. What's wrong?",
+["The probe needs the AzureLoadBalancer service tag allowed","Backend VMs need public IPs","Use a Basic SKU","The VMs need Bastion"],0,
+"Health probes come from 168.63.129.16 (the AzureLoadBalancer tag). Default NSG rules allow it, but a custom deny can block it.",'https://learn.microsoft.com/azure/load-balancer/load-balancer-troubleshoot-health-probe-status');
+S('nw',"You need to load balance traffic from web VMs to app VMs inside a VNet, with no public exposure. What do you deploy?",["Public load balancer","Internal load balancer","Traffic Manager","Front Door"],1,
+"An internal load balancer uses a private frontend IP.",L_LB);
+S('nw',"Users need URL path-based routing (/images to pool A, /api to pool B) and a web application firewall. What do you use?",["Azure Load Balancer","Application Gateway","Traffic Manager","NAT gateway"],1,
+"Application Gateway is a layer 7 load balancer with path-based routing, TLS termination and WAF. Load Balancer is layer 4.",'https://learn.microsoft.com/azure/application-gateway/overview');
+S('nw',"RDP must reach individual backend VMs through the load balancer's public IP on different ports (50001 → VM1:3389). What do you configure?",
+["Load-balancing rule","Inbound NAT rule","Outbound rule","Health probe"],1,
+"Inbound NAT rules forward a frontend port to a specific backend instance and port.",'https://learn.microsoft.com/azure/load-balancer/inbound-nat-rules');
+S('nw',"A user's sessions must stick to the same backend VM on a load balancer. What do you set?",["Session persistence (client IP)","Floating IP","TCP reset","Idle timeout"],0,
+"Session persistence (source IP affinity) sends a client to the same backend.",'https://learn.microsoft.com/azure/load-balancer/distribution-mode-concepts');
+S('nw',"Which statement about Standard public IP addresses is true?",
+["They're open to the internet by default","They're secure by default and need an NSG to allow inbound traffic","They only support dynamic assignment","They can't be zone-redundant"],1,
+"Standard SKU public IPs are static, can be zone-redundant, and are closed to inbound traffic until an NSG allows it. (Basic SKU was retired in 2025.)",'https://learn.microsoft.com/azure/virtual-network/ip-services/public-ip-addresses');
+O('nw',"Order the steps to create a site-to-site VPN to an office.",
+["Create the connection with a shared key","Create the GatewaySubnet","Create the local network gateway (office public IP + ranges)","Create the virtual network gateway","Configure the on-premises VPN device"],
+["Create the GatewaySubnet","Create the virtual network gateway","Create the local network gateway (office public IP + ranges)","Create the connection with a shared key","Configure the on-premises VPN device"],
+"The gateway needs GatewaySubnet first. The local network gateway represents the office. The connection ties them together with a PSK. Then configure the office device to match.",'https://learn.microsoft.com/azure/vpn-gateway/tutorial-site-to-site-portal');
+S('nw',"What must the subnet for a VPN gateway be named?",["VPNSubnet","GatewaySubnet","AzureGatewaySubnet","Any name"],1,
+"It must be named GatewaySubnet. /27 or larger is recommended.",L_VPN);
+S('nw',"VMs without public IPs need outbound internet access through a fixed set of public IPs. Best service?",["NAT gateway","Bastion","Internal load balancer","Private endpoint"],0,
+"A NAT gateway provides scalable outbound SNAT for a subnet using static public IPs.",'https://learn.microsoft.com/azure/nat-gateway/nat-overview');
+S('nw',"You need to continuously test reachability and latency from a VM to an on-premises server and alert when it fails. Which tool?",["IP flow verify","Connection Monitor","Next hop","Packet capture"],1,
+"Connection Monitor continuously checks connectivity and latency between endpoints and integrates with alerts.",'https://learn.microsoft.com/azure/network-watcher/connection-monitor-overview');
+
+/* ================= MONITOR & BACKUP ================= */
+const L_MON='https://learn.microsoft.com/azure/azure-monitor/overview';
+const L_ALERT='https://learn.microsoft.com/azure/azure-monitor/alerts/alerts-overview';
+const L_AG='https://learn.microsoft.com/azure/azure-monitor/alerts/action-groups';
+const L_APR='https://learn.microsoft.com/azure/azure-monitor/alerts/alerts-processing-rules';
+const L_KQL='https://learn.microsoft.com/azure/azure-monitor/logs/get-started-queries';
+const L_BK='https://learn.microsoft.com/azure/backup/backup-overview';
+const L_ASR='https://learn.microsoft.com/azure/site-recovery/site-recovery-overview';
+
+S('mn',"VM guest performance counters and Windows event logs must go to a Log Analytics workspace. What do you need?",
+["Diagnostic settings on the VM","Azure Monitor Agent with a data collection rule","Boot diagnostics","An activity log alert"],1,
+"Guest OS data is collected by the Azure Monitor Agent; the data collection rule says what to collect and where to send it.",'https://learn.microsoft.com/azure/azure-monitor/agents/azure-monitor-agent-overview');
+S('mn',"Platform logs from a storage account (read/write requests) must go to Log Analytics. What do you configure?",["Data collection rule","Diagnostic settings","Action group","Alert processing rule"],1,
+"Resource logs are routed with diagnostic settings to Log Analytics, a storage account, or Event Hubs.",'https://learn.microsoft.com/azure/azure-monitor/essentials/diagnostic-settings');
+S('mn',"Who deleted a VM yesterday? Where do you look first?",["Activity log","VM insights","Metrics explorer","Boot diagnostics"],0,
+"The activity log records subscription control-plane operations (who, what, when), kept for 90 days.",'https://learn.microsoft.com/azure/azure-monitor/essentials/activity-log');
+S('mn',"How long does the activity log keep data by default?",["30 days","90 days","1 year","Forever"],1,
+"90 days. Send it to Log Analytics or storage with a diagnostic setting to keep it longer.",'https://learn.microsoft.com/azure/azure-monitor/essentials/activity-log');
+D('mn',"Complete the KQL query to count heartbeats per computer over the last hour.",
+[["Heartbeat | ___ TimeGenerated > ago(1h)",["where","project","extend"],0],["| ___ count() by Computer",["summarize","render","join"],0]],
+"where filters rows; summarize aggregates. project picks columns, render draws a chart.",L_KQL);
+S('mn',"Which KQL operator selects only specific columns?",["where","project","summarize","extend"],1,
+"project chooses columns; extend adds calculated columns; where filters rows.",L_KQL);
+S('mn',"An alert must email the on-call team, send an SMS, and start a runbook. Where do you define those notifications and actions?",["Alert rule condition","Action group","Diagnostic setting","Data collection rule"],1,
+"Action groups hold notifications (email, SMS, push, voice) and actions (runbook, Logic App, webhook, Function, ITSM). Many alert rules can share one.",L_AG);
+S('mn',"During a planned maintenance window every Saturday 2–4 AM, alert notifications must be suppressed without disabling alert rules. What do you use?",
+["Alert processing rule","Action group","Resource lock","Budget"],0,
+"Alert processing rules can suppress notifications on a schedule, or add action groups to many alerts at scale.",L_APR);
+X('mn',"Match the alert type to the signal.",
+["Metric alert","Log search alert","Activity log alert","Service health alert"],
+["CPU above 80% for 5 minutes","A KQL query returns results","Someone deletes a resource group","An Azure outage affects your region"],[0,1,2,3],
+"Metrics = numeric time series. Log search = KQL over a workspace. Activity log = control-plane events. Service health = Azure platform incidents.",L_ALERT);
+S('mn',"What does alert severity Sev 0 mean?",["Informational","Warning","Critical","Verbose"],2,
+"Sev 0 Critical, Sev 1 Error, Sev 2 Warning, Sev 3 Informational, Sev 4 Verbose.",L_ALERT);
+S('mn',"You need dependency maps and performance charts across many VMs. What do you enable?",["VM insights","Boot diagnostics","Network Watcher","Advisor"],0,
+"VM insights uses the Azure Monitor Agent (and a DCR) to show performance and, optionally, process dependency maps.",'https://learn.microsoft.com/azure/azure-monitor/vm/vminsights-overview');
+S('mn',"You need to back up Azure VMs. Which vault?",["Backup vault","Recovery Services vault","Key Vault","Storage account"],1,
+"Azure VMs, SQL in VMs, Azure Files and MARS use Recovery Services vaults. Backup vaults handle newer workloads such as Azure Disks, Blobs and PostgreSQL.",L_BK);
+X('mn',"Match the workload to the vault type that protects it.",
+["Azure VM","Azure Files share","Azure managed disk (snapshot-based)","Azure Blob (operational backup)"],
+["Recovery Services vault","Recovery Services vault","Backup vault","Backup vault"],[0,1,2,3],
+"Recovery Services vault: VMs, Azure Files, SQL/SAP HANA in VM, MARS. Backup vault: Disks, Blobs, PostgreSQL, AKS.",L_BK);
+S('mn',"VM1 is in East US. Where must the Recovery Services vault that backs it up be?",["Any region","East US (same region as the VM)","The paired region","Central US"],1,
+"For Azure VM backup, the vault must be in the same region as the VM.",'https://learn.microsoft.com/azure/backup/backup-azure-vms-introduction');
+S('mn',"You want to change a Recovery Services vault from GRS to LRS. When can you do it?",
+["Any time","Only before any items are protected","Only after deleting backups older than 30 days","Never"],1,
+"Storage replication type must be set before configuring backups for the first item.",'https://learn.microsoft.com/azure/backup/backup-create-recovery-services-vault');
+S('mn',"A user deleted one file from a VM yesterday. Fastest way to get it back from Azure Backup?",
+["Restore the whole VM","File Recovery (mount the recovery point with a script)","Restore disks","Use Site Recovery"],1,
+"File Recovery mounts the recovery point as a drive via a downloaded script so you copy single files.",'https://learn.microsoft.com/azure/backup/backup-azure-restore-files-from-vm');
+M('mn',"Which restore options are available for an Azure VM backup? (Select THREE.)",
+["Create a new VM","Restore disks","Replace existing disks","Restore to an on-premises Hyper-V host","Convert to an App Service"],[0,1,2],
+"VM restore can create a new VM, restore disks (then build a VM yourself), or replace the existing VM's disks.",'https://learn.microsoft.com/azure/backup/backup-azure-arm-restore-vms');
+S('mn',"Someone deletes backup data for a VM. How long can it be recovered by default?",["7 days","14 days","30 days","It can't"],1,
+"Soft delete keeps deleted backup data for 14 days by default at no extra cost.",'https://learn.microsoft.com/azure/backup/backup-azure-security-feature-cloud');
+S('mn',"Backups must be restorable in the paired region even when the primary region is healthy. What do you enable?",
+["Cross Region Restore (on a GRS vault)","LRS","Soft delete","Instant restore"],0,
+"Cross Region Restore requires a GRS vault and lets you restore in the secondary region at any time.",'https://learn.microsoft.com/azure/backup/backup-create-recovery-services-vault#set-cross-region-restore');
+S('mn',"You need to back up files and folders on an on-premises Windows server directly to Azure. What do you install?",["Azure Monitor Agent","MARS agent","File Sync agent","Hybrid Runbook Worker"],1,
+"The Microsoft Azure Recovery Services (MARS) agent backs up files, folders and system state to a Recovery Services vault.",'https://learn.microsoft.com/azure/backup/backup-azure-about-mars');
+S('mn',"VMs in East US must fail over to West US during a regional outage, with minutes of data loss. What do you use?",["Azure Backup","Azure Site Recovery","Availability zones","Object replication"],1,
+"Site Recovery continuously replicates VMs to another region for disaster recovery failover.",L_ASR);
+S('mn',"For Site Recovery from East US to West US, where should the Recovery Services vault be?",["East US","West US (the target region)","Any region","A third region"],1,
+"For Azure-to-Azure DR, the vault goes in the target (recovery) region, not the source.",'https://learn.microsoft.com/azure/site-recovery/azure-to-azure-tutorial-enable-replication');
+O('mn',"Order the Site Recovery steps for a real failover and return.",
+["Commit","Failover","Re-protect","Failback","Enable replication"],
+["Enable replication","Failover","Commit","Re-protect","Failback"],
+"Replicate → fail over → commit → re-protect (replicate back) → fail back when the primary is healthy.",'https://learn.microsoft.com/azure/site-recovery/azure-to-azure-tutorial-failover-failback');
+S('mn',"You must prove your DR plan works without affecting production. What do you run?",["Planned failover","Test failover into an isolated VNet","Unplanned failover","Commit"],1,
+"Test failover creates VMs in an isolated network; production replication continues. Clean up afterward.",'https://learn.microsoft.com/azure/site-recovery/azure-to-azure-tutorial-dr-drill');
+S('mn',"Several VMs must fail over in order: database, then app, then web, with scripts in between. What do you create?",["Recovery plan","Backup policy","Action group","Availability set"],0,
+"Recovery plans group machines, set failover order and run scripts or manual actions between groups.",'https://learn.microsoft.com/azure/site-recovery/recovery-plan-overview');
+S('mn',"You want Backup reports across vaults. What must be configured first?",["Diagnostic settings sending vault data to a Log Analytics workspace","Cross Region Restore","An alert processing rule","Soft delete"],0,
+"Backup reports are built on Log Analytics data from vault diagnostic settings.",'https://learn.microsoft.com/azure/backup/configure-reports');
+Y('mn',"You back up VM1 daily at 11 PM with a policy keeping daily points for 30 days. For each statement, select Yes if it is true.",
+["You can restore VM1 as it was 20 days ago.","Instant restore snapshots let fast restores from recent points.","The vault can be in a different region from VM1.","Deleted backup data is kept 14 days by default."],
+[true,true,false,true],
+"Daily for 30 days covers day 20. Instant restore keeps 1–5 days of snapshots. The vault must match the VM's region. Soft delete defaults to 14 days.",L_BK);
+S('mn',"Which Network Watcher feature records which IPs and ports flowed through a VNet for traffic analytics?",["VNet flow logs","Next hop","IP flow verify","Topology"],0,
+"Flow logs (VNet flow logs replace NSG flow logs) record traffic and feed Traffic Analytics.",'https://learn.microsoft.com/azure/network-watcher/vnet-flow-logs-overview');
+
+/* ================= CASE STUDIES ================= */
+window.CASES=[
+{id:'c1',title:'Fabrikam Energy',bg:[
+['Overview','Fabrikam Energy is an oil and gas producer headquartered in Denver, Colorado, with 40 field sites across Colorado and Wyoming. It is moving its line-of-business apps to Azure.'],
+['Existing environment','One subscription, Sub1, in East US. VNet-Hub (10.10.0.0/16) contains a VPN gateway connected to headquarters. VNet-App (10.20.0.0/16) hosts app VMs. VNet-Data (10.30.0.0/16) hosts SQL VMs. VNet-App and VNet-Data are each peered only to VNet-Hub.'],
+['Requirements','1. App VMs must reach SQL VMs. 2. Field engineers must manage VMs without public IPs on the VMs. 3. All new resources must be tagged CostCenter. 4. Production VMs must survive a single datacenter failure with 99.99% SLA. 5. The IT team must only view resources, while the Ops team manages VMs but can\'t grant access. 6. Minimize administrative effort.']],
+qs:[
+['single',"Which change lets App VMs reach SQL VMs with the least effort?",["Enable gateway transit on VNet-Hub","Peer VNet-App directly with VNet-Data","Add a service endpoint","Create a private DNS zone"],1,"Peering isn't transitive, so the spokes can't talk through the hub without an NVA and UDRs. Directly peering the two spokes is least effort."],
+['single',"How should you meet requirement 2?",["Deploy Azure Bastion in VNet-Hub","Add public IPs with NSG rules","Use a NAT gateway","Deploy an internal load balancer"],0,"Bastion deployed in the hub can reach VMs in peered VNets, giving RDP/SSH over 443 with no public IPs on the VMs."],
+['single',"How should you meet requirement 3?",["Tag Sub1","Assign an Azure Policy requiring the CostCenter tag (Deny) or adding it (Modify)","Use a resource lock","Use an initiative on VNet-Hub only"],1,"Tags aren't inherited, so Policy enforces or adds them on every new resource."],
+['single',"How should you deploy production VMs for requirement 4?",["Availability set","Two or more VMs across availability zones","Single VM with Premium SSD","Scale set with one instance"],1,"Availability zones give 99.99% and survive a datacenter failure."],
+['multi',"Which roles meet requirement 5? (Select TWO.)",["Reader for IT","Owner for Ops","Virtual Machine Contributor for Ops","User Access Administrator for IT"],[0,2],"Reader is view-only. Virtual Machine Contributor manages VMs but can't assign roles."]]},
+{id:'c2',title:'Keystone Field Services',bg:[
+['Overview','Keystone Field Services stores inspection photos and reports in Azure Storage and runs a customer portal on Azure App Service.'],
+['Existing environment','Storage account kfsdata (general-purpose v2, LRS) with container photos. App Service plan Plan1 on Basic B2 hosting PortalApp. Partners upload photos using account SAS tokens.'],
+['Requirements','1. Photos not modified for 60 days move to a cheaper tier; after 1 year, archive them. 2. Data must survive a regional outage and be readable from the secondary region at any time. 3. Partner access must be revocable without rotating account keys. 4. PortalApp releases must be tested in production conditions and swapped live with no downtime. 5. PortalApp must scale automatically on CPU.']],
+qs:[
+['single',"What should you configure for requirement 1?",["Object replication","Lifecycle management policy","Azure Policy","Immutable storage"],1,"Lifecycle rules tier blobs by days since modification (Cool at 60, Archive at 365)."],
+['single',"Which redundancy meets requirement 2?",["ZRS","GRS","RA-GRS","LRS"],2,"RA-GRS (or RA-GZRS) gives read access to the secondary at any time."],
+['single',"What should partners use for requirement 3?",["Account SAS","Service SAS tied to a stored access policy","Access keys","Anonymous container access"],1,"Deleting or changing the stored access policy revokes every SAS linked to it, without key rotation."],
+['single',"What must you change for requirements 4 and 5?",["Nothing, Basic supports both","Scale Plan1 up to Standard (or higher)","Scale out Plan1 to 3 instances","Move PortalApp to Container Instances"],1,"Deployment slots and autoscale require Standard or higher."]]}
+];
+window.CASES.forEach((c,ci)=>c.qs.forEach(([t,q,o,a,ex])=>{
+  const d = ci===0 ? 'id' : 'st';
+  Q.push({d: ci===0?(q.includes('peer')||q.includes('requirement 2')?'nw':q.includes('requirement 4')?'cp':'id'):(q.includes('requirement 4')?'cp':'st'),t,q,o,a,ex,cs:c.id});
+}));
+Q.forEach((q,i)=>{ if(!q.id){ q.id=q.d+'-'+i; } });
+})();

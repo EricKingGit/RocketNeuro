@@ -1,0 +1,78 @@
+RocketNeuro 1.2  |  Importar questões e converter documentos
+
+SE JÁ TEM O JSON, COMECE AQUI
+
+Em Gerenciar provas, crie uma prova com código e título ou escolha Editar em uma prova sua. Clique em Importar dados prontos, selecione o arquivo, confira a prévia e confirme. JSON, CSV, XLSX e tabela HTML funcionam offline, sem IA. Para um pacote da equipe, use Importar .rocketneuro. Use Meu backup somente para o histórico de estudo.
+
+Exemplo de arquivo questoes.json com a segunda alternativa correta
+
+[
+  {
+    "question": "Quanto é dois mais três?",
+    "options": ["Quatro", "Cinco", "Seis"],
+    "correctIndex": 1
+  }
+]
+
+A contagem começa em zero. Para mais de uma correta, substitua "correctIndex": 1 por "correct": [0, 2] e ajuste o enunciado e as opções. O limite do banco é de 3.000 questões e 8 MB. A prova pode ser exportada em .rocketneuro v1 para colegas com RocketNeuro 1.1 ou posterior.
+
+SE TEM UM DOCUMENTO
+
+1. No Gerenciar provas, abra Converter documento. Para acrescentar itens em uma prova sua, use Editar e depois Converter documento.
+2. Escolha um material de até 64 MB ou cole o texto. O leitor aceita PDF, DOCX, PPTX, XLSX (primeira aba), CSV, TXT, Markdown, HTML e imagens PNG, JPEG e WebP. Para Word antigo, salve como DOCX. Comece com poucas páginas do PDF. Cada leitura aceita até 500 páginas e 1,5 milhão de caracteres.
+3. Clique em Ler material. No RocketNeuro.exe, o Windows reconhece localmente páginas digitalizadas e imagens. Se o texto e a imagem estiverem misturados, marque o reconhecimento de todas as páginas e leia o material novamente. Confira os idiomas de OCR do Windows se a leitura falhar. No HTML avulso, use documentos com texto selecionável.
+4. Revise o texto editável. Confira nomes técnicos, letras, símbolos, colunas e tabelas. O leitor não interpreta diagramas nem as imagens incorporadas em documentos do Office. Para usar uma captura, importe a imagem separadamente no RocketNeuro.exe.
+5. Se estiver criando uma prova, preencha o código e o título. Escolha um dos modos abaixo.
+6. Confira os gabaritos destacados, as fontes e as dicas. Desmarque questões duvidosas. A seleção só é gravada ao clicar em Salvar seleção. No editor, corrija itens, complete as dicas e registre a fonte e a licença antes de exportar. Confira o total com o original.
+
+SEM IA
+
+Extrair sem IA usa regras de texto locais. Funciona melhor com questões numeradas, alternativas de A até H em linhas próprias e gabarito logo depois. Por exemplo
+
+Questão 1
+Quanto é dois mais três?
+A. Quatro
+B. Cinco
+C. Seis
+Gabarito: B
+
+Também aceita Answer: B e múltiplas respostas como Gabarito: A,C. O leitor não adivinha respostas ausentes. Se houver um gabarito separado no fim, una cada resposta à sua questão no texto editável ou use o importador de dados prontos. O reconhecimento pode omitir questões ou juntar linhas incorretamente.
+
+COM IA OPCIONAL NO ROCKETNEURO.EXE
+
+Marque Usar IA nesta conversão. Escolha o objetivo e o provedor. Revise o tamanho do envio, clique em Autorizar e converter e confirme na janela do Windows. O RocketNeuro monta os pedidos e processa as respostas automaticamente.
+
+• Extrair questões existentes procura preservar o enunciado e as alternativas. A conferência exige um gabarito explícito depois das alternativas e trechos que existam no lote. Formatos não reconhecidos podem ser descartados.
+• Criar questões de uma apostila usa material teórico como referência. Escolha o idioma e peça de 1 a 100 questões. O resultado pode ser menor se houver respostas inválidas ou repetidas. A prévia informa quando só uma amostra será usada. Uma citação encontrada não garante que a interpretação esteja certa.
+
+PROVEDORES
+
+• Ollama neste computador. Inicie o Ollama e use o nome de um modelo local já instalado, por exemplo qwen3:8b. O RocketNeuro chama 127.0.0.1 na porta 11434 e não baixa modelos. Para manter os dados locais, use um modelo que rode de fato na máquina e confira a configuração de nuvem do Ollama. A capacidade depende da memória e do modelo.
+• OpenAI. Use uma chave da API da OpenAI com acesso ao modelo escolhido e faturamento disponível. A assinatura do ChatGPT é separada. O conector usa a API Responses.
+• Claude. Use uma chave da API da Anthropic e um modelo permitido na conta. A assinatura do aplicativo Claude é separada. O conector usa a API Messages.
+• Microsoft 365 Copilot, prévia experimental do Graph beta. Requer conta corporativa ou escolar com licença Microsoft 365 Copilot e autorização da organização. Contas pessoais não são compatíveis. Cada lote inicia uma conversa no Microsoft 365. A busca na web é desativada na requisição. A conversa pode usar contexto organizacional e estar sujeita à retenção da empresa.
+
+Para avaliar o Copilot, peça à TI um registro de aplicativo público de desktop no Microsoft Entra com redirecionamento http://localhost e autorização para as permissões delegadas do Microsoft Graph abaixo. São permissões amplas. A organização deve avaliar o acesso a esses dados antes de consentir.
+
+Sites.Read.All, Mail.Read, People.Read.All, OnlineMeetingTranscript.Read.All, Chat.Read, ChannelMessage.Read.All e ExternalItem.Read.All.
+
+Informe os IDs do aplicativo e do diretório na janela do Windows e entre pelo navegador. Não use segredo de cliente. Se a política da empresa impedir o acesso, use o caminho offline ou um provedor aprovado. Documentação da prévia
+https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/chat/copilotroot-post-conversations
+
+PRIVACIDADE E CUSTOS
+
+A IA começa desligada. A leitura do arquivo acontece no computador. Para as conversões autorizadas, seguem para o provedor os trechos do texto revisado e as instruções, inclusive fragmentos de perguntas geradas para reduzir repetições. O arquivo original fica no computador. Remova dados sensíveis e use somente material autorizado. O serviço pode armazenar as solicitações conforme suas políticas. As APIs podem cobrar por uso. O número de lotes não é um orçamento. Interromper não desfaz pedidos já enviados.
+
+O RocketNeuro usa a chave ou o token em memória durante a conversão. Não cole credenciais no documento ou na descrição da prova. O navegador pode manter a sessão da Microsoft. O pacote .rocketneuro inclui os gabaritos, explicações e citações salvas. Nenhum colega precisa da sua chave para estudar.
+
+CRIAR LABORATÓRIOS A PARTIR DE QUESTÕES
+
+Use Laboratórios > Criar laboratório ou marque a opção na etapa de importação. O RocketNeuro salva as questões antes de abrir o editor. A escolha de IA começa desligada, mesmo se um documento acabou de ser convertido. Para criar um cenário, selecione até três questões pontuadas do mesmo tema e confira os enunciados, respostas e explicações antes de autorizar a nova requisição. Estudos de caso, discussões e enunciados longos ficam fora da seleção automática.
+
+A geração exige uma nova autorização e pode gerar outra cobrança. O conteúdo fornecido pelo provedor vira um rascunho com duas tarefas simuladas, pistas e campos de configuração. O RocketNeuro valida o formato e a presença das pistas no texto. Confira as premissas, a solução e os valores propostos antes de salvar. Você pode fazer a atividade sem qualquer conector. O RocketNeuro não executa comandos gerados nem configura ambientes externos. Os valores e textos do exercício ficam visíveis para quem receber o .rocketneuro. Use somente dados fictícios e conteúdo que possa compartilhar.
+
+GERAR UMA TRILHA PESSOAL EM LOTE
+
+Em Revisão, use Criar trilha com IA. No fim do treino, Criar trilha desta rodada limita a seleção ao que acabou de responder. Antes da autorização, o planejamento é local. Confira o texto de cada envio e a quantidade de chamadas. Cada laboratório usa uma chamada com uma ou duas questões do mesmo tema, incluindo enunciado, código ou contexto de caso quando houver, gabarito e explicação disponível. O provedor recebe o material selecionado e instruções de geração. As respostas que você marcou, seu desempenho e as marcações de chute ficam no perfil local.
+
+Uma autorização cobre até 50 chamadas sequenciais. Cada uma pode ter custo. Interromper cancela a espera e impede os próximos envios. O provedor pode processar e cobrar o que já recebeu. Revise os rascunhos válidos e salve os que quiser antes de sair. A verificação local do formato e das pistas não garante a correção técnica. Para completar a trilha, use Ampliar com IA. Os laboratórios salvos ficam disponíveis offline em Revisão e Laboratórios. Seu backup pessoal JSON inclui esses exercícios e os gabaritos gerados. O .rocketneuro não inclui sua trilha de revisão.

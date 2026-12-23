@@ -1,0 +1,6 @@
+{
+ "id":"AI-103","titulo":"Azure AI Apps and Agents Developer",
+ "links":[["Guia de estudo da AI-103","https://learn.microsoft.com/pt-br/credentials/certifications/resources/study-guides/ai-103"],["Simulado complementar e licença","https://github.com/sefstratiou-ai/ai-103-practice-exam"]],
+ "dias":[], "meta":"O prefixo B mantém a numeração do projeto AI-103 Practice Exam. A correção usa o gabarito do banco de origem. Confira a documentação quando houver dúvida.",
+ "sobre":"Conteúdo independente. As questões do banco B são uma adaptação do projeto AI-103 Practice Exam, de seus colaboradores, sob licença MIT. Os destaques e as dicas em português foram acrescentados para revisão."
+}

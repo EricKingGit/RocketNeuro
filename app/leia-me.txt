@@ -1,0 +1,34 @@
+1. Extraia o ZIP inteiro no próprio computador. Abra RocketNeuro.exe dentro da pasta extraída. Mantenha as DLLs e a pasta web junto do programa.
+2. Escolha uma certificação. A primeira rodada oculta as opções até você tentar lembrar a resposta. Na correção, siga os três campos e repita a frase curta.
+3. Em Treinar, filtre por banco, tema ou formato. Em Revisão, refaça as dúvidas e confira quantas acertou de primeira sem chutar. Use Avaliar os bancos para ver quais pistas podem enganar. Em Material, abra o plano da AB-100 e as fontes oficiais.
+
+Mapa de estudos e sessões
+Na visão geral, explore o desempenho por tema. No mapa, selecione um planeta para ver detalhes e praticar. Use os números da sessão para navegar ou ative o modo foco. A pausa mantém a rodada aberta até você iniciar outra da mesma prova, recarregar ou fechar o programa. As correções já registradas permanecem no histórico. O gráfico semanal considera a data da última prática de cada questão.
+
+Minha trilha de revisão
+Quando acertar por chute, use Chutei ou tive dúvida ao responder. Depois da rodada, escolha Criar trilha desta rodada. Para usar as pendências da prova ou todo o histórico registrado, abra Revisão > Criar trilha com IA. O plano é local. Confira o material e autorize o provedor uma vez para gerar o lote de laboratórios. Revise os resultados antes de salvar. Depois, use Ampliar com IA para incluir questões novas.
+
+Abra a trilha em Revisão ou Laboratórios. Pratique offline e refaça as questões. Só um acerto sem dúvida resolve a pendência. Cartões e favoritos ficam de fora. Em históricos anteriores à versão 1.5, alguns chutes são indistinguíveis de erros ou cartões. A trilha pessoal acompanha Meu backup e fica fora do .rocketneuro. Guarde o JSON em local privado.
+
+Laboratórios da AZ-104
+Escolha AZ-104 no menu Certificações. O banco tem 215 questões do AZ-104 Trainer, 195 com nota e 20 para discussão. A revisão técnica foi por amostragem. Abra o contexto nos dois estudos de caso. Em Laboratórios, comece pelo exercício 01. São 12 laboratórios guiados. Preencha cada configuração e escolha Aplicar e verificar. Para aprender o procedimento, use Consultar pista e abra Como fazer e conferir no Azure. O RocketNeuro simula a configuração localmente, sem conta ou custo de Azure. Os links de treinamento abrem roteiros externos que podem usar recursos pagos.
+
+Ao concluir, tente sozinho o desafio de 8 tarefas em 25 minutos. O tempo continua mesmo com o aplicativo fechado. A nota e o tempo são de treino. Leia ROTEIRO-AZ-104.md para planejar as sessões. Laboratórios em todas as provas
+A AI-103 e a AB-100 já têm dois cenários cada. Escolha qualquer prova e abra Laboratórios > Criar laboratório. Use Preencher sem IA para editar duas tarefas com correção por campo. No RocketNeuro.exe, Gerar com IA permite escolher até três questões de um tema e revisar o texto que será enviado. Após autorizar, confira e edite o rascunho antes de salvar. Na importação, a opção Criar laboratório após salvar as questões abre essa etapa. Cancelar o rascunho preserva as questões.
+
+Para as provas que você criou, exporte o .rocketneuro com as questões e os laboratórios. Para provas incluídas no aplicativo, exporte os laboratórios adicionais na tela Laboratórios. Em outro perfil, use Gerenciar provas > Importar .rocketneuro. O backup JSON leva o progresso. Exporte também os pacotes das atividades antes de mudar de computador.
+
+Gerenciar provas
+Crie a prova, adicione as questões manualmente ou importe um lote de CSV, XLSX, JSON ou tabela HTML. O editor tem um modelo CSV. Escolha Exportar .rocketneuro para compartilhar o banco com gabaritos, sem progresso pessoal. Cada colega usa Gerenciar provas > Importar .rocketneuro e confere a prévia. Revisões da mesma prova mantêm o progresso pelos códigos das questões.
+
+Se você já tem o JSON de questões, use Nova prova ou Editar e depois Importar dados prontos. Tudo funciona offline, sem conta, chave ou configuração de IA.
+
+Em Converter documento, selecione o material e clique em Ler material. Confira o texto e use Extrair sem IA para questões com gabarito. Para criar questões a partir de uma apostila, marque Usar IA nesta conversão e escolha o provedor. O OCR de imagens e os conectores estão disponíveis no RocketNeuro.exe. Confira custos e privacidade em CONECTORES.txt antes de autorizar um serviço externo. Revise as questões antes de salvar a seleção.
+
+O tema escuro é o padrão. Use os botões Escuro e Claro no menu para salvar sua preferência.
+
+O programa é independente e local. Foi compilado para Windows x64 com .NET Framework 4.8 e Microsoft Edge WebView2 Runtime. O executável não tem assinatura de editor. Se a política da empresa restringir executáveis, use web\RocketNeuro.html em um navegador permitido. O treino funciona offline. Os links externos e a avaliação oficial precisam de internet.
+
+Cada perfil do Windows guarda o progresso do aplicativo em %LOCALAPPDATA%\RocketNeuro\Perfil. Pessoas que usam a mesma conta do Windows compartilham esse perfil. O HTML no navegador usa outro armazenamento, que pode depender do caminho do arquivo. Para trocar de dispositivo ou de modo, use Meu backup e importe o JSON no destino. O ZIP original não inclui respostas pessoais. O backup JSON inclui o progresso individual, os rascunhos dos laboratórios e o registro do desafio. Em outro computador, importe suas provas .rocketneuro antes de restaurar o JSON.
+
+As questões são independentes da Microsoft. A taxa de acertos local não prevê aprovação. O banco Exam-Prep tem vieses de redação. Prefira pensar antes de abrir as alternativas. Consulte as fontes e as licenças no aplicativo. Versão dos conteúdos de 21/12/2026.

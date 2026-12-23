@@ -1,0 +1,34 @@
+{
+ "id":"AB-100","titulo":"Agentic AI Business Solutions Architect","grupos":[[24,"Planejar a solução","35–40%"],[45,"Desenhar a arquitetura","30–35%"],[60,"Implantar e governar","20–25%"]],
+ "sobre":"60 questões autorais em inglês com correção em português. A distribuição segue as faixas do guia que a Microsoft publicou para 11/01/2027. A atualização foi anunciada para a prova em inglês. A data em português pode diferir. Conteúdo consultado em 19/12/2026.",
+ "meta":"A credencial Expert exige também uma certificação Associate elegível. A AI-103 está entre as opções aceitas pela Microsoft.",
+ "links":[["Guia de estudo e alterações","https://learn.microsoft.com/pt-br/credentials/certifications/resources/study-guides/ab-100"],["Certificação e pré-requisitos","https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect/"],["Trilha oficial de arquitetura","https://learn.microsoft.com/en-us/training/paths/architect-agentic-ai-business-solutions/"],["Avaliação oficial · AI Skills Navigator (login)","https://aiskillsnavigator.microsoft.com/pt-br/credentials/cert-c8cd10e21263eb422163f34e3672bc61b015f187af7467ca6355b4c3f02cd88a?search=ab-100"]],
+ "refs":{
+ "guide":["Guia AB-100","credentials/certifications/resources/study-guides/ab-100"],
+ "caf":["Adoção de IA","azure/cloud-adoption-framework/ai/"],
+ "router":["Roteador de modelos","azure/foundry/openai/concepts/model-router-how-it-works"],
+ "tools":["Ferramentas de agentes","microsoft-copilot-studio/guidance/agent-tools"],
+ "a2a":["Conexões A2A","microsoft-copilot-studio/add-agent-agent-to-agent"],
+ "mcp":["Ferramentas via MCP","microsoft-copilot-studio/agent-extend-action-mcp"],
+ "computer":["Computer use","microsoft-copilot-studio/computer-use"],
+ "orch":["Orquestração generativa","microsoft-copilot-studio/guidance/generative-orchestration"],
+ "fallback":["Tópico de fallback","microsoft-copilot-studio/guidance/fallback-topic"],
+ "well":["Power Platform Well-Architected","power-platform/well-architected/pillars"],
+ "sales":["Sales agent","dynamics365/sales/use-sales-agent-microsoft365-copilot"],
+ "service":["Service Agent","dynamics365/customer-service/use/service-agent-overview"],
+ "finance":["Ajuda no Finance e no Supply Chain Management","dynamics365/fin-ops-core/dev-itpro/copilot/extend-copilot-generative-help"],
+ "alm":["Estratégia de ALM","microsoft-copilot-studio/guidance/alm"],
+ "tests":["Testes de agentes","microsoft-copilot-studio/guidance/sec-gov-phase4"],
+ "obs":["Observabilidade","azure/foundry/concepts/observability"],
+ "eval":["Avaliação no Foundry","azure/foundry/concepts/evaluation-overview"]},
+ "dias":[
+ [1,9,"Escolher o primeiro projeto","Compare comprar, estender e construir. Se a solução pronta atende, avalie prazo e custo. Se o canal atual precisa de uma ação, estenda. Se a jornada é própria, desenhe um agente.","Pegue um processo de atendimento e defina um resultado, um responsável, uma linha de base e um risco.","caf"],
+ [10,17,"Dados, modelos e agentes","Preço atual pede consulta à fonte. Classificação estável com muitos exemplos pode justificar ajuste de modelo. O roteador decide qual modelo atende cada solicitação.","Desenhe uma venda que vira pedido. Marque quem lê, quem grava e como impedir dois pedidos iguais.","router"],
+ [18,24,"Calcular o retorno","TCO inclui implantação e operação. ROI = (benefícios − custo total) ÷ custo total. Payback simples = investimento inicial ÷ economia líquida por período. Mantenha a mesma unidade de tempo.","Refaça as contas sem olhar as opções. Explique quando tempo liberado vira economia financeira real.","guide"],
+ [25,34,"Escolher como o agente age","Uma resposta pontual termina no texto. Uma tarefa executa uma ação solicitada. Um evento pode iniciar o trabalho sozinho. MCP expõe ferramentas e A2A delega a outro agente.","Desenhe o mesmo pedido com um conector, um servidor MCP e um agente especialista. Marque onde a ação precisa de autorização.","mcp"],
+ [35,45,"Integrar aplicativos","Localize o registro principal. Oportunidade comercial aponta para Sales, chamado para Service e orientação operacional para ajuda no ERP. Verifique as permissões de quem consulta.","Faça um fluxo que começa em um aplicativo de tela e termina no Dynamics. Marque revisão humana, fonte e identidade.","well"],
+ [46,53,"Avaliar e publicar","O rastro explica a demora de uma execução. Avaliações mostram a qualidade de uma amostra. Transporte componentes em soluções e separe as configurações de cada ambiente.","Defina um teste positivo, um caso de falha e um limite que impeça a publicação. Especifique como recuperar a versão anterior.","alm"],
+ [54,60,"Governar e revisar","Siga os dados pelos conectores, registros e backups. Dê permissão apenas à operação necessária. Vincule aprovações à versão liberada e acompanhe grupos críticos em separado.","Refaça as dúvidas sem ler as alternativas. Depois use a avaliação oficial indicada na página do exame para testar cenários novos.","tests"]
+ ]
+}
+
