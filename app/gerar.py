@@ -122,6 +122,11 @@ def create(html_only=False,make_zip=False):
         target.write_bytes(b)
     print(dest,contents)
     if make_zip:
+        rules=read(APP/'hosting/hostgator.htaccess')
+        redirect=('RewriteCond %{HTTPS} !=on\n'
+                  'RewriteRule ^ https://app.rocketneuro.iarossi.tech%{REQUEST_URI} [R=301,L,NE]')
+        if '\n'+redirect+'\n' not in '\n'.join(line.strip() for line in rules.splitlines()):
+            raise ValueError('Confira o redirecionamento HTTPS do aplicativo em app/hosting/hostgator.htaccess.')
         path=OUT/'RocketNeuro-win-x64.zip'
         with ZipFile(path,'w',ZIP_DEFLATED,compresslevel=8) as z:
             for key,b in files.items():z.writestr('RocketNeuro/'+key,b)
@@ -130,7 +135,7 @@ def create(html_only=False,make_zip=False):
         # Lista explícita e permissões de leitura para extração no cPanel.
         site=OUT/'RocketNeuro-web.zip'
         with ZipFile(site,'w',ZIP_DEFLATED,compresslevel=8) as z:
-            for name,content in [('index.html',html),('.htaccess',read(APP/'hosting/hostgator.htaccess').encode('utf8'))]:
+            for name,content in [('index.html',html),('.htaccess',rules.encode('utf8'))]:
                 entry=ZipInfo(name,localtime()[:6])
                 entry.create_system=3
                 entry.external_attr=0o100644<<16
