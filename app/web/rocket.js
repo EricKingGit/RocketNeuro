@@ -4,7 +4,7 @@ const ic=(n,size=19)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24"
 const mark='<img class="sinapse" width="38" height="38" alt="" src="__SINAPSE__">';
 const logo=`<div class="logo">${mark}<span>Rocket<span>Neuro</span></span></div>`;
 
-const themeButton=`<button class="rnRound switchMode" title="Alternar tema" aria-label="Alternar tema" onclick="setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')"><span>${ic('Sun')}</span><span>${ic('Moon')}</span></button>`;
+const themeButton=`<button class="rnRound switchMode" title="Alternar tema" aria-label="Alternar tema" data-click="toggleTheme"><span>${ic('Sun')}</span><span>${ic('Moon')}</span></button>`;
 const list=[
  ['home','Visão geral','LayoutGrid'],['setup','Treinar','Play'],['catalog','Questões','Library'],
  ['review','Revisão','BookOpen'],['study','Material','BookMarked'],['labs','Laboratórios','FlaskConical'],
@@ -21,13 +21,13 @@ function navigation(quiz){
  document.body.classList.toggle('focused',!!(quiz&&session.focused));
  const nav=$('nav');
  nav.classList.remove('unfold');
- nav.innerHTML=`<a class="rnBrand" href="#root" onclick="go('home');return false">${logo}</a>
- <button class="rnMenu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',$('nav').classList.toggle('unfold'))">${ic('Menu')} Menu</button>
- <nav aria-label="Área de estudo">${list.map(([id,name,icon])=>`<button class="nav ${active===id?'on':''}" ${active===id?'aria-current="page"':''} onclick="go('${id}')">${ic(icon,17)}${name}</button>`).join('')}</nav>
- <button class="nav favorites" onclick="rocket.favorites()">${ic('Bookmark',17)} Favoritos</button>
- <div class="cap">Certificações</div><div class="exams">${exams.map((e,i)=>`<button class="exam ${e===cert?'sel':''}" onclick="pickExam(${i})"><i></i>${h(e.id)}<small>${e.qs.length}</small></button>`).join('')}</div>
- <div class="base"><button class="nav" onclick="backup()" aria-label="Meu backup" title="Meu backup">${ic('BookMarked')}<span>Meu backup</span></button>
- <button class="nav" onclick="about()" aria-label="Sobre e licenças" title="Sobre e licenças">${ic('CircleHelp')}<span>Sobre e licenças</span></button>${themeControl()}${themeButton}<small>RocketNeuro 1.5</small></div>`;
+ nav.innerHTML=`<a class="rnBrand" href="#root" data-click="homeLink">${logo}</a>
+ <button class="rnMenu" aria-expanded="false" data-click="toggleMenu">${ic('Menu')} Menu</button>
+ <nav aria-label="Área de estudo">${list.map(([id,name,icon])=>`<button class="nav ${active===id?'on':''}" ${active===id?'aria-current="page"':''} data-click="go ${id}">${ic(icon,17)}${name}</button>`).join('')}</nav>
+ <button class="nav favorites" data-click="rocket.favorites">${ic('Bookmark',17)} Favoritos</button>
+ <div class="cap">Certificações</div><div class="exams">${exams.map((e,i)=>`<button class="exam ${e===cert?'sel':''}" data-click="pickExam ${i}"><i></i>${h(e.id)}<small>${e.qs.length}</small></button>`).join('')}</div>
+ <div class="base"><button class="nav" data-click="backup" aria-label="Meu backup" title="Meu backup">${ic('BookMarked')}<span>Meu backup</span></button>
+ <button class="nav" data-click="about" aria-label="Sobre e licenças" title="Sobre e licenças">${ic('CircleHelp')}<span>Sobre e licenças</span></button>${themeControl()}${themeButton}<small>RocketNeuro 1.5</small></div>`;
 }
 function meta(){return `<div class="rnMeta"><b>${h(cert.id)}</b>${h(cert.titulo)}</div>`}
 function topics(){
@@ -52,17 +52,17 @@ function practiceWeek(){
 }
 function showDay(i){
  const {date,questions}=practiceWeek()[i];
- modal(`<h2>Última prática em ${date.toLocaleDateString('pt-BR')}</h2><p>Cada questão aparece apenas na data mais recente em que foi respondida ou estudada como cartão.</p>${questions.length?`<div class="chips">${questions.map(q=>chip(q.id)).join('')}</div><button class="primary mt" onclick="$('popup').close();rocket.repeatDay(${i})">Treinar novamente</button>`:'<p>Nenhuma questão nesta data.</p>'}`)
+ modal(`<h2>Última prática em ${date.toLocaleDateString('pt-BR')}</h2><p>Cada questão aparece apenas na data mais recente em que foi respondida ou estudada como cartão.</p>${questions.length?`<div class="chips">${questions.map(q=>chip(q.id)).join('')}</div><button class="primary mt" data-click="show.repeatDay ${i}">Treinar novamente</button>`:'<p>Nenhuma questão nesta data.</p>'}`)
 }
 function week(){
  const days=practiceWeek(),max=Math.max(1,...days.map(d=>d.questions.length)),total=days.reduce((a,d)=>a+d.questions.length,0);
  return `<article class="rnWeek"><div class="spread"><h2>Última prática</h2>${ic('CalendarDays')}</div>
  <small>${count(total,'questão distinta','questões distintas')} nos últimos 7 dias</small>
- <div class="rnChart">${days.map(({date,questions},i)=>`<button onclick="rocket.showDay(${i})" aria-label="${date.toLocaleDateString('pt-BR')} · ${count(questions.length,'questão','questões')}"><b>${questions.length}</b><i style="height:${Math.max(1,questions.length/max*72)}%"></i>${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][date.getDay()]}</button>`).join('')}</div></article>`
+ <div class="rnChart">${days.map(({date,questions},i)=>`<button data-click="rocket.showDay ${i}" aria-label="${date.toLocaleDateString('pt-BR')} · ${count(questions.length,'questão','questões')}"><b>${questions.length}</b><i style="height:${Math.max(1,questions.length/max*72)}%"></i>${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][date.getDay()]}</button>`).join('')}</div></article>`
 }
 function favorites(){session=null;filt={status:'pin'};catalog()}
 function resumeButton(){
- return saved.has(cert)?`<button class="primary" onclick="rocket.resume()">Continuar sessão ${ic('ArrowRight')}</button>`:''
+ return saved.has(cert)?`<button class="primary" data-click="rocket.resume">Continuar sessão ${ic('ArrowRight')}</button>`:''
 }
 function home(){
  const a=cert.scored,t=sum(a,'attempts'),n=a.filter(pending).length,s=saved.get(cert),size=Math.min(10,n||a.length);
@@ -71,14 +71,14 @@ function home(){
  const metrics=[['CheckCheck','Questões vistas',a.filter(seen).length,`de ${a.length}`],['Target','Taxa de acertos',pct(sum(a,'hits'),t),count(t,'tentativa','tentativas')],['Clock3','Revisão',n,n===1?'pendente':'pendentes']];
  return `<div class="orbit"><div class="spread rnHead"><h1>Visão geral</h1><div class="flex">
  ${themeButton}
- <button class="rnRound" title="Sobre e licenças" aria-label="Sobre e licenças" onclick="about()">${ic('CircleHelp')}</button></div></div>
+ <button class="rnRound" title="Sobre e licenças" aria-label="Sobre e licenças" data-click="about">${ic('CircleHelp')}</button></div></div>
  <section class="hero"><div>${meta()}<h2>${message}</h2><p>${description}</p>
- <div class="flex"><button class="primary bright" onclick="${s?'rocket.resume()':!size?'catalog()':n?'rocket.reviewNow()':'quick()'}">${s?'Continuar sessão':!size?'Ver questões':n?'Revisar agora':'Iniciar treino'} ${ic('ArrowRight')}</button><button class="plain" onclick="setup()">Personalizar</button></div></div></section>
+ <div class="flex"><button class="primary bright" data-click="${s?'rocket.resume':!size?'catalog':n?'rocket.reviewNow':'quick'}">${s?'Continuar sessão':!size?'Ver questões':n?'Revisar agora':'Iniciar treino'} ${ic('ArrowRight')}</button><button class="plain" data-click="setup">Personalizar</button></div></div></section>
  <article class="rnMetrics">${metrics.map(([icon,label,v,caption],i)=>`<div style="--c:${colors[[0,2,3][i]]}"><i>${ic(icon,21)}</i><div><small>${label}</small><strong>${v}</strong> <small>${caption}</small></div></div>`).join('')}</article>
- <div class="dashboard"><article><div class="spread"><h2>Desempenho por tema</h2><button class="plain" aria-label="Mapa de estudos" onclick="go('atlas')">${ic('ArrowUpRight')}</button></div>
- ${topics().map(({name,i,accuracy,hits,tries,done,scored})=>`<button class="rnArea" style="--c:${colors[i%5]}" onclick="rocket.atlas(${i})" title="${done} de ${scored.length} vistas · ${tries} tentativas"><i>${ic(symbol(i),17)}</i><span>${h(name)}</span>${bar(hits,tries)}<b>${accuracy}</b>${ic('ChevronRight',15)}</button>`).join('')}
+ <div class="dashboard"><article><div class="spread"><h2>Desempenho por tema</h2><button class="plain" aria-label="Mapa de estudos" data-click="go atlas">${ic('ArrowUpRight')}</button></div>
+ ${topics().map(({name,i,accuracy,hits,tries,done,scored})=>`<button class="rnArea" style="--c:${colors[i%5]}" data-click="rocket.atlas ${i}" title="${done} de ${scored.length} vistas · ${tries} tentativas"><i>${ic(symbol(i),17)}</i><span>${h(name)}</span>${bar(hits,tries)}<b>${accuracy}</b>${ic('ChevronRight',15)}</button>`).join('')}
  </article>${week()}</div>
- ${classCard()}<div class="spread rnExtras"><button class="plain" onclick="study()">${cert.id==='AB-100'?'Plano de 7 dias':'Material de estudo'} ${ic('ArrowRight')}</button><button id="auditLink" class="plain" onclick="auditView()">Avaliar os bancos ${ic('ArrowRight')}</button></div></div>`
+ ${classCard()}<div class="spread rnExtras"><button class="plain" data-click="study">${cert.id==='AB-100'?'Plano de 7 dias':'Material de estudo'} ${ic('ArrowRight')}</button><button id="auditLink" class="plain" data-click="auditView">Avaliar os bancos ${ic('ArrowRight')}</button></div></div>`
 }
 
 // Até cinco temas por órbita. Evita uma página com um único planeta em bancos de seis temas.
@@ -92,23 +92,23 @@ function atlas(index=0){
  const points=[[],[[50,42]],[[26,32],[73,55]],[[18,48],[50,20],[82,48]],[[18,30],[67,21],[82,63],[33,68]],[[16,34],[44,21],[80,33],[68,68],[29,69]]][visible.length];
  const orbit=points.map(([x,y],j)=>{
   const g=visible[j],n=g.review.length;
-  return `<button class="rnPlanet" aria-pressed="${g===t}" style="--x:${x}%;--y:${y}%;--planet:var(--p${j});--c:${colors[j]}" onclick="rocket.select(${g.i})" title="${h(g.name)}"><i></i><span>${h(g.name)}</span><small>${n?count(n,'pendente','pendentes'):g.done?'Em dia':'Sem prática'}</small></button>`
+  return `<button class="rnPlanet" aria-pressed="${g===t}" style="--x:${x}%;--y:${y}%;--planet:var(--p${j});--c:${colors[j]}" data-click="rocket.select ${g.i}" title="${h(g.name)}"><i></i><span>${h(g.name)}</span><small>${n?count(n,'pendente','pendentes'):g.done?'Em dia':'Sem prática'}</small></button>`
  }).join('');
  const trail=points.map(([x,y],j)=>{
   if(!j)return 'M'+x+' '+y;
   const [a,b]=points[j-1];return `Q${(a+x)/2+(y-b)*.18} ${(b+y)/2-(x-a)*.18} ${x} ${y}`
  }).join(' ');
  const qs=t.review.length?t.review:t.qs;
- const more=pages>1?`<div class="spread rnPages"><button class="tiny" ${page?'':'disabled'} onclick="rocket.atlas(${(page-1)*size})">Anterior</button>${page+1} / ${pages}<button class="tiny" ${page+1<pages?'':'disabled'} onclick="rocket.atlas(${(page+1)*size})">Próxima</button></div>`:'';
+ const more=pages>1?`<div class="spread rnPages"><button class="tiny" ${page?'':'disabled'} data-click="rocket.atlas ${(page-1)*size}">Anterior</button>${page+1} / ${pages}<button class="tiny" ${page+1<pages?'':'disabled'} data-click="rocket.atlas ${(page+1)*size}">Próxima</button></div>`:'';
  const panel=`<article class="rnDetail" style="--c:${colors[topic%size]}">
  <div class="spread"><i>${ic(symbol(topic))}</i><div class="cap">Tema ${topic+1} / ${groups.length}</div></div>
  <h2>${h(t.name)}</h2>
  <div class="flex"><b class="rnRate" style="--rate:${t.tries?t.accuracy:'0%'}">${t.accuracy}</b><div><b>Taxa de acertos</b><br><small>${t.hits} de ${t.tries} respostas</small></div></div>
  <small>${t.done} de ${t.scored.length} vistas com nota${cert.grupos?.[topic]?.[2]?' · Peso no guia '+h(cert.grupos[topic][2]):''}</small>
- <div class="rnList"><h3>${t.review.length?'Questões da revisão':'Questões do tema'}</h3>${qs.slice(0,3).map(q=>`<button onclick="run([cert.qs[${cert.qs.indexOf(q)}]])" title="${h(q.text.slice(0,180))}">${ic(weak(q)?'Flag':'BookOpen',15)}${h(q.id)} · ${h(labels[q.form])} ${ic('ChevronRight',14)}</button>`).join('')}</div>
- <button class="primary" onclick="rocket.practice()">${t.review.length?'Revisar tema':t.scored.length?'Treinar tema':'Abrir discussão'} ${ic('ArrowRight')}</button>
- <button class="plain" onclick="rocket.topicList()">Ver temas em lista</button></article>`;
- show(`<div class="atlas"><div class="spread rnHead"><div>${meta()}<h1>Mapa de estudos</h1></div>${resumeButton()||'<button onclick="go(\'review\')">Minha revisão →</button>'}</div>
+ <div class="rnList"><h3>${t.review.length?'Questões da revisão':'Questões do tema'}</h3>${qs.slice(0,3).map(q=>`<button data-click="runQuestion ${cert.qs.indexOf(q)}" title="${h(q.text.slice(0,180))}">${ic(weak(q)?'Flag':'BookOpen',15)}${h(q.id)} · ${h(labels[q.form])} ${ic('ChevronRight',14)}</button>`).join('')}</div>
+ <button class="primary" data-click="rocket.practice">${t.review.length?'Revisar tema':t.scored.length?'Treinar tema':'Abrir discussão'} ${ic('ArrowRight')}</button>
+ <button class="plain" data-click="rocket.topicList">Ver temas em lista</button></article>`;
+ show(`<div class="atlas"><div class="spread rnHead"><div>${meta()}<h1>Mapa de estudos</h1></div>${resumeButton()||'<button data-click="go review">Minha revisão →</button>'}</div>
  <div class="rnMap"><div class="rnSky"><div class="rnLegend">${ic('Orbit')} ${count(cert.scored.filter(pending).length,'pendente','pendentes')} · ${count(groups.length,'tema','temas')}</div>
  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${trail}" fill="none" stroke="#b0caff" stroke-dasharray="5 8" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>${orbit}
  <div class="rnHint">${ic('Crosshair',15)} Selecione um planeta para explorar o tema</div></div>${panel}</div>${more}</div>`,'atlas')
@@ -120,7 +120,7 @@ function select(i){
  if(innerWidth<951)document.querySelector('.rnDetail').scrollIntoView({block:'nearest'})
 }
 function topicList(){
- modal(`<h2>Temas de ${h(cert.id)}</h2><div class="rnList">${topics().map(t=>`<button onclick="$('popup').close();rocket.atlas(${t.i})">${h(t.name)} ${ic('ChevronRight',16)}</button>`).join('')}</div>`)
+ modal(`<h2>Temas de ${h(cert.id)}</h2><div class="rnList">${topics().map(t=>`<button data-click="show.atlas ${t.i}">${h(t.name)} ${ic('ChevronRight',16)}</button>`).join('')}</div>`)
 }
 function practice(){
  const t=topics()[topic];
@@ -147,9 +147,9 @@ function next(s){
 }
 function questionTop(s){
  const q=s.q;
- return `<div class="pulsar"><div class="spread rnToolbar">${meta()}<div class="flex"><button class="plain" aria-pressed="${!!s.focused}" onclick="rocket.focus()">${ic(s.focused?'Minimize':'Maximize',16)} ${s.focused?'Sair do foco':'Modo foco'}</button><button class="rnRound" aria-label="Pausar e voltar" title="Pausar e voltar" onclick="rocket.pause()">${ic('X',18)}</button></div></div>
+ return `<div class="pulsar"><div class="spread rnToolbar">${meta()}<div class="flex"><button class="plain" aria-pressed="${!!s.focused}" data-click="rocket.focus">${ic(s.focused?'Minimize':'Maximize',16)} ${s.focused?'Sair do foco':'Modo foco'}</button><button class="rnRound" aria-label="Pausar e voltar" title="Pausar e voltar" data-click="rocket.pause">${ic('X',18)}</button></div></div>
  <div class="rnGrid"><div class="quiz"><article>
- <div class="rnWave spread"><div><div class="cap">Questão ${String(s.index+1).padStart(2,'0')} de ${s.items.length}</div><h1>${h(q.tema)}</h1></div><button class="tiny" id="flag" onclick="toggleMark()"></button></div>
+ <div class="rnWave spread"><div><div class="cap">Questão ${String(s.index+1).padStart(2,'0')} de ${s.items.length}</div><h1>${h(q.tema)}</h1></div><button class="tiny" id="flag" data-click="toggleMark"></button></div>
  <div class="spread qhead">${tags(q)}</div>`
 }
 function rail(s){
@@ -158,11 +158,11 @@ function rail(s){
  const cells=pages.map((p,i)=>{
   const kind=answered(p)?p.q.amb?'read':p.ok&&!p.flag?'right':'retry':'';
   const state={read:'Discussão',right:'Acerto',retry:'Revisar','':'Sem resposta'}[kind];
-  return `<button class="${kind}" aria-label="Questão ${i+1} · ${state}" ${s.index===i?'aria-current="step"':''} onclick="rocket.jump(${i})">${String(i+1).padStart(2,'0')}${kind==='right'?' ✓':kind==='retry'?' ⚑':''}</button>`
+  return `<button class="${kind}" aria-label="Questão ${i+1} · ${state}" ${s.index===i?'aria-current="step"':''} data-click="rocket.jump ${i}">${String(i+1).padStart(2,'0')}${kind==='right'?' ✓':kind==='retry'?' ⚑':''}</button>`
  }).join('');
  return `<div class="rnRail"><article><div class="spread"><h2>Nesta sessão</h2>${ic('LayoutGrid',16)}</div>
  <small>${done} de ${pages.length} respondidas</small>${bar(done,pages.length)}
- <div class="rnTiles">${cells}</div><small>✓ Acerto &nbsp; ⚑ Revisar</small><button onclick="rocket.pause()">${ic('Pause',16)} Pausar sessão</button></article>
+ <div class="rnTiles">${cells}</div><small>✓ Acerto &nbsp; ⚑ Revisar</small><button data-click="rocket.pause">${ic('Pause',16)} Pausar sessão</button></article>
  <p class="fine">${s.mode==='flash'?'Avalie se você se lembrou da resposta. Os cartões ficam fora da taxa de acertos.':'Use “Chutei ou tive dúvida” para rever a questão mesmo se acertar.'}</p></div>`
 }
 function resume(){if(saved.has(cert)){session=saved.get(cert);paint()}}

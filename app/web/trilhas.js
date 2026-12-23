@@ -64,13 +64,13 @@ function chooseCourse(id){
  cert=byCode.get(id);save();session=null;labs()
 }
 function trackChooser(){
- return '<div class="spread coursePick"><label>Laboratórios da prova<select id="courseExam" onchange="chooseCourse(this.value)">'+opt(exams.map(e=>[e.id,e.id+' · '+e.titulo]),cert.id)+'</select></label>'+
- '<button class="primary" id="makeLab" onclick="labBuilder()">'+ic('add')+' Criar laboratório</button></div>'+reviewTrailCard(true)
+ return '<div class="spread coursePick"><label>Laboratórios da prova<select id="courseExam" data-change="chooseCourse">'+opt(exams.map(e=>[e.id,e.id+' · '+e.titulo]),cert.id)+'</select></label>'+
+ '<button class="primary" id="makeLab" data-click="labBuilder">'+ic('add')+' Criar laboratório</button></div>'+reviewTrailCard(true)
 }
 function classCard(){
  const count=localCourses().length+(isAZ()?az104.lessons.length:0);
  const done=localCourses().filter(labDone).length+(isAZ()?az104.lessons.filter(labDone).length:0);
- return '<button class="labHome" id="homeLabs" onclick="go(\'labs\')"><span class="labSymbol">'+ic('lab')+'</span><span>'+h(cert.id)+' · Laboratórios<small>'+(count?done+' de '+count+' concluídos · '+(isAZ()?'Prática guiada e desafio final':'Prática guiada e revisão'):'Crie um cenário manualmente ou com IA opcional')+'</small></span>'+ic('go')+'</button>'
+ return '<button class="labHome" id="homeLabs" data-click="go labs"><span class="labSymbol">'+ic('lab')+'</span><span>'+h(cert.id)+' · Laboratórios<small>'+(count?done+' de '+count+' concluídos · '+(isAZ()?'Prática guiada e desafio final':'Prática guiada e revisão'):'Crie um cenário manualmente ou com IA opcional')+'</small></span>'+ic('go')+'</button>'
 }
 function classroom(){
  const rows=localCourses();
@@ -78,15 +78,15 @@ function classroom(){
  return '<article class="mt moreLabs"><div class="spread"><h2>'+(isAZ()?'Laboratórios adicionados':'Prática por cenário')+'</h2>'+chip(rows.length+' disponíveis','gray')+'</div>'+
  (rows.length?rows.map((l,i)=>{
   const n=allLabs.indexOf(l),done=labDone(l);
-  return '<div class="courseLine"><button class="lessonLink '+(done?'passed':'')+'" data-extra="'+n+'" onclick="openLab('+n+')"><span class="ordinal">'+(done?ic('check'):labNumber(i+1))+'</span><span>'+h(l.title)+'<small class="courseOrigin">'+h(l.origin)+'</small></span><small>'+labScore(l)+'/2 tarefas</small>'+ic('go')+'</button>'+
-   (l.custom?'<div class="flex"><button class="tiny" onclick="labBuilder('+n+')">Editar</button><button class="tiny" onclick="deleteExercise('+n+')">Remover</button></div>':'')+'</div>'
+  return '<div class="courseLine"><button class="lessonLink '+(done?'passed':'')+'" data-extra="'+n+'" data-click="openLab '+n+'"><span class="ordinal">'+(done?ic('check'):labNumber(i+1))+'</span><span>'+h(l.title)+'<small class="courseOrigin">'+h(l.origin)+'</small></span><small>'+labScore(l)+'/2 tarefas</small>'+ic('go')+'</button>'+
+   (l.custom?'<div class="flex"><button class="tiny" data-click="labBuilder '+n+'">Editar</button><button class="tiny" data-click="deleteExercise '+n+'">Remover</button></div>':'')+'</div>'
  }).join(''):'<p>Monte um cenário com duas tarefas de configuração. A pessoa escolhe os parâmetros, verifica o resultado e pode consultar uma dica em português.</p>')+
- (exercises().length?'<div class="spread mt"><small>'+(cert.custom?'As questões e os laboratórios vão no mesmo .rocketneuro.':'Compartilhe os laboratórios adicionados para esta prova.')+'</small><button id="sendLabs" class="tiny" onclick="exportExercises()">'+ic('download')+'Exportar .rocketneuro</button></div>':'')+'</article>'
+ (exercises().length?'<div class="spread mt"><small>'+(cert.custom?'As questões e os laboratórios vão no mesmo .rocketneuro.':'Compartilhe os laboratórios adicionados para esta prova.')+'</small><button id="sendLabs" class="tiny" data-click="exportExercises">'+ic('download')+'Exportar .rocketneuro</button></div>':'')+'</article>'
 }
 function showClass(){
  const rows=localCourses(),first=rows.find(l=>!labDone(l))||rows[0];
  show('<div class="laboratory"><div class="cap">Trilha prática · '+h(cert.id)+'</div><h1>'+h(cert.titulo)+'</h1>'+trackChooser()+
- (first?'<section class="labHero"><div><div class="cap">Simulação local</div><h2>'+h(first.title)+'</h2><p>'+h(first.intro)+'</p><button class="primary bright" id="labContinue" onclick="openLab('+allLabs.indexOf(first)+')">'+(labWork[first.id]?'Retomar':'Começar')+ic('go')+'</button></div><span class="labSymbol">'+ic('lab')+'</span></section>':'')+
+ (first?'<section class="labHero"><div><div class="cap">Simulação local</div><h2>'+h(first.title)+'</h2><p>'+h(first.intro)+'</p><button class="primary bright" id="labContinue" data-click="openLab '+allLabs.indexOf(first)+'">'+(labWork[first.id]?'Retomar':'Começar')+ic('go')+'</button></div><span class="labSymbol">'+ic('lab')+'</span></section>':'')+
  classroom()+'<p class="fine mt">Os exercícios são simulações locais. Você pode criar outros a partir do que errou ou de um tema que quer praticar. As pistas aparecem ao pedir ajuda ou após a correção.</p></div>','labs')
 }
 async function storeExercises(exam,rows){
@@ -145,20 +145,20 @@ function labBuilder(index=-1,preferred=[]){
  const set=new Set(preferred),pool=set.size?targets.filter(q=>set.has(q.id)):targets;
  const basis=pool.length?pool:targets;
  const names=[...new Set(basis.map(q=>q.tema))];
- show('<div class="content laboratory manager composer"><button class="plain" onclick="labs()">← Laboratórios</button>'+
+ show('<div class="content laboratory manager composer"><button class="plain" data-click="labs">← Laboratórios</button>'+
  '<div class="cap mt">'+h(cert.id)+' · '+(existing?'Editar':'Novo')+' laboratório</div><h1>Prática por cenário</h1>'+
  '<p class="muted">Duas tarefas de configuração com correção por campo. Você pode preencher tudo localmente ou pedir um rascunho à IA e revisá-lo.</p>'+
- (!existing?'<article><div class="spread"><h2>Como começar</h2>'+chip('IA opcional')+'</div><div class="flex mt"><button id="manualLab" class="primary" onclick="editDraft()">Preencher sem IA</button><button id="aiLab" '+(docHost&&basis.length?'':'disabled')+' onclick="showLabAI()">'+ic('idea')+' Gerar com IA</button></div>'+
+ (!existing?'<article><div class="spread"><h2>Como começar</h2>'+chip('IA opcional')+'</div><div class="flex mt"><button id="manualLab" class="primary" data-click="editDraft">Preencher sem IA</button><button id="aiLab" '+(docHost&&basis.length?'':'disabled')+' data-click="showLabAI">'+ic('idea')+' Gerar com IA</button></div>'+
  (!docHost?'<p class="fine">Para acionar um provedor, abra o RocketNeuro.exe no Windows.</p>':!basis.length?'<p class="fine">A geração precisa de uma questão com nota independente de estudo de caso.</p>':'')+
  '<div id="labAIBox" class="mt" hidden><div class="two">'+
- '<label class="label">Tema<select id="labTopic" onchange="labBasis()">'+opt(names.map((t,i)=>[i,t]),0)+'</select></label>'+
- '<label class="label">Provedor<select id="labProvider" onchange="labProviderChange()">'+opt(Object.entries(docProviders).map(([v,[title]])=>[v,title]),'openai')+'</select></label></div>'+
+ '<label class="label">Tema<select id="labTopic" data-change="labBasis">'+opt(names.map((t,i)=>[i,t]),0)+'</select></label>'+
+ '<label class="label">Provedor<select id="labProvider" data-change="labProviderChange">'+opt(Object.entries(docProviders).map(([v,[title]])=>[v,title]),'openai')+'</select></label></div>'+
  '<p id="labProviderInfo" class="fine mt"></p><label class="label" id="labModelRow">Modelo<input id="labModel" maxlength="90" autocomplete="off"></label>'+
- '<label class="label mt">Questão inicial<select id="labSeed" onchange="labMaterial()"></select></label>'+
- '<label class="docCheck mt"><input id="sameTopic" type="checkbox" checked onchange="labMaterial()"> Incluir até mais duas questões deste tema</label>'+
+ '<label class="label mt">Questão inicial<select id="labSeed" data-change="labMaterial"></select></label>'+
+ '<label class="docCheck mt"><input id="sameTopic" type="checkbox" checked data-change="labMaterial"> Incluir até mais duas questões deste tema</label>'+
  '<p class="fine mt">Confira todo o material abaixo. O provedor receberá esse texto e as instruções de criação após sua confirmação no Windows. A operação pode gerar cobrança.</p>'+
  '<textarea id="labSource" aria-label="Material para a IA" rows="7" readonly></textarea>'+
- '<div class="flex mt"><button class="primary" id="labGenerate" onclick="generateLab()">Autorizar e gerar rascunho</button></div></div></article>':'')+
+ '<div class="flex mt"><button class="primary" id="labGenerate" data-click="generateLab">Autorizar e gerar rascunho</button></div></div></article>':'')+
  '<p id="labStatus" role="status"></p><div id="labDraft"></div></div>','labs');
  building={exam:cert,existing,basis,names,id:existing?.id||uniqueLessonId(),origin:existing?.origin||'Manual',busy:false};
  // Reutiliza a janela de autorização do conversor. Sair da página encerra a credencial.
@@ -237,7 +237,7 @@ function editDraft(l){
    return j<2?block:'<details '+(f?'open':'')+'><summary>Campo '+(j+1)+' opcional</summary>'+block+'</details>'
   }).join('')+
   labText('Trecho que orienta a decisão',k+'clue',t?.clue,260)+labText('Significado em português',k+'meaning',t?.meaning,460)+labText('Frase para lembrar',k+'memo',t?.memo,320)+labText('Como executar e conferir',k+'practice',t?.practice,850,true)+'</article>'
- }).join('')+'<div id="draftError" class="bad" role="alert"></div><div class="flex mt"><button class="primary" id="confirmLab" onclick="saveExercise()">Salvar laboratório</button><button onclick="labs()">Descartar</button></div>';
+ }).join('')+'<div id="draftError" class="bad" role="alert"></div><div class="flex mt"><button class="primary" id="confirmLab" data-click="saveExercise">Salvar laboratório</button><button data-click="labs">Descartar</button></div>';
  box.scrollIntoView({block:'start'})
 }
 async function saveExercise(){
@@ -273,6 +273,6 @@ function practicePrompt(){
   peering:[141,142,143,144],monitor:[185,186,187,188],vault:[190,191,192,193,194,195,196,197,205]
  };
  const match=isAZ()?az104.lessons.findIndex(l=>mapped[l.id]?.includes(Number(q.id.slice(1)))):allLabs.findIndex(l=>!l.personal&&l.exam===cert.id&&l.origin.split(' · ').at(-1).split(', ').includes(q.id));
- modal('<h2>Praticar com um cenário</h2><p>Ao abrir um laboratório, a rodada termina. As respostas já confirmadas permanecem no histórico.</p><div class="flex"><button id="practiceBuild" class="primary" onclick="$(\'popup\').close();courseFromQuestion()">Criar a partir de '+h(q.id)+'</button>'+
- (match>=0?'<button onclick="$(\'popup\').close();session=null;openLab('+match+')">Praticar · '+h(allLabs[match].title)+'</button>':'')+'</div>')
+ modal('<h2>Praticar com um cenário</h2><p>Ao abrir um laboratório, a rodada termina. As respostas já confirmadas permanecem no histórico.</p><div class="flex"><button id="practiceBuild" class="primary" data-click="labFromQuestion">Criar a partir de '+h(q.id)+'</button>'+
+ (match>=0?'<button data-click="openMatch '+match+'">Praticar · '+h(allLabs[match].title)+'</button>':'')+'</div>')
 }

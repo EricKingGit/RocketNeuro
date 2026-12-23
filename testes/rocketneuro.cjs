@@ -14,19 +14,19 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   const ev=fn=>p.evaluate(fn);
   const nav=async name=>{
    if(await p.locator('.rnMenu').isVisible())await click('.rnMenu');
-   await click(`nav button[onclick="go('${name}')"]`)
+   await click(`nav button[data-click="go ${name}"]`)
   };
   assert.equal(await p.title(),'RocketNeuro · Estudo individual');
   const symbol='data:image/svg+xml;base64,'+require('node:fs').readFileSync('app/web/rocket/sinapse.svg').toString('base64');
   assert.deepEqual(await ev(()=>Promise.all([...document.querySelectorAll('link[rel$="icon"]')].map(async link=>{
    const image=new Image();image.src=link.href;await image.decode();return image.naturalWidth
   }))),[16,32,256]);
-  await click('.rnHead button[onclick="about()"]');
+  await click('.rnHead button[data-click="about"]');
   assert.equal(await p.getAttribute('#modal .sinapse','src'),symbol);
   await click('.close');
   await ev(()=>{pickExam(2);run(cert.scored.filter(q=>q.form==='single').slice(0,3),'quiz')});
   await click('.pick');await click('#flag');await click('.rnTiles button:nth-child(3)');
-  await click('.pick');await click('[onclick="confirmPick(true)"]');
+  await click('.pick');await click('[data-click="confirmDoubt"]');
   await click('#next');assert.equal(await ev(()=>session.index),0);
   assert.equal(await p.locator('input:checked').count(),1);
   assert.equal(await p.getAttribute('#flag','aria-pressed'),'true');

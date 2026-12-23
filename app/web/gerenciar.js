@@ -9,7 +9,7 @@ Object.assign(icons,{
 function themeControl(){
  const current=document.documentElement.dataset.theme;
  return '<div class="themes" role="group" aria-label="Tema">'+[['dark','Escuro','moon'],['light','Claro','sun']].map(([value,name,icon])=>
-   '<button type="button" data-theme-choice="'+value+'" aria-pressed="'+(current===value)+'" onclick="setTheme(this.dataset.themeChoice)">'+ic(icon)+name+'</button>').join('')+'</div>'
+   '<button type="button" data-theme-choice="'+value+'" aria-pressed="'+(current===value)+'" data-click="chooseTheme">'+ic(icon)+name+'</button>').join('')+'</div>'
 }
 function setTheme(mode){
  document.documentElement.dataset.theme=mode;
@@ -35,15 +35,15 @@ function manage(){
    const id=b.id,live=b.qs.length>0;
    return '<div class="bankrow"><div class="grow"><div class="chips">'+chip(id)+chip(live?'Revisão '+b.revision:'Rascunho','gray')+
     '</div><h3>'+h(b.titulo)+'</h3><small>'+b.qs.length+' questões · '+new Set(b.qs.map(q=>q.tema)).size+' temas</small></div>'+
-    '<div class="flex"><button class="tiny" onclick="openEditor(&quot;'+id+'&quot;)">'+ic('pencil')+'Editar</button>'+
-    (live?'<button class="tiny" onclick="exportBank(&quot;'+id+'&quot;)">'+ic('download')+'Exportar .rocketneuro</button><button class="primary tiny" onclick="studyBank(&quot;'+id+'&quot;)">Estudar '+ic('go')+'</button>':'')+'</div></div>'
+    '<div class="flex"><button class="tiny" data-click="openEditor '+id+'">'+ic('pencil')+'Editar</button>'+
+    (live?'<button class="tiny" data-click="exportBank '+id+'">'+ic('download')+'Exportar .rocketneuro</button><button class="primary tiny" data-click="studyBank '+id+'">Estudar '+ic('go')+'</button>':'')+'</div></div>'
  }).join('');
- const included=DATA.exams.map((b,i)=>'<div class="bankrow"><div class="grow"><div class="chips">'+chip(b.id,'gray')+'<small>'+b.qs.length+' questões</small></div><h3>'+h(b.titulo)+'</h3></div><button class="plain" onclick="pickExam('+i+')">Estudar '+ic('go')+'</button></div>').join('');
+ const included=DATA.exams.map((b,i)=>'<div class="bankrow"><div class="grow"><div class="chips">'+chip(b.id,'gray')+'<small>'+b.qs.length+' questões</small></div><h3>'+h(b.titulo)+'</h3></div><button class="plain" data-click="pickExam '+i+'">Estudar '+ic('go')+'</button></div>').join('');
  show('<div class="content manager">'+title('Gerenciar provas','Biblioteca')+
-   '<div class="actions docActions"><button class="actionCard" id="newBank" onclick="bankForm()"><i>'+ic('add')+'</i><span><b>Nova prova</b><small>Digite ou importe JSON, planilha e tabela HTML.</small></span></button>'+
-   '<button class="actionCard" id="startDocument" onclick="beginDocument()"><i>'+ic('book')+'</i><span><b>Converter documento</b><small>PDF, Word, slides ou texto. IA opcional.</small></span></button>'+
-   '<button class="actionCard" id="chooseBank" onclick="$(\'packFile\').click()"><i>'+ic('upload')+'</i><span><b>Importar .rocketneuro</b><small>Abra uma prova recebida da equipe.</small></span></button></div>'+
-   '<input type="file" hidden id="packFile" accept=".rocketneuro" onchange="previewFile(this)">'+messageArea+
+   '<div class="actions docActions"><button class="actionCard" id="newBank" data-click="bankForm"><i>'+ic('add')+'</i><span><b>Nova prova</b><small>Digite ou importe JSON, planilha e tabela HTML.</small></span></button>'+
+   '<button class="actionCard" id="startDocument" data-click="beginDocument"><i>'+ic('book')+'</i><span><b>Converter documento</b><small>PDF, Word, slides ou texto. IA opcional.</small></span></button>'+
+   '<button class="actionCard" id="chooseBank" data-click="browsePack"><i>'+ic('upload')+'</i><span><b>Importar .rocketneuro</b><small>Abra uma prova recebida da equipe.</small></span></button></div>'+
+   '<input type="file" hidden id="packFile" accept=".rocketneuro" data-change="previewFile">'+messageArea+
    '<article class="mt"><div class="spread"><h2>Minhas provas</h2>'+chip(library.size+' neste perfil','gray')+'</div>'+
    (cards||'<div class="placeholder">'+ic('book')+'<b>Sua primeira prova começa aqui</b><span>Depois de criar ou importar uma prova, você pode editá-la e exportá-la para a equipe.</span></div>')+
    '<div class="fine topline">O arquivo .rocketneuro leva só o conteúdo da prova. As respostas, as marcações e o tema ficam neste perfil.</div></article>'+
@@ -102,8 +102,8 @@ async function previewFile(input,append=false){
       '</p><p>'+added+' novas · '+changed+' alteradas · '+removed+' removidas</p>':'')+
      '<p class="fine">O histórico é vinculado ao código da questão. O pacote não altera as respostas salvas neste perfil.</p>'+
      '<details><summary>Conferir enunciados</summary><ol>'+next.qs.slice(0,5).map(q=>'<li>'+h(q.text.slice(0,210))+'</li>').join('')+'</ol></details>')+
-    (same?'':labOffer())+'<div class="flex mt">'+(same?'':'<button id="applyBank" class="primary" onclick="confirmImport()">'+(append?'Adicionar '+added+' questões':last?'Substituir prova':'Importar prova')+'</button>')+
-    '<button onclick="$(\'popup\').close()">'+(same?'Fechar':'Cancelar')+'</button></div>')
+    (same?'':labOffer())+'<div class="flex mt">'+(same?'':'<button id="applyBank" class="primary" data-click="confirmImport">'+(append?'Adicionar '+added+' questões':last?'Substituir prova':'Importar prova')+'</button>')+
+    '<button data-click="closeDialog">'+(same?'Fechar':'Cancelar')+'</button></div>')
  }catch(e){if(input.isConnected)bankStatus(e instanceof SyntaxError?'JSON inválido. Confira a estrutura do arquivo.':e.message,true)}
 }
 async function confirmImport(){
@@ -122,39 +122,39 @@ function openEditor(id){
  const b=editing,count=b.qs.length,missing=b.qs.filter(q=>!q.clues.length||!q.memo||!q.meaning).length;
  const metrics=bankMetrics(b.qs).C;
  const ratio=p=>p[1]?p[0]+' de '+p[1]+' ('+pct(...p)+')':'Sem desempate';
- show('<div class="content manager"><button class="plain" onclick="manage()">← Minhas provas</button>'+
- '<div class="spread mt"><div class="cap">'+h(b.id)+' · Revisão '+b.revision+'</div><button class="plain tiny" onclick="bankForm(editing.id)">'+ic('pencil')+'Editar dados</button></div>'+
- '<h1>'+h(b.titulo)+'</h1><div class="flex mt"><button class="primary" id="addQuestion" onclick="questionForm()">'+ic('add')+'Nova questão</button>'+
- '<button id="importRows" onclick="$(\'rowFile\').click()">'+ic('upload')+'Importar dados prontos</button>'+
- '<button id="convertEditor" onclick="beginDocument(true)">'+ic('book')+'Converter documento</button>'+
- '<input type="file" id="rowFile" hidden accept=".json,.csv,.xlsx,.html,.htm" onchange="previewFile(this,true)">'+
- (count?'<button id="editLabs" onclick="chooseCourse(editing.id)">'+ic('lab')+'Laboratórios · '+(b.labs?.length||0)+'</button>':'')+
- '<button id="exportBank" onclick="exportBank(editing.id)" '+(count?'':'disabled')+'>'+ic('download')+'Exportar .rocketneuro</button>'+
- (count?'<button class="plain" onclick="studyBank(editing.id)">Estudar '+ic('go')+'</button>':'')+'</div>'+messageArea+
+ show('<div class="content manager"><button class="plain" data-click="manage">← Minhas provas</button>'+
+ '<div class="spread mt"><div class="cap">'+h(b.id)+' · Revisão '+b.revision+'</div><button class="plain tiny" data-click="editBank">'+ic('pencil')+'Editar dados</button></div>'+
+ '<h1>'+h(b.titulo)+'</h1><div class="flex mt"><button class="primary" id="addQuestion" data-click="questionForm">'+ic('add')+'Nova questão</button>'+
+ '<button id="importRows" data-click="browseRows">'+ic('upload')+'Importar dados prontos</button>'+
+ '<button id="convertEditor" data-click="addDocument">'+ic('book')+'Converter documento</button>'+
+ '<input type="file" id="rowFile" hidden accept=".json,.csv,.xlsx,.html,.htm" data-change="previewRows">'+
+ (count?'<button id="editLabs" data-click="chooseEditedCourse">'+ic('lab')+'Laboratórios · '+(b.labs?.length||0)+'</button>':'')+
+ '<button id="exportBank" data-click="exportEditedBank" '+(count?'':'disabled')+'>'+ic('download')+'Exportar .rocketneuro</button>'+
+ (count?'<button class="plain" data-click="studyBank '+id+'">Estudar '+ic('go')+'</button>':'')+'</div>'+messageArea+
  '<details class="panel mt" '+(count?'':'open')+'><summary>JSON, planilhas e tabelas HTML · sem IA</summary>'+
  '<p>Selecione <b>Importar dados prontos</b> para carregar seu JSON ou tabela diretamente. Esse caminho sempre funciona offline. Use a primeira aba de uma planilha XLSX, um CSV ou a primeira tabela de um HTML. Siga as colunas do modelo e use letras no gabarito, como B ou A,C. Separe trechos com |. O ID em branco é gerado automaticamente.</p>'+
  '<p class="fine">Também aceitamos o questoes.json do modelo RocketNeuro e listas JSON com question, options e correctIndex a partir de zero. Os novos itens serão acrescentados. Máximo de 8 MB por arquivo e 3.000 questões por prova.</p>'+
- '<button class="tiny" onclick="saveDownload(&quot;Modelo-RocketNeuro.csv&quot;,&quot;\\uFEFF&quot;+csvTemplate,&quot;text/csv&quot;)">'+ic('download')+'Baixar modelo CSV</button></details>'+
+ '<button class="tiny" data-click="csvTemplate">'+ic('download')+'Baixar modelo CSV</button></details>'+
  (count?'<details class="panel mt"><summary>Avaliação do banco · '+missing+' com dicas incompletas</summary>'+
  (metrics?'<p>Entre '+metrics.n+' itens de escolha única com quatro opções, estas regras acertam o gabarito sem exigir domínio do assunto. Cada regra exclui seus empates.</p>'+
  '<p>Resposta mais longa · '+ratio(metrics.long)+'<br>Resposta mais curta · '+ratio(metrics.short)+'<br>Mais termos em comum · '+ratio(metrics.echo)+'</p>':'<p>Para avaliar vieses de redação, inclua questões de escolha única com quatro opções.</p>')+
  '<p class="fine">Revise alternativas muito óbvias e confira as fontes. As métricas não verificam a exatidão do gabarito.</p></details>':'')+
- '<article class="mt"><h2>'+count+' questões</h2>'+(count?'<input type="search" id="editorSearch" aria-label="Buscar questões" placeholder="Buscar por tema, código ou enunciado" oninput="editorList()">':'<p>Adicione a primeira questão para liberar o treino e a exportação.</p>')+
- '<div id="editorList"></div></article><button class="danger plain mt" onclick="confirmRemoval()">Remover prova deste perfil</button></div>','manage');
+ '<article class="mt"><h2>'+count+' questões</h2>'+(count?'<input type="search" id="editorSearch" aria-label="Buscar questões" placeholder="Buscar por tema, código ou enunciado" data-input="editorList">':'<p>Adicione a primeira questão para liberar o treino e a exportação.</p>')+
+ '<div id="editorList"></div></article><button class="danger plain mt" data-click="confirmRemoval">Remover prova deste perfil</button></div>','manage');
  editorList()
 }
 function editorList(limit=40){
  const term=norm($('editorSearch')?.value||'');
  let items=editing.qs.map((q,i)=>[q,i]).filter(([q])=>norm(q.id+' '+q.text+' '+q.tema).includes(term));
  $('editorList').innerHTML=items.slice(0,limit).map(([q,i])=>'<div class="line"><div class="spread"><div class="chips">'+chip(q.id)+chip(q.tema,'gray')+
- (!q.memo||!q.clues.length||!q.meaning?chip('Completar dica','flag'):'')+'</div><div class="flex"><button class="plain tiny" onclick="questionForm('+i+')">'+ic('pencil')+'Editar</button>'+
- '<button class="plain tiny danger" aria-label="Excluir '+q.id+'" onclick="confirmRemoval('+i+')">'+ic('trash')+'</button></div></div><p class="mt">'+h(q.text.slice(0,260))+'</p></div>').join('')+
- (items.length>limit?'<button class="mt" onclick="editorList('+(limit+40)+')">Ver mais questões</button>':'')
+ (!q.memo||!q.clues.length||!q.meaning?chip('Completar dica','flag'):'')+'</div><div class="flex"><button class="plain tiny" data-click="questionForm '+i+'">'+ic('pencil')+'Editar</button>'+
+ '<button class="plain tiny danger" aria-label="Excluir '+q.id+'" data-click="confirmRemoval '+i+'">'+ic('trash')+'</button></div></div><p class="mt">'+h(q.text.slice(0,260))+'</p></div>').join('')+
+ (items.length>limit?'<button class="mt" data-click="editorList '+(limit+40)+'">Ver mais questões</button>':'')
 }
 function confirmRemoval(index){
  const b=editing,q=b.qs[index];
  managerDialog('<h2>'+(q?'Excluir '+q.id+'?':'Remover '+h(b.id)+'?')+'</h2><p>'+(q?'A questão será removida desta prova.':'A prova sairá deste perfil. Para recuperá-la, importe o arquivo .rocketneuro novamente.')+' O histórico salvo será mantido.</p>'+
- '<div class="flex">'+(b.qs.length?'<button onclick="exportBank(editing.id)">Exportar antes</button>':'')+'<button onclick="$(\'popup\').close()">Cancelar</button><button class="danger" id="removeNow">Confirmar remoção</button></div>');
+ '<div class="flex">'+(b.qs.length?'<button data-click="exportEditedBank">Exportar antes</button>':'')+'<button data-click="closeDialog">Cancelar</button><button class="danger" id="removeNow">Confirmar remoção</button></div>');
  $('removeNow').onclick=async()=>{
    try{
      await persistBank(b.id,q?{...b,revision:b.revision+1,qs:b.qs.filter(x=>x!==q)}:null,b);
@@ -183,17 +183,17 @@ function questionForm(index=-1){
    '<form id="questionForm"><label class="label">Tema<input id="qTopic" maxlength="120" value="'+h(q?.tema)+'" placeholder="Geral"></label>'+
    '<label class="label">Enunciado<textarea id="qText" rows="3" maxlength="12000" required>'+h(q?.text)+'</textarea></label>'+
    '<b>Alternativas</b><p class="fine">Marque uma ou várias corretas. Linhas vazias serão ignoradas.</p>'+
-   '<div id="answers"></div><button class="plain tiny" type="button" id="moreOptions" onclick="addOption()">'+ic('add')+'Alternativa</button>'+
-   '<div class="spread topline"><h3>Dica de memorização</h3><button type="button" class="tiny" onclick="helpHints()">Ajuda com IA</button></div>'+
+   '<div id="answers"></div><button class="plain tiny" type="button" id="moreOptions" data-click="addOption">'+ic('add')+'Alternativa</button>'+
+   '<div class="spread topline"><h3>Dica de memorização</h3><button type="button" class="tiny" data-click="helpHints">Ajuda com IA</button></div>'+
    '<label class="label">Trecho do enunciado<input id="qClue" placeholder="Separe dois ou mais trechos com |" value="'+h(q?.clues.join(' | '))+'"></label>'+
    '<label class="label">Significado em português<textarea id="qMeaning" maxlength="1800" rows="2">'+h(q?.meaning)+'</textarea></label>'+
    '<label class="label">Resposta resumida<input id="qResult" maxlength="3000" placeholder="Em branco, usa a alternativa correta" value="'+h(q?.result)+'"></label>'+
    '<label class="label">Frase para lembrar<input id="qMemo" maxlength="1000" value="'+h(q?.memo)+'"></label>'+
    '<label class="label">Explicação<textarea id="qTake" maxlength="5000" rows="2">'+h(q?.take)+'</textarea></label>'+
-   '<section id="aiHelp" hidden class="tip"><p class="fine" id="aiMessage"></p><div id="manualPrompt" hidden><label class="label">Instrução para copiar<textarea id="qPrompt" readonly rows="5" onclick="this.select()"></textarea></label>'+
+   '<section id="aiHelp" hidden class="tip"><p class="fine" id="aiMessage"></p><div id="manualPrompt" hidden><label class="label">Instrução para copiar<textarea id="qPrompt" readonly rows="5" data-click="selectText"></textarea></label>'+
    '<label class="label">Cole a resposta em JSON<textarea id="qAnswer" rows="4"></textarea></label></div>'+
-   '<button type="button" id="applyHints" onclick="readHints()">Aplicar sugestão</button></section>'+
-   '<div class="flex formFooter"><button class="primary" type="submit">Salvar questão</button><button type="button" onclick="$(\'popup\').close()">Cancelar</button></div></form>');
+   '<button type="button" id="applyHints" data-click="readHints">Aplicar sugestão</button></section>'+
+   '<div class="flex formFooter"><button class="primary" type="submit">Salvar questão</button><button type="button" data-click="closeDialog">Cancelar</button></div></form>');
  (q?.options||['','','','']).forEach((x,i)=>addOption(x,q?.correct.includes(i)));
  $('questionForm').onsubmit=async event=>{
    event.preventDefault();

@@ -253,35 +253,35 @@ function aiQuestion(raw,batch,mode,provider){
 
 function beginDocument(append=false){
  const bank=append?editing:null;
- show('<div class="content manager converter"><button class="plain" onclick="docBack()">← '+(bank?'Editar prova':'Minhas provas')+'</button>'+
+ show('<div class="content manager converter"><button class="plain" data-click="docBack">← '+(bank?'Editar prova':'Minhas provas')+'</button>'+
  '<div class="spread mt"><h1>Converter documento</h1>'+chip('IA opcional')+'</div>'+
  '<p class="muted">Leia o material neste computador. Depois escolha como transformar o texto em questões.</p>'+
  '<article><h2>1. Escolha o material</h2><label class="docDrop" id="docDrop">'+ic('upload')+
  '<b id="docName">Clique ou arraste um documento</b><span>PDF, DOCX, PPTX, XLSX, TXT, Markdown, HTML ou imagem · Até 64 MB</span>'+
- '<input id="docFile" type="file" accept=".pdf,.docx,.pptx,.xlsx,.txt,.md,.html,.htm,.png,.jpg,.jpeg,.webp,.csv" onchange="selectDoc(this.files[0])"></label>'+
+ '<input id="docFile" type="file" accept=".pdf,.docx,.pptx,.xlsx,.txt,.md,.html,.htm,.png,.jpg,.jpeg,.webp,.csv" data-change="selectDoc"></label>'+
  '<div id="pageRange" hidden><div class="two mt"><label class="label">Primeira página<input type="number" id="firstPage" min="1" value="1"></label>'+
  '<label class="label">Última página<input type="number" id="lastPage" min="1"></label></div>'+
  '<label class="docCheck"><input type="checkbox" id="forceOCR" '+(docHost?'':'disabled')+'> Reconhecer também páginas com texto e imagem</label></div>'+
  '<details id="pasteArea"><summary>Ou cole o texto do material</summary><textarea id="docPaste" maxlength="1500000" placeholder="Cole aqui as questões ou o conteúdo de estudo" rows="5"></textarea></details>'+
- '<div class="flex mt"><button class="primary" id="readMaterial" onclick="extractDocument()">Ler material '+ic('go')+'</button>'+
- '<button class="plain" id="clearDoc" onclick="beginDocument(!!docFlow.bank)">Limpar</button><small>Leitura local</small></div></article>'+
+ '<div class="flex mt"><button class="primary" id="readMaterial" data-click="extractDocument">Ler material '+ic('go')+'</button>'+
+ '<button class="plain" id="clearDoc" data-click="restartDocument">Limpar</button><small>Leitura local</small></div></article>'+
  '<article id="docOptions" hidden><div class="spread"><h2>2. Prepare a conversão</h2>'+chip('Texto editável','gray')+'</div>'+
- '<p class="fine" id="readSummary"></p><textarea id="docSource" rows="6" aria-label="Texto extraído" maxlength="1500000" oninput="planPreview()"></textarea>'+
+ '<p class="fine" id="readSummary"></p><textarea id="docSource" rows="6" aria-label="Texto extraído" maxlength="1500000" data-input="planPreview"></textarea>'+
  (bank?'<p class="mt">Adicionar a <b>'+h(bank.id)+' · '+h(bank.titulo)+'</b></p>':
  '<div class="docFields mt"><label class="label">Código da prova<input id="docCode" maxlength="24" placeholder="Ex. PL-400"></label>'+
  '<label class="label">Título da prova<input id="docTitle" maxlength="160" placeholder="Nome da certificação"></label></div>')+
- '<div class="docMode mt"><label class="docCheck"><input id="enableDocAI" type="checkbox" onchange="toggleDocAI()" '+(docHost?'':'disabled')+'><b>Usar IA nesta conversão</b></label>'+
+ '<div class="docMode mt"><label class="docCheck"><input id="enableDocAI" type="checkbox" data-change="toggleDocAI" '+(docHost?'':'disabled')+'><b>Usar IA nesta conversão</b></label>'+
  '<p id="docLocalInfo" class="fine">Sem IA, o RocketNeuro procura enunciados, alternativas A, B, C e um gabarito explícito como “Answer: B” ou “Gabarito: A,C”. Nenhum dado sai do computador.'+
  (docHost?'':' Abra o RocketNeuro.exe para usar OCR ou IA.')+'</p>'+
  '<div id="aiFields" hidden><div class="two">'+
- '<label class="label">Objetivo<select id="docMode" onchange="planPreview()"><option value="extract">Extrair questões existentes</option><option value="generate">Criar questões de uma apostila</option></select></label>'+
- '<label class="label">Provedor<select id="docProvider" onchange="changeProvider()">'+opt(Object.entries(docProviders).map(([k,v])=>[k,v[0]]),'openai')+'</select></label></div>'+
+ '<label class="label">Objetivo<select id="docMode" data-change="planPreview"><option value="extract">Extrair questões existentes</option><option value="generate">Criar questões de uma apostila</option></select></label>'+
+ '<label class="label">Provedor<select id="docProvider" data-change="changeProvider">'+opt(Object.entries(docProviders).map(([k,v])=>[k,v[0]]),'openai')+'</select></label></div>'+
  '<p id="providerHint" class="fine mt"></p><label class="label" id="docModelLabel">Modelo<input id="docModel" autocomplete="off" maxlength="90"></label>'+
- '<div class="two mt" id="docGeneration" hidden><label class="label">Quantidade desejada<input id="quantityDoc" value="10" min="1" max="100" type="number" oninput="planPreview()"></label>'+
+ '<div class="two mt" id="docGeneration" hidden><label class="label">Quantidade desejada<input id="quantityDoc" value="10" min="1" max="100" type="number" data-input="planPreview"></label>'+
  '<label class="label">Idioma das perguntas<select id="languageDoc"><option>inglês</option><option>português do Brasil</option></select></label></div>'+
  '<p class="fine mt">Antes de autorizar, remova dados sensíveis. Só o texto selecionado para cada lote e as instruções de conversão seguem para o provedor. As chaves são solicitadas no Windows e valem para esta operação.</p></div></div>'+
- '<p id="batchInfo" class="fine mt"></p><button class="primary" id="convertNow" onclick="convertDocument()">Extrair sem IA</button></article>'+
- '<div id="docMessage" role="status"></div><button id="cancelDoc" class="mt" hidden onclick="cancelDoc()">Interromper</button>'+
+ '<p id="batchInfo" class="fine mt"></p><button class="primary" id="convertNow" data-click="convertDocument">Extrair sem IA</button></article>'+
+ '<div id="docMessage" role="status"></div><button id="cancelDoc" class="mt" hidden data-click="cancelDoc">Interromper</button>'+
  '<article id="reviewDoc" class="mt" hidden></article></div>','manage');
  const d=docFlow={bank,urls:[],file:null,ext:'',found:[],busy:false};
  const drop=$('docDrop');
@@ -401,14 +401,14 @@ function reviewItems(d){
  const total=d.found.length;
  const el=$('reviewDoc');
  el.hidden=false;
- const list=d.found.map(({item:q,evidence,where},i)=>'<div class="line"><label class="docCheck"><input type="checkbox" data-row="'+i+'" checked onchange="docCount()"><b>'+h(q.tema)+'</b> '+chip(where,'gray')+'</label>'+
+ const list=d.found.map(({item:q,evidence,where},i)=>'<div class="line"><label class="docCheck"><input type="checkbox" data-row="'+i+'" checked data-change="docCount"><b>'+h(q.tema)+'</b> '+chip(where,'gray')+'</label>'+
    '<p>'+h(q.text)+'</p><ol type="A">'+q.options.map((s,j)=>'<li class="'+(q.correct.includes(j)?'correctDoc':'')+'">'+h(s)+(q.correct.includes(j)?' ✓':'')+'</li>').join('')+'</ol>'+
    '<details><summary>Conferir origem e dica</summary><p>'+h(q.take)+'</p><p class="fine">'+h(q.clues.join(' · '))+' '+h(q.meaning)+'</p><b>'+h(q.memo)+'</b>'+(q.memo?'':'<p>'+h(evidence)+'</p>')+'</details></div>').join('');
  el.innerHTML='<h2>3. Revise antes de salvar</h2><p>Disponíveis · '+total+' &nbsp; Descartes · '+d.skipped+' &nbsp; Repetições · '+d.duplicates+'</p>'+
   (d.error?'<p class="notice">'+h(d.error)+'</p>':'')+
   (d.notes.length?'<p class="fine">'+h(d.notes.slice(0,3).join(' · '))+'</p>':'')+
-  (total?'<p class="fine">Confira as respostas marcadas. Um trecho encontrado no material não garante que o gabarito esteja certo. Desmarque os itens duvidosos.</p><div class="flex"><button class="tiny" onclick="checkDoc(true)">Selecionar todas</button><button class="tiny" onclick="checkDoc(false)">Desmarcar todas</button></div>'+list+
-    labOffer()+'<div class="docFooter"><button class="primary" id="saveDoc" onclick="saveQuestionsDoc()"></button><button onclick="docBack()">Descartar</button></div><p class="bad" id="saveError" hidden></p>':
+  (total?'<p class="fine">Confira as respostas marcadas. Um trecho encontrado no material não garante que o gabarito esteja certo. Desmarque os itens duvidosos.</p><div class="flex"><button class="tiny" data-click="checkDocYes">Selecionar todas</button><button class="tiny" data-click="checkDocNo">Desmarcar todas</button></div>'+list+
+    labOffer()+'<div class="docFooter"><button class="primary" id="saveDoc" data-click="saveQuestionsDoc"></button><button data-click="docBack">Descartar</button></div><p class="bad" id="saveError" hidden></p>':
     '<p>Não há questões prontas para salvar. Confira o gabarito, o intervalo e o modo de conversão. Para material teórico, ative a IA e selecione “Criar questões de uma apostila”.</p>');
  if(total)docCount();
  el.scrollIntoView({block:'start'})

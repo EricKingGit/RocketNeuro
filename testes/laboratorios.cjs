@@ -76,7 +76,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await click('nav button:nth-child(6)');await click('[data-lab="iam"]');await click('#restartLab');await click('#resetLab');
   assert.equal(await ev(()=>labScore(az104.lessons[0])),0);
   assert.equal(await ev(()=>Object.keys(db).length),0);
-  const dl=p.waitForEvent('download');await click('.base button');await click('button[onclick="exportDb()"]');const backup=JSON.parse(fs.readFileSync(await (await dl).path(),'utf8'));
+  const dl=p.waitForEvent('download');await click('.base button');await click('button[data-click="exportDb"]');const backup=JSON.parse(fs.readFileSync(await (await dl).path(),'utf8'));
   assert.equal(Object.keys(backup.labs104).length,13);
   await ev(()=>{labWork={};saveLabs();mergeDb({version:1,records:{}})});
   await p.setInputFiles('#popup input[type=file]',{name:'copia.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});

@@ -48,7 +48,7 @@ function nativeRoundTrip(json){
   assert.equal(pack.name,'EX-100.rocketneuro');
   await pc.evaluate(()=>{studyBank('EX-100');run([cert.qs[0]],'quiz');toggleMark();session.answers=session.q.rows.map(r=>r[2]);confirmPick(true)});
   await menu(pc,'.base button');
-  const progress=await download(pc,'button[onclick="exportDb()"]');
+  const progress=await download(pc,'button[data-click="exportDb"]');
   assert.match(progress.name,/^RocketNeuro-\d{4}-\d{2}-\d{2}\.json$/);
   assert.equal(await phone.evaluate(()=>library.size),0);
   await install(phone,pack);
@@ -66,7 +66,7 @@ function nativeRoundTrip(json){
    session.answers=session.q.rows.map(r=>r[2]);confirmPick(true)
   });
   await menu(phone,'.base button');
-  const newer=await download(phone,'button[onclick="exportDb()"]');
+  const newer=await download(phone,'button[data-click="exportDb"]');
   async function restore(p,backup){
    await p.evaluate(()=>document.getElementById('backupStatus').textContent='');
    await p.setInputFiles('#modal input[type=file]',backup);

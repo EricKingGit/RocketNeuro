@@ -97,26 +97,26 @@ function reviewTrailCard(compact=false){
  return '<article class="trailCard"><div class="spread"><h2>'+ic('lab')+' Minha trilha de revisão</h2>'+chip('Pessoal','gray')+'</div>'+
  (rows.length?'<div class="chips">'+labels.map(t=>chip(t)).join('')+'</div>':'')+
  '<p>'+(historical?'Pratique as questões que errou ou acertou com dúvida. Aqui só contam respostas do treino, mesmo se você já reviu os cartões.':'Responda no treino. Se acertar por chute, use “Chutei ou tive dúvida”. Cartões e favoritos ficam de fora.')+'</p>'+
- '<div class="flex">'+(labs.length?'<button class="primary" id="myTrail" onclick="personalTrail()">Ver trilha · '+labs.filter(labDone).length+' de '+labs.length+' concluídos</button>':'')+
- (historical?'<button id="planTrail" class="'+(labs.length?'':'primary')+'" onclick="planReview()">'+(labs.length?'Ampliar':'Criar')+' trilha com IA</button>':'')+'</div></article>'
+ '<div class="flex">'+(labs.length?'<button class="primary" id="myTrail" data-click="personalTrail">Ver trilha · '+labs.filter(labDone).length+' de '+labs.length+' concluídos</button>':'')+
+ (historical?'<button id="planTrail" class="'+(labs.length?'':'primary')+'" data-click="planReview">'+(labs.length?'Ampliar':'Criar')+' trilha com IA</button>':'')+'</div></article>'
 }
 function personalTrail(){
  const labs=myLessons(),next=labs.find(l=>!labDone(l)),qs=trailQuestions(),pending=pendingQuestions(),done=labs.filter(labDone).length;
  if(!labs.length){review();return}
  session=null;
  show('<div class="laboratory personalTrail">'+title('Minha trilha de revisão')+
- '<article><div class="spread"><h2>'+done+' de '+labs.length+' laboratórios concluídos</h2><button class="plain" onclick="review()">Voltar à revisão</button></div>'+bar(done,labs.length)+
+ '<article><div class="spread"><h2>'+done+' de '+labs.length+' laboratórios concluídos</h2><button class="plain" data-click="review">Voltar à revisão</button></div>'+bar(done,labs.length)+
  '<p><b>'+pending.length+' de '+qs.length+' questões pendentes.</b> Depois da prática, responda sem consultar as pistas. O acerto sem dúvida encerra a pendência e mantém o laboratório disponível.</p><div class="flex">'+
- (next?'<button id="nextPersonal" class="primary" onclick="openLab('+allLabs.indexOf(next)+')">'+(labWork[next.id]?'Retomar':'Começar')+ic('go')+'</button>':'')+
- (pending.length&&pending.length<qs.length?'<button id="retryPending" class="'+(next?'':'primary')+'" onclick="run(pendingQuestions(),\'quiz\')">Só pendentes · '+pending.length+'</button>':'')+
- (qs.length?'<button id="retryPersonal" class="'+(next||pending.length&&pending.length<qs.length?'':'primary')+'" onclick="run(trailQuestions(),\'quiz\')">Refazer questões · '+qs.length+'</button>':'')+
- '<button onclick="planReview()">Ampliar com IA</button></div></article>'+
+ (next?'<button id="nextPersonal" class="primary" data-click="openLab '+allLabs.indexOf(next)+'">'+(labWork[next.id]?'Retomar':'Começar')+ic('go')+'</button>':'')+
+ (pending.length&&pending.length<qs.length?'<button id="retryPending" class="'+(next?'':'primary')+'" data-click="runPending">Só pendentes · '+pending.length+'</button>':'')+
+ (qs.length?'<button id="retryPersonal" class="'+(next||pending.length&&pending.length<qs.length?'':'primary')+'" data-click="runTrail">Refazer questões · '+qs.length+'</button>':'')+
+ '<button data-click="planReview">Ampliar com IA</button></div></article>'+
  labs.map((l,i)=>{
    const linked=lessonQuestions(l);
    return '<article class="spread"><div class="grow"><div class="cap">'+labNumber(i+1)+' · '+h(l.topic)+'</div><h2>'+h(l.title)+'</h2><p>'+h(l.intro)+'</p><small>'+h(l.origin)+' · '+labScore(l)+'/2 tarefas'+(linked.some(q=>pending.includes(q))?' · Rever '+h(linked.filter(q=>pending.includes(q)).map(q=>q.id).join(', ')):'')+(linked.length<l.refs.length?' · Questão alterada ou indisponível':'')+'</small></div>'+
-   '<button class="openPrivate" onclick="openLab('+allLabs.indexOf(l)+')">'+(labDone(l)?'Rever':labWork[l.id]?'Continuar':'Abrir')+ic('go')+'</button></article>'
+   '<button class="openPrivate" data-click="openLab '+allLabs.indexOf(l)+'">'+(labDone(l)?'Rever':labWork[l.id]?'Continuar':'Abrir')+ic('go')+'</button></article>'
  }).join('')+
- '<p class="fine">Simulações geradas por IA. Confira os procedimentos antes de usá-los em um ambiente real. Esta trilha só acompanha o backup pessoal.</p><button class="plain" id="clearTrail" onclick="clearPersonal()">Apagar minha trilha desta prova</button></div>','review')
+ '<p class="fine">Simulações geradas por IA. Confira os procedimentos antes de usá-los em um ambiente real. Esta trilha só acompanha o backup pessoal.</p><button class="plain" id="clearTrail" data-click="clearPersonal">Apagar minha trilha desta prova</button></div>','review')
 }
 function clearPersonal(){
  if(!confirm('Apagar os laboratórios pessoais de '+cert.id+' e o progresso deles? As respostas das questões e os laboratórios compartilháveis serão mantidos.'))return;
@@ -175,18 +175,18 @@ function planReview(roundItems=null){
  scopes.push(['pending','Pendências atuais'],['history','Todo o histórico, inclusive questões recuperadas']);
  const scope=roundItems?'round':reviewPool().length?'pending':'history';
  show('<div class="laboratory trailPlan">'+title('Criar trilha com IA')+
- '<div class="spread"><button class="plain" onclick="review()">← Revisão</button>'+(myLessons().length?'<button class="tiny" onclick="personalTrail()">Ver minha trilha</button>':'')+'</div>'+
+ '<div class="spread"><button class="plain" data-click="review">← Revisão</button>'+(myLessons().length?'<button class="tiny" data-click="personalTrail">Ver minha trilha</button>':'')+'</div>'+
  '<article><div class="spread"><h2>1. Escolha o que praticar</h2>'+chip('Plano local','gray')+'</div>'+
- '<div class="trailInputs"><label>Questões<select id="trailScope" onchange="drawReviewPlan()">'+opt(scopes,scope)+'</select></label>'+
- '<label>Limite por rodada<select id="trailLimit" onchange="drawReviewPlan()">'+opt([3,6,12,25,50].map(n=>[n,'Até '+n+' laboratórios']),50)+'</select></label></div>'+
+ '<div class="trailInputs"><label>Questões<select id="trailScope" data-change="drawReviewPlan">'+opt(scopes,scope)+'</select></label>'+
+ '<label>Limite por rodada<select id="trailLimit" data-change="drawReviewPlan">'+opt([3,6,12,25,50].map(n=>[n,'Até '+n+' laboratórios']),50)+'</select></label></div>'+
  '<p class="fine">Primeiro as pendências, com prioridade para erros repetidos. Cada laboratório traz duas tarefas para uma ou duas questões do mesmo tema. O RocketNeuro procura termos em comum nas pistas e nos gabaritos. Questões da sua trilha atual ficam de fora.</p>'+
  '<div id="trailSummary"></div><details class="trailData"><summary>Conferir questões e texto de cada envio</summary><div id="trailSources"></div></details>'+
  '<small>Em históricos anteriores à versão 1.5, erros e dúvidas podem aparecer juntos. Quando há cartões misturados, só entram no histórico os erros ou chutes comprováveis.</small></article>'+
  '<article id="trailConnect"><h2>2. Gere os laboratórios</h2>'+
- '<div class="trailInputs"><label>Provedor<select id="trailProvider" onchange="trailProviderChange()">'+opt(Object.entries(docProviders).map(([k,v])=>[k,v[0]]),'openai')+'</select></label>'+
+ '<div class="trailInputs"><label>Provedor<select id="trailProvider" data-change="trailProviderChange">'+opt(Object.entries(docProviders).map(([k,v])=>[k,v[0]]),'openai')+'</select></label>'+
  '<label id="trailModelLabel">Modelo<input id="trailModel" maxlength="90"></label></div><p id="trailHint" class="fine"></p>'+
  '<p>Ao confirmar no Windows, o RocketNeuro envia os textos selecionados e o gabarito ao provedor. Suas respostas, notas e marcações ficam neste perfil. Verifique se pode compartilhar o material.</p>'+
- '<div class="flex"><button class="primary" id="generateTrail" onclick="generateReviewTrail()"></button><button hidden id="stopTrail" onclick="stopTrailGeneration()">Interromper</button></div>'+
+ '<div class="flex"><button class="primary" id="generateTrail" data-click="generateReviewTrail"></button><button hidden id="stopTrail" data-click="stopTrailGeneration">Interromper</button></div>'+
  '<div id="trailProgress" role="status"></div></article><div id="trailDrafts"></div></div>','review');
  docFlow={urls:[],roundItems,drafts:[],batches:[],busy:false};
  trailProviderChange();drawReviewPlan()
@@ -272,9 +272,9 @@ async function generateReviewTrail(){
 function showReviewDrafts(d){
  const el=$('trailDrafts');
  el.innerHTML='<article><h2>3. Confira e salve</h2><p>Confira o gabarito e os procedimentos sugeridos pela IA. Desmarque o que não quiser salvar. Ao sair, você perde os rascunhos.</p>'+
- d.drafts.map(({lab,topic,refs},i)=>'<div class="line"><label class="trailKeep"><input type="checkbox" checked onchange="countDrafts()" value="'+i+'">'+h(lab.title)+'</label><small>'+h(topic)+' · '+h(refs.join(', '))+'</small>'+
+ d.drafts.map(({lab,topic,refs},i)=>'<div class="line"><label class="trailKeep"><input type="checkbox" checked data-change="countDrafts" value="'+i+'">'+h(lab.title)+'</label><small>'+h(topic)+' · '+h(refs.join(', '))+'</small>'+
  '<details><summary>Conferir tarefas e respostas</summary><p>'+h(lab.intro)+'</p>'+lab.steps.map(t=>'<h3>'+h(t.name)+'</h3><small>'+h(t.path)+'</small><p>'+h(t.goal)+'</p>'+labExpected(t)+labHint(t)+'<p>'+h(t.practice)+'</p>').join('')+'</details></div>').join('')+
- '<div class="flex mt"><button id="saveTrail" class="primary" onclick="saveReviewDrafts()"></button><button onclick="planReview(docFlow.roundItems)">Descartar e replanejar</button></div><p id="trailError" role="alert"></p></article>';
+ '<div class="flex mt"><button id="saveTrail" class="primary" data-click="saveReviewDrafts"></button><button data-click="reviewDocument">Descartar e replanejar</button></div><p id="trailError" role="alert"></p></article>';
  countDrafts();el.scrollIntoView({block:'start'})
 }
 function selectedDrafts(){return Array.from(document.querySelectorAll('.trailKeep input:checked'),el=>docFlow.drafts[Number(el.value)])}

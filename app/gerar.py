@@ -1,7 +1,8 @@
 """Gera o HTML independente e os pacotes para Windows. Execute na raiz com python app/gerar.py."""
 from conteudo import *
-from zipfile import ZipFile,ZIP_DEFLATED
-import argparse,base64,hashlib,struct,subprocess,os,urllib.request
+from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
+from time import localtime
+import argparse,base64,hashlib,struct,subprocess,os,urllib.request,re
 APP=ROOT/'app';WORK=ROOT/'work';OUT=ROOT/'entregas'
 VER='1.0.4402.50'
 URL=f'https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/{VER}/microsoft.web.webview2.{VER}.nupkg'
@@ -61,7 +62,11 @@ def render(dataset):
     source=source.replace('__LABS__',read(CERT/'AZ-104/laboratorios.js')+'\n'+read(web/'laboratorios.js')+'\n'+read(web/'cenarios.js')+'\n'+read(web/'trilhas.js')+'\n'+read(web/'revisao.js'))
     for token,file in [('__PDFMAIN__','pdf.min.mjs'),('__PDFWORKER__','pdf.worker.min.mjs')]:
         source=source.replace(token,base64.b64encode((APP/'vendor/pdfjs'/file).read_bytes()).decode())
-    return source.replace('__DATA__',dumps(dataset))
+    source=source.replace('__ACTIONS__',read(web/'acoes.js')).replace('__DATA__',dumps(dataset))
+    scripts=re.findall(r'<script>(.*?)</script>',source,re.S)
+    if len(scripts)!=2:raise ValueError('Verifique os scripts da página antes de liberar o pacote.')
+    hashes=[base64.b64encode(hashlib.sha256(s.encode('utf8')).digest()).decode('ascii') for s in scripts]
+    return source.replace('__HASHES__'," ".join(f"'sha256-{v}'" for v in hashes),1)
 def native():
     nu=WORK/'webview2.nupkg'
     if not nu.exists():urllib.request.urlretrieve(URL,nu)
@@ -114,10 +119,14 @@ def create(win,make_zip=False):
             for key,b in files.items():z.writestr('RocketNeuro/'+key,b)
         with ZipFile(path) as z:assert z.testzip() is None
         print(path,sha(path),path.stat().st_size)
-        # Apenas a página pública. Nunca empacotar o diretório de trabalho.
+        # Lista explícita e permissões de leitura para extração no cPanel.
         site=OUT/'RocketNeuro-web.zip'
         with ZipFile(site,'w',ZIP_DEFLATED,compresslevel=8) as z:
-            z.writestr('index.html',html)
+            for name,content in [('index.html',html),('.htaccess',read(APP/'hosting/hostgator.htaccess').encode('utf8'))]:
+                entry=ZipInfo(name,localtime()[:6])
+                entry.create_system=3
+                entry.external_attr=0o100644<<16
+                z.writestr(entry,content,compress_type=ZIP_DEFLATED,compresslevel=8)
         print(site,sha(site),site.stat().st_size)
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description='Gera o RocketNeuro para Windows ou navegador.')

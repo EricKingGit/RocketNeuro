@@ -102,11 +102,11 @@ function labs(){
   return '<article class="domain"><div class="labHeading"><span class="labSymbol">'+labIcon(i)+'</span><div><h2>'+h(name)+'</h2><small>'+h(summary)+'</small></div>'+chip(weight,'gray')+'</div>'+
     rows.map(l=>{
      const done=labDone(l),num=lessons.indexOf(l),s=labScore(l),r=labWork[l.id];
-     return '<button class="lessonLink '+(done?'passed':'')+'" data-lab="'+l.id+'" onclick="openLab('+num+')"><span class="ordinal">'+(done?ic('check'):labNumber(num+1))+'</span><span>'+h(l.title)+'</span><small>'+(done?'Concluído':r?s+' de '+l.steps.length+' validadas':l.minutes+' min')+'</small>'+ic('go')+'</button>'
+     return '<button class="lessonLink '+(done?'passed':'')+'" data-lab="'+l.id+'" data-click="openLab '+num+'"><span class="ordinal">'+(done?ic('check'):labNumber(num+1))+'</span><span>'+h(l.title)+'</span><small>'+(done?'Concluído':r?s+' de '+l.steps.length+' validadas':l.minutes+' min')+'</small>'+ic('go')+'</button>'
     }).join('')+
    '<details><summary>O que mais estudar</summary><p class="fine">'+h(extra)+'</p></details></article>'
  }).join('');
- const action=next?'<button class="primary bright" id="labContinue" onclick="openLab('+lessons.indexOf(next)+')">'+(labWork[next.id]?'Continuar':'Começar')+' laboratório '+labNumber(lessons.indexOf(next)+1)+ic('go')+'</button>':'<button class="primary bright" onclick="prepareCase()">Abrir desafio '+ic('go')+'</button>';
+ const action=next?'<button class="primary bright" id="labContinue" data-click="openLab '+lessons.indexOf(next)+'">'+(labWork[next.id]?'Continuar':'Começar')+' laboratório '+labNumber(lessons.indexOf(next)+1)+ic('go')+'</button>':'<button class="primary bright" data-click="prepareCase">Abrir desafio '+ic('go')+'</button>';
  show('<div class="laboratory">'+
   '<div class="spread top"><div><div class="cap">Laboratórios &nbsp; / &nbsp; AZ-104</div><h1>Azure Administrator</h1></div>'+chip('Simulação local','gray')+'</div>'+trackChooser()+classroom()+
   '<section class="labHero"><div><div class="cap">Trilha prática</div><h2>'+completed+' de '+lessons.length+' laboratórios concluídos</h2><p>Configure recursos, valide cada tarefa e depois tente o desafio sem dicas. Tudo acontece neste computador, sem assinatura do Azure.</p>'+action+'</div>'+
@@ -115,7 +115,7 @@ function labs(){
   '<div class="labExtra"><article class="labChallenge"><div class="cap">'+ic('clock')+' Desafio final</div><h2>'+h(caseLab.title)+'</h2>'+
   '<p class="fine">8 tarefas em 25 minutos. A correção aparece ao finalizar.</p>'+
   (test?'<p><b>'+(running?'Tempo restante · <span id="caseTime"></span>':'Última tentativa · '+labScore(caseLab)+'/8')+'</b><br><small>Melhor resultado · '+test.best+'/8</small></p>':'')+
-  '<button class="primary" id="startCase" onclick="prepareCase()">'+(running?'Continuar desafio':test?'Ver resultado':'Conhecer desafio')+ic('go')+'</button></article>'+
+  '<button class="primary" id="startCase" data-click="prepareCase">'+(running?'Continuar desafio':test?'Ver resultado':'Conhecer desafio')+ic('go')+'</button></article>'+
   '<article><h3>Como praticar</h3><p class="fine">Na primeira rodada, use as pistas. Depois, refaça sem ajuda. Compare o que você configurou com o efeito esperado.</p><p class="fine">O tempo é uma sugestão do RocketNeuro. O treino cobre uma seleção de habilidades do guia.</p>'+
   links([['Guia da AZ-104',az104.guide],['Labs da Microsoft',az104.labs]])+
   '<p class="fine">Os roteiros externos podem usar uma assinatura real e gerar custos.</p></article></div></div></div>','labs');
@@ -129,22 +129,22 @@ function prepareCase(){
 function caseIntro(){
  modal('<h2>Desafio da loja</h2><p>'+h(caseLab.intro)+'</p><p>Você tem 25 minutos para as oito tarefas. O relógio continua mesmo que você saia ou feche o RocketNeuro. Pode voltar a qualquer tarefa antes de entregar.</p><p>Os campos são salvos conforme você digita. Ao esgotar o tempo, vale a última configuração. A correção e as pistas aparecem no final.</p>'+
  (labWork[caseLab.id]?'<p>A nova tentativa substitui as respostas anteriores e preserva a melhor nota.</p>':'')+
- '<button class="primary" id="beginCase" onclick="resetLab('+(allLabs.indexOf(caseLab))+')">Iniciar desafio de 25 min</button>')
+ '<button class="primary" id="beginCase" data-click="resetLab '+(allLabs.indexOf(caseLab))+'">Iniciar desafio de 25 min</button>')
 }
 function resetLab(n){
  $('popup').close();
  const l=allLabs[n];labWork[l.id]=newLab(l);saveLabs();openLab(n,0)
 }
 function restartLab(n){
- modal('<h2>Refazer este laboratório?</h2><p>As duas tarefas voltarão ao início, incluindo as respostas e pistas consultadas. Os outros laboratórios ficarão como estão.</p><button class="primary" id="resetLab" onclick="resetLab('+n+')">Refazer do início</button>')
+ modal('<h2>Refazer este laboratório?</h2><p>As duas tarefas voltarão ao início, incluindo as respostas e pistas consultadas. Os outros laboratórios ficarão como estão.</p><button class="primary" id="resetLab" data-click="resetLab '+n+'">Refazer do início</button>')
 }
 function requestSubmit(){
  if(expireCase()){labReport();return}
  const n=labWork[caseLab.id].rows.filter(row=>row.v.every(x=>x.trim())).length;
- modal('<h2>Entregar o desafio?</h2><p>Você preencheu todos os campos de '+n+' das 8 tarefas. Depois da entrega, a tentativa ficará disponível apenas para consulta.</p><div class="flex"><button class="primary" id="caseSubmit" onclick="$(\'popup\').close();finishCase();labReport()">Entregar e corrigir</button><button onclick="$(\'popup\').close()">Continuar</button></div>')
+ modal('<h2>Entregar o desafio?</h2><p>Você preencheu todos os campos de '+n+' das 8 tarefas. Depois da entrega, a tentativa ficará disponível apenas para consulta.</p><div class="flex"><button class="primary" id="caseSubmit" data-click="finishAndReport">Entregar e corrigir</button><button data-click="closeDialog">Continuar</button></div>')
 }
 function labInput(f,i,v){
- const attr='id="labF'+i+'" data-index="'+i+'" autocomplete="off" oninput="labChanged(this)"';
+ const attr='id="labF'+i+'" data-index="'+i+'" autocomplete="off" data-input="labChanged"';
  const control=f.options?'<select '+attr+'>'+opt([['','Selecione…'],...shuffle(f.options).map(o=>[o,o])],v)+'</select>':
  '<input '+attr+' type="text" maxlength="120" spellcheck="false" '+(f.number?'inputmode="numeric" placeholder="Número"':'placeholder="Digite o valor"')+' value="'+h(v)+'">';
  return '<label class="labField"><span>'+h(f.name)+'</span>'+control+'<small id="checkF'+i+'"></small></label>'
@@ -175,18 +175,18 @@ function openLab(n,pos){
  const r=labWork[lesson.id]??=newLab(lesson);
  const i=pos??r.pos,task=lesson.steps[i],row=r.rows[i];
  r.pos=i;markLab(r);
- const steps=lesson.steps.map((t,j)=>'<button class="labStep" data-task="'+j+'" aria-current="'+(i===j?'step':'false')+'" onclick="openLab('+n+','+j+')"><span>'+labNumber(j+1)+'</span><div>'+h(t.name)+'<small id="stepState'+j+'">'+labRowText(lesson,r.rows[j],j)+'</small></div></button>').join('');
- show('<div class="laboratory workbench"><div class="spread"><button id="backLabs" class="plain" onclick="'+(lesson.personal?'personalTrail()':'labs()')+'">← '+(lesson.personal?'Minha trilha ':'Trilha ')+h(cert.id)+'</button>'+
-  (timed?'<b class="labTimer">'+ic('clock')+' <span id="caseTime"></span></b>':'<button class="tiny" id="restartLab" onclick="restartLab('+n+')">'+ic('rev')+' Refazer</button>')+'</div>'+
+ const steps=lesson.steps.map((t,j)=>'<button class="labStep" data-task="'+j+'" aria-current="'+(i===j?'step':'false')+'" data-click="openLab '+n+' '+j+'"><span>'+labNumber(j+1)+'</span><div>'+h(t.name)+'<small id="stepState'+j+'">'+labRowText(lesson,r.rows[j],j)+'</small></div></button>').join('');
+ show('<div class="laboratory workbench"><div class="spread"><button id="backLabs" class="plain" data-click="'+(lesson.personal?'personalTrail':'labs')+'">← '+(lesson.personal?'Minha trilha ':'Trilha ')+h(cert.id)+'</button>'+
+  (timed?'<b class="labTimer">'+ic('clock')+' <span id="caseTime"></span></b>':'<button class="tiny" id="restartLab" data-click="restartLab '+n+'">'+ic('rev')+' Refazer</button>')+'</div>'+
   '<div class="cap mt">'+(timed?'Desafio final · Sem consulta':lesson.exam?h(lesson.exam)+' · '+h(lesson.origin):'Laboratório '+labNumber(n+1)+' &nbsp; / &nbsp; '+h(az104.domains[lesson.domain][0]))+'</div><h1>'+h(lesson.title)+'</h1>'+
   '<p class="muted">'+h(lesson.intro)+'</p><div class="labDesk"><div class="labTasks"><div class="cap">Tarefas · '+(i+1)+' de '+r.rows.length+'</div>'+steps+
-  (timed?'<button id="finishCase" onclick="requestSubmit()">Finalizar desafio</button>':'<p class="fine">Você pode refazer cada configuração. Os rascunhos ficam no seu perfil.</p>')+'</div>'+
+  (timed?'<button id="finishCase" data-click="requestSubmit">Finalizar desafio</button>':'<p class="fine">Você pode refazer cada configuração. Os rascunhos ficam no seu perfil.</p>')+'</div>'+
   '<article id="labPanel"><div class="labHeading"><span class="labSymbol">'+labIcon(lesson.domain)+'</span><div><small>'+h(task.path)+'</small><h2>'+h(task.name)+'</h2></div></div>'+
   '<p class="labGoal">'+h(task.goal)+'</p><div class="labFields">'+task.fields.map((f,j)=>labInput(f,j,row.v[j])).join('')+'</div>'+
   (!timed&&task.simulate?'<div class="labLive"><div class="cap">Prévia da configuração</div><pre id="labPreview"></pre></div>':'')+
   '<div id="labFeedback" role="status"></div><div class="spread mt labBtns">'+
-  (timed?'<small>Rascunho local · correção ao finalizar</small><button class="primary" id="caseNext" onclick="'+(i<r.rows.length-1?'openLab('+n+','+(i+1)+')':'requestSubmit()')+'">'+(i<r.rows.length-1?'Próxima tarefa':'Revisar entrega')+ic('go')+'</button>':
-  '<button class="plain" id="showLabHint" onclick="revealLab()">'+ic('idea')+' Consultar pista</button><button class="primary" id="checkLab" onclick="checkLab()">Aplicar e verificar '+ic('check')+'</button>')+'</div>'+
+  (timed?'<small>Rascunho local · correção ao finalizar</small><button class="primary" id="caseNext" data-click="'+(i<r.rows.length-1?'openLab '+n+' '+(i+1):'requestSubmit')+'">'+(i<r.rows.length-1?'Próxima tarefa':'Revisar entrega')+ic('go')+'</button>':
+  '<button class="plain" id="showLabHint" data-click="revealLab">'+ic('idea')+' Consultar pista</button><button class="primary" id="checkLab" data-click="checkLab">Aplicar e verificar '+ic('check')+'</button>')+'</div>'+
   (!timed?'<div id="labHelp" hidden>'+labHint(task)+'<details id="labExample"><summary>Ver um exemplo de configuração</summary>'+labExpected(task)+'</details>'+labWalkthrough(task)+'</div>':'')+
   '</article></div></div>','labs');
  labPage={n,lesson,r,i,row,task,timed};
@@ -240,11 +240,11 @@ function labFeedback(){
  }
  const next=lesson.steps.findIndex((_,j)=>!labPass(lesson,j));
  const others=allLabs.findIndex((l,k)=>k>n&&l!==caseLab&&l.exam===lesson.exam&&!!l.personal===!!lesson.personal&&!labDone(l));
- const to=next>=0?'openLab('+n+','+next+')':others>=0?'openLab('+others+')':lesson.personal?'personalTrail()':'labs()';
+ const to=next>=0?'openLab '+n+' '+next:others>=0?'openLab '+others:lesson.personal?'personalTrail':'labs';
  const label=next>=0?'Próxima tarefa':others>=0?'Próximo laboratório':'Ver trilha';
  const assisted=r.rows.some(t=>t.hint);
  el.innerHTML='<div class="labSuccess"><b>'+ic('check')+(next<0?' Laboratório concluído'+(assisted?' com pista':' sem pistas'):' Configuração validada')+'</b>'+
-  '<p>'+row.tries+(row.tries===1?' tentativa':' tentativas')+' nesta tarefa. Revise a pista e o procedimento abaixo.</p><button class="primary" id="labNext" onclick="'+to+'">'+label+ic('go')+'</button></div>';
+  '<p>'+row.tries+(row.tries===1?' tentativa':' tentativas')+' nesta tarefa. Revise a pista e o procedimento abaixo.</p><button class="primary" id="labNext" data-click="'+to+'">'+label+ic('go')+'</button></div>';
  $('showLabHint').hidden=true;$('labHelp').hidden=false
 }
 function labReport(){
@@ -252,9 +252,9 @@ function labReport(){
  const review=l.steps.map((task,i)=>{
   const ok=labPass(l,i),lesson=az104.lessons.find(x=>x.steps.some(t=>t.name===task.name));
   return '<details class="panel labResult" '+(!ok?'open':'')+'><summary><span class="'+(ok?'labCorrect':'labWrong')+'">'+(ok?'✓ Correta':'Rever')+'</span> · '+labNumber(i+1)+' '+h(task.name)+'</summary><p>'+h(task.goal)+'</p>'+labExpected(task,r.rows[i].v)+labHint(task)+
-   '<button class="tiny mt" onclick="openLab('+az104.lessons.indexOf(lesson)+','+lesson.steps.findIndex(t=>t.name===task.name)+')">Praticar com orientação '+ic('go')+'</button></details>'
+   '<button class="tiny mt" data-click="openLab '+az104.lessons.indexOf(lesson)+' '+lesson.steps.findIndex(t=>t.name===task.name)+'">Praticar com orientação '+ic('go')+'</button></details>'
  }).join('');
- show('<div class="laboratory content"><button class="plain" onclick="labs()">← Trilha '+h(cert.id)+'</button><div class="cap mt">Desafio final · '+labTime(r.end-r.start)+' usados</div>'+
+ show('<div class="laboratory content"><button class="plain" data-click="labs">← Trilha '+h(cert.id)+'</button><div class="cap mt">Desafio final · '+labTime(r.end-r.start)+' usados</div>'+
  '<h1>'+score+' de 8 tarefas corretas</h1><p class="muted">'+(r.end>=r.start+labDuration?'Tempo encerrado. ':'')+'Cada tarefa exige todos os campos corretos. A nota vale somente para este caso de estudo.</p>'+
- '<div class="flex"><button class="primary" id="retryCase" onclick="caseIntro()">Refazer desafio</button><button onclick="labs()">Voltar à trilha</button></div>'+review+'</div>','labs')
+ '<div class="flex"><button class="primary" id="retryCase" data-click="caseIntro">Refazer desafio</button><button data-click="labs">Voltar à trilha</button></div>'+review+'</div>','labs')
 }
