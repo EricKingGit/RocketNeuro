@@ -15,7 +15,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
   await page.goto(url);
   await page.evaluate(()=>window.rocketNeuroReady);
   await page.click('[data-click="go atlas"]');
-  await page.click('[data-click^="runQuestion "]');
+  await page.click('[data-act=questions]');await page.click('[data-click^="runQuestion "]');
   await page.waitForSelector('.pulsar');
   const sample=JSON.parse(fs.readFileSync('testes/exemplos/EX-100.rocketneuro','utf8'));
   const text='<b id="marca-teste">Questão de exemplo</b>';

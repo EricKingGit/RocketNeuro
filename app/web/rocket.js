@@ -17,6 +17,7 @@ const pending=q=>weak(q)||due(q);
 const saved=new WeakMap();
 let topic=0;
 function navigation(quiz){
+ atlasUI.stop()
  document.body.dataset.v=quiz?'1':active==='atlas'?'2':'0';
  document.body.classList.toggle('focused',!!(quiz&&session.focused));
  const nav=$('nav');
@@ -25,9 +26,13 @@ function navigation(quiz){
  <button class="rnMenu" aria-expanded="false" data-click="toggleMenu">${ic('Menu')} Menu</button>
  <nav aria-label="Área de estudo">${list.map(([id,name,icon])=>`<button class="nav ${active===id?'on':''}" ${active===id?'aria-current="page"':''} data-click="go ${id}">${ic(icon,17)}${name}</button>`).join('')}</nav>
  <button class="nav favorites" data-click="rocket.favorites">${ic('Bookmark',17)} Favoritos</button>
- <div class="cap">Certificações</div><div class="exams">${exams.map((e,i)=>`<button class="exam ${e===cert?'sel':''}" data-click="pickExam ${i}"><i></i>${h(e.id)}<small>${e.qs.length}</small></button>`).join('')}</div>
+ <div class="exams">${['Microsoft','CertiProf','GitHub','Meu universo'].map(name=>{
+   const entries=exams.map((x,i)=>(x.custom?'Meu universo':x.galaxy||'Microsoft')===name?
+     `<button class="exam ${x===cert?'sel':''}" data-click="pickExam ${i}"><i></i>${h(x.id)}<small>${x.qs.length}</small></button>`:'').join('')
+   return entries?`<div class="cap">${name}</div>${entries}`:''
+ }).join('')}</div>
  <div class="base"><button class="nav" data-click="backup" aria-label="Meu backup" title="Meu backup">${ic('BookMarked')}<span>Meu backup</span></button>
- <button class="nav" data-click="about" aria-label="Sobre e licenças" title="Sobre e licenças">${ic('CircleHelp')}<span>Sobre e licenças</span></button>${themeControl()}${themeButton}<small>RocketNeuro 1.5</small></div>`;
+ <button class="nav" data-click="about" aria-label="Sobre e licenças" title="Sobre e licenças">${ic('CircleHelp')}<span>Sobre e licenças</span></button>${themeControl()}${themeButton}<small>RocketNeuro 1.6</small></div>`;
 }
 function meta(){return `<div class="rnMeta"><b>${h(cert.id)}</b>${h(cert.titulo)}</div>`}
 function topics(){
@@ -85,44 +90,8 @@ function home(){
  </footer></div>`
 }
 
-// Até cinco temas por órbita. Evita uma página com um único planeta em bancos de seis temas.
-function atlas(index=0){
- const groups=topics();
- topic=groups[index]?index:0;
- const t=groups[topic];
- if(!t){show(title('Mapa de estudos')+'<p>Adicione questões para visualizar o mapa.</p>','atlas');return}
- const pages=Math.ceil(groups.length/5),size=Math.ceil(groups.length/pages),page=Math.floor(topic/size);
- const visible=groups.slice(page*size,(page+1)*size);
- const points=[[],[[50,42]],[[26,32],[73,55]],[[18,48],[50,20],[82,48]],[[18,30],[67,21],[82,63],[33,68]],[[16,34],[44,21],[80,33],[68,68],[29,69]]][visible.length];
- const orbit=points.map(([x,y],j)=>{
-  const g=visible[j],n=g.review.length;
-  return `<button class="rnPlanet" aria-pressed="${g===t}" style="--x:${x}%;--y:${y}%;--planet:var(--p${j});--c:${colors[j]}" data-click="rocket.select ${g.i}" title="${h(g.name)}"><i></i><span>${h(g.name)}</span><small>${n?count(n,'pendente','pendentes'):g.done?'Em dia':'Sem prática'}</small></button>`
- }).join('');
- const trail=points.map(([x,y],j)=>{
-  if(!j)return 'M'+x+' '+y;
-  const [a,b]=points[j-1];return `Q${(a+x)/2+(y-b)*.18} ${(b+y)/2-(x-a)*.18} ${x} ${y}`
- }).join(' ');
- const qs=t.review.length?t.review:t.qs;
- const more=pages>1?`<div class="spread rnPages"><button class="tiny" ${page?'':'disabled'} data-click="rocket.atlas ${(page-1)*size}">Anterior</button>${page+1} / ${pages}<button class="tiny" ${page+1<pages?'':'disabled'} data-click="rocket.atlas ${(page+1)*size}">Próxima</button></div>`:'';
- const panel=`<article class="rnDetail" style="--c:${colors[topic%size]}">
- <div class="spread"><i>${ic(symbol(topic))}</i><div class="cap">Tema ${topic+1} / ${groups.length}</div></div>
- <h2>${h(t.name)}</h2>
- <div class="flex"><b class="rnRate" style="--rate:${t.tries?t.accuracy:'0%'}">${t.accuracy}</b><div><b>Taxa de acertos</b><br><small>${t.hits} de ${t.tries} respostas</small></div></div>
- <small>${t.done} de ${t.scored.length} vistas com nota${cert.grupos?.[topic]?.[2]?' · Peso no guia '+h(cert.grupos[topic][2]):''}</small>
- <div class="rnList"><h3>${t.review.length?'Questões da revisão':'Questões do tema'}</h3>${qs.slice(0,3).map(q=>`<button data-click="runQuestion ${cert.qs.indexOf(q)}" title="${h(q.text.slice(0,180))}">${ic(weak(q)?'Flag':'BookOpen',15)}${h(q.id)} · ${h(labels[q.form])} ${ic('ChevronRight',14)}</button>`).join('')}</div>
- <button class="primary" data-click="rocket.practice">${t.review.length?'Revisar tema':t.scored.length?'Treinar tema':'Abrir discussão'} ${ic('ArrowRight')}</button>
- <button class="plain" data-click="rocket.topicList">Ver temas em lista</button></article>`;
- show(`<div class="atlas"><div class="spread rnHead"><div>${meta()}<h1>Mapa de estudos</h1></div>${resumeButton()||'<button data-click="go review">Minha revisão →</button>'}</div>
- <div class="rnMap"><div class="rnSky"><div class="rnLegend">${ic('Orbit')} ${count(cert.scored.filter(pending).length,'pendente','pendentes')} · ${count(groups.length,'tema','temas')}</div>
- <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${trail}" fill="none" stroke="#b0caff" stroke-dasharray="5 8" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>${orbit}
- <div class="rnHint">${ic('Crosshair',15)} Selecione um planeta para explorar o tema</div></div>${panel}</div>${more}</div>`,'atlas')
-}
-function select(i){
- const y=window.scrollY;atlas(i);
- document.querySelector('.rnPlanet[aria-pressed=true]').focus({preventScroll:true});
- window.scrollTo(0,y);
- if(innerWidth<951)document.querySelector('.rnDetail').scrollIntoView({block:'nearest'})
-}
+__ATLAS__
+function atlas(index){atlasUI.mount(index)}
 function topicList(){
  modal(`<h2>Temas de ${h(cert.id)}</h2><div class="rnList">${topics().map(t=>`<button data-click="show.atlas ${t.i}">${h(t.name)} ${ic('ChevronRight',16)}</button>`).join('')}</div>`)
 }
@@ -173,7 +142,7 @@ function resume(){if(saved.has(cert)){session=saved.get(cert);paint()}}
 function pause(){snapshot(session);session.focused=false;
  if(session.from==='atlas'){const i=session.origin;session=null;atlas(i)}else go('home')}
 function focus(){session.focused=!session.focused;paint();document.querySelector('.rnToolbar button').focus()}
-return {mark,navigation,home,atlas,select,favorites,practice,topicList,showDay,repeatDay:i=>run(practiceWeek()[i].questions),
+return {mark,navigation,home,atlas,award:atlasUI.award,favorites,practice,topicList,showDay,repeatDay:i=>run(practiceWeek()[i].questions),
  reviewNow:()=>run(scoped(cert.scored.filter(pending))),questionTop,rail,jump,next,last,pause,resume,focus,
  track:s=>{s.origin=topic;saved.set(cert,s)},finish:()=>saved.delete(cert)}
 })();

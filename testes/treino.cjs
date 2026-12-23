@@ -52,7 +52,8 @@ let s=await ev(()=>{
   }
  }
  return {err,total,counts,flash,ids}
-});console.log(ed,JSON.stringify(s).slice(0,1400));assert.equal(s.err.length,0);assert.equal(s.ids.length,0);assert.equal(s.total,740);
+});console.log(ed,JSON.stringify(s).slice(0,1400));assert.equal(s.err.length,0);assert.equal(s.ids.length,0);assert.equal(s.total,822);assert.equal(s.flash,772);
+assert.deepEqual(s.counts,{'AB-100':299,'AI-103':226,'AZ-104':215,'AZ-305':16,'AZ-400':20,'AZ-401':20,'GH-900':14,SFPC:12});
 await ev(()=>{pickExam(1);let q=cert.qs.find(q=>q.id==='B40');run([q],'quiz');session.answers=q.rows.map(r=>r[2]);confirmPick(false)});await shot('b40');
 await p.setViewportSize({width:375,height:830});await shot('m40');
 let wide=await ev(()=>{let a=[];for(let i=0;i<exams.length;i++){

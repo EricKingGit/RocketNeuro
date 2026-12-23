@@ -89,7 +89,7 @@ async function sheet(){
    await click('#editorList button.danger');await click('#removeNow');await done();
    assert.equal(await p.evaluate(()=>editing.qs.length),4);
    await click('button:has-text("Remover prova")');await click('#removeNow');await done();await reload();
-   assert.deepEqual(await p.evaluate(()=>exams.map(e=>e.id)),['AB-100','AI-103','AZ-104']);
+   assert.deepEqual(await p.evaluate(()=>exams.map(e=>e.id)),['AB-100','AI-103','AZ-104','AZ-305','AZ-400','AZ-401','GH-900','SFPC']);
    await click('.rnMenu');await manager();await pack(bank);await apply();
    assert.equal(await p.evaluate(()=>state(byCode.get('EX-100').qs[0]).tries),1);
    const fresh=await browser.newPage();await fresh.goto(pathToFileURL(path.resolve('entregas/web/index.html')).href);

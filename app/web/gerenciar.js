@@ -95,6 +95,7 @@ async function previewFile(input,append=false){
    managerDialog('<div class="cap">'+(append?'Adicionar questões':'Importar .rocketneuro')+'</div><h2 class="mt">'+h(next.id)+' · '+h(next.titulo)+'</h2>'+
     '<p>'+next.qs.length+' questões · '+new Set(next.qs.map(q=>q.tema)).size+' temas · Revisão '+next.revision+'</p>'+
     '<p class="fine">'+(next.labs?.length||0)+' laboratórios na prova. '+(last?.labs?.length&&!append&&!same?'A substituição também troca os laboratórios anteriores. Exporte a versão atual para preservá-los.':'')+'</p>'+
+    (canRecover(next.id)?'<p class="notice">A prova pessoal manterá o código '+h(next.id)+'. A prova incluída no Atlas ganhará o sufixo -ROCKETNEURO. Os históricos ficam separados.</p>':'')+
     (next.sobre?'<p class="fine">'+h(next.sobre)+'</p>':'')+
     (next.license?'<details><summary>Fonte e licença</summary><p>'+h(next.license)+'</p></details>':'')+
     (same?'<p class="tip">Esta versão já está instalada. Seu progresso permanece como está.</p>':
@@ -110,7 +111,7 @@ async function confirmImport(){
  const {next,last,append,preferred}=pendingBank,create=$('withPractice')?.checked;
  $('applyBank').disabled=true;
  try{
-   await persistBank(next.id,next,last);
+   await persistBank(next.id,next,last,!append);
    $('popup').close();
    if(create){addToCourse(next.id,preferred);return}
    if(append)openEditor(next.id);else manage();

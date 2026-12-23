@@ -9,6 +9,8 @@ from gerar import render,identity_libs,icon_frames
 OUT=BASE/'entregas'
 expected_files={'RocketNeuro.exe','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll',
   'LEIA-ME.txt','ROTEIRO-AZ-104.md','CONECTORES.txt','licencas/AZ-104-MIT.txt','licencas/AB-100-MIT.txt','licencas/AI-103-MIT.txt','licencas/WebView2-LICENSE.txt','licencas/WebView2-NOTICE.txt'}
+atlas_codes=['AZ-305','AZ-400','AZ-401','GH-900','SFPC']
+expected_files.update('licencas/'+code+'-MIT.txt' for code in atlas_codes)
 expected_files.update(identity_libs())
 expected_files.add('LICENSE.txt')
 expected_files.add('licencas/PDF.js-5.6.205-Apache-2.0.txt')
@@ -72,7 +74,10 @@ def check():
     assert not any(q['bank']=='A' for e in exams.values() for q in e['qs'])
     assert len(ai['cases'])==7
     assert {q['id'] for q in ai['qs']}=={'B'+str(n) for n in range(1,227)}
-    assert sum(len(e['qs']) for e in exams.values())==740
+    assert sum(len(e['qs']) for e in exams.values())==822
+    for code in atlas_codes:
+        assert all(q["bank"]=="R" and q["src"] for q in exams[code]["qs"])
+        assert len(exams[code]["lessons"])>=4
     print(ed,'OK',len(expected_files),'arquivos')
 if __name__=='__main__':
     from az104 import portable

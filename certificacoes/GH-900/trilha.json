@@ -1,0 +1,30 @@
+{
+  "id": "GH-900",
+  "titulo": "GitHub Foundations",
+  "goal": "GitHub Foundations",
+  "galaxy": "GitHub",
+  "sobre": "Pratique colaboração, Git, automação e administração de repositórios.",
+  "meta": "Questões autorais de treino. Este recorte não simula a distribuição ou a nota do exame oficial. Atividades externas podem exigir contas ou recursos pagos.",
+  "links": [
+    [
+      "Guia oficial · GH-900",
+      "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900"
+    ],
+    [
+      "Credencial e requisitos",
+      "https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/"
+    ],
+    [
+      "GitHub Docs · Olá, Mundo",
+      "https://docs.github.com/pt/get-started/using-github/hello-world"
+    ],
+    [
+      "Adaptação do laboratório · deli-ume/gh900-practice",
+      "https://github.com/deli-ume/gh900-practice/blob/main/HANDS_ON.md"
+    ],
+    [
+      "Licença MIT da atividade",
+      "https://github.com/deli-ume/gh900-practice/blob/main/LICENSE"
+    ]
+  ]
+}

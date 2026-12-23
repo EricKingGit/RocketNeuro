@@ -37,7 +37,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   assert.equal(await p.locator('#nav .switchMode svg:visible').count(),1);
   await click('#nav .switchMode');
   assert.equal(await p.getAttribute('html','data-theme'),'light');
-  await click('.rnHead .primary');await click('#nav .switchMode');
+  await click('[data-act=resume]');await click('#nav .switchMode');
   assert.equal(await p.getAttribute('html','data-theme'),'dark');
   await click('#confirm');
   await click('.rnTiles button:nth-child(3)');await click('#next');
@@ -50,10 +50,10 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   await click('#nav .favorites');
   assert.equal(await p.locator('#results .qcard').count(),1);
   await ev(()=>pickExam(1));await nav('atlas');
-  await click('.rnPages button:last-child');await click('.rnPlanet:last-of-type');
-  assert.equal(await ev(()=>document.querySelector('.rnDetail h2').textContent===cert.topics[5]),true);
-  await click('.rnDetail .primary');assert.equal(await ev(()=>session.items.every(q=>q.tema===cert.topics[5])),true);
-  await ev(()=>pickExam(0));await nav('atlas');assert.equal(await p.locator('.rnPlanet').count(),3);
+  await click('.skill:nth-child(6)');
+  assert.equal(await ev(()=>document.querySelector('#atlasView').shadowRoot.querySelector('.placetitle strong').textContent===cert.topics[5]),true);
+  await click('.detail .primary');assert.equal(await ev(()=>session.items.every(q=>q.tema===cert.topics[5])),true);
+  await ev(()=>pickExam(0));await nav('atlas');assert.equal(await p.locator('.pinpoint').count(),3);
   await ev(()=>pickExam(2));
   // A navegação altera a composição, mas a paleta de cada tema permanece constante.
   const palette=()=>ev(()=>{
@@ -97,7 +97,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
      }
     }
     await nav('atlas');await check('atlas');
-    await click('.rnPlanet');await click('.rnDetail .plain');await click('#modal .rnList button');
+    await click('.skill');await click('[data-act=topics]');await click('#modal .rnList button');
     await ev(()=>run(cert.scored.filter(q=>q.form==='single'&&q.text.length<290).slice(0,12),'quiz'));
     await check('pulsar');
     assert.match(await p.locator('.rnWave').evaluate(el=>getComputedStyle(el).backgroundImage),/rgb\(18, 54, 117\)/);

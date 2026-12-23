@@ -1,0 +1,18 @@
+{
+  "id": "SFPC",
+  "titulo": "Fundamentos do Scrum",
+  "goal": "Scrum Foundation Professional Certification",
+  "galaxy": "CertiProf",
+  "sobre": "Estude os fundamentos do Scrum com situações do cotidiano de uma equipe. Consulte a CertiProf para detalhes da prova e da emissão do certificado.",
+  "meta": "Questões autorais de treino. Este recorte não simula a distribuição ou a nota do exame oficial. Atividades externas podem exigir contas ou recursos pagos.",
+  "links": [
+    [
+      "CertiProf · Scrum Foundation",
+      "https://certiprof.com/pt/products/scrum-certification-free-exam-sfpc"
+    ],
+    [
+      "Scrum Guide · Ken Schwaber e Jeff Sutherland",
+      "https://scrumguides.org/scrum-guide.html"
+    ]
+  ]
+}

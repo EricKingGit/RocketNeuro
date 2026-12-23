@@ -2,7 +2,7 @@
 
 **[Estudar online](https://app.rocketneuro.iarossi.tech/)** · [Baixar para Windows x64](https://github.com/EricKingGit/RocketNeuro/releases/latest/download/RocketNeuro-win-x64.zip) · [Site oficial](https://rocketneuro.iarossi.tech/) · [Como contribuir](CONTRIBUTING.md) · [Pagar um café pelo GitHub Sponsors](https://github.com/sponsors/EricKingGit)
 
-O RocketNeuro é um aplicativo gratuito e de código aberto para estudar para certificações Microsoft no navegador ou no Windows. Pratique com questões e laboratórios, confira as explicações e organize suas revisões por tema.
+O RocketNeuro é um aplicativo gratuito e de código aberto para estudar para certificações da Microsoft, da CertiProf e do GitHub no navegador ou no Windows. Pratique com questões e laboratórios, confira as explicações e organize suas revisões por tema.
 
 **Windows** — Extraia o ZIP inteiro e abra `RocketNeuro/RocketNeuro.exe`. O aplicativo requer o WebView2 Runtime e o .NET Framework 4.8. O executável não possui assinatura digital.
 
@@ -95,16 +95,32 @@ Consulte [o guia de conversão](CONECTORES.txt) para formatos, limites e configu
 
 ### Dados locais e atualização de versão
 
-As provas locais ficam em IndexedDB, no perfil do aplicativo ou do navegador. **Meu backup** salva o histórico e os laboratórios em JSON. Ao mudar de computador, exporte também os .rocketneuro e instale-os no novo perfil antes de restaurar o progresso. A edição 1.5 usa o mesmo perfil dos executáveis anteriores. Feche o aplicativo antigo e extraia a nova versão completa em outra pasta. Ao abrir o HTML em um caminho diferente, o navegador pode usar outro armazenamento.
+As provas locais ficam em IndexedDB, no perfil do aplicativo ou do navegador. **Meu backup** salva o histórico e os laboratórios em JSON. Ao mudar de computador, exporte também os .rocketneuro e instale-os no novo perfil antes de restaurar o progresso. A edição 1.6 usa o mesmo perfil dos executáveis anteriores. Feche o aplicativo antigo e extraia a nova versão completa em outra pasta. Ao abrir o HTML em um caminho diferente, o navegador pode usar outro armazenamento.
 
 ## Abrir e distribuir
 
 - Se baixou o aplicativo compilado, extraia todo o conteúdo de `RocketNeuro-win-x64.zip` e abra `RocketNeuro/RocketNeuro.exe`. Se [compilou localmente](#gerar-e-verificar), abra `entregas/Equipe/RocketNeuro.exe`.
 - O executável é local e sem assinatura digital. Requer Windows x64 com .NET Framework 4.8 e Edge WebView2 Runtime. O executável carrega a interface embutida em memória. Para atualizar a versão 1.5.0, extraia o novo ZIP em uma pasta vazia. Isso evita manter o HTML antigo na pasta de instalação. O perfil de estudo do Windows permanece no mesmo local. A consulta às fontes externas exige internet.
 
-| Edição | AB-100 | AI-103 | AZ-104 | Total | Com nota |
-|---|---:|---:|---:|---:|---:|
-| Equipe | 299 | 226 | 215 | 740 | 690 |
+### Catálogo do Atlas
+
+| Galáxia | Planeta | Questões | Com nota |
+|---|---|---:|---:|
+| Microsoft | AB-100 | 299 | 269 |
+| Microsoft | AI-103 | 226 | 226 |
+| Microsoft | AZ-104 | 215 | 195 |
+| Microsoft | AZ-305 | 16 | 16 |
+| Microsoft | AZ-400 | 20 | 20 |
+| Microsoft | AZ-401 | 20 | 20 |
+| CertiProf | SFPC | 12 | 12 |
+| GitHub | GH-900 | 14 | 14 |
+| **Total** | **8 provas** | **822** | **772** |
+
+No **Mapa de estudos**, abra **Galáxias** e escolha a instituição. Cada sistema reúne as provas de um objetivo. Escolha um planeta e toque em um continente para estudar aquela competência. Você pode girar o planeta, pausar o movimento ou escolher um tema na lista. O primeiro acerto com nota em cada competência rende uma estrela. A AZ-104 aparece em mais de um sistema e mantém um único histórico.
+
+As cinco novas trilhas trazem questões autorais, exercícios práticos e links para os guias dos provedores. Veja as [fontes e licenças dos laboratórios](certificacoes/FONTES-ATLAS.md). O mapa apresenta uma seleção de caminhos de estudo. Consulte o provedor para conferir os requisitos da credencial e a disponibilidade do exame.
+
+As provas importadas aparecem em **Meu universo**. Se uma prova pessoal já usava um dos cinco novos códigos, o RocketNeuro mantém o código pessoal e acrescenta `-ROCKETNEURO` ao identificador da prova incluída. Para mudar de dispositivo, importe os pacotes pessoais antes de restaurar o backup JSON.
 
 ### Comece pela AB-100
 
@@ -133,7 +149,7 @@ Erros e dúvidas retornam em dez minutos. O intervalo de acertos seguros aumenta
 | `entregas` | Pacote e arquivos gerados localmente |
 | `work` | SDK em cache, compilações, perfis de teste e capturas locais |
 
-O código de cada questão é estável dentro da certificação. B identifica o [AI-103 Practice Exam](https://github.com/sefstratiou-ai/ai-103-practice-exam), E o [Exam-Prep](https://github.com/eugnmueller-87/Exam-Prep) e P o material autoral. T identifica o [AZ-104 Trainer](https://github.com/cpowell202/az104-trainer). Os projetos B, E e T trazem licença MIT.
+O código de cada questão é estável dentro da certificação. R identifica as questões autorais do Atlas. B identifica o [AI-103 Practice Exam](https://github.com/sefstratiou-ai/ai-103-practice-exam), E o [Exam-Prep](https://github.com/eugnmueller-87/Exam-Prep) e P o material autoral. T identifica o [AZ-104 Trainer](https://github.com/cpowell202/az104-trainer). Os projetos B, E e T trazem licença MIT.
 
 ## Gerar e verificar
 
@@ -166,7 +182,7 @@ O código original do RocketNeuro usa a [licença MIT](LICENSE). Os bancos da co
 
 ### Testes da interface
 
-Execute `node testes/hospedagem.cjs` com Playwright e Edge para conferir o HTML em uma origem HTTPS simulada. O teste verifica a exibição de texto importado e os bloqueios de scripts e conexões. As regras de servidor do `.htaccess` precisam ser verificadas em Apache.
+Execute `node testes/atlas.cjs` para verificar galáxias, planetas, pontuação e material de cada nova prova. Execute `node testes/hospedagem.cjs` com Playwright e Edge para conferir o HTML em uma origem HTTPS simulada. O teste verifica a exibição de texto importado e os bloqueios de scripts e conexões. As regras de servidor do `.htaccess` precisam ser verificadas em Apache.
 
 Use `node testes/dispositivos.cjs --windows` após a compilação completa no Windows para testar o ciclo web → executável → web. O teste usa dados fictícios e perfis temporários. Sem `--windows`, ele testa o HTML local e a página para hospedagem em dois perfis do navegador.
 
@@ -174,7 +190,9 @@ Para testar a interface, use `node testes/treino.cjs` com o módulo Playwright d
 
 ### Incorporar uma certificação à compilação, apenas para mantenedores
 
-Crie uma pasta em `certificacoes` com `trilha.json` e `questoes.json`. Para um banco simples, a trilha usa os campos id, titulo, sobre, meta, links e license. Os links são pares de nome e URL HTTPS. Use uma lista de questões seguindo o exemplo abaixo. Os índices do gabarito começam em zero e o trecho da pista deve constar literalmente no texto. O gerador inclui automaticamente todas as pastas com `trilha.json`. Mantenha materiais pessoais fora da árvore de fontes e importe-os pelo aplicativo. Inclua apenas questões autorais ou com permissão de redistribuição e preserve as licenças. Não inclua conteúdo confidencial de exames.
+As trilhas do Atlas usam `trilha.json` e `questoes.txt`. Cada cabeçalho lista a competência, uma explicação e uma atividade. As demais linhas contêm o identificador, o enunciado com a pista entre asteriscos, a alternativa correta, três distratores e a justificativa, separados por barras verticais. O gerador reposiciona a resposta. Para vincular a prova a um sistema, atualize `app/web/atlas/catalogo.js`.
+
+Para o formato JSON, crie uma pasta em `certificacoes` com `trilha.json` e `questoes.json`. Para um banco simples, a trilha usa os campos id, titulo, sobre, meta, links e license. Os links são pares de nome e URL HTTPS. Use uma lista de questões seguindo o exemplo abaixo. Os índices do gabarito começam em zero e o trecho da pista deve constar literalmente no texto. O gerador inclui automaticamente todas as pastas com `trilha.json`. Mantenha materiais pessoais fora da árvore de fontes e importe-os pelo aplicativo. Inclua apenas questões autorais ou com permissão de redistribuição e preserve as licenças. Não inclua conteúdo confidencial de exames.
 
 ```json
 [

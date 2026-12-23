@@ -77,12 +77,37 @@ def diagnostico(qs):
                 stat[name][0]+=int(values.index(max(values))==ans[0])
                 stat[name][1]+=1
     return result
+def atlas_bank(path):
+    t=config(path)
+    t.update(cases={},dias=[],lessons=[],qs=[],license=read(ROOT/'LICENSE'))
+    attribution=path/'LICENSE-lab.txt'
+    if attribution.exists():
+        t['license']+='\n\nAdaptação do laboratório · MIT\n'+read(attribution)
+    for line in read(path/'questoes.txt').splitlines():
+        if not line.strip():continue
+        if line.startswith('# '):
+            tema,lesson,exercise=line[2:].split('|')
+            t['lessons'].append([tema,lesson,exercise])
+            continue
+        key,marked,answer,b,c,d,why=line.split('|')
+        before,clue,after=marked.split('*')
+        options=[answer,b,c,d]
+        assert len(set(options))==4 and all(options) and clue and why
+        pos=(int(key[1:])*3+len(tema))%4
+        options.insert(pos,options.pop(0))
+        t['qs'].append(dict(id=key,bank='R',tema=tema,text=before+clue+after,form='single',
+            rows=[['',options,[pos]]],clues=[['text',clue]],meaning=why,
+            result=answer,memo=exercise,take=lesson,src=t['links'][:2]))
+    assert len({q['text'] for q in t['qs']})==len(t['qs'])
+    return t
+
 def catalog():
     exams=[]
     for p in sorted(CERT.glob('*/trilha.json')):
         path=p.parent
         if path.name=='AI-103':t=ai(path)
         elif path.name=='AB-100':t=ab(path)
+        elif (path/'questoes.txt').exists():t=atlas_bank(path)
         else:
             t=config(path)
             t['qs']=js(path/'questoes.json')

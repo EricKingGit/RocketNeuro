@@ -52,7 +52,12 @@ def render(dataset):
     source=source.replace('__CSS__',styles.replace('__FONT__',uri('manrope.ttf','font/ttf'))+'\n:root{'+images+'}')
     notices=[ROOT/'LICENSE',assets/'Manrope-OFL.txt',assets/'Lucide-LICENSE.txt',APP/'vendor/pdfjs/LICENSE']
     source=source.replace('__NOTICES__','\n'.join(read(p) for p in notices))
-    source=source.replace('__ROCKET__',read(web/'rocket.js').replace('__ROCKET_ICONS__',read(assets/'icons.json')))
+    atlas=web/'atlas'
+    atlas_js='const atlasUI=(()=>{\n'+'\n'.join(read(atlas/x) for x in ('catalogo.js','planeta.js','telas.js','navegacao.js'))+'\n})();'
+    for token,pattern,prefix in [('__COAST__','land-{}.bin',''),('__SKINS__','atlas-{}.webp','data:image/webp;base64,')]:
+        atlas_js=atlas_js.replace(token,dumps({n:prefix+base64.b64encode((atlas/pattern.format(n)).read_bytes()).decode('ascii') for n in range(1,8)}))
+    source=source.replace('__ROCKET__',read(web/'rocket.js').replace('__ROCKET_ICONS__',read(assets/'icons.json')).replace('__ATLAS__',atlas_js))
+    source=source.replace('</main>','</main><template id="atlasTheme"><style>'+read(atlas/'atlas.css')+'</style></template>')
     source=source.replace('__SINAPSE__',uri('sinapse.svg','image/svg+xml'))
     frames=icon_frames()
     for size in (16,32,256):
@@ -60,7 +65,7 @@ def render(dataset):
         source=source.replace(f'__ICON_{size}__','data:image/png;base64,'+image)
     source=source.replace('__MANAGER__','\n'.join(read(web/x) for x in ['bancos.js','gerenciar.js','documentos.js']))
     source=source.replace('__JS__',read(web/'estudo.js'))
-    source=source.replace('__LABS__',read(CERT/'AZ-104/laboratorios.js')+'\n'+read(web/'laboratorios.js')+'\n'+read(web/'cenarios.js')+'\n'+read(web/'trilhas.js')+'\n'+read(web/'revisao.js'))
+    source=source.replace('__LABS__',read(CERT/'AZ-104/laboratorios.js')+'\n'+read(web/'laboratorios.js')+'\n'+read(web/'cenarios.js')+'\n'+read(web/'atlas-labs.js')+'\n'+read(web/'trilhas.js')+'\n'+read(web/'revisao.js'))
     for token,file in [('__PDFMAIN__','pdf.min.mjs'),('__PDFWORKER__','pdf.worker.min.mjs')]:
         source=source.replace(token,base64.b64encode((APP/'vendor/pdfjs'/file).read_bytes()).decode())
     source=source.replace('__ACTIONS__',read(web/'acoes.js')).replace('__DATA__',dumps(dataset))
@@ -112,7 +117,7 @@ def create(html_only=False,make_zip=False):
     notice='Cada pessoa deve usar o próprio perfil do Windows.'
     files['ROTEIRO-AZ-104.md']=read(CERT/'AZ-104/ROTEIRO.md').replace('\n','\r\n').encode('utf-8-sig')
     files['CONECTORES.txt']=read(ROOT/'CONECTORES.txt').replace('\n','\r\n').encode('utf-8-sig')
-    files['LEIA-ME.txt']=('RocketNeuro 1.5.3 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
+    files['LEIA-ME.txt']=('RocketNeuro 1.6.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
     ordered=sorted(files.items(),key=lambda pair:pair[0]!='RocketNeuro.exe')
     for path,b in ordered:
         target=dest/path

@@ -1,0 +1,34 @@
+{
+  "id": "AZ-401",
+  "titulo": "DevOps com agentes de IA",
+  "goal": "Agentic DevOps Engineer Expert",
+  "galaxy": "Microsoft",
+  "sobre": "A Microsoft identifica o exame como beta no guia consultado. Confira o status atual na página da credencial. Pratique governança de agentes, automação e resposta a incidentes.",
+  "meta": "Questões autorais de treino. Este recorte não simula a distribuição ou a nota do exame oficial. Atividades externas podem exigir contas ou recursos pagos.",
+  "links": [
+    [
+      "Guia oficial · AZ-401",
+      "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401"
+    ],
+    [
+      "Credencial e requisitos",
+      "https://learn.microsoft.com/en-us/credentials/certifications/agentic-devops-engineer-expert/"
+    ],
+    [
+      "Curso oficial · Microsoft Learn",
+      "https://learn.microsoft.com/en-us/training/courses/az-401t00/"
+    ],
+    [
+      "Microsoft Learning · repositório MIT",
+      "https://github.com/MicrosoftLearning/EShopOnWebDN11"
+    ],
+    [
+      "Adaptação do laboratório · MicrosoftLearning/mslearn-devops",
+      "https://github.com/MicrosoftLearning/mslearn-devops/blob/main/Instructions/agentic/ai-assisted-azure-boards.md"
+    ],
+    [
+      "Licença MIT da atividade",
+      "https://github.com/MicrosoftLearning/mslearn-devops/blob/main/LICENSE"
+    ]
+  ]
+}

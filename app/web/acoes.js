@@ -107,7 +107,8 @@ function dispatchAction(event){
   case 'runFavorites': run(cert.qs.filter(pin));break
   case 'runList': run(viewList.slice());break
   case 'runPending': run(pendingQuestions(),'quiz');break
-  case 'runQuestion': run([cert.qs[+a]]);break
+  case 'atlasOpen': $('popup').close();cert=exams[+a];rocket.atlas();break
+  case 'runQuestion': $('popup').close();run([cert.qs[+a]]);break
   case 'runSelected': run(scoped(viewList,+$('size').value),$('mode').value);break
   case 'runTrail': run(trailQuestions(),'quiz');break
   case 'runVisible': run([viewList[+a]]);break

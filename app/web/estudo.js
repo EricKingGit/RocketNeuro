@@ -3,9 +3,9 @@ const $=id=>document.getElementById(id), h=x=>String(x??'').replaceAll('&','&amp
 const icons={home:'M3 10l9-7 9 7v10H3z M9 20v-6h6v6',play:'M6 4l14 8-14 8z',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',rev:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v6l4 2',go:'M4 12h16m-7-7 7 7-7 7',cloud:'M5 3h11l5 5v13H3V3z M7 3v6h9V3 M7 21v-7h10v7',info:'M12 7h.01M11 11h1v6m-1 0h2M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20',check:'M4 12l5 5L20 6',out:'M6 18 19 5M8 5h11v11',idea:'M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9zM9 20h6m-5 3h4',pin:'M6 21V4h13l-3 5 3 5H6',chart:'M4 20V9m8 11V4m8 16v-7',star:'M12 3l3 6 6 1-4.5 4.5 1 6L12 18l-5.5 2.5 1-6L3 10l6-1z'};
 const ic=name=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>';
 const labels={single:'Escolha única',multi:'Múltipla escolha',matrix:'Matriz',decision:'Sim ou não',hotspot:'Lacunas',order:'Ordenação',match:'Associação',code:'Código'};
-const banks={T:'AZ-104 Trainer',C:'Banco independente',B:'AI-103 Practice Exam',E:'Exam-Prep',P:'Questões autorais'};
+const banks={R:'RocketNeuro · autoral',T:'AZ-104 Trainer',C:'Banco independente',B:'AI-103 Practice Exam',E:'Exam-Prep',P:'Questões autorais'};
 const exams=DATA.exams.slice(),byCode=new Map(exams.map(e=>[e.id,e])),all=new Map();
-function registerExam(e){byCode.set(e.id,e);e.qs.forEach(q=>{q.uid=e.id+'/'+q.id;all.set(q.uid,q)});e.scored=e.qs.filter(q=>!q.amb);e.topics=[...new Set(e.qs.map(q=>q.tema))]}
+function registerExam(e){byCode.set(e.id,e);e.qs.forEach(q=>{q.uid=(e.lessons?'@'+(e.catalogId||e.id):e.id)+'/'+q.id;all.set(q.uid,q)});e.scored=e.qs.filter(q=>!q.amb);e.topics=[...new Set(e.qs.map(q=>q.tema))]}
 exams.forEach(registerExam);
 let db={};let previous='';
 try{db=JSON.parse(localStorage.getItem(key)||'{}');previous=localStorage.getItem('rocketneuro.last')}catch(e){warning()}
@@ -138,8 +138,8 @@ function bridge(q){
  if(cert.custom&&(!q.clues.length||!q.meaning||!q.memo)){
    return '<div class="bridge"><div class="summaryAnswer">'+q.clues.map(([,v])=>'<mark>'+h(v)+'</mark>').join(' ')+(q.meaning?'<p>'+h(q.meaning)+'</p>':'')+'<div class="cap">Resposta correta</div><b>'+h(q.result)+'</b></div>'+(q.memo?'<div class="memory">'+ic('idea')+'<span>'+h(q.memo)+'</span></div>':'')+'</div>'
  }
- const clues=q.clues.map(([key,x])=>'<p><mark lang="en">'+h(x)+'</mark></p>').join('');
- return '<div class="bridge"><div class="steps"><div class="step"><span class="cap">1 · '+(cert.custom?'Trecho do enunciado':'Trecho em inglês')+'</span>'+clues+'</div><div class="step"><span class="cap">2 · O que significa</span>'+h(q.meaning)+'</div><div class="step"><span class="cap">'+(q.amb?(q.warning?'3 · Ressalva':'3 · Ponto-chave'):'3 · Resposta')+'</span>'+h(q.result)+'</div></div><div class="memory">'+ic('idea')+'<div><b>Para lembrar</b><br>'+h(q.memo)+'</div></div></div>'
+ const clues=q.clues.map(([key,x])=>'<p><mark lang="'+(cert.lessons?'pt-BR':'en')+'">'+h(x)+'</mark></p>').join('');
+ return '<div class="bridge"><div class="steps"><div class="step"><span class="cap">1 · '+(cert.custom||cert.lessons?'Trecho do enunciado':'Trecho em inglês')+'</span>'+clues+'</div><div class="step"><span class="cap">2 · O que significa</span>'+h(q.meaning)+'</div><div class="step"><span class="cap">'+(q.amb?(q.warning?'3 · Ressalva':'3 · Ponto-chave'):'3 · Resposta')+'</span>'+h(q.result)+'</div></div><div class="memory">'+ic('idea')+'<div><b>Para lembrar</b><br>'+h(q.memo)+'</div></div></div>'
 }
 function paint(){
  let s=session,q=s.q,flash=s.mode==='flash',showOpts=s.options&&!q.amb&&!flash;
@@ -177,6 +177,7 @@ function confirmPick(doubt){let s=session;if(s.done)return;
 }
 function record(ok,flag){
  let s=session,q=s.q;if(q.amb||s.ok!==null)return;
+ const gained=s.mode!=='flash'&&ok&&!cert.scored.some(x=>x.tema===q.tema&&state(x).hits>0);
  s.ok=ok;s.done=true;s.flag=flag;s.total++;s.hits+=Number(ok);
  let r=state(q),now=Date.now(),w=!ok||flag,level=w?0:Math.min(5,Math.max(1,(r.level||0)+(r.last&&now-r.last<day&&r.level?0:1)));
  s.results.push({bank:q.bank,ok,sure:ok&&!flag,fresh:!seen(q)});
@@ -184,7 +185,7 @@ function record(ok,flag){
  rememberGrade(r,s.mode,ok,flag,now);
  if(s.mode!=='flash'){if(!r.tries)r.first=!!ok&&!flag;r.attempts=(r.attempts||0)+1;r.hits=(r.hits||0)+Number(ok)}
  Object.assign(r,{tries:(r.tries||0)+1,weak:w,updated:now,last:now,due:now+(w?600000:day*[0,1,3,7,14,30][level]),level});
- db[q.uid]=r;save();paint()
+ db[q.uid]=r;save();paint();if(gained)rocket.award(q)
 }
 function advance(){
  let s=session;if(!s.done)return;
@@ -198,7 +199,7 @@ function compareSources(){
  const sections=Object.entries(cert.metrics).map(([k,m])=>{
    let scored=cert.metricsScored[k];
    let content=[['Mais caracteres',m.long],['Menos caracteres',m.short],['Mais palavras em comum',m.echo]].map(([name,pair])=>'<div class="spread fine"><span>'+name+'</span><b>'+result(pair)+'</b></div>').join('');
-   let caveat=k==='T'?'A opção mais longa acerta com frequência. Explique qual requisito elimina as demais antes de mostrar as alternativas. Confira a ressalva das discussões sem nota.':k==='C'?(m.n<20?'Poucos itens para tirar conclusões. Compare os enunciados e revise os distratores.':'Confira se é possível adivinhar a resposta pelo tamanho ou pela repetição de termos.') : k==='E'?'A opção longa entrega a resposta em mais de quatro de cada cinco casos. Tente justificar a escolha antes de abrir as opções.':k==='P'?'A escolha pela extensão ficou perto dos 25% esperados ao acaso. A amostra é pequena.':k==='B'?'Tanto opções longas quanto curtas acertam acima de 25% neste recorte. Procure a condição técnica que elimina as outras.':'Aqui a repetição de palavras acerta menos da metade. Confira a função que o enunciado exige.';
+   let caveat=k==='R'?'Banco introdutório. Use a justificativa para conferir o raciocínio e consulte o guia para aprofundar os tópicos.':k==='T'?'A opção mais longa acerta com frequência. Explique qual requisito elimina as demais antes de mostrar as alternativas. Confira a ressalva das discussões sem nota.':k==='C'?(m.n<20?'Poucos itens para tirar conclusões. Compare os enunciados e revise os distratores.':'Confira se é possível adivinhar a resposta pelo tamanho ou pela repetição de termos.') : k==='E'?'A opção longa entrega a resposta em mais de quatro de cada cinco casos. Tente justificar a escolha antes de abrir as opções.':k==='P'?'A escolha pela extensão ficou perto dos 25% esperados ao acaso. A amostra é pequena.':k==='B'?'Tanto opções longas quanto curtas acertam acima de 25% neste recorte. Procure a condição técnica que elimina as outras.':'Aqui a repetição de palavras acerta menos da metade. Confira a função que o enunciado exige.';
    return '<div class="line"><h3>'+h(banks[k]||k)+'</h3><p class="fine">'+m.n+' questões de escolha única com quatro alternativas.</p>'+content+(scored&&scored.n!==m.n?'<p class="fine">Considerando só as '+scored.n+' com nota, escolher a mais longa rende '+result(scored.long)+'.</p>':'')+'<p>'+caveat+'</p></div>'
  }).join('');
  return '<article id="auditBlock" style="scroll-margin-top:20px"><h2>Avaliação dos bancos</h2><p>Quantas vezes um atalho acerta sem exigir conhecimento do tema? Com quatro alternativas, um palpite aleatório tem 25% de chance. Quanto mais um atalho supera esse valor, mais cuidado a nota exige.</p>'+sections+'<details><summary>Como ler a comparação</summary><p>Os números comparam cada regra com o gabarito registrado. Cada linha exclui seus próprios empates. A contagem de palavras em comum usa termos distintos, incluindo artigos e números. A análise inclui as discussões, sem atribuir nota a elas. O aplicativo embaralha as alternativas de escolha única.</p><p>Esses testes medem pistas de redação. Para testar o conteúdo, justifique a decisão e explique por que a segunda melhor opção falha. Compare em Revisão os acertos de primeira sem dúvida com o total das tentativas.</p></details></article>'
@@ -206,6 +207,7 @@ function compareSources(){
 function study(){
  let ab=cert.id==='AB-100',days=cert.dias||[];
  let lead='<article><h2>'+h(cert.titulo)+'</h2><p>'+h(cert.sobre)+'</p><p>'+h(cert.meta)+'</p>'+links(cert.links)+'</article>';
+ if(cert.lessons)lead+=classCard()+cert.lessons.map(([tema,lesson,exercise],i)=>'<article class="mt"><h2>'+h(tema)+'</h2><p>'+h(lesson)+'</p><p class="tip">'+h(exercise)+'</p><button data-click="rocket.atlas '+i+'">Explorar no Atlas</button></article>').join('');
  let quality=ab?'<article><h2>Revisão do Exam-Prep</h2><p><b>Útil para praticar conceitos. A nota isolada é um indicador fraco de preparo.</b></p><p>No arquivo de origem, B é a resposta em 146 de 239 questões e D nunca é a correta. O aplicativo embaralha as opções. O tamanho das respostas ainda entrega pistas.</p><p>Os 239 enunciados são distintos, mas podem cobrar o mesmo conceito. Há 81 de planejamento, 88 de desenho e 70 de implantação. Isso corresponde a 33,9%, 36,8% e 29,3%. Use o guia da prova para ajustar a ênfase.</p><p>Examinei 16 itens por amostragem dirigida, incluindo um recálculo. Há 30 itens separados para discussão na triagem geral. Os 209 restantes usam os gabaritos de origem, sem validação independente integral.</p><div class="flex"><button class="tiny" data-click="runDiscussion">Ver as 30 ressalvas</button><button class="tiny" data-click="runChecked">Conferir amostra</button></div><details class="mt"><summary>Exemplo de cálculo · E48</summary><p>Quatro pessoas a €60 mil geram €240 mil anuais de benefício bruto. Depois de €50 mil de operação, sobram €190 mil por ano. O investimento de €200 mil volta em cerca de 12,6 meses. A explicação da fonte chega a 12,6 e marca 10 por ser a alternativa mais próxima. Vale memorizar o cálculo.</p></details></article>':'';
  if(isAZ())lead+=classCard()+'<article class="mt"><h2>Como usar este banco</h2><p>As questões T1 a T206 são independentes. T207 a T215 usam dois estudos de caso. Consulte o contexto antes de responder.</p><p>O RocketNeuro atualizou T95 sobre delegação de usuário, consolidou alternativas idênticas em T191 e deixou 20 itens com ressalva fora da nota. Confira erros e acertos por dúvida na revisão.</p></article>';
  let plan=days.map(([start,end,topic,lesson,task,ref],i)=>'<article><div class="spread"><div class="cap">Dia '+(i+1)+' · P'+start+' a P'+end+'</div><button class="tiny" data-click="trainDay '+i+'">Treinar este dia '+ic('go')+'</button></div><h2 class="mt">'+h(topic)+'</h2><p>'+h(lesson)+'</p><p class="tip">'+h(task)+'</p></article>').join('');
@@ -213,7 +215,7 @@ function study(){
 }
 function trainDay(i){let [a,b]=cert.dias[i];run(cert.qs.filter(q=>q.bank==='P'&&+q.id.slice(1)>=a&&+q.id.slice(1)<=b))}
 function modal(html){$('modal').innerHTML=html;$('popup').showModal()}
-function about(){modal('<h2 class="aboutBrand">'+rocket.mark+'RocketNeuro</h2><p>Material independente para estudo. A pontuação local não equivale à escala da Microsoft. O treino funciona sem internet. Os links externos abrem o navegador.</p>'+exams.map(e=>'<details><summary>'+h(e.id)+' · Fonte e licença</summary>'+links(e.links)+'<pre class="sourcebox">'+h(e.license)+'</pre></details>').join(''))}
+function about(){modal('<h2 class="aboutBrand">'+rocket.mark+'RocketNeuro</h2><p>Material independente para estudo. As questões de treino são independentes das entidades certificadoras. Estrelas e acertos não conferem certificação. O treino funciona sem internet. Os links externos abrem o navegador.</p>'+exams.map(e=>'<details><summary>'+h(e.id)+' · Fonte e licença</summary>'+links(e.links)+'<pre class="sourcebox">'+h(e.license)+'</pre></details>').join(''))}
 function backup(){
  modal('<h2>Meu backup</h2><p>O progresso fica neste dispositivo. Para estudar em outro, baixe o JSON e importe o arquivo no Windows ou na web. Não há sincronização automática.</p><p>Se tiver provas pessoais ou laboratórios adicionais, transfira primeiro os arquivos <b>.rocketneuro</b> em Gerenciar provas. Para as provas incluídas, basta o JSON.</p><p>Vale o registro mais recente de cada questão, laboratório e trilha. O backup inclui favoritos, rascunhos, prazo do desafio e trilhas com gabaritos. A rodada em andamento fica de fora. Guarde o arquivo em local privado.</p><button class="primary" data-click="exportDb">Exportar progresso</button><div class="topline"><label class="label">Importar progresso do RocketNeuro<input type="file" accept=".json,application/json" data-change="importDb" style="display:block;margin:10px 0"></label></div><p id="backupStatus" class="fine" role="status"></p>')
 }

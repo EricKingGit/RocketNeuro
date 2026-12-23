@@ -10,6 +10,22 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await p.click('nav button:last-child');await p.setInputFiles('#packFile','entregas/AZ-104.rocketneuro');
   await p.click('#applyBank');await p.waitForSelector('#popup',{state:'hidden'});
   assert.equal(await p.evaluate(()=>library.get('AZ-104-COMPACT').qs.length),178);
+  // Pacote pessoal vindo de uma versão anterior à estreia da AZ-400.
+  const pack=await p.evaluate(()=>packText({...library.get('AZ-104-COMPACT'),id:'AZ-400'}))
+  await p.evaluate(()=>{const exam=byCode.get('AZ-400');pickExam(exams.indexOf(exam));run([exam.qs[0]],'quiz');session.answers=session.q.rows.map(r=>r[2]);confirmPick(false);manage()})
+  const legacy={name:'AZ-400.rocketneuro',mimeType:'application/octet-stream',buffer:Buffer.from(pack)}
+  await p.setInputFiles('#packFile',legacy)
+  await p.locator('#popup [data-click="closeDialog"]').click()
+  assert.equal(await p.evaluate(()=>byCode.get('AZ-400').qs.length),20)
+  await p.setInputFiles('#packFile',legacy)
+  await p.click('#applyBank');await p.waitForSelector('#popup',{state:'hidden'})
+  for(let i=0;i<2;i++){
+   assert.deepEqual(await p.evaluate(()=>{
+    const own=byCode.get('AZ-400'),atlas=byCode.get('AZ-400-ROCKETNEURO')
+    return [own.custom,own.qs.length,atlas.qs.length,state(atlas.qs[0]).hits,!!state(own.qs[0]).tries,allLabs.some(l=>l.id==='@AZ-400/atlas01')]
+   }),[true,178,20,1,false,true])
+   await p.reload();await p.evaluate(()=>window.rocketNeuroReady)
+  }
   // Simula um perfil onde o código da prova particular foi reservado em uma atualização.
   await p.evaluate(()=>new Promise((resolve,reject)=>{
     const bank={...library.get('AZ-104-COMPACT'),id:'AZ-104'};

@@ -1,0 +1,34 @@
+{
+  "id": "AZ-305",
+  "titulo": "Arquitetura de soluções do Azure",
+  "goal": "Azure Solutions Architect Expert",
+  "galaxy": "Microsoft",
+  "sobre": "Escolha arquiteturas a partir de restrições de identidade, dados, recuperação e infraestrutura.",
+  "meta": "Questões autorais de treino. Este recorte não simula a distribuição ou a nota do exame oficial. Atividades externas podem exigir contas ou recursos pagos.",
+  "links": [
+    [
+      "Guia oficial · AZ-305",
+      "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305"
+    ],
+    [
+      "Credencial e requisitos",
+      "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/"
+    ],
+    [
+      "Curso oficial · Microsoft Learn",
+      "https://learn.microsoft.com/en-us/training/courses/az-305t00/"
+    ],
+    [
+      "Microsoft Learning · repositório MIT",
+      "https://github.com/MicrosoftLearning/AZ-305-DesigningMicrosoftAzureInfrastructureSolutions"
+    ],
+    [
+      "Adaptação do laboratório · azurecertprep/azurecertprep.github.io",
+      "https://github.com/azurecertprep/azurecertprep.github.io/blob/main/docs/az-305/self-assessment.md"
+    ],
+    [
+      "Licença MIT da atividade",
+      "https://github.com/azurecertprep/azurecertprep.github.io/blob/main/LICENSE"
+    ]
+  ]
+}

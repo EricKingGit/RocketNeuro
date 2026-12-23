@@ -29,23 +29,25 @@ function cleanExercises(items){
   return {id:x.id,title,intro:safe(x.intro,650),origin:field(x.origin||'Manual','a origem',140),steps}
  })
 }
+// A chave dos exercícios do catálogo permanece estável mesmo com códigos pessoais repetidos.
+function trackKey(exam){return exam.lessons?'@'+(exam.catalogId||exam.id):exam.id}
 function initialTracks(){
  try{
    const saved=JSON.parse(localStorage.getItem(extraKey)||'{}');
-   for(const id of builtInCodes)if(saved[id])userTracks[id]=cleanExercises(saved[id])
+   for(const exam of DATA.exams){const id=trackKey(exam);if(saved[id])userTracks[id]=cleanExercises(saved[id])}
  }catch{warning()}
  try{reviewPaths=mergeReviewPaths(JSON.parse(localStorage.getItem(reviewPathKey)||'{}'))}catch{warning()}
  rebuildTracks();
  try{labWork=readLabs(JSON.parse(localStorage.getItem(labStore)||'{}'))}catch{warning()}
 }
-function exercises(id=cert.id){return library.get(id)?.labs||userTracks[id]||[]}
+function exercises(id=cert.id){return library.get(id)?.labs||userTracks[trackKey(byCode.get(id)||{id})]||[]}
 function rebuildTracks(){
  const prior=new Map(allLabs.filter(l=>l.custom).map(l=>[l.id,l]));
  allLabs.length=baseCount;
  for(const exam of exams){
-   const staticLabs=exam.custom?[]:courseware[exam.id]||[];
+   const staticLabs=exam.custom?[]:courseware[exam.catalogId||exam.id]||[];
    for(const lesson of [...staticLabs,...exercises(exam.id)]){
-    const id=exam.id+'/'+lesson.id;
+    const id=trackKey(exam)+'/'+lesson.id;
     const added={...lesson,id,exam:exam.id,domain:-1,extraId:lesson.id,custom:!staticLabs.includes(lesson)};
     if(prior.has(id)&&JSON.stringify(prior.get(id).steps)!==JSON.stringify(added.steps))delete labWork[id];
     allLabs.push(added)
@@ -96,7 +98,7 @@ async function storeExercises(exam,rows){
   requireBank(b&&b.revision===exam.revision,'A prova mudou. Abra novamente.');
   await persistBank(b.id,{...b,labs,revision:b.revision+1},b)
  }else{
-  const out={...userTracks,[exam.id]:labs};
+  const out={...userTracks,[trackKey(exam)]:labs};
   localStorage.setItem(extraKey,JSON.stringify(out));userTracks=out;rebuildTracks()
  }
 }

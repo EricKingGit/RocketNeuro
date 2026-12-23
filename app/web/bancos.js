@@ -8,11 +8,27 @@ function field(v,name,max=8000,optional=false){
  requireBank(typeof v==='string'&&v.length<=max&&!v.includes('\0')&&(optional||v.trim()),'Confira '+name+' (até '+max+' caracteres).');
  return v.trim()
 }
-function bankInfo(raw){
+// As cinco novas provas têm histórico próprio. Um pacote pessoal anterior
+// pode conservar o código original sem substituir a prova do catálogo.
+function canRecover(id){
+ const e=byCode.get(id)
+ return !!e?.lessons&&!e.catalogId
+}
+function reservePersonalCode(old,reserved){
+ const included=byCode.get(old)
+ if(!included||!(included===mainAZ||canRecover(old)))return
+ const base=old+'-ROCKETNEURO'
+ let id=base,k=1
+ while(reserved.has(id)||builtInCodes.has(id))id=base+'-'+k++
+ byCode.delete(old);builtInCodes.delete(old)
+ for(const q of included.qs)all.delete(q.uid)
+ included.catalogId=old;included.id=id;builtInCodes.add(id);registerExam(included)
+}
+function bankInfo(raw,recover=false){
  requireBank(raw&&typeof raw==='object','Faltam os dados da prova.');
  const id=field(raw.id,'o código',24).toUpperCase();
  requireBank(/^[A-Z0-9][A-Z0-9_-]{1,23}$/.test(id)&&!/^(CON|AUX|PRN|NUL|COM\d|LPT\d)$/.test(id),'Use de 2 a 24 letras, números, hífen ou sublinhado no código.');
- requireBank(!builtInCodes.has(id),'O código '+id+' é reservado para uma prova incluída no aplicativo.');
+ requireBank(!builtInCodes.has(id)||(recover&&canRecover(id)),'O código '+id+' é reservado para uma prova incluída no aplicativo.');
  return {id,titulo:field(raw.titulo,'o título',160),sobre:field(raw.sobre??'','a descrição',3000,true),license:field(raw.license??'','a fonte ou licença',4000,true)}
 }
 function cleanQuestion(raw){
@@ -34,8 +50,8 @@ function cleanQuestion(raw){
    meaning:field(raw.meaning??'','o significado',1800,true),memo:field(raw.memo??'','a dica',1000,true),
    take:field(raw.take??'','a explicação',5000,true),result:field(raw.result??'','a resposta resumida',3000,true)}
 }
-function cleanBank(raw,draft=false){
- const info=bankInfo(raw);
+function cleanBank(raw,draft=false,recover=false){
+ const info=bankInfo(raw,recover);
  requireBank(Number.isSafeInteger(raw.revision)&&raw.revision>0&&raw.revision<1000000000,'Revisão de prova inválida.');
  requireBank(Array.isArray(raw.qs)&&(draft||raw.qs.length)&&raw.qs.length<=maxQuestions,'Use de 1 a '+maxQuestions+' questões por prova.');
  const ids=new Set(),texts=new Set();
@@ -58,7 +74,7 @@ function packText(bank){return JSON.stringify({format:'RocketNeuro',version:1,ex
 function readPack(text){
  let data;try{data=JSON.parse(text.replace(/^\uFEFF/,''))}catch{throw Error('O arquivo não contém um pacote RocketNeuro válido.')}
  requireBank(data?.format==='RocketNeuro'&&data.version===1,'Formato ou versão incompatível. Use um arquivo .rocketneuro v1.');
- return cleanBank(data.exam)
+ return cleanBank(data.exam,false,true)
 }
 function bankMetrics(qs){
  const m={n:0,long:[0,0],short:[0,0],echo:[0,0]};
@@ -103,14 +119,8 @@ async function loadLibrary(){
      const req=libraryDB.transaction('exams').objectStore('exams').getAll();
      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
    });
-   // Antes da 1.4 o código AZ-104 podia identificar uma prova particular.
-   if(entries.some(r=>r.id===mainAZ.id)){
-     const reserved=new Set(entries.map(r=>r.id));let id='AZ-104-ROCKETNEURO',k=1;
-     while(reserved.has(id))id='AZ-104-ROCKETNEURO-'+k++;
-     byCode.delete(mainAZ.id);builtInCodes.delete(mainAZ.id);
-     for(const q of mainAZ.qs)all.delete(q.uid);
-     mainAZ.id=id;builtInCodes.add(id);registerExam(mainAZ)
-   }
+   const reserved=new Set(entries.map(r=>r.id))
+   for(const included of DATA.exams)if(reserved.has(included.id))reservePersonalCode(included.id,reserved)
    for(const row of entries){
      try{const b=cleanBank(row.bank,true);if(row.id===b.id)installBank(b)}
      catch{libraryIssue='Uma prova local está incompatível. Confira seus pacotes de origem.'}
@@ -122,10 +132,11 @@ async function loadLibrary(){
 }
 // A troca só fica visível após a conclusão da transação. Uma segunda janela
 // não pode sobrescrever uma edição que ainda não carregou.
-async function persistBank(id,raw,expected=library.get(id)){
+async function persistBank(id,raw,expected=library.get(id),recover=false){
  requireBank(libraryDB,'Não há armazenamento disponível neste perfil.');
- const b=raw?cleanBank(raw,true):null;
- requireBank(!builtInCodes.has(id)&&(!b||b.id===id),'Código de prova inválido.');
+ const b=raw?cleanBank(raw,true,recover):null;
+ const alias=b&&recover&&canRecover(id);
+ requireBank((alias||!builtInCodes.has(id))&&(!b||b.id===id),'Código de prova inválido.');
  await new Promise((resolve,reject)=>{
     const tx=libraryDB.transaction('exams','readwrite'),store=tx.objectStore('exams'),req=store.get(id);
     let reason='Falha ao gravar a prova. Verifique o espaço local disponível.';
@@ -137,6 +148,7 @@ async function persistBank(id,raw,expected=library.get(id)){
     };
     tx.oncomplete=resolve;tx.onabort=()=>reject(Error(reason))
  });
+ if(alias)reservePersonalCode(id,library);
  if(b)installBank(b);
  else{installBank({id,qs:[]});library.delete(id);if(cert.id!==previous)save()}
  rebuildTracks()
