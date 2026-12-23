@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
 (async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true});
  try{
-  const p=await browser.newPage(),url='https://estudo.rocketneuro.invalid/RocketNeuro.html',file='entregas/Equipe/web/RocketNeuro.html';
+  const p=await browser.newPage(),url='https://estudo.rocketneuro.invalid/RocketNeuro.html',file='entregas/web/index.html';
   p.setDefaultTimeout(8000);
   await p.route('**/*',r=>r.request().url()===url?r.fulfill({path:path.resolve(file),contentType:'text/html'}):r.abort());
   await p.goto(url);await p.evaluate(()=>window.rocketNeuroReady);

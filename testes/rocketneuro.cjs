@@ -7,7 +7,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   p.setDefaultTimeout(4200);
   p.on('pageerror',err=>errors.push(String(err)));
   p.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
-  await p.goto(pathToFileURL(path.resolve('entregas/Equipe/web/RocketNeuro.html')).href);
+  await p.goto(pathToFileURL(path.resolve('entregas/web/index.html')).href);
   await p.evaluate(()=>window.rocketNeuroReady);
   await p.evaluate(()=>document.fonts.ready);
   const click=sel=>p.locator(sel).first().click();

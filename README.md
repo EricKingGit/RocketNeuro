@@ -100,7 +100,7 @@ As provas locais ficam em IndexedDB, no perfil do aplicativo ou do navegador. **
 ## Abrir e distribuir
 
 - Se baixou o aplicativo compilado, extraia todo o conteúdo de `RocketNeuro-win-x64.zip` e abra `RocketNeuro/RocketNeuro.exe`. Se [compilou localmente](#gerar-e-verificar), abra `entregas/Equipe/RocketNeuro.exe`.
-- O executável é local e sem assinatura digital. Requer Windows x64 com .NET Framework 4.8 e Edge WebView2 Runtime. Se necessário, use `web/RocketNeuro.html` no navegador permitido pela organização. A consulta às fontes externas exige internet.
+- O executável é local e sem assinatura digital. Requer Windows x64 com .NET Framework 4.8 e Edge WebView2 Runtime. O executável carrega a interface embutida em memória. Para atualizar a versão 1.5.0, extraia o novo ZIP em uma pasta vazia. Isso evita manter o HTML antigo na pasta de instalação. O perfil de estudo do Windows permanece no mesmo local. A consulta às fontes externas exige internet.
 
 | Edição | AB-100 | AI-103 | AZ-104 | Total | Com nota |
 |---|---:|---:|---:|---:|---:|
@@ -147,7 +147,7 @@ python -X utf8 app/gerar.py
 python -X utf8 testes/pacotes.py
 ```
 
-Para gerar somente o HTML, use `python -X utf8 app/gerar.py --html`. Esse modo grava `entregas/web/index.html` e a cópia usada pelo Windows em `entregas/Equipe/web/RocketNeuro.html`. A compilação completa usa o compilador C# do .NET Framework de 64 bits e o Windows 10 SDK com UnionMetadata. O gerador procura o SDK WebView2 e as bibliotecas de autenticação do Microsoft Entra em cache, baixa do NuGet os pacotes necessários e confere o SHA-256. O PDF.js 5.6.205 vem em `app/vendor/pdfjs` junto com a licença Apache 2.0.
+Para gerar somente o HTML, use `python -X utf8 app/gerar.py --html`. Esse modo grava apenas `entregas/web/index.html`. Na compilação para Windows, o gerador compacta a mesma página e a incorpora como recurso de `RocketNeuro.exe`. A compilação completa usa o compilador C# do .NET Framework de 64 bits e o Windows 10 SDK com UnionMetadata. O gerador procura o SDK WebView2 e as bibliotecas de autenticação do Microsoft Entra em cache, baixa do NuGet os pacotes necessários e confere o SHA-256. O PDF.js 5.6.205 vem em `app/vendor/pdfjs` junto com a licença Apache 2.0.
 
 ### Pacote para download
 

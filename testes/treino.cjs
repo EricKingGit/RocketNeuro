@@ -5,7 +5,7 @@ try{
 const ed='Equipe';
 const p=await b.newPage({viewport:{width:1366,height:900}}),errs=[];
 p.on('pageerror',e=>{errs.push(String(e)); console.log('ERROR',String(e))});
-await p.goto(pathToFileURL(path.resolve('entregas/'+ed+'/web/RocketNeuro.html')).href);
+await p.goto(pathToFileURL(path.resolve('entregas/web/index.html')).href);
 await p.evaluate(()=>window.rocketNeuroReady);
 const ev=(f,...a)=>p.evaluate(f,...a), click=async s=>p.locator(s).first().click({timeout:3000}),shot=async n=>{await p.screenshot({path:'work/'+n+'.png'})};
 await shot('home');await click('#auditLink');assert.match(await p.locator('#auditBlock').innerText(),/193 de 234/);await shot('audit');await click('nav button:nth-child(1)');await click('.hero .bright');await click('#reveal');await click('#confirm');assert(await p.locator('#quantity .chip').count());

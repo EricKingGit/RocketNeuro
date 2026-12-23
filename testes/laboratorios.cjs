@@ -12,7 +12,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const ev=fn=>p.evaluate(fn),click=s=>p.locator(s).first().click(),shot=async(name,fullPage=false)=>p.screenshot({path:out+'/'+name+'.png',fullPage,animations:'disabled'});
  const fit=async()=>assert(await ev(()=>document.documentElement.scrollWidth<=innerWidth),'Página excede largura');
  async function load(){
-   await p.goto(pathToFileURL(path.resolve(base+'/Equipe/web/RocketNeuro.html')).href);
+   await p.goto(pathToFileURL(path.resolve(base+'/web/index.html')).href);
    await ev(()=>window.rocketNeuroReady);
  }
  async function closeAndReopen(){

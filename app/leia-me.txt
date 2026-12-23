@@ -1,4 +1,4 @@
-1. Extraia o ZIP inteiro no próprio computador. Abra RocketNeuro.exe dentro da pasta extraída. Mantenha as DLLs e a pasta web junto do programa.
+1. Extraia o ZIP inteiro no próprio computador. Abra RocketNeuro.exe dentro da pasta extraída. Mantenha as DLLs junto do programa. A interface está embutida no executável. Para atualizar, extraia a versão nova em uma pasta vazia.
 2. Escolha uma certificação. A primeira rodada oculta as opções até você tentar lembrar a resposta. Na correção, siga os três campos e repita a frase curta.
 3. Em Treinar, filtre por banco, tema ou formato. Em Revisão, refaça as dúvidas e confira quantas acertou de primeira sem chutar. Use Avaliar os bancos para ver quais pistas podem enganar. Em Material, abra o plano da AB-100 e as fontes oficiais.
 
@@ -27,7 +27,7 @@ Em Converter documento, selecione o material e clique em Ler material. Confira o
 
 O tema escuro é o padrão. Use os botões Escuro e Claro no menu para salvar sua preferência.
 
-O programa é independente e local. Foi compilado para Windows x64 com .NET Framework 4.8 e Microsoft Edge WebView2 Runtime. O executável não tem assinatura de editor. Se a política da empresa restringir executáveis, use web\RocketNeuro.html em um navegador permitido. O treino funciona offline. Os links externos e a avaliação oficial precisam de internet.
+O programa é independente e local. Foi compilado para Windows x64 com .NET Framework 4.8 e Microsoft Edge WebView2 Runtime. O executável não tem assinatura de editor. O treino funciona offline. Os links externos e a avaliação oficial precisam de internet.
 
 Cada perfil do Windows guarda o progresso do aplicativo em %LOCALAPPDATA%\RocketNeuro\Perfil. Pessoas que usam a mesma conta do Windows compartilham esse perfil. O HTML no navegador usa outro armazenamento, que pode depender do caminho do arquivo. Para trocar de dispositivo ou de modo, use Meu backup e importe o JSON no destino. O ZIP original não inclui respostas pessoais. O backup JSON inclui o progresso individual, os rascunhos dos laboratórios e o registro do desafio. Em outro computador, importe suas provas .rocketneuro antes de restaurar o JSON.
 

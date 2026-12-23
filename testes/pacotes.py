@@ -1,6 +1,6 @@
 """Confere o pacote público e a ausência de conteúdo particular. Não executa o HTML."""
 from pathlib import Path
-import hashlib, json, sys, zipfile
+import gzip, hashlib, json, sys, zipfile
 from collections import Counter
 BASE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BASE/'app'))
@@ -8,7 +8,7 @@ from conteudo import catalog,read,dumps
 from gerar import render,identity_libs,icon_frames
 OUT=BASE/'entregas'
 expected_files={'RocketNeuro.exe','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll',
-  'LEIA-ME.txt','ROTEIRO-AZ-104.md','CONECTORES.txt','web/RocketNeuro.html','licencas/AZ-104-MIT.txt','licencas/AB-100-MIT.txt','licencas/AI-103-MIT.txt','licencas/WebView2-LICENSE.txt','licencas/WebView2-NOTICE.txt'}
+  'LEIA-ME.txt','ROTEIRO-AZ-104.md','CONECTORES.txt','licencas/AZ-104-MIT.txt','licencas/AB-100-MIT.txt','licencas/AI-103-MIT.txt','licencas/WebView2-LICENSE.txt','licencas/WebView2-NOTICE.txt'}
 expected_files.update(identity_libs())
 expected_files.add('LICENSE.txt')
 expected_files.add('licencas/PDF.js-5.6.205-Apache-2.0.txt')
@@ -36,8 +36,12 @@ def check():
     for code in ['AI-103','AB-100','AZ-104']:
         license=(folder/'licencas'/(code+'-MIT.txt')).read_bytes()
         assert b'Permission is hereby granted' in license and b'Copyright' in license
-    html=read(folder/'web/RocketNeuro.html')
-    assert (OUT/'web/index.html').read_bytes()==(folder/'web/RocketNeuro.html').read_bytes()
+    html=read(OUT/'web/index.html')
+    exe=(folder/'RocketNeuro.exe').read_bytes()
+    page=(BASE/'work/RocketNeuro.Page.gz').read_bytes()
+    assert page in exe and gzip.decompress(page)==html.encode('utf8')
+    assert html.encode('utf8') not in exe
+    assert not any(p.lower().endswith(('.htm','.html','.gz')) for p in actual)
     assert read(BASE/'LICENSE')==read(folder/'LICENSE.txt') and read(BASE/'LICENSE') in html
     assert html==render(data)
     frames=icon_frames()

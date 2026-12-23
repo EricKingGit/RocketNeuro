@@ -22,7 +22,7 @@ async function fixture(ext){
     p.on('pageerror',e=>{console.log(e.message);issues.push(e.message)});
     p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,220))});
     p.setDefaultTimeout(8500);
-    const file=path.resolve(base+'/Equipe/web/RocketNeuro.html');
+    const file=path.resolve(base+'/web/index.html');
     const url=host?'https://estudo.rocketneuro.invalid/RocketNeuro.html':pathToFileURL(file).href;
     await p.route('**/*',r=>{
       if(r.request().url()===url)return r.fulfill({path:file,contentType:'text/html'});

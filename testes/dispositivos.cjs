@@ -5,6 +5,7 @@ function nativeRoundTrip(json){
  const tmp=fs.mkdtempSync(path.resolve('work/rn-cross-'));
  const dir=path.join(tmp,'app');
  fs.cpSync(path.resolve('entregas/Equipe'),dir,{recursive:true});
+ assert.ok(!fs.existsSync(path.join(dir,'web','RocketNeuro.html')));
  fs.writeFileSync(path.join(dir,'amostra-backup.json'),json);
  execFileSync(path.join(dir,'RocketNeuro.exe'),['--verificar'],{
   cwd:dir,windowsHide:true,timeout:90000,env:{...process.env,TEMP:tmp,TMP:tmp}
@@ -12,21 +13,22 @@ function nativeRoundTrip(json){
  const root=path.join(tmp,'RocketNeuroQA'),folders=fs.readdirSync(root);
  assert.equal(folders.length,1);
  const result=path.join(root,folders[0]);
- assert.match(fs.readFileSync(path.join(result,'teste.log'),'utf8'),/Backup web restaurado/);
+ const log=fs.readFileSync(path.join(result,'teste.log'),'utf8');
+ assert.match(log,/Backup web restaurado/);
+ assert.ok(log.split('Interface embutida carregada.').length>=3,'A página deve vir do executável na abertura e na recarga');
+ assert.ok(!fs.existsSync(path.join(dir,'web','RocketNeuro.html')));
  return path.join(result,'Teste.json')
 }
 (async()=>{
  const b=await chromium.launch({channel:'msedge',headless:true});
  try{
-  const file=path.resolve('entregas/Equipe/web/RocketNeuro.html');
   const web=path.resolve('entregas/web/index.html');
-  assert.ok(fs.readFileSync(file).equals(fs.readFileSync(web)));
   const pc=await b.newPage(),phone=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const errors=[];
   for(const p of [pc,phone]){
    p.setDefaultTimeout(4500);
    p.on('pageerror',e=>errors.push(String(e)));
-   const url=p===pc?pathToFileURL(file).href:'https://rocketneuro.invalid/';
+   const url=p===pc?pathToFileURL(web).href:'https://rocketneuro.invalid/';
    if(p===phone)await p.route('**/*',r=>r.request().url()===url?r.fulfill({path:web,contentType:'text/html'}):r.abort());
    await p.goto(url);await p.evaluate(()=>window.rocketNeuroReady)
   }

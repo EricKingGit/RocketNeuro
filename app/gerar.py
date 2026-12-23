@@ -2,6 +2,7 @@
 from conteudo import *
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 from time import localtime
+import gzip
 import argparse,base64,hashlib,struct,subprocess,os,urllib.request,re
 APP=ROOT/'app';WORK=ROOT/'work';OUT=ROOT/'entregas'
 VER='1.0.4402.50'
@@ -67,7 +68,7 @@ def render(dataset):
     if len(scripts)!=2:raise ValueError('Verifique os scripts da página antes de liberar o pacote.')
     hashes=[base64.b64encode(hashlib.sha256(s.encode('utf8')).digest()).decode('ascii') for s in scripts]
     return source.replace('__HASHES__'," ".join(f"'sha256-{v}'" for v in hashes),1)
-def native():
+def native(html):
     nu=WORK/'webview2.nupkg'
     if not nu.exists():urllib.request.urlretrieve(URL,nu)
     if sha(nu)!=DIGEST:raise ValueError('Verifique a versão do SDK de WebView2 e o SHA-256.')
@@ -82,13 +83,14 @@ def native():
     sdk=Path(os.environ['ProgramFiles(x86)'])/'Windows Kits/10/UnionMetadata'
     contracts=sorted(sdk.glob('10.*/Windows.winmd'))
     if not contracts:raise RuntimeError('Instale o Windows 10 SDK com UnionMetadata.')
-    refs=['/r:'+str(contracts[-1])]
+    resource=WORK/'RocketNeuro.Page.gz'
+    resource.write_bytes(gzip.compress(html,compresslevel=9,mtime=0))
+    refs=['/r:'+str(contracts[-1]),'/resource:work\\RocketNeuro.Page.gz,RocketNeuro.Page.gz,private']
     refs+=['/r:System.Net.Http.dll','/r:System.Web.Extensions.dll','/r:System.Runtime.dll','/r:System.Runtime.WindowsRuntime.dll','/r:System.Runtime.InteropServices.WindowsRuntime.dll','/r:work\\Microsoft.Identity.Client.dll','/r:work\\Microsoft.IdentityModel.Abstractions.dll']
     subprocess.run([str(csc),*refs,'/nologo','/codepage:65001','/optimize+','/target:winexe','/platform:x64','/win32icon:app\\windows\\RocketNeuro.ico','/win32manifest:app\\windows\\RocketNeuro.manifest','/out:work\\RocketNeuro.exe','/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:work\\Microsoft.Web.WebView2.Core.dll','/r:work\\Microsoft.Web.WebView2.WinForms.dll','app\\windows\\Conector.cs','app\\windows\\RocketNeuro.cs'],cwd=ROOT,check=True)
     return {'RocketNeuro.exe':(WORK/'RocketNeuro.exe').read_bytes(),**{(name if name.endswith('.dll') or name.startswith('licencas/') else 'licencas/WebView2-'+name):v for name,v in files.items()}}
-def create(win,make_zip=False):
-    dataset=catalog();edition=dataset['edition']
-    dest=OUT/edition;dest.mkdir(parents=True,exist_ok=True)
+def create(html_only=False,make_zip=False):
+    dataset=catalog()
     htmlfile=render(dataset)
     if 'contosoA' in htmlfile or any(q['bank']=='A' for e in dataset['exams'] for q in e['qs']):
         raise ValueError('Material particular detectado. Geração cancelada.')
@@ -96,7 +98,13 @@ def create(win,make_zip=False):
     web=OUT/'web'
     web.mkdir(exist_ok=True)
     (web/'index.html').write_bytes(html)
-    files={'web/RocketNeuro.html':html,'LICENSE.txt':(ROOT/'LICENSE').read_bytes(),**win}
+    if html_only:return
+    from az104 import portable
+    win=native(html)
+    (OUT/'AZ-104.rocketneuro').write_text(portable(),encoding='utf8')
+    edition=dataset['edition']
+    dest=OUT/edition;dest.mkdir(parents=True,exist_ok=True)
+    files={'LICENSE.txt':(ROOT/'LICENSE').read_bytes(),**win}
     contents=[]
     for t in dataset['exams']:
         files['licencas/'+t['id']+'-MIT.txt']=('\n'.join(x[1] for x in t['links'] if x[1].startswith('https://github.com'))+'\n\n'+t['license']).encode('utf-8-sig')
@@ -104,7 +112,7 @@ def create(win,make_zip=False):
     notice='Cada pessoa deve usar o próprio perfil do Windows.'
     files['ROTEIRO-AZ-104.md']=read(CERT/'AZ-104/ROTEIRO.md').replace('\n','\r\n').encode('utf-8-sig')
     files['CONECTORES.txt']=read(ROOT/'CONECTORES.txt').replace('\n','\r\n').encode('utf-8-sig')
-    files['LEIA-ME.txt']=('RocketNeuro 1.5 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
+    files['LEIA-ME.txt']=('RocketNeuro 1.5.1 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
     ordered=sorted(files.items(),key=lambda pair:pair[0]!='RocketNeuro.exe')
     for path,b in ordered:
         target=dest/path
@@ -135,7 +143,4 @@ if __name__=='__main__':
     mode.add_argument('--zip',action='store_true',help='Gerar os pacotes de distribuição para Windows e web.')
     args=parser.parse_args()
     WORK.mkdir(exist_ok=True);OUT.mkdir(exist_ok=True)
-    from az104 import portable
-    common={} if args.html else native()
-    if common:(OUT/'AZ-104.rocketneuro').write_text(portable(),encoding='utf8')
-    create(common,args.zip)
+    create(html_only=args.html,make_zip=args.zip)

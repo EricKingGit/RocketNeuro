@@ -15,7 +15,7 @@ const url='https://estudo.rocketneuro.invalid/RocketNeuro.html',base=process.arg
   await shot(s);await p.setViewportSize({width:1370,height:975})
  };
  await p.route('**/*',r=>{
-  if(r.request().url()===url)return r.fulfill({path:path.resolve(base+'/Equipe/web/RocketNeuro.html'),contentType:'text/html'});
+  if(r.request().url()===url)return r.fulfill({path:path.resolve(base+'/web/index.html'),contentType:'text/html'});
   network.push(r.request().url());return r.abort()
  });
  await p.addInitScript(()=>{
@@ -135,7 +135,7 @@ const url='https://estudo.rocketneuro.invalid/RocketNeuro.html',base=process.arg
     grade(4,true,false);grade(4,false,true,'flash');grade(5,true,false);grade(5,false,false);
     grade(6,false,false);grade(6,true,false,'flash');grade(7,false,false);grade(7,true,false)
    });
-   file=base+'/Equipe/web/RocketNeuro.html';await old.reload();await old.evaluate(()=>window.rocketNeuroReady);
+   file=base+'/web/index.html';await old.reload();await old.evaluate(()=>window.rocketNeuroReady);
    assert.deepEqual(await old.evaluate(()=>[reviewPool().map(r=>r.outcome).sort(),reviewPool(true).length]),[['guess','miss','miss','old'],5]);
    await old.evaluate(()=>{go('review');planReview()});
    assert.equal(await old.evaluate(()=>docFlow.batches.reduce((n,b)=>n+b.rows.length,0)),4);

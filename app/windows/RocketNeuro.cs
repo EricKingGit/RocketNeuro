@@ -1,6 +1,7 @@
 using System;
 using System.Text;
 using System.IO;
+using System.IO.Compression;
 using System.Drawing;
 using System.Windows.Forms;
 using System.Diagnostics;
@@ -9,13 +10,12 @@ using Microsoft.Web.WebView2.WinForms;
 using System.Reflection;
 [assembly: AssemblyTitle("RocketNeuro")]
 [assembly: AssemblyDescription("Treinos individuais de certificação")]
-[assembly: AssemblyVersion("1.5.0.0")]
+[assembly: AssemblyVersion("1.5.1.0")]
 [assembly: AssemblyProduct("RocketNeuro")]
 internal sealed partial class RocketNeuro : Form {
     const string Home = "https://estudo.rocketneuro.invalid/RocketNeuro.html";
     readonly bool testing;
     readonly WebView2 browser = new WebView2();
-    readonly string folder=Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "web");
     readonly string userFolder;
     int step;
     RocketNeuro(bool test) {
@@ -33,9 +33,19 @@ internal sealed partial class RocketNeuro : Form {
         Controls.Add(browser);
         Shown+=Launch;
     }
+    static byte[] LoadPage(){
+        using(var resource=typeof(RocketNeuro).Assembly.GetManifestResourceStream("RocketNeuro.Page.gz")){
+            if(resource==null)throw new InvalidDataException("Interface ausente no executável.");
+            using(var gzip=new GZipStream(resource,CompressionMode.Decompress))
+            using(var page=new MemoryStream()){
+                gzip.CopyTo(page);
+                return page.ToArray();
+            }
+        }
+    }
     async void Launch(object sender, EventArgs e){
         try{
-            if(!File.Exists(Path.Combine(folder,"RocketNeuro.html")))throw new IOException("Extraia o ZIP completo, inclusive a pasta web.");
+            var page=LoadPage();
             Directory.CreateDirectory(userFolder);
             CoreWebView2Environment env=await CoreWebView2Environment.CreateAsync(null,userFolder);
             await browser.EnsureCoreWebView2Async(env);
@@ -47,7 +57,17 @@ internal sealed partial class RocketNeuro : Form {
             web.Settings.IsWebMessageEnabled=true;
             web.WebMessageReceived+=ReceiveConversion;
             FormClosing+=(s,args)=>EndAI();
-            web.SetVirtualHostNameToFolderMapping("estudo.rocketneuro.invalid",folder,CoreWebView2HostResourceAccessKind.DenyCors);
+            // Preserve a origem do perfil anterior sem servir arquivos da pasta do usuário.
+            web.AddWebResourceRequestedFilter(Home,CoreWebView2WebResourceContext.Document,CoreWebView2WebResourceRequestSourceKinds.Document);
+            web.WebResourceRequested+=(s,a)=>{
+                if(a.Request.Uri!=Home || a.Request.Method!="GET"){
+                    a.Response=env.CreateWebResourceResponse(null,403,"Forbidden","Cache-Control: no-store");
+                    return;
+                }
+                a.Response=env.CreateWebResourceResponse(new MemoryStream(page,false),200,"OK",
+                    "Content-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: frame-ancestors 'none'");
+                if(testing)LogTest("Interface embutida carregada.");
+            };
             web.NavigationStarting+=(s,a)=>{ if(a.Uri!=Home){a.Cancel=true;} };
             web.NewWindowRequested+=(s,a)=>{
                 a.Handled=true;
@@ -191,7 +211,7 @@ internal sealed partial class RocketNeuro : Form {
     void Problem(string msg){
         LogTest(msg);
         Environment.ExitCode=2;
-        if(!testing)MessageBox.Show("O aplicativo precisa do Microsoft Edge WebView2 Runtime e de todos os arquivos do ZIP. Você também pode abrir web\\RocketNeuro.html no navegador.\n\n"+msg,"RocketNeuro",MessageBoxButtons.OK,MessageBoxIcon.Information);
+        if(!testing)MessageBox.Show("O aplicativo precisa do Microsoft Edge WebView2 Runtime e de todos os arquivos do ZIP.\n\n"+msg,"RocketNeuro",MessageBoxButtons.OK,MessageBoxIcon.Information);
         Close();
     }
     [STAThread] static void Main(string[] args){
@@ -199,6 +219,6 @@ internal sealed partial class RocketNeuro : Form {
         if(test)Environment.ExitCode=3;
         Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
         try{Application.Run(new RocketNeuro(test));}
-        catch(Exception ex){Environment.ExitCode=4;if(!test)MessageBox.Show("Extraia todos os arquivos do ZIP ou abra web\\RocketNeuro.html no navegador.\n"+ex.Message,"RocketNeuro");}
+        catch(Exception ex){Environment.ExitCode=4;if(!test)MessageBox.Show("Extraia todos os arquivos do ZIP antes de executar o programa.\n"+ex.Message,"RocketNeuro");}
     }
 }

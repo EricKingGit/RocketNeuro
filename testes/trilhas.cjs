@@ -11,7 +11,7 @@ const url='https://estudo.rocketneuro.invalid/RocketNeuro.html',out='output/play
   p=await browser.newPage({viewport:{width:1360,height:950}});
   p.setDefaultTimeout(6500);p.on('pageerror',e=>{errors.push(String(e));console.error(String(e).slice(0,160))});
   await p.route('**/*',r=>{
-    if(r.request().url()===url)return r.fulfill({path:path.resolve(base+'/Equipe/web/RocketNeuro.html'),contentType:'text/html'});
+    if(r.request().url()===url)return r.fulfill({path:path.resolve(base+'/web/index.html'),contentType:'text/html'});
     online.push(r.request().url());return r.abort()
   });
   if(host)await p.addInitScript(()=>{

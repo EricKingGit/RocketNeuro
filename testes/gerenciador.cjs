@@ -18,7 +18,7 @@ async function sheet(){
  async function open(){
    p=await browser.newPage({viewport:{width:1280,height:900}});p.setDefaultTimeout(4800);
    p.on('pageerror',e=>{errors.push(String(e));console.error(e)});
-   await p.goto(pathToFileURL(path.resolve('entregas/Equipe/web/RocketNeuro.html')).href);
+   await p.goto(pathToFileURL(path.resolve('entregas/web/index.html')).href);
    await p.evaluate(()=>window.rocketNeuroReady);
    assert.equal(await p.getAttribute('html','data-theme'),'dark')
  }
@@ -92,7 +92,7 @@ async function sheet(){
    assert.deepEqual(await p.evaluate(()=>exams.map(e=>e.id)),['AB-100','AI-103','AZ-104']);
    await click('.rnMenu');await manager();await pack(bank);await apply();
    assert.equal(await p.evaluate(()=>state(byCode.get('EX-100').qs[0]).tries),1);
-   const fresh=await browser.newPage();await fresh.goto(pathToFileURL(path.resolve('entregas/Equipe/web/RocketNeuro.html')).href);
+   const fresh=await browser.newPage();await fresh.goto(pathToFileURL(path.resolve('entregas/web/index.html')).href);
    await fresh.evaluate(()=>window.rocketNeuroReady);
    await fresh.locator('nav button:last-child').click();
    await fresh.setInputFiles('#packFile','testes/exemplos/EX-100.rocketneuro');await fresh.click('#applyBank');await fresh.waitForSelector('#popup',{state:'hidden'});
