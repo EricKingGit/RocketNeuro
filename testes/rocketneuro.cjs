@@ -81,7 +81,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
      if([1440,390].includes(width))await p.screenshot({path:`work/rn-${name}-${width}-${theme}.png`,fullPage:true})
     };
     await nav('home');await check('orbita');
-    for(const [name,dest] of [['Contribuir no GitHub','EricKingGit/RocketNeuro'],['Pagar um café','sponsors/EricKingGit']]){
+    for(const [name,dest] of [['Contribuir no GitHub','EricKingGit/RocketNeuro'],['Pagar um café','sponsors/EricKingGit?frequency=one-time']]){
      const link=p.getByRole('link',{name,exact:true});
      assert.ok(await link.isVisible());
      assert.equal(await link.getAttribute('href'),'https://github.com/'+dest);

@@ -81,7 +81,7 @@ function home(){
  ${classCard()}<div class="spread rnExtras"><button class="plain" data-click="study">${cert.id==='AB-100'?'Plano de 7 dias':'Material de estudo'} ${ic('ArrowRight')}</button><button id="auditLink" class="plain" data-click="auditView">Avaliar os bancos ${ic('ArrowRight')}</button></div>
  <footer class="rnCommunity" aria-label="Apoie o RocketNeuro">
  <a href="https://github.com/EricKingGit/RocketNeuro" target="_blank" rel="noopener noreferrer">${ic('GitHub')} Contribuir no GitHub</a>
- <a href="https://github.com/sponsors/EricKingGit" target="_blank" rel="noopener noreferrer">${ic('Coffee')} Pagar um café</a>
+ <a href="https://github.com/sponsors/EricKingGit?frequency=one-time" target="_blank" rel="noopener noreferrer">${ic('Coffee')} Pagar um café</a>
  </footer></div>`
 }
 
