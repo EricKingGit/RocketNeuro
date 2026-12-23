@@ -1,12 +1,12 @@
 # RocketNeuro
 
-[Baixar para Windows x64](https://github.com/EricKingGit/RocketNeuro/releases/latest/download/RocketNeuro-win-x64.zip) · [Como contribuir](CONTRIBUTING.md)
+**[Estudar online](https://app.rocketneuro.iarossi.tech/)** · [Baixar para Windows x64](https://github.com/EricKingGit/RocketNeuro/releases/latest/download/RocketNeuro-win-x64.zip) · [Site oficial](https://rocketneuro.iarossi.tech/) · [Como contribuir](CONTRIBUTING.md) · [Pagar um café pelo GitHub Sponsors](https://github.com/sponsors/EricKingGit)
 
-Aplicativo de estudo individual para Windows x64. Também funciona como uma página HTML local. O programa corrige respostas, exibe as pistas do enunciado, organiza revisões e permite exportar um backup.
+O RocketNeuro é um aplicativo gratuito e de código aberto para estudar para certificações Microsoft no navegador ou no Windows. Pratique com questões e laboratórios, confira as explicações e organize suas revisões por tema.
 
 **Windows** — Extraia o ZIP inteiro e abra `RocketNeuro/RocketNeuro.exe`. O aplicativo requer o WebView2 Runtime e o .NET Framework 4.8. O executável não possui assinatura digital.
 
-**Web** — Gere a página HTML a partir do código-fonte seguindo as instruções abaixo. O estudo e os backups funcionam no navegador, sem cadastro. A versão web não inclui os conectores de IA ou o OCR do Windows.
+**Web** — Clique em **Estudar online** para começar no celular ou no computador, sem cadastro. O progresso fica salvo no navegador. Para estudar offline, [gere o HTML localmente](#usar-a-partir-do-código-fonte). Os conectores de IA e o OCR estão disponíveis apenas no Windows.
 
 Na visão geral (Órbita), escolha a prova e inicie um treino. Use o mapa de estudos (Atlas) para selecionar um tema. Na sessão de questões (Pulsar), use os números para navegar, marque dúvidas e ative o modo foco para ocultar a navegação. A [galeria interativa](docs/design/index.html) demonstra o fluxo com dados fictícios.
 
