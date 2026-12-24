@@ -18,7 +18,7 @@ async function fixture(ext){
  let issues=[],requests=[];
  const click=s=>p.locator(s).first().click(),shot=name=>p.screenshot({path:out+'/'+name+'.png',fullPage:true}),visible=sel=>p.locator(sel).first().waitFor({state:'visible'}),fill=(s,v)=>p.fill(s,v);
  async function open(host){
-    p=await b.newPage({viewport:{width:1280,height:920}});
+    p=await b.newPage({locale:'pt-BR',viewport:{width:1280,height:920}});
     p.on('pageerror',e=>{console.log(e.message);issues.push(e.message)});
     p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,220))});
     p.setDefaultTimeout(8500);
@@ -48,7 +48,7 @@ async function fixture(ext){
       }
     });
     await p.goto(url);await p.evaluate(()=>window.rocketNeuroReady);
-    await click('nav button:last-child');
+    await click('[data-click=appMenu]');await click('[data-click="menuAction manage"]');
  }
  async function load(file){
    await p.setInputFiles('#docFile',file);await p.waitForFunction(()=>docFlow?.file&&!docFlow.busy);
@@ -101,10 +101,10 @@ async function fixture(ext){
    assert.equal(exported.exam.id,'TEST-102');assert.equal(exported.exam.qs.length,1);assert.ok(!JSON.stringify(exported).includes('submitted by the clerk'));
    console.log('IA simulada, deduplicação, evidência, exportação e tela estreita OK');
    if(process.argv[3]){
-     const legacy=await b.newPage();legacy.setDefaultTimeout(8000);
+     const legacy=await b.newPage({locale:'pt-BR'});legacy.setDefaultTimeout(8000);
      await legacy.goto(pathToFileURL(path.resolve(process.argv[3])).href);
      await legacy.evaluate(()=>window.rocketNeuroReady);
-     await legacy.click('nav button:last-child');
+     await legacy.click('[data-click=appMenu]');await legacy.click('[data-click="menuAction manage"]');
      await legacy.setInputFiles('#packFile',{name:'TEST-102.rocketneuro',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(exported))});
      await legacy.click('#applyBank');await legacy.waitForSelector('#popup',{state:'hidden'});
      await legacy.reload();await legacy.evaluate(()=>window.rocketNeuroReady);

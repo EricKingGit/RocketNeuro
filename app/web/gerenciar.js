@@ -55,13 +55,14 @@ function bankForm(id){
  managerDialog('<h2>'+(b?'Editar prova':'Nova prova')+'</h2><p class="fine">O código identifica a prova nas próximas atualizações.</p>'+
   '<form id="bankForm"><label class="label">Código da prova<input id="bankCode" placeholder="Ex. PL-400" maxlength="24" required '+(b?'readonly':'')+' value="'+h(b?.id)+'"></label>'+
   '<label class="label">Título<input id="bankTitle" required maxlength="160" placeholder="Nome da certificação" value="'+h(b?.titulo)+'"></label>'+
+  atlasFields(b)+
   '<label class="label">Descrição <small>· opcional</small><textarea id="bankAbout" rows="2" maxlength="3000">'+h(b?.sobre)+'</textarea></label>'+
   '<label class="label">Fonte e licença <small>· opcional</small><textarea id="bankLicense" rows="2" maxlength="4000" placeholder="Autoria ou condições de compartilhamento">'+h(b?.license)+'</textarea></label>'+
   '<button class="primary" type="submit">'+(b?'Salvar alterações':'Criar prova')+ic('go')+'</button></form>');
  $('bankForm').onsubmit=async ev=>{
    ev.preventDefault();
    try{
-     let meta=bankInfo({id:$('bankCode').value,titulo:$('bankTitle').value,sobre:$('bankAbout').value,license:$('bankLicense').value});
+     let meta=bankInfo({...atlasInfo(),id:$('bankCode').value,titulo:$('bankTitle').value,sobre:$('bankAbout').value,license:$('bankLicense').value});
      requireBank(b||!library.has(meta.id),'Este código já existe. Escolha outro ou edite a prova existente.');
      await persistBank(meta.id,{...meta,labs:b?.labs,revision:b?b.revision+1:1,nextId:b?.nextId,qs:b?.qs||[]},b);
      $('popup').close();openEditor(meta.id)
@@ -95,6 +96,7 @@ async function previewFile(input,append=false){
    managerDialog('<div class="cap">'+(append?'Adicionar questões':'Importar .rocketneuro')+'</div><h2 class="mt">'+h(next.id)+' · '+h(next.titulo)+'</h2>'+
     '<p>'+next.qs.length+' questões · '+new Set(next.qs.map(q=>q.tema)).size+' temas · Revisão '+next.revision+'</p>'+
     '<p class="fine">'+(next.labs?.length||0)+' laboratórios na prova. '+(last?.labs?.length&&!append&&!same?'A substituição também troca os laboratórios anteriores. Exporte a versão atual para preservá-los.':'')+'</p>'+
+    '<p class="fine">Atlas · '+h(next.atlasGalaxy||'Meu universo')+' / '+h(next.atlasGoal||next.titulo)+'</p>'+
     (canRecover(next.id)?'<p class="notice">A prova pessoal manterá o código '+h(next.id)+'. A prova incluída no Atlas ganhará o sufixo -ROCKETNEURO. Os históricos ficam separados.</p>':'')+
     (next.sobre?'<p class="fine">'+h(next.sobre)+'</p>':'')+
     (next.license?'<details><summary>Fonte e licença</summary><p>'+h(next.license)+'</p></details>':'')+

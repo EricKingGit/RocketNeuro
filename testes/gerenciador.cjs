@@ -16,13 +16,13 @@ async function sheet(){
  const browser=await chromium.launch({channel:'msedge',headless:true}),errors=[];
  let p;
  async function open(){
-   p=await browser.newPage({viewport:{width:1280,height:900}});p.setDefaultTimeout(4800);
+   p=await browser.newPage({locale:'pt-BR',viewport:{width:1280,height:900}});p.setDefaultTimeout(4800);
    p.on('pageerror',e=>{errors.push(String(e));console.error(e)});
    await p.goto(pathToFileURL(path.resolve('entregas/web/index.html')).href);
    await p.evaluate(()=>window.rocketNeuroReady);
    assert.equal(await p.getAttribute('html','data-theme'),'dark')
  }
- const click=s=>p.locator(s).first().click(),fill=(s,v)=>p.locator(s).first().fill(v),manager=()=>click('nav button:last-child'),
+ const click=s=>p.locator(s).first().click(),fill=(s,v)=>p.locator(s).first().fill(v),manager=async()=>{await click('[data-click=appMenu]');await click('[data-click="menuAction manage"]')},
    shot=async n=>p.screenshot({path:output+'/'+n+'.png',fullPage:true}),
    done=async()=>p.waitForSelector('#popup',{state:'hidden'}),
    pack=async d=>p.setInputFiles('#packFile',data('EX-100.rocketneuro',d)),
@@ -58,8 +58,8 @@ async function sheet(){
    await p.setInputFiles('#rowFile',files[0]);await p.waitForSelector('#bankMsg.bad');
    assert.equal(await p.evaluate(()=>editing.qs.length),5);
    await click('#editorList button');await fill('#qTake','O gerente é o responsável por aprovar os pedidos.');await click('#questionForm button[type=submit]');await done();
-   await click('[data-theme-choice=light]');await reload();assert.equal(await p.getAttribute('html','data-theme'),'light');
-   await click('.exams button:last-child');await click('nav button:nth-child(3)');await click('#results button');await click('#flag');await click('#reveal');await click('input[value="1"]');await click('#confirm');
+   await click('#nav .switchMode');await reload();assert.equal(await p.getAttribute('html','data-theme'),'light');
+   await click('[data-click=searchAtlas]');await fill('#findAtlas','EX-100');await click('#atlasResults button');await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction catalog"]');await click('#results button');await click('#flag');await click('#reveal');await click('input[value="1"]');await click('#confirm');
    assert.match(await p.innerText('.bridge'),/manager approval/);assert.equal(await p.evaluate(()=>state(cert.qs[0]).hits),1);
    await manager();await shot('biblioteca-clara');
    const [fileName,content]=await download('.manager button:has-text("Exportar")');
@@ -70,7 +70,7 @@ async function sheet(){
    await open();await manager();await pack(bank);await shot('previa-importacao');await apply();
    await reload();await manager();await shot('gerenciador');
    assert.equal(await p.evaluate(()=>library.size),1);assert.equal(await p.evaluate(()=>Object.keys(db).length),0);
-   await click('button:has-text("Estudar")');await click('nav button:nth-child(3)');await click('#results button');await click('#reveal');await click('input[value="0"]');await click('#confirm');await shot('correcao');
+   await click('button:has-text("Estudar")');await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction catalog"]');await click('#results button');await click('#reveal');await click('input[value="0"]');await click('#confirm');await shot('correcao');
    assert.equal(await p.evaluate(()=>state(cert.qs[0]).hits),0);
    await manager();await pack(bank);await p.waitForSelector('#popup .tip');await click('.close');
    const revised=structuredClone(bank);revised.exam.titulo='Atendimento atualizado';revised.exam.revision++;
@@ -90,11 +90,11 @@ async function sheet(){
    assert.equal(await p.evaluate(()=>editing.qs.length),4);
    await click('button:has-text("Remover prova")');await click('#removeNow');await done();await reload();
    assert.deepEqual(await p.evaluate(()=>exams.map(e=>e.id)),['AB-100','AI-103','AZ-104','AZ-305','AZ-400','AZ-401','GH-900','SFPC']);
-   await click('.rnMenu');await manager();await pack(bank);await apply();
+   await manager();await pack(bank);await apply();
    assert.equal(await p.evaluate(()=>state(byCode.get('EX-100').qs[0]).tries),1);
-   const fresh=await browser.newPage();await fresh.goto(pathToFileURL(path.resolve('entregas/web/index.html')).href);
+   const fresh=await browser.newPage({locale:'pt-BR'});await fresh.goto(pathToFileURL(path.resolve('entregas/web/index.html')).href);
    await fresh.evaluate(()=>window.rocketNeuroReady);
-   await fresh.locator('nav button:last-child').click();
+   await fresh.click('[data-click=appMenu]');await fresh.click('[data-click="menuAction manage"]');
    await fresh.setInputFiles('#packFile','testes/exemplos/EX-100.rocketneuro');await fresh.click('#applyBank');await fresh.waitForSelector('#popup',{state:'hidden'});
    assert.deepEqual(await fresh.evaluate(()=>byCode.get('EX-100').qs.map(q=>q.form)),['single','multi']);
    await fresh.locator('button:has-text("Editar")').first().click();

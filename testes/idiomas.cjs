@@ -1,0 +1,52 @@
+
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url')
+;(async()=>{
+ const b=await chromium.launch({channel:'msedge',headless:true})
+ try{
+  const p=await b.newPage({locale:'fr-FR',offline:true,viewport:{width:1280,height:890},deviceScaleFactor:.65})
+  p.setDefaultTimeout(5200)
+  const errors=[]
+  p.on('pageerror',e=>{errors.push(e.message);console.log(e.stack.slice(0,330))})
+  p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,150))})
+  const act=a=>p.locator(`[data-act="${a}"]:visible`).first().click()
+  const click=a=>p.locator(`[data-click="${a}"]:visible`).first().click()
+  const ready=async()=>{await p.evaluate(()=>window.rocketNeuroReady);await p.waitForSelector('.gal')}
+  const setLang=async(ui,questions,help)=>{
+   await click('appMenu');await click('menuAction languages')
+   for(const [type,code] of Object.entries({ui,questions,help}))await p.selectOption('#lang-'+type,code)
+   await click('saveLanguages')
+  }
+  const en='en-US',pt='pt-BR'
+  await p.goto(pathToFileURL('entregas/web/index.html').href);await ready()
+  assert.equal(await p.getAttribute('html','lang'),pt)
+  await setLang(en,en,en)
+  await p.reload();await ready()
+  assert.equal(await p.getAttribute('html','lang'),en)
+  assert.match(await p.locator('.maphead h1').innerText(),/Explore galaxies/i)
+  const orig=await p.evaluate(()=>exams.map(e=>e.qs.map(q=>[q.uid,q.tema,q.rows.map(r=>[r[1].length,r[2]])])))
+  await act('galaxy:0');await act('newer');await act('older');await act('map:tests');await act('map:systems');await act('path:0');await act('planet:0')
+  await p.waitForSelector('.terrain.ready')
+  await act('activity:labs');await act('scope:all');await act('launchLab')
+  console.log('lab',await p.locator('#root').innerText().then(s=>s.slice(0,110)))
+  await p.evaluate(()=>{pickExam(exams.findIndex(e=>e.id==='AZ-305'));rocket.atlas(0)})
+  await act('activity:quiz');await act('scope:all');await act('runQ')
+  assert.equal(await p.evaluate(()=>new Set(session.items.map(q=>q.tema)).size===cert.topics.length),true)
+  await p.evaluate(()=>{run([cert.qs[0]]);if(!session.options)showOptions()})
+  assert.match(await p.innerText('.stem'),/Four subscriptions/)
+  await p.locator('.pick').first().click()
+  await setLang(en,pt,pt)
+  assert.match(await p.innerText('.stem'),/Quatro assinaturas/)
+  assert.equal(await p.locator('.pick input:checked').count(),1)
+  assert.deepEqual(await p.evaluate(()=>exams.map(e=>e.qs.map(q=>[q.uid,q.tema,q.rows.map(r=>[r[1].length,r[2]])]))),orig)
+  await click('confirmAnswer')
+  assert.match(await p.innerText('.bridge'),/O grupo de gerenciamento/)
+  await setLang(pt,en,pt)
+  assert.match(await p.innerText('.stem'),/Four subscriptions/)
+  assert.match(await p.innerText('.bridge'),/O grupo de gerenciamento/)
+  await p.setViewportSize({width:375,height:812})
+  await click('appMenu');await click('menuAction atlas')
+  assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
+  assert.deepEqual(errors,[])
+  console.log('Atlas, lab, mixed practice and language choices passed. All IDs, topics and answer keys match.')
+ }finally{await b.close()}
+})().catch(e=>{console.error(String(e.stack).slice(0,610));process.exitCode=1})

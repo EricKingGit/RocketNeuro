@@ -3,25 +3,25 @@ const { chromium }=require("playwright"),assert=require("node:assert/strict"),{p
 const b=await chromium.launch({channel:'msedge',headless:true});
 try{
 const ed='Equipe';
-const p=await b.newPage({viewport:{width:1366,height:900}}),errs=[];
+const p=await b.newPage({locale:'pt-BR',viewport:{width:1366,height:900}}),errs=[];
 p.on('pageerror',e=>{errs.push(String(e)); console.log('ERROR',String(e))});
 await p.goto(pathToFileURL(path.resolve('entregas/web/index.html')).href);
 await p.evaluate(()=>window.rocketNeuroReady);
 const ev=(f,...a)=>p.evaluate(f,...a), click=async s=>p.locator(s).first().click({timeout:3000}),shot=async n=>{await p.screenshot({path:'work/'+n+'.png'})};
-await shot('home');await click('#auditLink');assert.match(await p.locator('#auditBlock').innerText(),/193 de 234/);await shot('audit');await click('nav button:nth-child(1)');await click('.hero .bright');await click('#reveal');await click('#confirm');assert(await p.locator('#quantity .chip').count());
+await ev(()=>{languages.questions='en-US';localizeCatalog();home()});await shot('home');await click('#auditLink');assert.match(await p.locator('#auditBlock').innerText(),/193 de 234/);await shot('audit');await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction home"]');await click('.hero .bright');await click('#reveal');await click('#confirm');assert(await p.locator('#quantity .chip').count());
 await click('input');await click('#flag');await click('button[data-click="confirmDoubt"]');
 if(!(await p.locator('#next').count())){await p.locator('input').nth(1).click();await click('button[data-click="confirmDoubt"]')}
 await click('#next');assert.equal(await p.locator('.bridge').count(),0);
 await p.reload();await p.evaluate(()=>window.rocketNeuroReady);assert.equal(await ev(()=>cert.qs.filter(weak).length),1);assert.equal(await ev(()=>cert.qs.filter(q=>state(q).first===false).length),1);
-await click('nav button:nth-child(2)');await p.selectOption('#source','P');assert.equal(await p.locator('#available').innerText(),'60 disponíveis');await p.selectOption('#format','multi');assert.equal(await p.locator('#available').innerText(),'12 disponíveis');await click('#start');await click('#reveal');await click('input');await click('#confirm');assert.equal(await p.locator('.bridge').count(),0);
-await click('nav button:nth-child(3)');await p.fill('#term','E48');assert.equal(await p.locator('.qcard').count(),1);await click('#results button');await click('#reveal');assert.match(await p.locator('.bridge').innerText(),/12,63/);await shot('e48');
-await click('#next');await click('nav button:nth-child(5)');assert.equal(await p.locator('a[href*="aiskillsnavigator"]').count(),1);await click('button[data-click="trainDay 0"]');await click('#reveal');await click('.pick');await click('#confirm');await shot('p1');
-const download=p.waitForEvent('download',{timeout:4000});await click('.base button');await click('button[data-click="exportDb"]');const dl=await download;await dl.saveAs('work/qa-backup.json');await ev(()=>{db={}});await p.setInputFiles('input[type=file]','work/qa-backup.json');await p.waitForFunction(()=>document.getElementById('backupStatus').textContent.length>0);assert.ok(await ev(()=>Object.keys(db).length>0));await click('.close');
+await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction setup"]');await p.selectOption('#source','P');assert.equal(await p.locator('#available').innerText(),'60 disponíveis');await p.selectOption('#format','multi');assert.equal(await p.locator('#available').innerText(),'12 disponíveis');await click('#start');await click('#reveal');await click('input');await click('#confirm');assert.equal(await p.locator('.bridge').count(),0);
+await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction catalog"]');await p.fill('#term','E48');assert.equal(await p.locator('.qcard').count(),1);await click('#results button');await click('#reveal');assert.match(await p.locator('.bridge').innerText(),/12,63/);await shot('e48');
+await click('#next');await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction study"]');assert.equal(await p.locator('a[href*="aiskillsnavigator"]').count(),1);await click('button[data-click="trainDay 0"]');await click('#reveal');await click('.pick');await click('#confirm');await shot('p1');
+const download=p.waitForEvent('download',{timeout:4000});await click('[data-click=appMenu]');await click('[data-click="menuAction backup"]');await click('button[data-click="exportDb"]');const dl=await download;await dl.saveAs('work/qa-backup.json');await ev(()=>{db={}});await p.setInputFiles('input[type=file]','work/qa-backup.json');await p.waitForFunction(()=>document.getElementById('backupStatus').textContent.length>0);assert.ok(await ev(()=>Object.keys(db).length>0));await click('.close');
 assert.ok(await ev(()=>cert.qs.some(q=>state(q).first===false)));
 assert.ok(await ev(()=>{let [q,r]=cert.scored.filter(q=>!seen(q));run([q]);showOptions();session.answers=q.rows.map(r=>r[2]);confirmPick(false);if(!state(q).first)return false;run([q]);showOptions();record(false,true);if(!state(q).first)return false;run([r],'flash');showOptions();record(true,false);run([r]);showOptions();record(true,false);return state(r).first===undefined}));
-await click('nav button:nth-child(4)');assert.match(await p.locator('#root').innerText(),/Acertos de primeira/);
-await click('nav button:nth-child(1)');
-await click('nav button:nth-child(2)');await click('#compareRound');
+await click('[data-click=appMenu]');await click('[data-click="menuAction review"]');assert.match(await p.locator('#root').innerText(),/Acertos de primeira/);
+await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction home"]');
+await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction setup"]');await click('#compareRound');
 assert.deepEqual(await ev(()=>[session.items.length,new Set(session.items).size,session.items.filter(q=>q.bank==='E').length,session.items.filter(q=>q.amb).length,...cert.grupos.map(g=>session.items.filter(q=>q.tema===g[1]).length)]),[20,20,10,0,8,7,5]);
 await ev(()=>{for(let i=0;i<20;i++){showOptions();session.answers=session.q.rows.map(r=>r[2]);confirmPick(i%3===0);advance()}});
 assert.match(await p.locator('#root').innerText(),/Acertos por banco nesta rodada/);

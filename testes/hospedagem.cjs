@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true});
  try{
-  const page=await browser.newPage({bypassCSP:false}),url='https://rocketneuro.invalid/';
+  const page=await browser.newPage({locale:'pt-BR',bypassCSP:false}),url='https://rocketneuro.invalid/';
   const extra=[],errors=[];
   page.setDefaultTimeout(5000);
   page.on('pageerror',e=>errors.push(e.message));
@@ -15,7 +15,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
   await page.goto(url);
   await page.evaluate(()=>window.rocketNeuroReady);
   await page.click('[data-click="go atlas"]');
-  await page.click('[data-act=questions]');await page.click('[data-click^="runQuestion "]');
+  await page.locator('[data-act=current]').first().click();await page.click('[data-act=runQ]');
   await page.waitForSelector('.pulsar');
   const sample=JSON.parse(fs.readFileSync('testes/exemplos/EX-100.rocketneuro','utf8'));
   const text='<b id="marca-teste">Questão de exemplo</b>';

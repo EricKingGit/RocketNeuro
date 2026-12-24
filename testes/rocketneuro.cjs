@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
 (async()=>{
  const b=await chromium.launch({channel:'msedge',headless:true});
  try{
-  const p=await b.newPage({offline:true}),errors=[];
+  const p=await b.newPage({locale:'pt-BR',offline:true}),errors=[];
   p.setDefaultTimeout(4200);
   p.on('pageerror',err=>errors.push(String(err)));
   p.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
@@ -13,9 +13,11 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   const click=sel=>p.locator(sel).first().click();
   const ev=fn=>p.evaluate(fn);
   const nav=async name=>{
-   if(await p.locator('.rnMenu').isVisible())await click('.rnMenu');
-   await click(`nav button[data-click="go ${name}"]`)
-  };
+   await click('[data-click=appMenu]')
+   if(!['manage','review','atlas'].includes(name))await click('[data-click="menuAction library"]')
+   await click('[data-click="menuAction '+name+'"]')
+  }
+  await nav('home')
   assert.equal(await p.title(),'RocketNeuro · Estudo individual');
   const symbol='data:image/svg+xml;base64,'+require('node:fs').readFileSync('app/web/rocket/sinapse.svg').toString('base64');
   assert.deepEqual(await ev(()=>Promise.all([...document.querySelectorAll('link[rel$="icon"]')].map(async link=>{
@@ -47,13 +49,13 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   assert.match(await p.innerText('#root'),/Rodada concluída/);
   await nav('home');await click('.rnChart button:last-child');
   assert.equal(await p.locator('#modal .chip').count(),3);await click('.close');
-  await click('#nav .favorites');
+  await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction favorites"]');
   assert.equal(await p.locator('#results .qcard').count(),1);
-  await ev(()=>pickExam(1));await nav('atlas');
+  await ev(()=>pickExam(1));await nav('planet');
   await click('.skill:nth-child(6)');
   assert.equal(await ev(()=>document.querySelector('#atlasView').shadowRoot.querySelector('.placetitle strong').textContent===cert.topics[5]),true);
   await click('.detail .primary');assert.equal(await ev(()=>session.items.every(q=>q.tema===cert.topics[5])),true);
-  await ev(()=>pickExam(0));await nav('atlas');assert.equal(await p.locator('.pinpoint').count(),3);
+  await ev(()=>pickExam(0));await nav('planet');assert.equal(await p.locator('.pinpoint').count(),3);
   await ev(()=>pickExam(2));
   // A navegação altera a composição, mas a paleta de cada tema permanece constante.
   const palette=()=>ev(()=>{
@@ -81,14 +83,14 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
      if([1440,390].includes(width))await p.screenshot({path:`work/rn-${name}-${width}-${theme}.png`,fullPage:true})
     };
     await nav('home');await check('orbita');
-    for(const [name,dest] of [['Contribuir no GitHub','EricKingGit/RocketNeuro'],['Pagar um café','sponsors/EricKingGit?frequency=one-time']]){
-     const link=p.getByRole('link',{name,exact:true});
+    await click('[data-click=appMenu]');for(const [name,dest] of [['Contribuir','EricKingGit/RocketNeuro'],['Pagar um café','sponsors/EricKingGit?frequency=one-time']]){
+     const link=p.locator('#modal').getByRole('link',{name,exact:true});
      assert.ok(await link.isVisible());
      assert.equal(await link.getAttribute('href'),'https://github.com/'+dest);
      assert.equal(await link.getAttribute('target'),'_blank');
      assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
     }
-    if(width===1440||width===390){
+    await click('.close');if(width===1440||width===390){
      for(const section of ['setup','catalog','review','study','labs','manage']){
       await nav(section);assert.deepEqual(await palette(),expected,section+' '+theme);
       if(section==='labs'){
@@ -97,7 +99,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
      }
     }
     await nav('atlas');await check('atlas');
-    await click('.skill');await click('[data-act=topics]');await click('#modal .rnList button');
+    await nav('planet');await click('.skill');await check('planeta');
     await ev(()=>run(cert.scored.filter(q=>q.form==='single'&&q.text.length<290).slice(0,12),'quiz'));
     await check('pulsar');
     assert.match(await p.locator('.rnWave').evaluate(el=>getComputedStyle(el).backgroundImage),/rgb\(18, 54, 117\)/);

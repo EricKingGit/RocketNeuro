@@ -26,7 +26,7 @@ function cleanExercises(items){
    return {name:safe(t.name,85),path:safe(t.path),goal:safe(t.goal,1100),fields,clue:safe(t.clue,260),meaning:safe(t.meaning,460),memo:safe(t.memo,320),practice:safe(t.practice,850)}
   });
   requireBank(squashDoc(steps[0].goal)!==squashDoc(steps[1].goal),'As duas tarefas precisam de objetivos diferentes.');
-  return {id:x.id,title,intro:safe(x.intro,650),origin:field(x.origin||'Manual','a origem',140),steps}
+  return {id:x.id,...(x.tema?{tema:field(x.tema,'a competência',120)}:{}),title,intro:safe(x.intro,650),origin:field(x.origin||'Manual','a origem',140),steps}
  })
 }
 // A chave dos exercícios do catálogo permanece estável mesmo com códigos pessoais repetidos.
@@ -205,11 +205,12 @@ async function generateLab(){
  labStatus('Confirme o provedor na janela do Windows. Aguarde ou volte à trilha para interromper.');
  try{
   await docCall('connect',{provider:p,model,count:'1'});ensureFlow(page);
-  const response=await docCall('ask',{instructions:labPrompt,source,zone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'});
+  const response=await docCall('ask',{instructions:labPrompt.replace('em português do Brasil',language('questions')==='en-US'?'em inglês dos Estados Unidos':'em português do Brasil')+' Para os campos meaning, memo e practice, use '+(language('help')==='en-US'?'inglês dos Estados Unidos':'português do Brasil')+'.',source,zone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'});
   ensureFlow(page);
   const raw=JSON.parse(response.trim().replace(/^\x60{3}(?:json)?\s*|\s*\x60{3}$/gi,''));
   const origin='IA · '+docProviders[p][0]+' · '+b.sources.map(q=>q.id).join(', ');
-  const [l]=cleanExercises([{...raw,id:b.id,origin}]);
+  // O tema é escolhido localmente. A resposta do provedor não define o destino.
+  const [l]=cleanExercises([{...raw,id:b.id,origin,tema:b.names[Number($('labTopic').value)]}]);
   for(const t of l.steps)requireBank(t.clue.length>=4&&b.sources.some(q=>q.question.includes(t.clue)),'A pista não foi localizada no material. Revise a fonte ou tente outra questão.');
   b.origin=origin;editDraft(l);
   labStatus('Rascunho da IA. Confira todos os campos, o gabarito e o procedimento. A correspondência da pista não garante correção técnica.')
@@ -227,6 +228,7 @@ function editDraft(l){
  if($('manualLab'))$('manualLab').closest('article').hidden=true;
  const box=$('labDraft');
  box.innerHTML='<article><div class="spread"><h2>Revise o cenário</h2>'+chip(building.origin,'gray')+'</div>'+
+ '<label class="label">Competência no Atlas<select id="labDomain">'+opt([['','Geral · planeta inteiro'],...building.exam.topics.map(x=>[x,x])],l?.tema||'')+'</select></label>'+
  labText('Título','labTitle',l?.title,105)+labText('Situação e objetivo','labIntro',l?.intro,650,true)+'</article>'+
  [0,1].map((i)=>{
  const t=l?.steps[i],k='draft'+i;
@@ -255,7 +257,7 @@ async function saveExercise(){
    }).filter(x=>x.name||x.answer||x.options.length);
    return {...Object.fromEntries(['name','path','goal','clue','meaning','memo','practice'].map(key=>[key,val(k+key)])),fields}
   });
-  const item={id:b.id,title:val('labTitle'),intro:val('labIntro'),origin:b.origin,steps};
+  const item={id:b.id,tema:val('labDomain'),title:val('labTitle'),intro:val('labIntro'),origin:b.origin,steps};
   const rows=exercises(b.exam.id);
   b.busy=true;$('confirmLab').disabled=true;
   await storeExercises(b.exam,b.existing?rows.map(x=>x.id===b.id?item:x):[...rows,item]);

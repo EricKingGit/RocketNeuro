@@ -4,7 +4,7 @@ const url='https://estudo.rocketneuro.invalid/RocketNeuro.html',base=process.arg
 (async()=>{
  fs.mkdirSync(out,{recursive:true});
  const browser=await chromium.launch({channel:'msedge',headless:true}),errors=[],network=[];
- const p=await browser.newPage({viewport:{width:1370,height:975}});
+ const p=await browser.newPage({locale:'pt-BR',viewport:{width:1370,height:975}});
  p.setDefaultTimeout(5500);
  p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
  const ev=(fn,data)=>p.evaluate(fn,data),click=s=>p.locator(s).first().click(),wait=s=>p.waitForSelector(s);
@@ -125,7 +125,7 @@ const url='https://estudo.rocketneuro.invalid/RocketNeuro.html',base=process.arg
    return buildReviewPlan(rows,new Set(),3).batches.map(b=>b.rows.map(r=>r.q.id))
   }),[['0','2'],['1']]);
   if(process.argv[3]){
-   const old=await browser.newPage();let file=process.argv[3];
+   const old=await browser.newPage({locale:'pt-BR'});let file=process.argv[3];
    await old.route('**/*',r=>r.request().url()===url?r.fulfill({path:path.resolve(file),contentType:'text/html'}):r.abort());
    await old.goto(url);await old.evaluate(()=>window.rocketNeuroReady);
    await old.evaluate(()=>{

@@ -217,3 +217,41 @@ body.focused #nav,.focused .rnRail{display:none}
 .rnPrize svg{fill:currentColor}
 body[data-v="2"] main{padding-top:14px}
 @media(max-width:950px){#nav.unfold .exams .cap{display:block;flex-basis:100%}#nav.unfold{max-height:85vh;overflow:auto}}
+
+
+body[data-v] #nav#nav{width:100%;display:block;position:relative;inset:auto;padding:0;min-height:0;height:auto;max-height:none;background:var(--rail);border:0;border-bottom:1px solid var(--line)}
+body[data-v] main{margin:0 auto;width:min(94%,1410px);padding:20px 0 32px}
+body[data-v="1"] main{max-width:1120px}
+body[data-v] main:has(#atlasView){max-width:1410px;padding-top:16px}
+#nav .rnHeader{width:min(94%,1410px);margin:auto;display:flex;align-items:center;gap:7px;min-height:76px}
+#nav .rnHeader .logo{margin:0;font-size:21px}
+.rnHeader .rnBrand{margin-right:clamp(12px,3vw,52px)}
+.rnLinks{display:flex;align-self:stretch;gap:5px}
+.rnHeader button.navTool{background:none;border:none;border-radius:10px;min-height:44px;min-width:44px;color:var(--muted);display:inline-flex;gap:9px;align-items:center;justify-content:center;padding:9px 11px}
+.rnHeader .navTool:hover{background:var(--tint);color:var(--fg)}
+.rnLinks .navTool.selected{color:var(--sea);border-radius:0;box-shadow:inset 0 -3px var(--sea)}
+.rnHeader .navTool.finder{margin-left:auto;min-width:216px;background:var(--paper);border:1px solid var(--border);font-size:13px}
+.rnHeader kbd{margin-left:auto;border:1px solid var(--border);border-radius:5px;font:700 11px Manrope;padding:2px 6px}
+.rnHeader .navTool.starCount{color:#ffca70;gap:6px}
+[data-theme=light] .rnHeader .navTool.starCount{color:#926108}
+.rnHeader .starCount svg{fill:currentColor}
+#nav .rnHeader .switchMode{display:inline-flex}
+#nav .rnHeader .rnRound{background:none;border:0;color:var(--muted)}
+.menuOptions button{display:flex;gap:12px;align-items:center;min-height:46px}
+body.focused #nav#nav{display:none}
+.rnList [hidden]{display:none!important}
+#modal .atlasFilters{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+#modal .atlasFilters button{min-height:44px;font-size:13px}
+.atlasFilters [aria-pressed=true]{color:var(--sea);background:var(--tint)}
+@media(max-width:950px){.rnHeader .rnLinks{display:none}#nav .rnHeader{min-height:65px}}
+@media(max-width:660px){
+ .rnHeader .rnBrand{margin-right:0}#nav .rnHeader .logo{font-size:17px;gap:6px}
+ #nav .rnHeader .sinapse{width:32px;height:32px}
+ #nav .rnHeader{gap:1px}
+ .rnHeader .navTool.finder{min-width:44px;background:none;border:0}
+ .rnHeader .navTool.finder :is(span,kbd),#nav .rnHeader .switchMode{display:none}
+ .rnHeader button.navTool{padding:0 6px}
+ body[data-v] main:has(#atlasView){padding-top:9px}
+}
+
+.languagePanel{display:grid;gap:16px}.languagePanel .label{display:grid;gap:6px}.languagePanel select{width:100%;text-transform:none;letter-spacing:normal;font-size:15px}

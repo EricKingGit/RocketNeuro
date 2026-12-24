@@ -24,12 +24,23 @@ function reservePersonalCode(old,reserved){
  for(const q of included.qs)all.delete(q.uid)
  included.catalogId=old;included.id=id;builtInCodes.add(id);registerExam(included)
 }
+const atlasGroups=['Meu universo','Microsoft','CertiProf','GitHub']
+function atlasFields(exam={}){
+ return '<div class="two mt"><label class="label">Galáxia<select id="atlasGalaxy">'+opt(atlasGroups.map(n=>[n,n]),exam.atlasGalaxy||atlasGroups[0])+'</select></label><label class="label">Objetivo de estudo<input id="atlasGoal" maxlength="100" placeholder="Opcional · usa o título da prova" value="'+h(exam.atlasGoal)+'"></label></div><p class="fine">Cada tema das questões vira um continente. A prova permanece identificada como pessoal.</p>'
+}
+function atlasInfo(){return {atlasGalaxy:$('atlasGalaxy').value,atlasGoal:$('atlasGoal').value}}
 function bankInfo(raw,recover=false){
  requireBank(raw&&typeof raw==='object','Faltam os dados da prova.');
  const id=field(raw.id,'o código',24).toUpperCase();
  requireBank(/^[A-Z0-9][A-Z0-9_-]{1,23}$/.test(id)&&!/^(CON|AUX|PRN|NUL|COM\d|LPT\d)$/.test(id),'Use de 2 a 24 letras, números, hífen ou sublinhado no código.');
  requireBank(!builtInCodes.has(id)||(recover&&canRecover(id)),'O código '+id+' é reservado para uma prova incluída no aplicativo.');
- return {id,titulo:field(raw.titulo,'o título',160),sobre:field(raw.sobre??'','a descrição',3000,true),license:field(raw.license??'','a fonte ou licença',4000,true)}
+ const placement={}
+ if(raw.atlasGalaxy&&raw.atlasGalaxy!==atlasGroups[0]){
+  requireBank(atlasGroups.includes(raw.atlasGalaxy),'Galáxia desconhecida.')
+  placement.atlasGalaxy=raw.atlasGalaxy
+ }
+ if(raw.atlasGoal)placement.atlasGoal=field(raw.atlasGoal,'o objetivo',100)
+ return {id,...placement,titulo:field(raw.titulo,'o título',160),sobre:field(raw.sobre??'','a descrição',3000,true),license:field(raw.license??'','a fonte ou licença',4000,true)}
 }
 function cleanQuestion(raw){
  requireBank(raw&&typeof raw==='object','Questão inválida.');
@@ -126,7 +137,7 @@ async function loadLibrary(){
      catch{libraryIssue='Uma prova local está incompatível. Confira seus pacotes de origem.'}
    }
  }catch{libraryIssue='O armazenamento de provas está indisponível. Abra o aplicativo em um perfil com armazenamento local habilitado.'}
- cert=byCode.get(previous)||exams[0];initialTracks();home();
+ cert=byCode.get(previous)||exams[0];initialTracks();rocket.start();
  if(libraryIssue)$('error').textContent=libraryIssue;
  return true
 }

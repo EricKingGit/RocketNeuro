@@ -1,11 +1,10 @@
-
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
 ;(async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true})
  try{
-  const page=await browser.newPage({viewport:{width:1280,height:900},offline:true})
+  const page=await browser.newPage({locale:'pt-BR',viewport:{width:1280,height:900},offline:true})
   const errors=[]
   page.setDefaultTimeout(7000)
   page.on('pageerror',err=>errors.push(err.message))
@@ -16,14 +15,14 @@ const {pathToFileURL}=require('node:url')
   await page.evaluate(()=>{pickExam(2);rocket.atlas(3)})
   await page.waitForSelector('.terrain.ready')
   await act('galaxies')
-  assert.equal(await page.locator('.detail .row').count(),3)
+  assert.equal(await page.locator('.galaxies .gal').count(),3)
   await act('galaxy:0')
   await act('path:0')
   await act('planet:1')
   await page.waitForSelector('.terrain.ready')
   assert.equal(await page.evaluate(()=>cert.id),'AZ-305')
   await act('skill:0')
-  await act('train')
+  await act('runQ')
   await page.evaluate(()=>{
    if(!session.options)showOptions()
    session.answers=session.q.rows.map(r=>r[2])
@@ -38,7 +37,7 @@ const {pathToFileURL}=require('node:url')
   assert.equal(await page.locator('.skill.won').count(),1)
   await page.setViewportSize({width:375,height:812})
   for(const id of ['AZ-305','AZ-400','AZ-401','SFPC','GH-900']){
-   await act('search')
+   await page.click('#nav [data-click=searchAtlas]')
    await page.fill('#findAtlas',id)
    const result=page.locator('#modal .rnList button:visible')
    assert.equal(await result.count(),1)

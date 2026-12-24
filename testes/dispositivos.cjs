@@ -23,7 +23,7 @@ function nativeRoundTrip(json){
  const b=await chromium.launch({channel:'msedge',headless:true});
  try{
   const web=path.resolve('entregas/web/index.html');
-  const pc=await b.newPage(),phone=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  const pc=await b.newPage({locale:'pt-BR'}),phone=await b.newPage({locale:'pt-BR',viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const errors=[];
   for(const p of [pc,phone]){
    p.setDefaultTimeout(4500);
@@ -33,7 +33,9 @@ function nativeRoundTrip(json){
    await p.goto(url);await p.evaluate(()=>window.rocketNeuroReady)
   }
   async function menu(p,selector){
-   if(await p.isVisible('.rnMenu'))await p.tap('.rnMenu');
+   await p.click('[data-click=appMenu]');
+   if(selector==='nav button:last-child')return p.click('[data-click="menuAction manage"]')
+   if(selector==='.base button')return p.click('[data-click="menuAction backup"]')
    await p.locator(selector).first().click()
   }
   async function install(p,f){

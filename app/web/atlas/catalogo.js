@@ -1,4 +1,6 @@
 Object.assign(icons,{
+ List:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.1M4 12h.1M4 18h.1"/>',
+ Route:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h8a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h8"/>',
  Star:'<path d="m12 2 3 6.6 7 .9-5.1 5 1.2 7.1-6.1-3.4-6.2 3.4 1.2-7.1-5-5 7-.9Z"/>',
  Globe:'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>',
  Undo:'<path d="M3 4v6h6M3 10a9 9 0 1 1 1.5 7"/>',
@@ -16,7 +18,7 @@ Object.assign(icons,{
 // Adaptador do Atlas. Os planetas apontam para os próprios bancos de estudo.
 let root,app,gs,g=0,s=0,e=0,t=0,level=2,offset=0,page=0,selectedExam,groups=[],moving=!matchMedia('(prefers-reduced-motion: reduce)').matches
 const dialog=document.getElementById('popup'),$=sel=>root.querySelector(sel),esc=h
-const btn=(action,body,cls='',title='')=>`<button type="button" class="${cls}" data-act="${esc(action)}" ${title?`title="${esc(title)}" aria-label="${esc(title)}"`:''}>${body}</button>`
+const btn=(action,body,cls='',title='',attrs='')=>`<button type="button" ${attrs} class="${cls}" data-act="${esc(action)}" ${title?`title="${esc(title)}" aria-label="${esc(title)}"`:''}>${body}</button>`
 const img=i=>`<i class="planet" style="background-image:var(--p${i})"></i>`
 const label=(ico,text)=>`<span class="kicker">${ic(ico,16)}${text}</span>`
 const row=(action,art,name,sub,end='',cl='')=>btn(action,art+`<span class="grow"><strong>${name}</strong><small>${sub}</small></span>${end||ic('ChevronRight',16)}`,'row '+cl)
@@ -48,7 +50,10 @@ function catalogMap(){
  {name:'Meu universo',icon:'Bookmark',paths:[]}]
  // Inclua também bancos simples adicionados ao gerador sem uma rota própria.
  const mapped=new Set(gs.flatMap((_,j)=>allCodes(j)))
- gs[3].paths=exams.filter(x=>!mapped.has(x.id)).map(x=>[x.titulo,[x.id],x.custom?'Prova pessoal':'Estudo livre','Esta prova pertence à sua biblioteca local.',true])
+ for(const x of exams.filter(x=>!mapped.has(x.id))){
+  const dest=gs.find(group=>group.name===x.atlasGalaxy)||gs[3]
+  dest.paths.push([x.atlasGoal||x.titulo,[x.id],x.custom?'Prova pessoal':'Estudo livre','Esta prova pertence à sua biblioteca local.',true])
+ }
  scores.clear()
  for(const x of exams)scores.set(x.id,new Set(x.scored.filter(q=>state(q).hits>0).map(q=>q.tema)))
 }
@@ -57,7 +62,9 @@ function locate(id){
  g=gs.findIndex((_,j)=>allCodes(j).includes(id));s=galaxy().paths.findIndex(r=>r[1].includes(id));e=path()[1].indexOf(id)
 }
 function selectExam(index){
- cert=byCode.get(code());save()
+ cert=byCode.get(code())
+ if(cert!==selectedExam){scope='one';labIndex=0}
+ save()
  groups=topics()
  const next=groups.findIndex(x=>x.review.length)
  const start=groups.findIndex(x=>x.done<x.scored.length)

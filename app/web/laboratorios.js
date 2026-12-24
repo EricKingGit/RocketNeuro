@@ -176,7 +176,7 @@ function openLab(n,pos){
  const i=pos??r.pos,task=lesson.steps[i],row=r.rows[i];
  r.pos=i;markLab(r);
  const steps=lesson.steps.map((t,j)=>'<button class="labStep" data-task="'+j+'" aria-current="'+(i===j?'step':'false')+'" data-click="openLab '+n+' '+j+'"><span>'+labNumber(j+1)+'</span><div>'+h(t.name)+'<small id="stepState'+j+'">'+labRowText(lesson,r.rows[j],j)+'</small></div></button>').join('');
- show('<div class="laboratory workbench"><div class="spread"><button id="backLabs" class="plain" data-click="'+(lesson.personal?'personalTrail':'labs')+'">← '+(lesson.personal?'Minha trilha ':'Trilha ')+h(cert.id)+'</button>'+
+ show('<div class="laboratory workbench"><div class="spread"><button id="backLabs" class="plain" data-click="'+(rocket.atlasUI.fromPlanet(lesson)?'returnPlanet':lesson.personal?'personalTrail':'labs')+'">← '+(rocket.atlasUI.fromPlanet(lesson)?'Planeta ':lesson.personal?'Minha trilha ':'Trilha ')+h(cert.id)+'</button>'+
   (timed?'<b class="labTimer">'+ic('clock')+' <span id="caseTime"></span></b>':'<button class="tiny" id="restartLab" data-click="restartLab '+n+'">'+ic('rev')+' Refazer</button>')+'</div>'+
   '<div class="cap mt">'+(timed?'Desafio final · Sem consulta':lesson.exam?h(lesson.exam)+' · '+h(lesson.origin):'Laboratório '+labNumber(n+1)+' &nbsp; / &nbsp; '+h(az104.domains[lesson.domain][0]))+'</div><h1>'+h(lesson.title)+'</h1>'+
   '<p class="muted">'+h(lesson.intro)+'</p><div class="labDesk"><div class="labTasks"><div class="cap">Tarefas · '+(i+1)+' de '+r.rows.length+'</div>'+steps+

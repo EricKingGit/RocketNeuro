@@ -10,7 +10,7 @@ using Microsoft.Web.WebView2.WinForms;
 using System.Reflection;
 [assembly: AssemblyTitle("RocketNeuro")]
 [assembly: AssemblyDescription("Treinos individuais de certificação")]
-[assembly: AssemblyVersion("1.6.0.0")]
+[assembly: AssemblyVersion("1.7.0.0")]
 [assembly: AssemblyProduct("RocketNeuro")]
 internal sealed partial class RocketNeuro : Form {
     const string Home = "https://estudo.rocketneuro.invalid/RocketNeuro.html";
@@ -113,7 +113,7 @@ internal sealed partial class RocketNeuro : Form {
         if(!testing)return;
         try {
             var web=browser.CoreWebView2;
-            if(!await WaitFor(web,"!!document.querySelector('#root .hero')")){Problem("Inicialização incompleta.");return;}
+            if(!await WaitFor(web,"!!document.querySelector('#atlasView')?.shadowRoot?.querySelector('.gal')")){Problem("Inicialização incompleta.");return;}
             if(step==0){
                 // O teste entre dispositivos fornece um JSON exportado pelo navegador.
                 string backupSample=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"amostra-backup.json");

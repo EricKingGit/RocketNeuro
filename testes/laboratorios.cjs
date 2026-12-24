@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const base=process.argv[2]||'entregas',out='output/playwright';
  fs.mkdirSync(out,{recursive:true});
  const browser=await chromium.launch({channel:'msedge',headless:true});
- const p=await browser.newPage({viewport:{width:1380,height:960}});
+ const p=await browser.newPage({locale:'pt-BR',viewport:{width:1380,height:960}});
  const errors=[],network=[];
  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
  p.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url())});
@@ -16,7 +16,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await ev(()=>window.rocketNeuroReady);
  }
  async function closeAndReopen(){
-   await p.reload();await ev(()=>window.rocketNeuroReady);await click('#homeLabs')
+   await p.reload();await ev(()=>window.rocketNeuroReady);await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction labs"]')
  }
  async function complete(overrides={}){
    const fields=await ev(()=>labPage.task.fields.map(f=>[f.answer,!!f.options]));
@@ -26,7 +26,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    }
  }
  try{
-  await load();await ev(()=>pickExam(2));await click('#homeLabs');await shot('az104-trilha');
+  await load();await ev(()=>pickExam(2));await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction labs"]');await shot('az104-trilha');
   assert.deepEqual(await ev(()=>[az104.lessons.length,az104.domains.length,az104.lessons.reduce((n,s)=>n+s.steps.length,0),caseLab.steps.length]),[12,5,24,8]);
   assert(await ev(()=>allLabs.every(l=>l.steps.every(t=>t.fields.every(f=>!f.options||f.options.includes(f.answer))))));
   assert.equal(await ev(()=>Object.keys(db).length),0);
@@ -73,16 +73,16 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await click('#caseSubmit');assert.equal(await ev(()=>labScore(caseLab)),8);
   await click('#retryCase');await click('#beginCase');await ev(()=>{labWork.caso.start=Date.now()-labDuration-5;markLab(labWork.caso)});
   await p.waitForSelector('#retryCase');assert.equal(await ev(()=>labWork.caso.best),8);
-  await click('nav button:nth-child(6)');await click('[data-lab="iam"]');await click('#restartLab');await click('#resetLab');
+  await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction labs"]');await click('[data-lab="iam"]');await click('#restartLab');await click('#resetLab');
   assert.equal(await ev(()=>labScore(az104.lessons[0])),0);
   assert.equal(await ev(()=>Object.keys(db).length),0);
-  const dl=p.waitForEvent('download');await click('.base button');await click('button[data-click="exportDb"]');const backup=JSON.parse(fs.readFileSync(await (await dl).path(),'utf8'));
+  const dl=p.waitForEvent('download');await click('[data-click=appMenu]');await click('[data-click="menuAction backup"]');await click('button[data-click="exportDb"]');const backup=JSON.parse(fs.readFileSync(await (await dl).path(),'utf8'));
   assert.equal(Object.keys(backup.labs104).length,13);
   await ev(()=>{labWork={};saveLabs();mergeDb({version:1,records:{}})});
   await p.setInputFiles('#popup input[type=file]',{name:'copia.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
   await p.waitForFunction(()=>labWork.caso?.best===8);await click('.close');
   assert.equal(await p.locator('.passed').count(),11);
-  await click('[data-theme-choice="light"]');await shot('az104-claro');
+  await click('#nav .switchMode');await shot('az104-claro');
   await p.setViewportSize({width:375,height:812});await fit();await shot('az104-celular',true);
   await click('[data-lab="rules"]');await fit();await complete();await click('#checkLab');await fit();
   await click('#backLabs');await click('#startCase');await fit();

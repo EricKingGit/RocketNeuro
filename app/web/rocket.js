@@ -5,35 +5,44 @@ const mark='<img class="sinapse" width="38" height="38" alt="" src="__SINAPSE__"
 const logo=`<div class="logo">${mark}<span>Rocket<span>Neuro</span></span></div>`;
 
 const themeButton=`<button class="rnRound switchMode" title="Alternar tema" aria-label="Alternar tema" data-click="toggleTheme"><span>${ic('Sun')}</span><span>${ic('Moon')}</span></button>`;
-const list=[
- ['home','Visão geral','LayoutGrid'],['setup','Treinar','Play'],['catalog','Questões','Library'],
- ['review','Revisão','BookOpen'],['study','Material','BookMarked'],['labs','Laboratórios','FlaskConical'],
- ['atlas','Mapa de estudos','Orbit'],['manage','Gerenciar provas','Settings2']
-];
 const colors=['#73aaff','#bd97f9','#5ad9c2','#ffad79','#94a9ff'];
 const symbol=i=>['ShieldCheck','Database','Server','Network','Activity'][i%5];
 const count=(n,one,many)=>n+' '+(n===1?one:many);
 const pending=q=>weak(q)||due(q);
 const saved=new WeakMap();
 let topic=0;
+
 function navigation(quiz){
  atlasUI.stop()
- document.body.dataset.v=quiz?'1':active==='atlas'?'2':'0';
- document.body.classList.toggle('focused',!!(quiz&&session.focused));
- const nav=$('nav');
- nav.classList.remove('unfold');
- nav.innerHTML=`<a class="rnBrand" href="#root" data-click="homeLink">${logo}</a>
- <button class="rnMenu" aria-expanded="false" data-click="toggleMenu">${ic('Menu')} Menu</button>
- <nav aria-label="Área de estudo">${list.map(([id,name,icon])=>`<button class="nav ${active===id?'on':''}" ${active===id?'aria-current="page"':''} data-click="go ${id}">${ic(icon,17)}${name}</button>`).join('')}</nav>
- <button class="nav favorites" data-click="rocket.favorites">${ic('Bookmark',17)} Favoritos</button>
- <div class="exams">${['Microsoft','CertiProf','GitHub','Meu universo'].map(name=>{
-   const entries=exams.map((x,i)=>(x.custom?'Meu universo':x.galaxy||'Microsoft')===name?
-     `<button class="exam ${x===cert?'sel':''}" data-click="pickExam ${i}"><i></i>${h(x.id)}<small>${x.qs.length}</small></button>`:'').join('')
-   return entries?`<div class="cap">${name}</div>${entries}`:''
- }).join('')}</div>
- <div class="base"><button class="nav" data-click="backup" aria-label="Meu backup" title="Meu backup">${ic('BookMarked')}<span>Meu backup</span></button>
- <button class="nav" data-click="about" aria-label="Sobre e licenças" title="Sobre e licenças">${ic('CircleHelp')}<span>Sobre e licenças</span></button>${themeControl()}${themeButton}<small>RocketNeuro 1.6</small></div>`;
+ document.body.dataset.v=quiz?'1':'2'
+ document.body.classList.toggle('focused',!!(quiz&&session.focused))
+ const nav=$('nav')
+ const link=(a,icon,title,label='',cls='')=>`<button type="button" data-click="${a}" title="${title}" aria-label="${title}" class="navTool ${cls}">${ic(icon,18)}${label}</button>`
+ nav.innerHTML=`<div class="rnHeader"><a class="rnBrand" href="#root" data-click="homeLink">${logo}</a>
+ <div class="rnLinks">${link('go atlas','Orbit','Atlas','Atlas',active==='atlas'&&!quiz?'selected':'')}${link('go review','BookOpen','Revisão','Revisão',active==='review'?'selected':'')}${link('library','Library','Biblioteca','Biblioteca')}</div>
+ ${link('searchAtlas','Search','Buscar prova','<span>Buscar prova</span><kbd>Ctrl K</kbd>','finder')}
+ ${link('atlasStars','Star','Estrelas conquistadas',atlasUI.total(),'starCount')}
+ ${themeButton}${link('appMenu','Menu','Menu')}</div>`
 }
+function menu(library=false){
+ const item=(a,i,name)=>`<button data-click="menuAction ${a}">${ic(i,18)}${name}</button>`
+ const entries=library?
+ [['planet','Globe','Abrir planeta'],['home','LayoutGrid','Visão geral'],['setup','Play','Personalizar treino'],['catalog','Library','Questões'],['labs','FlaskConical','Laboratórios'],['study','BookMarked','Material'],['favorites','Bookmark','Favoritos'],['manage','Settings2','Gerenciar provas']]:
+ [['atlas','Galaxy','Atlas'],['library','Library','Biblioteca'],['review','BookOpen','Revisão'],['manage','Settings2','Gerenciar provas'],['backup','BookMarked','Meu backup'],['languages','Globe','Idiomas'],['theme','Sun','Alternar tema'],['about','CircleHelp','Sobre e licenças']]
+ modal(`<h2>${library?'Biblioteca':'Menu'}</h2><p>${h(cert.id)} · ${h(cert.titulo)}</p><div class="rnList menuOptions">${entries.map(x=>item(...x)).join('')}</div>`+(library?'':`<footer class="rnCommunity"><a target="_blank" rel="noopener noreferrer" href="https://github.com/EricKingGit/RocketNeuro">${ic('GitHub')} Contribuir</a><a href="https://github.com/sponsors/EricKingGit?frequency=one-time" target="_blank" rel="noopener noreferrer">${ic('Coffee')} Pagar um café</a></footer>`))
+}
+function menuAction(a){
+ $('popup').close()
+ if(a==='planet')return atlas()
+ if(a==='library')return menu(true)
+ if(a==='favorites')return favorites()
+ if(a==='languages')return languageSettings()
+ if(a==='backup')return backup()
+ if(a==='theme')return setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')
+ if(a==='about')return about()
+ go(a)
+}
+
 function meta(){return `<div class="rnMeta"><b>${h(cert.id)}</b>${h(cert.titulo)}</div>`}
 function topics(){
  const groups=new Map(cert.topics.map((name,i)=>[name,{i,name,qs:[],scored:[]}]));
@@ -142,7 +151,7 @@ function resume(){if(saved.has(cert)){session=saved.get(cert);paint()}}
 function pause(){snapshot(session);session.focused=false;
  if(session.from==='atlas'){const i=session.origin;session=null;atlas(i)}else go('home')}
 function focus(){session.focused=!session.focused;paint();document.querySelector('.rnToolbar button').focus()}
-return {mark,navigation,home,atlas,award:atlasUI.award,favorites,practice,topicList,showDay,repeatDay:i=>run(practiceWeek()[i].questions),
+return {mark,navigation,home,atlas,start:()=>atlasUI.mount(undefined,true),menu,menuAction,atlasUI,award:atlasUI.award,favorites,practice,topicList,showDay,repeatDay:i=>run(practiceWeek()[i].questions),
  reviewNow:()=>run(scoped(cert.scored.filter(pending))),questionTop,rail,jump,next,last,pause,resume,focus,
  track:s=>{s.origin=topic;saved.set(cert,s)},finish:()=>saved.delete(cert)}
 })();

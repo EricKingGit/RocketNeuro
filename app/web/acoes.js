@@ -5,6 +5,7 @@ function dispatchAction(event){
  if(!el||el.disabled)return;
  const [action,a,b]=el.dataset[key].split(' ');
  switch(action){
+  case 'saveLanguages': saveLanguages();break
   case 'about': about();break
   case 'addDocument': beginDocument(true);break
   case 'addOption': addOption();break
@@ -53,7 +54,14 @@ function dispatchAction(event){
   case 'generateReviewTrail': generateReviewTrail();break
   case 'go': go(a);break
   case 'helpHints': helpHints();break
-  case 'homeLink': go('home');event.preventDefault();break
+  case 'openRoute': rocket.atlasUI.openRoute(+a,+b);break
+  case 'appMenu': rocket.menu();break
+  case 'library': rocket.menu(true);break
+  case 'menuAction': rocket.menuAction(a);break
+  case 'searchAtlas': rocket.atlasUI.suggestions(true);break
+  case 'atlasStars': rocket.atlasUI.suggestions(false);break
+  case 'returnPlanet': rocket.atlas();break
+  case 'homeLink': go('atlas');event.preventDefault();break
   case 'importDb': importDb(el);break
   case 'labBasis': labBasis();break
   case 'labBuilder': labBuilder(a===undefined?undefined:+a);break
@@ -107,7 +115,7 @@ function dispatchAction(event){
   case 'runFavorites': run(cert.qs.filter(pin));break
   case 'runList': run(viewList.slice());break
   case 'runPending': run(pendingQuestions(),'quiz');break
-  case 'atlasOpen': $('popup').close();cert=exams[+a];rocket.atlas();break
+  case 'atlasOpen': $('popup').close();session=null;cert=exams[+a];rocket.atlas();break
   case 'runQuestion': $('popup').close();run([cert.qs[+a]]);break
   case 'runSelected': run(scoped(viewList,+$('size').value),$('mode').value);break
   case 'runTrail': run(trailQuestions(),'quiz');break
@@ -135,3 +143,10 @@ function dispatchAction(event){
  }
 }
 for(const type of ['click','change','input'])document.addEventListener(type,dispatchAction);
+
+document.addEventListener('keydown',event=>{
+ if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'&&!$('popup').open){
+  event.preventDefault()
+  rocket.atlasUI.suggestions(true)
+ }
+})

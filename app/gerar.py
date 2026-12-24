@@ -53,18 +53,20 @@ def render(dataset):
     notices=[ROOT/'LICENSE',assets/'Manrope-OFL.txt',assets/'Lucide-LICENSE.txt',APP/'vendor/pdfjs/LICENSE']
     source=source.replace('__NOTICES__','\n'.join(read(p) for p in notices))
     atlas=web/'atlas'
-    atlas_js='const atlasUI=(()=>{\n'+'\n'.join(read(atlas/x) for x in ('catalogo.js','planeta.js','telas.js','navegacao.js'))+'\n})();'
+    atlas_js='const atlasUI=(()=>{\n'+'\n'.join(read(atlas/x) for x in ('catalogo.js','planeta.js','telas.js','exploracao.js','navegacao.js'))+'\n})();'
+    atlas_js=atlas_js.replace('__DISKS__',dumps(['data:image/webp;base64,'+base64.b64encode((atlas/f'disk-{n}.webp').read_bytes()).decode('ascii') for n in range(4)]))
     for token,pattern,prefix in [('__COAST__','land-{}.bin',''),('__SKINS__','atlas-{}.webp','data:image/webp;base64,')]:
         atlas_js=atlas_js.replace(token,dumps({n:prefix+base64.b64encode((atlas/pattern.format(n)).read_bytes()).decode('ascii') for n in range(1,8)}))
     source=source.replace('__ROCKET__',read(web/'rocket.js').replace('__ROCKET_ICONS__',read(assets/'icons.json')).replace('__ATLAS__',atlas_js))
-    source=source.replace('</main>','</main><template id="atlasTheme"><style>'+read(atlas/'atlas.css')+'</style></template>')
+    source=source.replace('</main>','</main><template id="atlasTheme"><style>'+read(atlas/'atlas.css')+'\n'+read(atlas/'exploracao.css')+'</style></template>')
     source=source.replace('__SINAPSE__',uri('sinapse.svg','image/svg+xml'))
     frames=icon_frames()
     for size in (16,32,256):
         image=base64.b64encode(frames[size]).decode('ascii')
         source=source.replace(f'__ICON_{size}__','data:image/png;base64,'+image)
     source=source.replace('__MANAGER__','\n'.join(read(web/x) for x in ['bancos.js','gerenciar.js','documentos.js']))
-    source=source.replace('__JS__',read(web/'estudo.js'))
+    languages=read(web/'idiomas.js').replace('__LABELS__',dumps(js(web/'en-US.json'))).replace('__CONTENT__',dumps(js(web/'conteudo-idiomas.json')))
+    source=source.replace('__JS__',languages+'\n'+read(web/'estudo.js'))
     source=source.replace('__LABS__',read(CERT/'AZ-104/laboratorios.js')+'\n'+read(web/'laboratorios.js')+'\n'+read(web/'cenarios.js')+'\n'+read(web/'atlas-labs.js')+'\n'+read(web/'trilhas.js')+'\n'+read(web/'revisao.js'))
     for token,file in [('__PDFMAIN__','pdf.min.mjs'),('__PDFWORKER__','pdf.worker.min.mjs')]:
         source=source.replace(token,base64.b64encode((APP/'vendor/pdfjs'/file).read_bytes()).decode())
@@ -94,7 +96,23 @@ def native(html):
     refs+=['/r:System.Net.Http.dll','/r:System.Web.Extensions.dll','/r:System.Runtime.dll','/r:System.Runtime.WindowsRuntime.dll','/r:System.Runtime.InteropServices.WindowsRuntime.dll','/r:work\\Microsoft.Identity.Client.dll','/r:work\\Microsoft.IdentityModel.Abstractions.dll']
     subprocess.run([str(csc),*refs,'/nologo','/codepage:65001','/optimize+','/target:winexe','/platform:x64','/win32icon:app\\windows\\RocketNeuro.ico','/win32manifest:app\\windows\\RocketNeuro.manifest','/out:work\\RocketNeuro.exe','/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:work\\Microsoft.Web.WebView2.Core.dll','/r:work\\Microsoft.Web.WebView2.WinForms.dll','app\\windows\\Conector.cs','app\\windows\\RocketNeuro.cs'],cwd=ROOT,check=True)
     return {'RocketNeuro.exe':(WORK/'RocketNeuro.exe').read_bytes(),**{(name if name.endswith('.dll') or name.startswith('licencas/') else 'licencas/WebView2-'+name):v for name,v in files.items()}}
-def create(html_only=False,make_zip=False):
+def hostgator(html):
+    rules=read(APP/'hosting/hostgator.htaccess')
+    redirect=('RewriteCond %{HTTPS} !=on\n'
+              'RewriteRule ^ https://app.rocketneuro.iarossi.tech%{REQUEST_URI} [R=301,L,NE]')
+    if '\n'+redirect+'\n' not in '\n'.join(line.strip() for line in rules.splitlines()):
+        raise ValueError('Confira o redirecionamento HTTPS do aplicativo em app/hosting/hostgator.htaccess.')
+    # Lista explícita e permissões de leitura para extração no cPanel.
+    site=OUT/'RocketNeuro-web.zip'
+    with ZipFile(site,'w',ZIP_DEFLATED,compresslevel=8) as z:
+        for name,content in [('index.html',html),('.htaccess',rules.encode('utf8'))]:
+            entry=ZipInfo(name,localtime()[:6])
+            entry.create_system=3
+            entry.external_attr=0o100644<<16
+            z.writestr(entry,content,compress_type=ZIP_DEFLATED,compresslevel=8)
+    print(site,sha(site),site.stat().st_size)
+
+def create(html_only=False,make_zip=False,web_zip=False):
     dataset=catalog()
     htmlfile=render(dataset)
     if 'contosoA' in htmlfile or any(q['bank']=='A' for e in dataset['exams'] for q in e['qs']):
@@ -103,6 +121,7 @@ def create(html_only=False,make_zip=False):
     web=OUT/'web'
     web.mkdir(exist_ok=True)
     (web/'index.html').write_bytes(html)
+    if web_zip:return hostgator(html)
     if html_only:return
     from az104 import portable
     win=native(html)
@@ -117,7 +136,7 @@ def create(html_only=False,make_zip=False):
     notice='Cada pessoa deve usar o próprio perfil do Windows.'
     files['ROTEIRO-AZ-104.md']=read(CERT/'AZ-104/ROTEIRO.md').replace('\n','\r\n').encode('utf-8-sig')
     files['CONECTORES.txt']=read(ROOT/'CONECTORES.txt').replace('\n','\r\n').encode('utf-8-sig')
-    files['LEIA-ME.txt']=('RocketNeuro 1.6.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
+    files['LEIA-ME.txt']=('RocketNeuro 1.7.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
     ordered=sorted(files.items(),key=lambda pair:pair[0]!='RocketNeuro.exe')
     for path,b in ordered:
         target=dest/path
@@ -127,30 +146,18 @@ def create(html_only=False,make_zip=False):
         target.write_bytes(b)
     print(dest,contents)
     if make_zip:
-        rules=read(APP/'hosting/hostgator.htaccess')
-        redirect=('RewriteCond %{HTTPS} !=on\n'
-                  'RewriteRule ^ https://app.rocketneuro.iarossi.tech%{REQUEST_URI} [R=301,L,NE]')
-        if '\n'+redirect+'\n' not in '\n'.join(line.strip() for line in rules.splitlines()):
-            raise ValueError('Confira o redirecionamento HTTPS do aplicativo em app/hosting/hostgator.htaccess.')
+        hostgator(html)
         path=OUT/'RocketNeuro-win-x64.zip'
         with ZipFile(path,'w',ZIP_DEFLATED,compresslevel=8) as z:
             for key,b in files.items():z.writestr('RocketNeuro/'+key,b)
         with ZipFile(path) as z:assert z.testzip() is None
         print(path,sha(path),path.stat().st_size)
-        # Lista explícita e permissões de leitura para extração no cPanel.
-        site=OUT/'RocketNeuro-web.zip'
-        with ZipFile(site,'w',ZIP_DEFLATED,compresslevel=8) as z:
-            for name,content in [('index.html',html),('.htaccess',rules.encode('utf8'))]:
-                entry=ZipInfo(name,localtime()[:6])
-                entry.create_system=3
-                entry.external_attr=0o100644<<16
-                z.writestr(entry,content,compress_type=ZIP_DEFLATED,compresslevel=8)
-        print(site,sha(site),site.stat().st_size)
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description='Gera o RocketNeuro para Windows ou navegador.')
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--html',action='store_true',help='Gerar só a versão web, sem compilar o executável.')
     mode.add_argument('--zip',action='store_true',help='Gerar os pacotes de distribuição para Windows e web.')
+    mode.add_argument('--web-zip',action='store_true',help='Gerar apenas o pacote web para a HostGator.')
     args=parser.parse_args()
     WORK.mkdir(exist_ok=True);OUT.mkdir(exist_ok=True)
-    create(html_only=args.html,make_zip=args.zip)
+    create(html_only=args.html,make_zip=args.zip,web_zip=args.web_zip)

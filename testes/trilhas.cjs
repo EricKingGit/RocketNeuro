@@ -8,7 +8,7 @@ const url='https://estudo.rocketneuro.invalid/RocketNeuro.html',out='output/play
  const wait=s=>p.waitForSelector(s,{state:'visible'}),fit=async()=>assert(await ev(()=>document.documentElement.scrollWidth<=innerWidth),'Excesso de largura');
  const data=(name,src)=>({name,mimeType:'application/json',buffer:Buffer.from(JSON.stringify(src))});
  async function open(host){
-  p=await browser.newPage({viewport:{width:1360,height:950}});
+  p=await browser.newPage({locale:'pt-BR',viewport:{width:1360,height:950}});
   p.setDefaultTimeout(6500);p.on('pageerror',e=>{errors.push(String(e));console.error(String(e).slice(0,160))});
   await p.route('**/*',r=>{
     if(r.request().url()===url)return r.fulfill({path:path.resolve(base+'/web/index.html'),contentType:'text/html'});
@@ -44,14 +44,14 @@ const url='https://estudo.rocketneuro.invalid/RocketNeuro.html',out='output/play
   await fit();await click('#backLabs')
  }
  try{
-  await open(true);await click('#homeLabs');await shot('ab100-laboratorios');
+  await open(true);await ev(()=>{languages.questions='en-US';localizeCatalog()});await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction labs"]');await shot('ab100-laboratorios');
   for(const id of ['AB-100','AI-103']){
    await p.selectOption('#courseExam',id);
    assert.equal(await p.locator('[data-extra]').count(),2);
    for(const i of [0,1]){await p.locator('[data-extra]').nth(i).click();await solve()}
    assert.equal(await p.locator('.passed').count(),2)
   }
-  await p.selectOption('#courseExam','AZ-104');await click('nav button:first-child');await shot('az104-questoes');
+  await p.selectOption('#courseExam','AZ-104');await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction home"]');await shot('az104-questoes');
   await ev(()=>{run([cert.qs[206]],'quiz');session.answers=session.q.rows.map(r=>r[2]);confirmPick(false)});
   assert.match(await p.innerText('.bridge'),/App VMs must reach SQL VMs/);
   await ev(()=>{run([cert.qs[61]]);showOptions()});
@@ -59,7 +59,7 @@ const url='https://estudo.rocketneuro.invalid/RocketNeuro.html',out='output/play
   await ev(()=>{run([cert.qs[94]],'quiz');session.answers=session.q.rows.map(r=>r[2]);confirmPick(false)});
   await click('#practiceFromQuestion');await click('#practiceBuild');await click('#aiLab');
   assert.equal(await ev(()=>JSON.parse($('labSource').value)[0].id),'T95');
-  await click('nav button:last-child');
+  await click('[data-click=appMenu]');await click('[data-click="menuAction manage"]');
   await p.setInputFiles('#packFile','testes/exemplos/EX-100.rocketneuro');await wait('#withPractice');
   await p.check('#withPractice');await click('#applyBank');await wait('#aiLab');await click('#aiLab');
   assert.equal(await ev(()=>calls.filter(c=>['ask','connect'].includes(c.action)).length),0);
@@ -73,14 +73,14 @@ const url='https://estudo.rocketneuro.invalid/RocketNeuro.html',out='output/play
   const pack=await download('#sendLabs');
   assert.equal(pack.exam.labs.length,1);assert.equal(pack.exam.qs.length,2);
   assert.ok(!/labWork|checked|tries|labSource/.test(JSON.stringify(pack.exam.labs)));
-  await p.reload();await ev(()=>window.rocketNeuroReady);await click('#homeLabs');
+  await p.reload();await ev(()=>window.rocketNeuroReady);await click('[data-click=appMenu]');await click('[data-click="menuAction library"]');await click('[data-click="menuAction labs"]');
   assert.equal(await p.locator('.passed').count(),1);
-  await click('nav button:last-child');await click('button:has-text("Editar")');
+  await click('[data-click=appMenu]');await click('[data-click="menuAction manage"]');await click('button:has-text("Editar")');
   await p.setInputFiles('#rowFile',data('exemplo.json',[{question:'Which department owns the review?',options:['A','B'],correctIndex:0}]));
   await p.check('#withPractice');await click('#applyBank');await wait('#aiLab');await click('#aiLab');
   assert.equal(await ev(()=>JSON.parse($('labSource').value).length),1);
   assert.equal(await ev(()=>exercises().length),1);
-  await click('nav button:last-child');await click('#startDocument');await click('#pasteArea summary');
+  await click('[data-click=appMenu]');await click('[data-click="menuAction manage"]');await click('#startDocument');await click('#pasteArea summary');
   await fill('#docPaste','1. Which group reviews the quote?\nA. Manager\nB. Customer\nAnswer: A');
   await click('#readMaterial');await fill('#docCode','EX-200');await fill('#docTitle','Documentos');await click('#convertNow');
   await p.check('#withPractice');await click('#saveDoc');await wait('#aiLab');
@@ -89,7 +89,7 @@ const url='https://estudo.rocketneuro.invalid/RocketNeuro.html',out='output/play
   assert.equal(await ev(()=>calls.findLast(x=>x.action==='connect').provider),'ollama');
   await click('#confirmLab');await wait('#sendLabs');
   console.log('AB-100 e AI-103, caso e ressalva AZ, IA opcional em pacote/JSON/documento, revisão, falha e retomada OK');
-  await open(false);await click('nav button:last-child');
+  await open(false);await click('[data-click=appMenu]');await click('[data-click="menuAction manage"]');
   const bad=structuredClone(pack);bad.exam.labs[0].steps[0].fields[0].answer='Ausente';
   await p.setInputFiles('#packFile',data('EX-100.rocketneuro',bad));await p.waitForFunction(()=>$('bankMsg').textContent.includes('opções'));
   assert.equal(await ev(()=>library.size),0);
@@ -104,7 +104,7 @@ const url='https://estudo.rocketneuro.invalid/RocketNeuro.html',out='output/play
   }
   await p.setViewportSize({width:375,height:815});await fit();await click('#confirmLab');await wait('#sendLabs');await fit();
   const supplement=await download('#sendLabs');assert.equal(supplement.format,'RocketNeuro.Labs');
-  await open(false);await click('nav button:last-child');
+  await open(false);await click('[data-click=appMenu]');await click('[data-click="menuAction manage"]');
   await p.setInputFiles('#packFile',data('AB-100.rocketneuro',supplement));await click('#acceptLabs');await wait('#sendLabs');
   assert.equal(await p.locator('[data-extra]').count(),3);
   await click('.courseLine button:has-text("Editar")');await fill('#labTitle','Edição local');await click('#confirmLab');await wait('#sendLabs');
