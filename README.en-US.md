@@ -16,6 +16,10 @@ The built-in catalog covers Microsoft AB-100, AI-103, AZ-104, AZ-305, AZ-400 and
 
 Select the trophy to view mastery across built-in and imported exams. Answer a scored question correctly twice with confidence at least 24 hours apart to master it. A mistake or guess resets that question. Flashcards and discussions are excluded. You keep your bronze (25%), silver (50%), gold (80%) and diamond (100%) medals.
 
+Select a medal or an achievement in your collection to see the Orbit and Aurora animation. Use the circular arrow to replay the two-second reveal or the pause button to stop motion. The app respects your device’s reduced motion preference.
+
+Imported exams get medals automatically. The symbol represents the topic and the color shows the tier. Topic names matching the built-in catalog reuse the corresponding symbol. Other topics get symbols in display order. Each challenge uses a trophy and the exam code.
+
 Under **My exams**, mark exams you have passed. This personal flag is independent of the gold trophy, which requires at least 80% confident correct answers in an optional challenge. The trophy recognizes practice performance within the app. Only the exam provider can verify an official credential. Achievements and self-reported passes are included in your local backup.
 
 ## Choose your language

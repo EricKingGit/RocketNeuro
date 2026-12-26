@@ -40,14 +40,13 @@
 #rn-acervo .award{text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--glow,#f2b844) 13%,transparent),transparent 58%),var(--sheet)}
 #rn-acervo .award .eyebrow{color:var(--gold)}
 #rn-acervo .award h3{font-size:19px;line-height:1.25;letter-spacing:-.5px;margin-bottom:6px}
-#rn-acervo .medal{height:141px;max-width:100%;display:block;overflow:visible}
 #rn-acervo .muted{font-size:12px;color:var(--sub);line-height:1.5}
 #rn-acervo .cta{background:var(--accent);font-size:13px;color:white;font-weight:780;min-height:42px;padding:9px 16px;margin-top:14px}
 #rn-acervo .cta:hover{background:color-mix(in srgb,var(--accent) 85%,#142a80)}
 #rn-acervo .shelf{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;margin-top:8px}
 #rn-acervo .shelf button{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:750;padding:4px;justify-content:flex-start}
-#rn-acervo .shelf .medal{height:82px}
-#rn-acervo .shelf .locked{filter:grayscale(1);opacity:.5}
+#rn-acervo .shelf rn-medal{width:100px}
+#rn-acervo .locked{filter:grayscale(1);opacity:.5}
 #rn-acervo .detail{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px;border-radius:12px;background:var(--tint);font-size:13px}
 #rn-acervo .detail .cta{margin-top:0;flex-shrink:0}
 #rn-acervo .inventory{display:grid;gap:10px;margin-top:15px}
@@ -56,11 +55,8 @@
 #rn-acervo .passport .fill{min-width:150px}
 #rn-acervo .passport button{font-size:12px;background:var(--tint);color:var(--sky)}
 #rn-acervo .passport button[aria-pressed=true]{color:var(--sub);background:transparent;border:1px solid var(--edge)}
-#rn-acervo .win .medal{animation:rnPrizeReveal .7s ease-out both;filter:drop-shadow(0 0 13px #ffbe4b66)}
-@keyframes rnPrizeReveal{0%{transform:scale(.75) rotate(-8deg)}60%{transform:scale(1.11) rotate(4deg)}100%{transform:none}}
-@media(prefers-reduced-motion:reduce){#rn-acervo .win .medal{animation:none}}
 @container(max-width:780px){#rn-acervo .panels{grid-template-columns:1.26fr 1fr;gap:10px}#rn-acervo .box{padding:13px}#rn-acervo .subject{column-gap:7px;padding:9px 7px}#rn-acervo .rn-orbit{right:-5%}#rn-acervo .name{font-size:12px}}
-@container(max-width:660px){#rn-acervo .panels{grid-template-columns:1fr}#rn-acervo .banner{padding:20px 16px}#rn-acervo .rn-orbit{right:-10%;width:56%}#rn-acervo .subline{max-width:70%;font-size:12px}#rn-acervo .shelf{grid-template-columns:repeat(3,1fr)}#rn-acervo .detail{flex-wrap:wrap}#rn-acervo .tab{order:5;flex:1}#rn-acervo .tabs{gap:5px}#rn-acervo .fill.spacer{display:none}#rn-acervo .banner .eyebrow{font-size:10px;max-width:68%}#rn-acervo .name{font-size:13px}#rn-acervo .award .medal{height:131px}#rn-acervo .subject{min-height:58px}#rn-acervo .banner h2 strong{display:block}}
+@container(max-width:660px){#rn-acervo .panels{grid-template-columns:1fr}#rn-acervo .banner{padding:20px 16px}#rn-acervo .rn-orbit{right:-10%;width:56%}#rn-acervo .subline{max-width:70%;font-size:12px}#rn-acervo .shelf{grid-template-columns:repeat(3,1fr)}#rn-acervo .detail{flex-wrap:wrap}#rn-acervo .tab{order:5;flex:1}#rn-acervo .tabs{gap:5px}#rn-acervo .fill.spacer{display:none}#rn-acervo .banner .eyebrow{font-size:10px;max-width:68%}#rn-acervo .name{font-size:13px}#rn-acervo .subject{min-height:58px}#rn-acervo .banner h2 strong{display:block}}
 @container(max-width:415px){#rn-acervo .detail .fill{flex-basis:100%}#rn-acervo .name{font-size:12px}#rn-acervo .subject{grid-template-columns:27px 1fr 40px}#rn-acervo .subject .orb{width:27px;height:29px}#rn-acervo .box{padding:12px}#rn-acervo .shelf button{font-size:11px}#rn-acervo .rn-orbit{width:65%;right:-15%}#rn-acervo .subline{max-width:62%}#rn-acervo .tab{font-size:12px}#rn-acervo h3{font-size:15px}}
 @media(pointer:coarse){#rn-acervo button,#rn-acervo .banner .declared{min-height:44px}}
 
@@ -68,7 +64,6 @@
 #rn-acervo .tabs h1{display:flex;align-items:center;margin:0 auto 0 0;font-size:19px;color:inherit;gap:9px}
 #rn-acervo .tabs h1 .ic,#rn-acervo .gold{color:var(--gold)}
 #rn-acervo button{box-shadow:none;cursor:pointer;text-transform:none;letter-spacing:normal}
-#rn-acervo .medal{aspect-ratio:180/145}
 #rn-acervo .planet{aspect-ratio:1;background-position:center;background-size:cover}
 #rn-acervo .passport .planet{position:static;width:54px;flex:none}
 #rn-acervo .banner .eyebrow{max-width:61%}
@@ -86,10 +81,48 @@
 @container(max-width:660px){#rn-acervo .tabs h1{width:100%;font-size:17px}#rn-acervo .award{min-height:300px}#rn-acervo .declared+.declared{margin:7px 0 0;display:flex}}
 .rnEarned{margin-top:5px;font-size:13px}
 .rnEarned b{display:block}
-.rnEarned svg{width:17px;height:17px;vertical-align:middle}
+.rnEarned .ic{width:17px;height:17px;vertical-align:middle}
 @media(max-width:1160px){.rnHeader .awardsLink span{display:none}}
 #rn-acervo .earnedTiers{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 0;font-size:10px;color:var(--sub)}
-#rn-acervo .earnedTiers .medal{height:34px;margin:auto}
+#rn-acervo .earnedTiers button{padding:3px;flex-direction:column;font-size:11px;gap:0;min-width:52px}
+#rn-acervo .earnedTiers button[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 1px var(--sky)}
+#rn-acervo .earnedTiers rn-medal{width:48px}
 #nav .awardsLink.selected{color:var(--sea);background:var(--tint)}
 @container(max-width:415px){#rn-acervo #rnEmblem{right:2%;width:22%}#rn-acervo .banner:has(#rnEmblem) .declared{max-width:78%}}
 @media(max-width:375px){#nav .rnHeader .logo>span{display:none}}
+
+/* A esfera, a órbita e a medalha usam a mesma câmera durante a entrada. */
+rn-medal{display:block;position:relative;width:160px;max-width:100%;aspect-ratio:302/248;pointer-events:none}
+rn-medal svg.medal,rn-medal canvas{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+rn-medal canvas[hidden]{display:none}
+rn-medal .twinkle{animation:rnTwinkle 3.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+rn-medal .spinning{animation:rnSpin 28s linear infinite}
+rn-medal .miniLights{animation:rnSpin 18s linear infinite reverse;opacity:.8}
+rn-medal .softglow{animation:rnGlow 4s ease-in-out infinite}
+rn-medal .sheen{animation:rnSweep 5.4s ease-in-out infinite}
+rn-medal[data-still] svg *{animation-play-state:paused}
+rn-medal[data-still] .sheen,rn-medal .mini .sheen{visibility:hidden}
+@keyframes rnSpin{to{transform:rotate(360deg)}}
+@keyframes rnTwinkle{0%,100%{opacity:.35;transform:scale(.72)}45%{opacity:1;transform:scale(1.12)}}
+@keyframes rnGlow{0%,100%{opacity:.56}50%{opacity:1}}
+@keyframes rnSweep{0%,25%{transform:translateX(-160px)}64%,100%{transform:translateX(170px)}}
+.rnStage{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;width:100%;max-width:540px;background:radial-gradient(ellipse at 50% 45%,#254aaa55,transparent 70%),linear-gradient(95deg,#060e20a6,#0a1a3799),var(--space) center/cover,#07142d}
+.rnStage rn-medal{width:100%;height:clamp(185px,24cqw,260px);aspect-ratio:auto}
+#rn-acervo .award .rnStage{margin:12px auto}
+#rn-acervo .detail .rnStage{flex:0 1 30%;max-width:280px}
+#rn-acervo .detail rn-medal{height:165px}
+#rn-acervo .win .rnStage rn-medal{height:clamp(195px,40cqw,335px)}
+#rn-acervo .win .rnMotion{position:absolute;top:6px;right:6px}
+#rn-acervo #rnEmblem{padding:0;min-height:0;background:none}
+#rn-acervo .rnMotion,.rnCelebration button.rnMotion{display:inline-grid;place-items:center;min-width:40px;min-height:40px;background:transparent;border:0;color:inherit;padding:0;box-shadow:none;cursor:pointer;border-radius:50%}
+#rn-acervo .rnMotion:hover,.rnCelebration button.rnMotion:hover{background:#7399f02b}
+#rn-acervo .rnStage .rnReplay,.rnCelebration .rnStage .rnReplay{position:absolute;right:2px;bottom:2px;display:grid;place-items:center;color:#dbeaff;background:#06173996;min-height:38px;min-width:38px;border:0;border-radius:50%;box-shadow:none;padding:0;cursor:pointer}
+#rn-acervo .rnStage .rnReplay:hover,.rnCelebration .rnStage .rnReplay:hover{background:#284676}
+.rnCelebration{display:flex;align-items:center;gap:14px;margin:10px 0;overflow-wrap:anywhere}
+.rnCelebration .rnStage{flex:0 0 min(42%,200px)}
+.rnCelebration rn-medal{height:135px}
+.rnCelebration .ic{width:17px;height:17px}
+@container(max-width:780px){#rn-acervo .detail{flex-wrap:wrap}#rn-acervo .detail .rnStage{flex-basis:38%}#rn-acervo .detail .cta{margin-top:0}}
+@container(max-width:535px){#rn-acervo .detail .rnStage{flex-basis:100%;max-width:none}#rn-acervo .detail .fill{flex-basis:100%}#rn-acervo .detail rn-medal{height:185px}}
+@media(max-width:500px){.rnCelebration{flex-wrap:wrap;gap:4px}.rnCelebration .rnStage{flex-basis:100%}.rnCelebration>div:last-child{display:flex;align-items:center;justify-content:space-between;width:100%}}
+@media(pointer:coarse){#rn-acervo .rnStage .rnReplay,.rnCelebration .rnStage .rnReplay,#rn-acervo .rnMotion,.rnCelebration button.rnMotion{min-width:44px;min-height:44px}}

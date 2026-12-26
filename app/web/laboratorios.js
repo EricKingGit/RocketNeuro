@@ -225,8 +225,10 @@ function revealLab(save=true){
 function checkLab(){
  const {row,r}=labPage;
  row.tries++;row.checked=true;markLab(r);
- if(labDone(labPage.lesson))achievements.checkLabs()
- labFeedback();$('labFeedback').scrollIntoView({block:'nearest'})
+ const earned=labDone(labPage.lesson)&&achievements.checkLabs()
+ labFeedback()
+ if(earned)$('labFeedback').insertAdjacentHTML('afterbegin',achievements.labAward())
+ $('labFeedback').scrollIntoView({block:'nearest'})
 }
 function labFeedback(){
  const {task,row,r,n,lesson,i}=labPage,results=labChecks(task,row),ok=results.every(Boolean);

@@ -24,6 +24,32 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
   await click('open '+index)
   assert.equal(await p.innerText('.banner strong'),'0%')
   assert.equal(await p.locator('.shelf .locked').count(),5)
+  // A entrada segue a própria esfera por dois segundos. Inspecione o relógio
+  // local do componente sem depender da taxa de quadros do computador.
+  const animation=await p.evaluate(()=>{
+   const el=document.querySelector('#rn-next')
+   const frames=[0,1,1.5,1.9,2,3].map(seconds=>{
+    el.elapsed=seconds
+    el.paint(true)
+    return [el.p,el.lights.getAttribute('opacity')!=='0',el.dots[1].getAttribute('transform'),el.waves[0].getAttribute('d')]
+   })
+   return frames
+  })
+  assert.deepEqual(animation.map(f=>f.slice(0,2)),[[0,false],[.5,false],[.75,false],[.95,true],[1,true],[1,true]])
+  assert.notEqual(animation[0][2],animation[1][2])
+  assert.notEqual(animation[4][2],animation[5][2])
+  assert.notEqual(animation[4][3],animation[5][3])
+  await click('motion')
+  assert.equal(await p.locator('rn-medal:not([data-still])').count(),0)
+  await click('motion')
+  await click('replay next')
+  assert.equal(await p.locator('#rn-next').evaluate(e=>e.p<1),true)
+  for(const badge of ['launch','orbit','recovery','science','challenge']){
+   await click('badge '+badge)
+   assert.equal(await p.getAttribute('#rn-detail','data-symbol'),await p.getAttribute('#rn-'+badge,'data-symbol'))
+   assert.equal(await p.locator('#rn-detail[data-intro] .wave').count(),12)
+  }
+  assert.equal(await p.locator('.shelf .locked').count(),5)
   await click('offer')
   await click('challenge')
   assert.deepEqual(await p.evaluate(()=>[session.challenge,session.items.length,new Set(session.items.map(q=>q.tema)).size]),[4,5,5])
@@ -42,6 +68,7 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
   await click('challenge')
   for(let i=0;i<5;i++)await answer(i===1)
   assert.equal(await p.locator('.win .medal').count(),1)
+  assert.equal(await p.locator('.win #rn-result[data-intro] .wave').count(),12)
   await p.click('#nav .awardsLink')
   await click('flag '+index)
   await p.reload();await p.evaluate(()=>window.rocketNeuroReady)
@@ -72,10 +99,14 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
    return exams.map(exam=>{
     cert=exam;go('achievements')
     const rows=document.querySelectorAll('.subject').length
+    const icons=new Set([...document.querySelectorAll('.subject .orb')].map(el=>el.innerHTML))
+    const art=document.querySelector('#rn-next')
+    const valid=art?.querySelectorAll('.wave').length===12&&art.querySelector('.crest')?.childElementCount>0&&
+     (cert.lessons||icons.size===rows)&&document.querySelectorAll('.shelf .satellite').length===2*document.querySelectorAll('.shelf button').length
     achievements.action('challenge')
     const {items,challenge}=session
     const size=Math.min(cert.scored.length,Math.min(10,Math.max(5,new Set(cert.scored.map(q=>q.tema)).size)))
-    return rows===cert.topics.length&&items.length===size&&challenge===Math.ceil(size*.8)&&
+    return valid&&rows===cert.topics.length&&items.length===size&&challenge===Math.ceil(size*.8)&&
      items.every(q=>cert.scored.includes(q))&&new Set(items).size===size&&achievements.trophy(cert)===(exam.id==='AZ-104')
    })
   },sample)
@@ -117,6 +148,11 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
   await click('help')
   assert.match(await p.innerText('.panels'),/24 horas/)
   await click('subject 0')
+  for(const level of [1,2,3,4]){
+   await click('tier '+level)
+   assert.equal(await p.locator('#rn-next[data-intro] .satellite').count(),2)
+   assert.equal(await p.locator('#rn-next .wave').count(),12)
+  }
   await click('practice')
   assert.equal(await p.evaluate(()=>session.items.every(q=>q.tema===cert.topics[0])),true)
   const dl=p.waitForEvent('download')
@@ -136,7 +172,16 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
      [...document.querySelectorAll('.passport,.banner button,.shelf button,.subject')].every(x=>x.getBoundingClientRect().right<=innerWidth)),true,'layout '+tab+' '+width)
    }
   }
-  await mobile.evaluate(()=>{languages.ui='en-US';cert=byCode.get('AZ-305');go('achievements')})
+  await mobile.emulateMedia({reducedMotion:'reduce'})
+  await mobile.waitForSelector('.rnMotion[aria-pressed=true]')
+  await mobile.setViewportSize({width:320,height:820})
+  await mobile.evaluate(()=>{languages.ui='en-US';cert=byCode.get('AZ-305');go('achievements');achievements.action('subject','0')})
+  await mobile.waitForSelector('#rn-next[data-still]')
+  assert.equal(await mobile.locator('#rn-next').evaluate(e=>e.p),1)
+  assert.equal(await mobile.locator('.earnedTiers button').count(),4)
+  assert.equal(await mobile.evaluate(()=>[...document.querySelectorAll('.earnedTiers .medal')].every(el=>
+   el.getBoundingClientRect().bottom<=el.closest('button').getBoundingClientRect().bottom)),true)
+  assert.equal(await mobile.locator('.rnReplay').first().getAttribute('aria-label'),'Replay achievement')
   assert.match(await mobile.innerText('#rn-acervo'),/Topic mastery/)
   assert.match(await mobile.innerText('.subjects'),/Diamond/)
   await assert.rejects(mobile.evaluate(()=>mergeDb({version:1,records:{},achievements:[['AZ-305',{won:['invalid']}]]})))

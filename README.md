@@ -136,6 +136,8 @@ Abra **Conquistas** pelo troféu no topo do app. Em **Minhas provas**, você pod
 
 - O domínio é a porcentagem de questões pontuáveis consolidadas no assunto ou na prova. Acerte a mesma questão sem dúvida duas vezes com intervalo mínimo de 24 horas. Erro ou dúvida reinicia a contagem dessa questão. Cartões e discussões ficam de fora. Um acerto antigo com data e resultado seguro pode valer como primeiro acerto.
 - As medalhas de bronze, prata, ouro e diamante são permanentes e correspondem a 25%, 50%, 80% e 100% de domínio por assunto. Selecione um assunto para ver o que falta e treinar.
+- Selecione uma medalha ou uma conquista da coleção para ver a animação Órbita com Aurora. A seta circular repete a entrada de dois segundos. Use o botão de pausa para interromper o movimento. O app respeita a preferência do dispositivo por movimento reduzido.
+- As provas importadas recebem medalhas automaticamente. O símbolo identifica o assunto e a cor indica o nível. Para assuntos com o mesmo nome do catálogo, o app reutiliza o símbolo correspondente. Para os demais, escolhe pela ordem dos assuntos. O desafio usa um troféu e o código da prova.
 - O desafio opcional exige 80% de acertos sem dúvida. Ele sorteia uma questão por assunto, até dez, e completa cinco questões quando há poucos assuntos e o banco permite. Bancos menores usam todas as questões com nota. Cada resposta também conta para a revisão.
 - As conquistas e aprovações ficam no dispositivo e entram no backup JSON pessoal. O arquivo compartilhável da prova continua separado do histórico.
 
