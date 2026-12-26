@@ -1,5 +1,6 @@
 """Monta os cadernos sem executar os scripts das fontes."""
 import json,re
+from formatos import adapt
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 CERT=ROOT/'certificacoes'
@@ -112,6 +113,7 @@ def catalog():
             t=config(path)
             t['qs']=js(path/'questoes.json')
             t.setdefault('cases',{});t.setdefault('dias',[]);t.setdefault('license','')
+        adapt(t)
         keys=set()
         for q in t['qs']:
             assert re.fullmatch('[A-Z]+[0-9]+',q['id']) and q['id'] not in keys

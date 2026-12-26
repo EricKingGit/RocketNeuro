@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id), h=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), key='rocketneuro.individual.v1', day=86400000;
 const icons={home:'M3 10l9-7 9 7v10H3z M9 20v-6h6v6',play:'M6 4l14 8-14 8z',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',rev:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v6l4 2',go:'M4 12h16m-7-7 7 7-7 7',cloud:'M5 3h11l5 5v13H3V3z M7 3v6h9V3 M7 21v-7h10v7',info:'M12 7h.01M11 11h1v6m-1 0h2M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20',check:'M4 12l5 5L20 6',out:'M6 18 19 5M8 5h11v11',idea:'M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9zM9 20h6m-5 3h4',pin:'M6 21V4h13l-3 5 3 5H6',chart:'M4 20V9m8 11V4m8 16v-7',star:'M12 3l3 6 6 1-4.5 4.5 1 6L12 18l-5.5 2.5 1-6L3 10l6-1z'};
 const ic=name=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>';
-const labels={single:'Escolha única',multi:'Múltipla escolha',matrix:'Matriz',decision:'Sim ou não',hotspot:'Lacunas',order:'Ordenação',match:'Associação',code:'Código'};
+const labels={single:'Escolha única',multi:'Múltipla escolha',area:'Área clicável',dropdown:'Lacunas',matrix:'Matriz',decision:'Sim ou não',hotspot:'Lacunas',order:'Ordenação',match:'Associação',code:'Código'};
 const banks={R:'RocketNeuro · autoral',T:'AZ-104 Trainer',C:'Banco independente',B:'AI-103 Practice Exam',E:'Exam-Prep',P:'Questões autorais'};
 const exams=DATA.exams.slice(),byCode=new Map(exams.map(e=>[e.id,e])),all=new Map();
 function registerExam(e){byCode.set(e.id,e);e.qs.forEach(q=>{q.uid=(e.lessons?'@'+(e.catalogId||e.id):e.id)+'/'+q.id;all.set(q.uid,q)});e.scored=e.qs.filter(q=>!q.amb);e.topics=[...new Set(e.qs.map(q=>q.tema))]}
@@ -40,7 +40,10 @@ function stats(){
  return '<section class="counts">'+[[a.filter(seen).length+' / '+a.length,'Questões pontuáveis vistas','book'],[pct(sum(a,'hits'),t),'Acertos em '+t+' tentativas','chart'],[a.filter(weak).length,'Erros ou dúvidas','rev']].map(([v,c,i])=>'<article>'+ic(i)+'<b>'+v+'</b><span>'+c+'</span></article>').join('')+'</section>'
 }
 function home(){show(rocket.home(),'home')}
-function scoped(a,n=10){return shuffle(a).sort((x,y)=>(due(x)?0:!seen(x)?1:weak(x)?2:3)-(due(y)?0:!seen(y)?1:weak(y)?2:3)).slice(0,n)}
+function scoped(a,n=10){
+ const priority=q=>due(q)?0:!seen(q)?1:weak(q)?2:3
+ return grouped(shuffle(a).sort((x,y)=>priority(x)-priority(y))).slice(0,n)
+}
 function quick(){let d=cert.scored.filter(due);run(scoped(d.length?d:cert.scored))}
 function topicRun(i){run(scoped(cert.scored.filter(q=>q.tema===cert.topics[i])))}
 function filters(search=false){
@@ -84,7 +87,7 @@ function refresh(){
  if($('results'))renderList()
 }
 function tags(q){return '<div class="chips">'+chip(q.id)+chip(labels[q.form],'gray')+(q.amb?chip('Sem nota','flag'):'')+(q.fix?chip('Revisada'):'')+(weak(q)?chip('Rever','flag'):'')+(pin(q)?chip('Marcada'):'')+'</div>'}
-function renderList(){ $('results').innerHTML=viewList.map((q,i)=>'<article class="qcard"><div class="spread">'+tags(q)+'<button class="plain" data-click="runVisible '+i+'">Abrir '+ic('go')+'</button></div><p>'+h(q.text.slice(0,210))+(q.text.length>210?'…':'')+'</p></article>').join('')||'<p>Nenhuma questão corresponde a esses filtros.</p>'}
+function renderList(){ $('results').innerHTML=viewList.map((q,i)=>'<article class="qcard"><div class="spread">'+tags(q)+(q.series?'<button class="tiny" data-click="runSeries '+i+'">Treinar série</button>':'')+'<button class="plain" data-click="runVisible '+i+'">Abrir '+ic('go')+'</button></div><p>'+h(q.text.slice(0,210))+(q.text.length>210?'…':'')+'</p></article>').join('')||'<p>Nenhuma questão corresponde a esses filtros.</p>'}
 function review(){
  let a=cert.scored,w=a.filter(weak),d=a.filter(due),p=cert.qs.filter(pin);viewList=[...new Set([...w,...d,...p])];
  show(title('Minha revisão')+stats()+'<article><h2>Voltar aos pontos de dúvida</h2><div class="flex mt"><button class="primary" data-click="runWeak" '+(!w.length?'disabled':'')+'>Erros e dúvidas · '+w.length+'</button><button data-click="runDue" '+(!d.length?'disabled':'')+'>Para hoje · '+d.length+'</button><button data-click="runFavorites" '+(!p.length?'disabled':'')+'>Marcadas · '+p.length+'</button></div></article>'+reviewTrailCard()+'<article><h2>Resultado por banco</h2>'+[...new Set(a.map(q=>q.bank))].map(k=>{let rows=a.filter(q=>q.bank===k),n=sum(rows,'attempts'),c=sum(rows,'hits'),first=rows.filter(q=>typeof state(q).first==='boolean'),sure=first.filter(q=>state(q).first).length;return '<div class="line"><div class="spread"><b>'+h(banks[k]||k)+'</b><span>'+c+' de '+n+' tentativas · '+pct(c,n)+'</span></div><div class="spread fine"><span>Acertos de primeira sem dúvida</span><b>'+sure+' de '+first.length+' · '+pct(sure,first.length)+'</b></div></div>'}).join('')+'<p class="fine">O segundo indicador conta a primeira resposta de cada questão inédita. Um acerto marcado como chute ou dúvida entra no total de tentativas e fica pendente para revisão. Questões vistas primeiro como cartão ficam fora desse indicador.</p><button class="plain" data-click="auditView">Avaliar os bancos '+ic('go')+'</button></article><div id="results" class="mt"></div>','review');
@@ -92,13 +95,13 @@ function review(){
 }
 
 function run(items,mode='recall'){
- if(!items.length)return;session={pages:[],items:items.slice(),mode,index:0,total:0,hits:0,redo:[],results:[],from:active};rocket.track(session);startQuestion()
+ if(!items.length)return;session={pages:[],items:grouped(items),mode,index:0,total:0,hits:0,redo:[],results:[],from:active};rocket.track(session);startQuestion()
 }
 function leave(){let b=session.from,origin=session.origin;rocket.finish();session=null;if(b==='atlas')return rocket.atlas(origin);if(b==='catalog'||b==='review')go(b);else if(b==='study')study();else home()}
 function startQuestion(){
  const s=session,q=s.items[s.index];
  if(s.pages[s.index]){Object.assign(s,s.pages[s.index]);paint();return}
- s.caseOpen=false;s.q=q;s.done=false;s.options=s.mode==='quiz'&&!q.amb;s.ok=null;s.flag=false;
+ s.caseOpen=false;s.q=q;s.done=false;s.options=s.mode==='quiz'&&(!q.amb||q.form==='order');s.ok=null;s.flag=false;
  s.answers=q.rows.map(()=>[]);s.order=q.rows.map(([l,opts],i)=>{
    let ids=opts.map((v,j)=>j);
    if(['decision','matrix'].includes(q.form)||['decision','yesno','matrix'].includes(q.kind))return ids;
@@ -128,7 +131,7 @@ function checkAnswer(i,k,checked){
 }
 function options(q){
  let s=session;
- return q.rows.map(([l,o,idx],i)=>'<fieldset><legend>'+highlighted(q,'row'+i,l|| (idx.length>1?'Marque '+idx.length+' alternativas':'Escolha uma alternativa'))+'</legend>'+s.order[i].map((k,j)=>{
+ return q.rows.map(([l,o,idx],i)=>'<fieldset class="'+(['decision','matrix'].includes(q.form)&&o.length===2?'rnBinary':'')+'"><legend>'+highlighted(q,'row'+i,l|| (idx.length>1?'Marque '+idx.length+' alternativas':'Escolha uma alternativa'))+'</legend>'+s.order[i].map((k,j)=>{
  let chose=s.answers[i].includes(k),correct=idx.includes(k);
  return '<label class="pick '+(s.done&&correct?'yes':s.done&&chose?'no':'')+'"><input '+(s.done?'disabled ':'')+(chose?'checked ':'')+'type="'+(idx.length===1?'radio':'checkbox')+'" name="g'+i+'" value="'+k+'" data-change="checkAnswer '+i+' '+k+'"><span class="letter" aria-hidden="true">'+(j<26?String.fromCharCode(65+j):j+1)+'</span><span class="grow" translate="no" lang="'+language("questions")+'">'+(s.done&&correct?'✓ ':s.done&&chose?'✕ ':'')+h(o[k])+(s.done&&chose?' <b lang="pt-BR">· Sua escolha</b>':'')+'</span></label>'
  }).join('')+'</fieldset>').join('')
@@ -143,21 +146,22 @@ function bridge(q){
  return '<div class="bridge"><div class="steps"><div class="step"><span class="cap">1 · '+'Trecho do enunciado'+'</span>'+clues+'</div><div class="step"><span class="cap">2 · O que significa</span>'+studyHelp(q.meaning)+'</div><div class="step"><span class="cap">'+(q.amb?(q.warning?'3 · Ressalva':'3 · Ponto-chave'):'3 · Resposta')+'</span>'+studyHelp(q.result)+'</div></div><div class="memory">'+ic('idea')+'<div><b>Para lembrar</b><br>'+studyHelp(q.memo)+'</div></div></div>'
 }
 function paint(){
- let s=session,q=s.q,flash=s.mode==='flash',showOpts=s.options&&!q.amb&&!flash;
+ let s=session,q=s.q,flash=s.mode==='flash',showOpts=s.options&&(!q.amb||q.form==='order')&&!flash;
  let top=rocket.questionTop(s);
- let prompt=caseText(q)+(q.intro?'<p translate="no" lang="'+language("questions")+'" class="tip">'+highlighted(q,'intro',q.intro)+'</p>':'')+'<p class="stem" translate="no" lang="'+language("questions")+'">'+highlighted(q,'text',q.text)+'</p>';
- if(q.amb&&q.rows.length>1)prompt+='<ol class="prompts" translate="no" lang="'+language("questions")+'">'+q.rows.map(([label],i)=>'<li>'+highlighted(q,'row'+i,label)+'</li>').join('')+'</ol>';
+ let prompt=seriesNotice(q)+caseText(q)+(q.intro?'<p translate="no" lang="'+language("questions")+'" class="tip">'+highlighted(q,'intro',q.intro)+'</p>':'')+'<p class="stem" translate="no" lang="'+language("questions")+'">'+highlighted(q,'text',q.text)+'</p>';
+ if(q.amb&&q.form!=='order'&&q.rows.length>1)prompt+='<ol class="prompts" translate="no" lang="'+language("questions")+'">'+q.rows.map(([label],i)=>'<li>'+highlighted(q,'row'+i,label)+'</li>').join('')+'</ol>';
  const source=sources.get(q)
  if(source&&source.text!==q.text){
   const choices=showOpts||s.done?source.rows.map(([name,options],i)=>'<p>'+h(name)+'</p><ol type="A">'+s.order[i].map(index=>'<li>'+h(options[index])+'</li>').join('')+'</ol>').join(''):''
   prompt+='<details class="fine"><summary>Consultar enunciado original</summary><div translate="no" lang="'+(cert.lessons?'pt-BR':'en-US')+'">'+(source.intro?'<p>'+h(source.intro)+'</p>':'')+'<p>'+h(source.text)+'</p>'+choices+'</div></details>'
  }
- let code=q.code?'<pre>'+highlighted(q,'code',q.code)+'</pre>':'';
+ let code=q.code&&!showOpts?'<pre>'+highlighted(q,'code',q.code)+'</pre>':'';
  let body='';
  if(!s.done){
    body=prompt+code;
-   if(!s.options&&q.rows.length>1&&!q.amb)body+='<ol class="fine">'+q.rows.map(r=>'<li>'+h(r[0])+'</li>').join('')+'</ol>';
-   body+=showOpts?options(q)+'<p id="quantity" role="alert" class="fine"></p><div class="flex topline"><button class="primary" id="confirm" data-click="confirmAnswer">Confirmar resposta</button><button data-click="confirmDoubt">Chutei ou tive dúvida</button></div>':'<div class="tip">'+(q.amb?'Questão com ressalva. Pense nas alternativas possíveis. Esta discussão fica fora da nota.':'Tente dizer a resposta e o motivo antes de revelar.')+'</div><button id="reveal" class="primary" data-click="showOptions">'+(flash||q.amb?'Revelar resposta':'Mostrar alternativas')+ic('go')+'</button>'
+   if(q.amb&&q.form==='order')body+='<p class="tip">Sem nota. Compare sua sequência com a proposta da fonte.</p>';
+   if(!s.options&&q.rows.length>1&&!q.amb&&!q.code&&q.form!=='order')body+='<ol class="fine">'+q.rows.map(r=>'<li>'+h(r[0])+'</li>').join('')+'</ol>';
+   body+=showOpts?interactiveOptions(q)+'<p id="quantity" role="alert" class="fine"></p><div class="flex topline"><button class="primary" id="confirm" data-click="confirmAnswer">Confirmar resposta</button><button data-click="confirmDoubt">Chutei ou tive dúvida</button></div>':'<div class="tip">'+(q.amb?'Questão com ressalva. Pense nas alternativas possíveis. Esta discussão fica fora da nota.':'Tente dizer a resposta e o motivo antes de revelar.')+'</div><button id="reveal" class="primary" data-click="showOptions">'+(flash||q.amb&&q.form!=='order'?'Revelar resposta':'Mostrar alternativas')+ic('go')+'</button>'
  }else{
    let msg=q.amb?'Discussão sem nota':s.ok===null?'Confira o cartão':s.ok?(s.flag?'Acertou com dúvida':'Você acertou'):(flash?'Rever depois':'Vamos corrigir');
    let verdict='<div role="status" class="'+(q.amb||s.ok===null?'notice':s.ok?'ok':'bad')+'"><b>'+msg+'</b>'+(q.amb||s.ok===null?'':s.flag||!s.ok?' · Revisar em 10 minutos':' · Próxima revisão em '+new Date(state(q).due).toLocaleDateString(language('ui')))+'</div>';
@@ -165,8 +169,11 @@ function paint(){
    let expand='<details class="topline"><summary>'+(q.amb?'Ver gabarito original e contexto':'Ver explicação completa e fontes')+'</summary>'+(q.amb?answerList(q):'')+'<p>'+studyHelp(q.take)+'</p>'+(q.filled?'<pre>'+h(q.filled)+'</pre>':'')+(q.note&&!q.amb?'<p class="fine">'+h(q.note)+'</p>':'')+links(q.src)+'</details>';
    if(cert.custom&&!q.take)expand='';
    if(!q.amb&&s.ok!==null&&!q.context&&q.text.length<3500)expand+='<div class="flex mt"><button class="tiny" id="practiceFromQuestion" data-click="practicePrompt">'+ic('lab')+' Praticar com laboratório</button></div>';
-   body=verdict+prompt+bridge(q)+(q.amb&&q.note?'<p class="fine">'+h(q.note)+'</p>':'')+((q.rows.length>1&&!q.amb||flash&&!q.amb&&q.bank!=='E')?answerList(q):'')+next+expand+code;
-   if(showOpts)body+='<div class="topline"><h3>Alternativas corrigidas</h3>'+options(q)+'</div><button class="plain mt" data-click="advance">Continuar '+ic('go')+'</button>';
+   body=verdict+prompt+bridge(q)+(q.amb&&q.note?'<p class="fine">'+h(q.note)+'</p>':'')+((q.rows.length>1&&!q.amb&&q.form!=='order'||flash&&!q.amb&&q.bank!=='E')?answerList(q):'')+next+expand+code;
+   if(q.form==='area')body+=areas(q)
+   if(showOpts&&['code','dropdown','hotspot'].includes(q.form))body+=dropdowns(q)
+   if(showOpts&&q.form==='order')body+=answerList(q)+'<h3>Sua sequência</h3><ol translate="no">'+s.answers.map(([k],i)=>'<li class="'+(q.amb?'':q.rows[i][2].includes(k)?'rnFilled':'rnWrong')+'">'+h(q.rows[i][1][k])+'</li>').join('')+'</ol>'
+   else if(showOpts)body+='<div class="topline"><h3>Alternativas corrigidas</h3>'+options(q)+'</div><button class="plain mt" data-click="advance">Continuar '+ic('go')+'</button>';
    else if(q.amb)body+='<details><summary>Consultar alternativas</summary>'+q.rows.map(([l,o])=>'<p><b>'+h(l)+'</b></p><ul>'+o.map(x=>'<li>'+h(x)+'</li>').join('')+'</ul>').join('')+'</details>';
  }
  show(top+body+'</article><div class="fine">'+h(banks[q.bank]||q.bank)+'</div></div>'+rocket.rail(s)+'</div></div>','setup',true);updateMark();
@@ -174,11 +181,12 @@ function paint(){
  tiles.scrollTop=current.getBoundingClientRect().top-tiles.getBoundingClientRect().top-tiles.clientHeight/2+current.offsetHeight/2
 }
 function showOptions(){let s=session;s.caseOpen=document.querySelector('.case')?.open;
- if(s.q.amb||s.mode==='flash')s.done=true;else s.options=true;paint();
- if(s.options){let fs=document.querySelector('fieldset');if(fs&&fs.getBoundingClientRect().top>innerHeight*.78)fs.scrollIntoView({block:'center'})}
+ if(s.q.amb&&s.q.form!=='order'||s.mode==='flash')s.done=true;else s.options=true;paint();
+ if(s.options){let fs=document.querySelector('fieldset,.rnOrder,.rnBlanks,.rnSnippet,.rnCanvas');if(fs&&fs.getBoundingClientRect().top>innerHeight*.78)fs.scrollIntoView({block:'center'})}
 }
 function confirmPick(doubt){let s=session;if(s.done)return;
  if(s.q.rows.some(([l,o,idx],i)=>s.answers[i].length!==idx.length)){$('quantity').innerHTML='<span class="chip flag">Confira a quantidade de alternativas e responda a todas as partes.</span>';return}
+ if(s.q.amb){s.done=true;paint();return}
  record(s.q.rows.every(([l,o,idx],i)=>s.answers[i].every(k=>idx.includes(k))),doubt)
 }
 function record(ok,flag){

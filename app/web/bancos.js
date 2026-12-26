@@ -1,4 +1,4 @@
-// Formato público v1. O pacote só contém dados do banco, nunca o estado de estudo.
+// Pacotes v1 e v2. O pacote só contém dados do banco, nunca o estado de estudo.
 const builtInCodes=new Set(DATA.exams.map(e=>e.id)), library=new Map();
 const mainAZ=byCode.get('AZ-104');
 const maxBankBytes=8*1024*1024, maxQuestions=3000;
@@ -47,17 +47,13 @@ function cleanQuestion(raw){
  const id=field(raw.id,'o identificador',32).toUpperCase();
  requireBank(/^[A-Z]+[0-9]+$/.test(id),'Use um identificador como C1.');
  const text=field(raw.text,'o enunciado',12000);
- requireBank(Array.isArray(raw.options)&&raw.options.length>=2&&raw.options.length<=8,'Cada questão precisa de 2 a 8 alternativas.');
- const options=raw.options.map((v,i)=>field(v,'a alternativa '+(i+1),3000));
- requireBank(new Set(options.map(x=>x.toLowerCase())).size===options.length,'Há alternativas repetidas.');
- const keys=raw.correct;
- requireBank(Array.isArray(keys)&&keys.length>0&&keys.length<options.length&&new Set(keys).size===keys.length&&keys.every(i=>Number.isInteger(i)&&i>=0&&i<options.length),'Marque pelo menos uma resposta correta e mantenha uma incorreta.');
+ const structure=cleanStructure(raw);
  const clues=raw.clues??[];
  requireBank(Array.isArray(clues)&&clues.length<=8,'Use até oito trechos por questão.');
  const fragments=clues.map(v=>field(v,'o trecho destacado',1000));
  requireBank(fragments.every(v=>text.includes(v)),'Copie o trecho exatamente como aparece no enunciado.');
  requireBank(new Set(fragments).size===fragments.length,'Remova os trechos repetidos.');
- return {id,tema:field(raw.tema||'Geral','o tema',120),text,options,correct:keys.slice().sort((a,b)=>a-b),clues:fragments,
+ return {id,tema:field(raw.tema||'Geral','o tema',120),text,...structure,clues:fragments,
    meaning:field(raw.meaning??'','o significado',1800,true),memo:field(raw.memo??'','a dica',1000,true),
    take:field(raw.take??'','a explicação',5000,true),result:field(raw.result??'','a resposta resumida',3000,true)}
 }
@@ -68,7 +64,7 @@ function cleanBank(raw,draft=false,recover=false){
  const ids=new Set(),texts=new Set();
  const qs=raw.qs.map((q,i)=>{
    try{
-     let item=cleanQuestion(q),stem=item.text.toLowerCase().replace(/\s+/g,' ');
+     let item=cleanQuestion(q),stem=((item.intro||'')+' '+item.text).trim().toLowerCase().replace(/\s+/g,' ');
      requireBank(!ids.has(item.id),'Código repetido. Use um ID distinto por questão.');
      requireBank(!texts.has(stem),'Enunciado repetido.');
      ids.add(item.id);texts.add(stem);return item
@@ -81,17 +77,17 @@ function cleanBank(raw,draft=false,recover=false){
  requireBank(new Blob([packText(result)]).size<=maxBankBytes,'O banco excede 8 MB.');
  return result
 }
-function packText(bank){return JSON.stringify({format:'RocketNeuro',version:1,exam:bank})}
+function packText(bank){return JSON.stringify({format:'RocketNeuro',version:bank.qs.some(q=>q.form)?2:1,exam:bank})}
 function readPack(text){
  let data;try{data=JSON.parse(text.replace(/^\uFEFF/,''))}catch{throw Error('O arquivo não contém um pacote RocketNeuro válido.')}
- requireBank(data?.format==='RocketNeuro'&&data.version===1,'Formato ou versão incompatível. Use um arquivo .rocketneuro v1.');
+ requireBank(data?.format==='RocketNeuro'&&[1,2].includes(data.version),'Formato ou versão incompatível. Use um arquivo .rocketneuro v1 ou v2.');
  return cleanBank(data.exam,false,true)
 }
 function bankMetrics(qs){
  const m={n:0,long:[0,0],short:[0,0],echo:[0,0]};
  const words=s=>new Set(s.toLowerCase().match(/[a-z0-9]+/g)||[]);
  for(let q of qs){
-   if(q.options.length!==4||q.correct.length!==1)continue;
+   if(q.form||q.options.length!==4||q.correct.length!==1)continue;
    m.n++;
    const stem=words(q.text),len=q.options.map(s=>Array.from(s).length);
    const eco=q.options.map(s=>[...words(s)].filter(w=>stem.has(w)).length);
@@ -113,9 +109,7 @@ function installBank(bank){
  if(!bank.qs.length){if(cert===old)cert=exams[0];return}
  const metrics=bankMetrics(bank.qs);
  const e={...bank,custom:true,meta:bank.license,links:[],cases:{},dias:[],metrics,metricsScored:metrics,
-   qs:bank.qs.map(q=>({id:q.id,bank:'C',form:q.correct.length===1?'single':'multi',tema:q.tema,text:q.text,
-      rows:[['',q.options,q.correct]],clues:q.clues.map(s=>['text',s]),meaning:q.meaning,memo:q.memo,
-      result:q.result||q.correct.map(i=>q.options[i]).join(' + '),take:q.take,src:[]}))};
+   qs:bank.qs.map(customItem)};
  exams.push(e);registerExam(e);if(cert===old)cert=e
 }
 async function loadLibrary(){
@@ -250,17 +244,22 @@ function htmlRows(s){
  requireBank(table,'Use uma tabela HTML com os cabeçalhos do modelo.');
  return Array.from(table.rows,row=>Array.from(row.cells,cell=>cell.textContent.trim()))
 }
-const csvTemplate='ID;Tema;Enunciado;A;B;C;D;Gabarito;Trecho;Significado;Dica;Explicação\r\n;Pedidos;Which role must sign off if every order requires manager approval?;Analyst;Manager;Supplier;Customer;B;manager approval;O gerente deve aprovar o pedido.;Approval indica quem autoriza.;A regra exige a aprovação do gerente.\r\n';
+const csvTemplate='ID;Tema;Enunciado;A;B;C;D;Gabarito;Trecho;Significado;Dica;Explicação;Estrutura\r\n;Pedidos;Which role must sign off if every order requires manager approval?;Analyst;Manager;Supplier;Customer;B;manager approval;O gerente deve aprovar o pedido.;Approval indica quem autoriza.;A regra exige a aprovação do gerente.\r\n';
 function importRows(rows){
  const table=rows.filter(row=>row.some(x=>x?.trim()));
  const headers=table.shift()?.map(v=>norm(v.trim()));
- requireBank(headers&&['enunciado','a','b','gabarito'].every(k=>headers.includes(k)),'Inclua as colunas Enunciado, A, B e Gabarito. Confira o modelo CSV.');
+ requireBank(headers?.includes('enunciado')&&(headers.includes('estrutura')||['a','b','gabarito'].every(k=>headers.includes(k))),'Inclua as colunas Enunciado, A, B e Gabarito. Confira o modelo CSV.');
  return table.map((row,n)=>{
    const get=k=>(row[headers.indexOf(k)]||'').trim();
    let options=Array.from('abcdefgh',get);
    while(options.length&&!options.at(-1))options.pop();
    let correct=get('gabarito').toUpperCase().split(/[,; +|]+/).filter(Boolean).map(l=>/^[A-H]$/.test(l)?l.charCodeAt(0)-65:-1);
-   return {id:get('id'),tema:get('tema'),text:get('enunciado'),options,correct,
+   let structure={}
+   if(get('estrutura')){
+    try{structure=JSON.parse(get('estrutura'))}catch{throw Error('JSON inválido em Estrutura na linha '+(n+2))}
+    requireBank(structure?.form,'Informe form na coluna Estrutura.')
+   }
+   return {...structure,id:get('id'),tema:get('tema'),text:get('enunciado'),options:structure.options??(options.length?options:undefined),correct:structure.correct??correct,
     clues:get('trecho').split('|').map(x=>x.trim()).filter(Boolean),meaning:get('significado'),memo:get('dica'),take:get('explicacao')}
  })
 }
@@ -270,8 +269,8 @@ function readRowsJSON(text){
  requireBank(Array.isArray(rows),'Use uma lista de questões em JSON. Arquivos .rocketneuro são importados em Gerenciar provas.');
  return rows.map(item=>{
    requireBank(item&&typeof item==='object','Há um registro JSON vazio.');
-   if(item.rows!==undefined)requireBank(item.rows.length===1&&['single','multi'].includes(item.form),'Use questões de escolha única ou múltipla.');
-   return {id:item.id,tema:item.tema||item.topic,text:item.text??item.question,options:item.options??item.rows?.[0]?.[1],
+
+   return {...item,id:item.id,tema:item.tema||item.topic,text:item.text??item.question,options:item.options??item.rows?.[0]?.[1],
     correct:item.correct??item.rows?.[0]?.[2]??[item.correctIndex],clues:(item.clues||[]).map(x=>Array.isArray(x)?x[1]:x),
     meaning:item.meaning,memo:item.memo,take:item.take??item.explanation,result:item.result}
  })

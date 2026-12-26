@@ -513,7 +513,21 @@
     "meaning": "It's the net return on all first year's cost.",
     "memo": "Of 180,000, there are 60 over 120 invested.",
     "take": "The total cost is 120 thousand and the net gain is 60 thousand. Divide 60 by 120. The result of 150% would use the gross benefit in the numerator.",
-    "resultPT": "50%"
+    "resultPT": "50%",
+    "rows": [
+     [
+      "ROI = (180 000 − 120 000) / 120 000 = ___",
+      [
+       "50%",
+       "33.3%",
+       "100%",
+       "150%"
+      ],
+      [
+       0
+      ]
+     ]
+    ]
    },
    "P19": {
     "text": "Dois fornecedores citam a mesma taxa de licença. Um requer preparação diária de dados e revisão manual de muitos mais casos. Quais duas categorias de custos são necessárias para uma comparação justa de três anos TCO? Escolha dois.",
@@ -12505,30 +12519,6 @@
    },
    "B119": {
     "text": "Complete o pedido de um arquivo PCM WAV de 16 kHz contendo o discurso em inglês dos EUA. O cabeçalho chave e o corpo de pedido binário já estão fornecidos.",
-    "rows": [
-     [
-      "{{language}} · Recognition language",
-      [
-       "en-US",
-       "fr-FR",
-       "de-DE"
-      ],
-      [
-       0
-      ]
-     ],
-     [
-      "{{content_type}} · Audio content type",
-      [
-       "áudio/wav; codecs=áudio/pcm; taxa de amostragem=16000",
-       "application/json",
-       "multipart/form-data"
-      ],
-      [
-       0
-      ]
-     ]
-    ],
     "clues": [
      [
       "text",
@@ -13059,30 +13049,6 @@
    },
    "B142": {
     "text": "Um analista de operações deve visualizar a quota- modelo para a subscrição, mas não deve criar implantações ou alterar recursos. Complete a atribuição de funções menos privilegiadas.",
-    "rows": [
-     [
-      "{{role_name}} · Quota visibility role",
-      [
-       "Leitor de Usos de Serviços Cognitivos",
-       "Usuário de serviços cognitivos OpenAI",
-       "Contribuidor de Serviços Cognitivos"
-      ],
-      [
-       0
-      ]
-     ],
-     [
-      "{{assignment_scope}} · Role assignment scope",
-      [
-       "/assinaturas/$assinaturaId",
-       "$projectResourceId",
-       "$deploymentResourceId"
-      ],
-      [
-       0
-      ]
-     ]
-    ],
     "clues": [
      [
       "text",
@@ -13134,41 +13100,6 @@
    },
    "B145": {
     "text": "Um novo índice de pesquisa Azure IA irá impor isolamento do inquilino antes da pontuação vetorial. Complete o campo de inquilino para que ele suporte filtros de autorização exata sem análise de texto completo.",
-    "rows": [
-     [
-      "{{field_type}} · Tenant identifier field type",
-      [
-       "Edm.String",
-       "Colecção(Edm.String)",
-       "Edm.Single"
-      ],
-      [
-       0
-      ]
-     ],
-     [
-      "{{searchable}} · Full-text search attribute",
-      [
-       "false",
-       "true",
-       "null"
-      ],
-      [
-       0
-      ]
-     ],
-     [
-      "{{filterable}} · Filter attribute",
-      [
-       "true",
-       "false",
-       "null"
-      ],
-      [
-       0
-      ]
-     ]
-    ],
     "clues": [
      [
       "text",
@@ -13233,41 +13164,6 @@
    },
    "B149": {
     "text": "Uma chamada API Responses deve retornar um objeto que esteja em conformidade com um esquema de incidente fornecido. Complete a parte estruturada-saída da solicitação.",
-    "rows": [
-     [
-      "{{format_container}} · Responses text format container",
-      [
-       "format",
-       "response_format",
-       "schema_format"
-      ],
-      [
-       0
-      ]
-     ],
-     [
-      "{{format_type}} · Structured output type",
-      [
-       "json_schema",
-       "json_object",
-       "object_schema"
-      ],
-      [
-       0
-      ]
-     ],
-     [
-      "{{strict_value}} · Strict schema enforcement",
-      [
-       "true",
-       "false",
-       "\"Verdade\""
-      ],
-      [
-       0
-      ]
-     ]
-    ],
     "clues": [
      [
       "text",
@@ -13617,30 +13513,6 @@
    },
    "B163": {
     "text": "Complete a atribuição de funções para uma identidade de carga de trabalho sem conceder controle em toda a assinatura.",
-    "rows": [
-     [
-      "{{principal_type}} · Managed identity principal type",
-      [
-       "ServicePrincipal",
-       "User",
-       "Group"
-      ],
-      [
-       0
-      ]
-     ],
-     [
-      "{{role_name}} · Project data-plane role",
-      [
-       "Usuário de Fundição",
-       "Owner",
-       "Reader"
-      ],
-      [
-       0
-      ]
-     ]
-    ],
     "clues": [
      [
       "text",
@@ -14151,30 +14023,6 @@
    },
    "B179": {
     "text": "Complete a ferramenta de memória para que o serviço resolva um escopo de memória separado para cada usuário final.",
-    "rows": [
-     [
-      "{{memory_scope}} · Per-user scope",
-      [
-       "\"projeto partilhado\"",
-       "\"{{$userId}}\"",
-       "agent_name"
-      ],
-      [
-       1
-      ]
-     ],
-     [
-      "{{update_delay}} · Production inactivity delay in seconds",
-      [
-       "0",
-       "300",
-       "-1"
-      ],
-      [
-       1
-      ]
-     ]
-    ],
     "clues": [
      [
       "text",
@@ -14208,19 +14056,6 @@
    },
    "B181": {
     "text": "Complete a chamada de resposta, então pelo menos uma ferramenta configurada deve ser usada para esta solicitação diagnóstica.",
-    "rows": [
-     [
-      "{{tool_choice}} · Tool-use requirement",
-      [
-       "\"Automático\"",
-       "\"Nenhuma\"",
-       "\"required\""
-      ],
-      [
-       2
-      ]
-     ]
-    ],
     "clues": [
      [
       "text",
@@ -15131,30 +14966,6 @@
    },
    "B209": {
     "text": "Complete a lógica de construção de carga útil. Quando o modelo personalizado expira, omitindo a propriedade do modelo permite que a transcrição em lote use o último modelo base.",
-    "rows": [
-     [
-      "{{model_is_usable}} · Include only a usable custom model",
-      [
-       "model_expired",
-       "não expirado_ modelo",
-       "Verdadeiro"
-      ],
-      [
-       1
-      ]
-     ],
-     [
-      "{{model_property}} · Batch model property",
-      [
-       "\"local\"",
-       "\"modelo\"",
-       "\"displayName\""
-      ],
-      [
-       1
-      ]
-     ]
-    ],
     "clues": [
      [
       "text",
@@ -16453,31 +16264,17 @@
     "result": "Gerenciar (Contributor)"
    },
    "T17": {
-    "text": "Onde você pode ver todas as atribuições de funções que dão acesso específico a uma conta de armazenamento?",
-    "rows": [
-     [
-      "",
-      [
-       "Conta de armazenamento > Controle de acesso (IAM) > Verificar acesso",
-       "ID da entrada > Registos de entrada",
-       "Azure Advisor",
-       "Apenas registro de actividades"
-      ],
-      [
-       0
-      ]
-     ]
-    ],
+    "text": "Na página de IAM do grupo example-group, selecione o botão para consultar as atribuições de função de outro usuário nesse escopo.",
     "clues": [
      [
       "text",
-      "Onde você pode ver todas as atribuições de funções que dão acesso específico a uma conta de armazenamento?"
+      "de outro usuário"
      ]
     ],
     "meaning": "Investigate direct and inherited access to the resource.",
     "memo": "Open IAM at destination and check user access.",
     "take": "Verificar o acesso mostra as atribuições efetivas do usuário nesse recurso, incluindo as herdadas.",
-    "result": "Conta de armazenamento > Controle de acesso (IAM) > Verificar acesso"
+    "result": "Check access"
    },
    "T18": {
     "text": "Que declaração sobre negar designações é verdadeira?",
@@ -16623,16 +16420,16 @@
     "result": "Ligue \"Gestão de acesso para recursos Azure\" em propriedades de ID da Entra"
    },
    "T22": {
-    "text": "Ordene os escopos Azure de mais largo para mais estreito.",
+    "text": "Ordene os escopos do Azure do mais amplo ao mais específico.",
     "rows": [
      [
       "Passo 1",
       [
-       "Resource",
-       "Grupo de gestão",
+       "Recurso",
+       "Grupo de gerenciamento",
        "Grupo de recursos",
-       "Subscription",
-       "Grupo de raízes de tenant"
+       "Assinatura",
+       "Grupo de gerenciamento raiz"
       ],
       [
        4
@@ -16641,11 +16438,11 @@
      [
       "Passo 2",
       [
-       "Resource",
-       "Grupo de gestão",
+       "Recurso",
+       "Grupo de gerenciamento",
        "Grupo de recursos",
-       "Subscription",
-       "Grupo de raízes de tenant"
+       "Assinatura",
+       "Grupo de gerenciamento raiz"
       ],
       [
        1
@@ -16654,11 +16451,11 @@
      [
       "Passo 3",
       [
-       "Resource",
-       "Grupo de gestão",
+       "Recurso",
+       "Grupo de gerenciamento",
        "Grupo de recursos",
-       "Subscription",
-       "Grupo de raízes de tenant"
+       "Assinatura",
+       "Grupo de gerenciamento raiz"
       ],
       [
        3
@@ -16667,11 +16464,11 @@
      [
       "Passo 4",
       [
-       "Resource",
-       "Grupo de gestão",
+       "Recurso",
+       "Grupo de gerenciamento",
        "Grupo de recursos",
-       "Subscription",
-       "Grupo de raízes de tenant"
+       "Assinatura",
+       "Grupo de gerenciamento raiz"
       ],
       [
        2
@@ -16680,11 +16477,11 @@
      [
       "Passo 5",
       [
-       "Resource",
-       "Grupo de gestão",
+       "Recurso",
+       "Grupo de gerenciamento",
        "Grupo de recursos",
-       "Subscription",
-       "Grupo de raízes de tenant"
+       "Assinatura",
+       "Grupo de gerenciamento raiz"
       ],
       [
        0
@@ -16694,12 +16491,12 @@
     "clues": [
      [
       "text",
-      "Ordene os escopos Azure de mais largo para mais estreito."
+      "do mais amplo ao mais específico"
      ]
     ],
     "meaning": "Order the inheritance levels from the widest to the resource.",
     "memo": "Management group contains signatures. Signature contains resource groups.",
-    "take": "Funções e políticas atribuídas mais altas são herdadas mais baixas: Root MG > MG > Assinatura > RG > Recurso.",
+    "take": "Funções e políticas atribuídas em um escopo superior são herdadas pelos escopos abaixo dele.",
     "result": "Configura abaixo a resposta de cada etapa."
    },
    "T23": {
@@ -16940,15 +16737,13 @@
     "result": "O início falhou"
    },
    "T34": {
-    "text": "Um bloqueio ReadOnly está na conta de armazenamento st1. Um Contribuinte abre as chaves de acesso no portal. O que acontece?",
+    "text": "Um Colaborador abre as chaves de acesso de st1. O portal exibirá as duas chaves da conta?",
     "rows": [
      [
       "",
       [
-       "As chaves são mostradas",
-       "A listagem das chaves falhou",
-       "Apenas a chave1 é mostrada",
-       "As teclas são giradas"
+       "Sim",
+       "Não"
       ],
       [
        1
@@ -16958,39 +16753,40 @@
     "clues": [
      [
       "text",
-      "as chaves de acesso"
+      "abre as chaves de acesso"
      ]
     ],
     "meaning": "Listing keys is an action in the control plan.",
     "memo": "Seeing keys requires more than just a common reading.",
     "take": "Listar chaves é uma operação POST (listKeys), que ReadOnly bloqueia. Uma armadilha de exame clássico.",
-    "result": "A listagem das chaves falhou"
+    "result": "Não",
+    "intro": "A conta de armazenamento st1 tem um bloqueio ReadOnly. Uma VNet de produção independente deve permitir alterações e impedir exclusões acidentais."
    },
    "T35": {
-    "text": "Você deve evitar a exclusão acidental de uma produção VNet enquanto ainda permite mudanças de configuração. Que bloqueio?",
+    "text": "A equipe aplica um bloqueio CanNotDelete à VNet. Os administradores ainda podem alterar sua configuração enquanto ela fica protegida contra exclusão acidental?",
     "rows": [
      [
       "",
       [
-       "ReadOnly",
-       "CanNotDelete",
-       "Negar a atribuição",
-       "Azure Policy Deny"
+       "Sim",
+       "Não"
       ],
       [
-       1
+       0
       ]
      ]
     ],
     "clues": [
      [
       "text",
-      "Você deve evitar a exclusão acidental de uma produção VNet enquanto ainda permite mudanças de configuração."
+      "CanNotDelete"
      ]
     ],
     "meaning": "Preserve editing and only block deletion.",
     "memo": "CanNotDelete protects without freezing the configuration.",
-    "take": "O CanNotDelete permite leituras e modificações, mas bloqueia a exclusão."
+    "take": "O CanNotDelete permite leituras e modificações, mas bloqueia a exclusão.",
+    "intro": "A conta de armazenamento st1 tem um bloqueio ReadOnly. Uma VNet de produção independente deve permitir alterações e impedir exclusões acidentais.",
+    "result": "Sim"
    },
    "T36": {
     "text": "Quais funções incorporadas podem criar ou excluir bloqueios de gestão?",
@@ -17316,40 +17112,16 @@
     "result": "Configura abaixo a resposta de cada etapa."
    },
    "T48": {
-    "text": "Complete a regra de adesão dinâmica para que o grupo inclui usuários no departamento de TI localizado nos Estados Unidos.",
-    "rows": [
-     [
-      "(usuário.departamento ___ \"IT\")",
-      [
-       "-eq",
-       "-contains",
-       "-match"
-      ],
-      [
-       0
-      ]
-     ],
-     [
-      "___ (usuário.país - eq \"Estados Unidos\")",
-      [
-       "-and",
-       "-or",
-       "-not"
-      ],
-      [
-       0
-      ]
-     ]
-    ],
+    "text": "Complete a regra de associação dinâmica para incluir usuários do departamento de TI que estão nos Estados Unidos.",
     "clues": [
      [
       "text",
-      "departamento de TI localizado nos Estados Unidos"
+      "departamento de TI que estão nos Estados Unidos"
      ]
     ],
     "meaning": "Two simultaneous conditions of association.",
     "memo": "Use AND when both properties need to match.",
-    "take": "Use -eq para uma correspondência exata e -e assim ambas as condições devem ser verdadeiras. -ou incluir qualquer um que corresponda a qualquer um.",
+    "take": "Use -eq para comparar valores e -and para exigir que as duas condições sejam verdadeiras.",
     "result": "Configura abaixo a resposta de cada etapa."
    },
    "T49": {
@@ -18661,33 +18433,33 @@
     "text": "Completar o projeto SAS.",
     "rows": [
      [
-      "Assinado usando uma chave de delegação de usuários obtida através de credenciais Entra:",
+      "Assinada com uma chave de delegação obtida com credenciais do Entra:",
       [
-       "Delegação de usuárioes SAS",
-       "Conta SAS",
-       "Serviço SAS"
+       "User delegation SAS",
+       "Account SAS",
+       "Service SAS"
       ],
       [
        0
       ]
      ],
      [
-      "Revogável, apagando uma política no recipiente:",
+      "Revogável ao excluir uma política no contêiner:",
       [
-       "Serviço SAS com política de acesso armazenada",
-       "Conta SAS",
-       "Delegação de usuárioes SAS"
+       "Service SAS with stored access policy",
+       "Account SAS",
+       "User delegation SAS"
       ],
       [
        0
       ]
      ],
      [
-      "Permite acesso a vários serviços (blob, arquivo, fila, tabela):",
+      "Concede acesso a vários serviços de armazenamento:",
       [
-       "Conta SAS",
-       "Serviço SAS",
-       "Delegação de usuárioes SAS"
+       "Account SAS",
+       "Service SAS",
+       "User delegation SAS"
       ],
       [
        0
@@ -18962,51 +18734,16 @@
     "memo": "The deployment command uses group when the destination is the resource group."
    },
    "T105": {
-    "text": "Complete a declaração de recursos Bíceps.",
-    "rows": [
-     [
-      "recurso stg '__' = {",
-      [
-       "Microsoft.Storage/storageAccounts@2023-05-01",
-       "storageAccount",
-       "Microsoft.Storage"
-      ],
-      [
-       0
-      ]
-     ],
-     [
-      "nome: ___",
-      [
-       "stgName",
-       "'@stg' Name",
-       "param.stgName"
-      ],
-      [
-       0
-      ]
-     ],
-     [
-      "tipo: ___",
-      [
-       "«StorageV2»",
-       "StorageV2",
-       "GPv2"
-      ],
-      [
-       0
-      ]
-     ]
-    ],
+    "text": "Complete o trecho da declaração de um recurso em Bicep.",
     "clues": [
      [
       "text",
-      "declaração de recursos Bíceps"
+      "recurso em Bicep"
      ]
     ],
     "meaning": "Identify the local symbol and resource data.",
     "memo": "The symbol references the resource. name defines the name implanted.",
-    "take": "Um recurso Bíceps usa 'Provider/type@apiVersion', parâmetros de referência por nome (stgName) e valores de string em aspas simples ('StorageV2').",
+    "take": "O tipo segue o padrão Provider/type@apiVersion. Use o nome do parâmetro stgName sem aspas e a cadeia 'StorageV2' entre aspas simples.",
     "result": "Configura abaixo a resposta de cada etapa."
    },
    "T106": {
@@ -19987,21 +19724,7 @@
     "take": "Um pareamento mostra Iniciado até que o link inverso (VNet2 → VNet1) seja criado; então ambos se tornam conectados. O portal pode criar ambos de uma vez."
    },
    "T143": {
-    "text": "O Spoke VNets deve usar o gateway VPN no hub VNet para alcançar o local. Quais configurações de peering?",
-    "rows": [
-     [
-      "",
-      [
-       "Permitir o trânsito de gateway no hub; Use gateways remotos nos raios",
-       "Usar gateways remotos no hub; Permitir o trânsito de gateway nos raios",
-       "Permitir apenas o tráfego transmitido",
-       "Perscrutação global"
-      ],
-      [
-       0
-      ]
-     ]
-    ],
+    "text": "As VNets spoke devem usar o gateway VPN no hub para acessar a rede local. Complete as configurações de emparelhamento.",
     "clues": [
      [
       "text",
@@ -20010,8 +19733,8 @@
     ],
     "meaning": "Peripheral networks should reuse the central gateway.",
     "memo": "The hub offers traffic. Each spike uses the remote gateway.",
-    "take": "O hub (com o gateway) permite o trânsito do gateway; cada falante usa o gateway remoto.",
-    "result": "Permitir o trânsito de gateway no hub; Use gateways remotos nos raios"
+    "take": "O hub permite o trânsito pelo gateway. Cada spoke usa o gateway remoto.",
+    "result": "Allow gateway transit + Use remote gateways"
    },
    "T144": {
     "text": "Você pode analisar VNets em diferentes regiões do Azure?",
@@ -21131,31 +20854,17 @@
     "result": "Configurações diagnósticas"
    },
    "T181": {
-    "text": "Quem apagou uma VM ontem? Onde você procura primeiro?",
-    "rows": [
-     [
-      "",
-      [
-       "Registo de actividades",
-       "Insights sobre a VM",
-       "Explorador de Metrics",
-       "Diagnósticos de arranque"
-      ],
-      [
-       0
-      ]
-     ]
-    ],
+    "text": "Quem excluiu uma VM no grupo example-group ontem? Selecione a opção do menu à esquerda para investigar.",
     "clues": [
      [
       "text",
-      "Quem apagou"
+      "Quem excluiu"
      ]
     ],
     "meaning": "Identify the author of an operation of the control plan.",
     "memo": "The activity log records the exclusion of MV.",
     "take": "O registro de atividade registra as operações de controle-plano de assinatura (quem, o que, quando), mantida por 90 dias.",
-    "result": "Registo de actividades"
+    "result": "Activity log"
    },
    "T182": {
     "text": "Quanto tempo o registro de atividade mantém os dados por padrão?",
@@ -21185,40 +20894,16 @@
     "result": "90 dias"
    },
    "T183": {
-    "text": "Complete a consulta do KQL para contar batimentos cardíacos por computador durante a última hora.",
-    "rows": [
-     [
-      "Batimento cardíaco ___ Tempo Gerado > há (1h)",
-      [
-       "where",
-       "project",
-       "extend"
-      ],
-      [
-       0
-      ]
-     ],
-     [
-      "□ ___ count() by Computer",
-      [
-       "summarize",
-       "render",
-       "join"
-      ],
-      [
-       0
-      ]
-     ]
-    ],
+    "text": "Complete a consulta KQL para contar os registros de Heartbeat por computador na última hora.",
     "clues": [
      [
       "text",
-      "por computador durante a última hora"
+      "por computador na última hora"
      ]
     ],
     "meaning": "Filter through time and group through the machine.",
     "memo": "Where filters lines. Summarize aggregates by group.",
-    "take": "onde filtra linhas; resume agregados. projeto escolhe colunas, renderiza desenha um gráfico.",
+    "take": "where filtra as linhas pelo horário. summarize calcula a contagem por computador.",
     "result": "Configura abaixo a resposta de cada etapa."
    },
    "T184": {
@@ -21712,16 +21397,17 @@
     "note": "Font gabarite maintained only for comparison."
    },
    "T201": {
-    "text": "Ordenar as etapas de recuperação do site para um failover real e retorno.",
+    "text": "Ordene as etapas do Azure Site Recovery para um failover real e o retorno à região de origem.",
     "rows": [
      [
       "Passo 1",
       [
-       "Commit",
-       "Failover",
-       "Re-protect",
-       "Failback",
-       "Activar a replicação"
+       "Confirmar a mudança (commit)",
+       "Executar o failover",
+       "Reproteger",
+       "Executar o failback",
+       "Habilitar a replicação",
+       "Limpar um failover de teste"
       ],
       [
        4
@@ -21730,11 +21416,12 @@
      [
       "Passo 2",
       [
-       "Commit",
-       "Failover",
-       "Re-protect",
-       "Failback",
-       "Activar a replicação"
+       "Confirmar a mudança (commit)",
+       "Executar o failover",
+       "Reproteger",
+       "Executar o failback",
+       "Habilitar a replicação",
+       "Limpar um failover de teste"
       ],
       [
        1
@@ -21743,11 +21430,12 @@
      [
       "Passo 3",
       [
-       "Commit",
-       "Failover",
-       "Re-protect",
-       "Failback",
-       "Activar a replicação"
+       "Confirmar a mudança (commit)",
+       "Executar o failover",
+       "Reproteger",
+       "Executar o failback",
+       "Habilitar a replicação",
+       "Limpar um failover de teste"
       ],
       [
        0
@@ -21756,11 +21444,12 @@
      [
       "Passo 4",
       [
-       "Commit",
-       "Failover",
-       "Re-protect",
-       "Failback",
-       "Activar a replicação"
+       "Confirmar a mudança (commit)",
+       "Executar o failover",
+       "Reproteger",
+       "Executar o failback",
+       "Habilitar a replicação",
+       "Limpar um failover de teste"
       ],
       [
        2
@@ -21769,11 +21458,12 @@
      [
       "Passo 5",
       [
-       "Commit",
-       "Failover",
-       "Re-protect",
-       "Failback",
-       "Activar a replicação"
+       "Confirmar a mudança (commit)",
+       "Executar o failover",
+       "Reproteger",
+       "Executar o failback",
+       "Habilitar a replicação",
+       "Limpar um failover de teste"
       ],
       [
        3
@@ -21783,12 +21473,12 @@
     "clues": [
      [
       "text",
-      "Ordenar as etapas de recuperação do site para um failover real e retorno."
+      "failover real e o retorno"
      ]
     ],
     "meaning": "Plan the return and return of the cargo.",
     "memo": "Confirm the change and reactivate the protection in reverse.",
-    "take": "Replicate → falhe sobre → commit → re-proteger (replicar para trás) → falhar quando o primário é saudável.",
+    "take": "Habilite a replicação, execute o failover e confirme a mudança. Proteja as cargas no sentido inverso antes do failback.",
     "result": "Configura abaixo a resposta de cada etapa."
    },
    "T202": {
@@ -22304,7 +21994,7 @@
     ],
     "rows": [
      [
-      "",
+      "Apply the MFA rule in ___",
       [
        "Microsoft Entra Conditional Access",
        "An Azure resource lock",
@@ -22750,7 +22440,7 @@
     ],
     "rows": [
      [
-      "",
+      "Enforce merge requirements with ___",
       [
        "A PR description template",
        "Branch protection with required checks and reviews",
@@ -23226,7 +22916,21 @@
     ],
     "meaning": "The repository instructions provide persistent context. For mandatory rules, complement automated validations.",
     "memo": "Write verifiable criteria for a story and determine which actions need authorization.",
-    "take": "Set what the agent can read, propose and execute. Register the passage from suggestion to human decision and follow the result until delivery."
+    "take": "Set what the agent can read, propose and execute. Register the passage from suggestion to human decision and follow the result until delivery.",
+    "rows": [
+     [
+      "Repository instructions file → ___",
+      [
+       ".github/copilot-instructions.md",
+       ".gitignore",
+       ".github/CODEOWNERS",
+       ".gitattributes"
+      ],
+      [
+       0
+      ]
+     ]
+    ]
    },
    "G5": {
     "text": "An AI-generated change affects a critical folder. Who should be asked to review based on the modified path?",
@@ -23739,7 +23443,7 @@
     ],
     "rows": [
      [
-      "",
+      "Track the bug in ___",
       [
        "Tag",
        "Issue",
@@ -23995,7 +23699,7 @@
     ],
     "rows": [
      [
-      "",
+      "Accountable for Product Backlog ordering → ___",
       [
        "Scrum Master",
        "Product Owner",

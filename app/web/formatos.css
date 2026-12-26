@@ -1,0 +1,28 @@
+#questionForm [hidden]{display:none!important}
+#qMap{position:relative;touch-action:none;cursor:crosshair}
+#qMap img{display:block;width:100%}
+#qMap span{position:absolute;pointer-events:none;background:#286bd76b;outline:2px solid #1551cf;color:#fff;text-shadow:0 0 3px black}
+#qRegions .answerRow{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.quiz .rnBinary .pick {display:inline-flex;width:calc(50% - 6px);margin:6px 6px 0 0;vertical-align:top;justify-content:center}
+.rnBinary .letter {display:none}
+.rnBinary .grow {flex:0 1 auto}
+.rnSnippet,.rnBlanks {background:var(--field);padding:16px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:2}
+.rnBlanks label {display:block;margin:6px 0}
+.quiz :is(.rnSnippet,.rnBlanks) select {width:auto;max-width:100%;display:inline-block;color:var(--fg);background:var(--card);border:1px solid var(--sea);border-radius:8px;padding:8px;margin:4px 0;font:inherit;line-height:1.4}
+.rnFilled {color:var(--yes);font-weight:800}
+.rnWrong {color:var(--bad)}
+.rnOrder {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rnOrder button {width:100%;justify-content:flex-start;text-align:left;height:auto;white-space:normal;overflow-wrap:anywhere;cursor:grab;margin:4px 0;padding:10px;border:1px solid var(--border);background:var(--field);color:var(--fg)}
+.rnSlot {border:1px dashed var(--border);border-radius:10px;margin:5px 0;display:flex;align-items:center;gap:8px;padding:4px 8px;min-height:48px}
+.rnSlot b {color:var(--sea)}
+.rnSlot.over,.rnOrder button:hover {border-color:var(--sea);background:var(--tint)}
+.rnCanvas {overflow:auto;border-radius:8px;background:white}
+.rnCanvas>div {position:relative}
+.rnCanvas.zoom>div {min-width:1100px}
+.rnCanvas img {display:block;width:100%}
+.quiz button.rnTarget {position:absolute;background:transparent;border:0;box-shadow:none;padding:0;margin:0;border-radius:3px;min-width:0;min-height:0;opacity:1;transform:none}
+.quiz .rnTarget:is(:hover,:focus-visible,[aria-pressed=true]) {outline:2px solid #2858dc;outline-offset:-2px;background:#377aff33}
+.quiz .rnTarget.hit {box-shadow:inset 0 0 0 3px #098449;background:#17e38a44}
+.quiz .rnTarget.miss {outline-color:#ca2929;background:#ff575754}
+.quiz small {overflow-wrap:anywhere}
+@media(max-width:650px){.rnOrder{grid-template-columns:1fr}.rnCanvas>div{min-width:760px}.rnBlanks,.rnSnippet{padding:10px}}

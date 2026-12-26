@@ -117,7 +117,7 @@ function answered(page){return !!page?.done&&(page.q.amb||page.ok!==null)}
 function last(s){return s.items.every((q,i)=>answered(i===s.index?s:s.pages[i]))}
 function jump(i){
  const s=session;
- if(i<0||i>=s.items.length)return;
+ if(i<0||i>=s.items.length||lockedPage(i))return;
  snapshot(s);s.index=i;startQuestion()
 }
 function next(s){
@@ -140,7 +140,7 @@ function rail(s){
  const cells=pages.map((p,i)=>{
   const kind=answered(p)?p.q.amb?'read':p.ok&&!p.flag?'right':'retry':'';
   const state={read:'Discussão',right:'Acerto',retry:'Revisar','':'Sem resposta'}[kind];
-  return `<button class="${kind}" aria-label="Questão ${i+1} · ${state}" ${s.index===i?'aria-current="step"':''} data-click="rocket.jump ${i}">${String(i+1).padStart(2,'0')}${kind==='right'?' ✓':kind==='retry'?' ⚑':''}</button>`
+  return `<button class="${kind}" aria-label="Questão ${i+1} · ${state}" ${s.index===i?'aria-current="step"':''} ${lockedPage(i)?'disabled':''} data-click="rocket.jump ${i}">${String(i+1).padStart(2,'0')}${kind==='right'?' ✓':kind==='retry'?' ⚑':''}</button>`
  }).join('');
  return `<div class="rnRail"><article><div class="spread"><h2>Nesta sessão</h2>${ic('LayoutGrid',16)}</div>
  <small>${done} de ${pages.length} respondidas</small>${bar(done,pages.length)}

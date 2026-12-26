@@ -69,11 +69,11 @@ Selecione a certificação e abra **Laboratórios → Criar laboratório**. Em u
 
 ## Compartilhar uma prova sem recompilar
 
-O formato atual de prova é `.rocketneuro` v1. A partir daí, compartilhe um arquivo por prova ou atualização. O tema inicial é escuro. Os botões **Escuro** e **Claro** ficam no menu e lembram a preferência por perfil.
+O app lê arquivos `.rocketneuro` v1 e v2. O editor exporta v1 para bancos convencionais e v2 quando há questões interativas. A partir daí, compartilhe um arquivo por prova ou atualização. O tema inicial é escuro. Os botões **Escuro** e **Claro** ficam no menu e lembram a preferência por perfil.
 
 1. Em **Gerenciar provas → Nova prova**, defina um código único e o título. Você também pode registrar a fonte e as condições de uso. As provas incluídas no aplicativo são protegidas.
 2. Em **Nova questão**, marque a resposta ou as respostas corretas. Para destacar trechos depois da confirmação, copie palavras exatas do enunciado e separe os trechos com `|`. Complete o significado, a frase de memorização e a explicação. A resposta resumida em branco usa o gabarito.
-3. Para incluir um lote, selecione **Importar dados prontos**. O editor aceita escolha única e múltipla. Confira o total e confirme a inclusão. É possível acompanhar as dicas incompletas e avaliar as pistas de redação no próprio editor.
+3. Para incluir um lote, selecione **Importar dados prontos**. O editor aceita alternativas, lacunas, ordenação, áreas clicáveis, associações, matrizes e séries de Sim ou Não. Confira o total e confirme a inclusão. É possível acompanhar as dicas incompletas e avaliar as pistas de redação no próprio editor.
 4. Clique em **Exportar .rocketneuro** e compartilhe o arquivo com o nome da prova. Ele inclui os gabaritos. Envie apenas conteúdo que você pode compartilhar. O tema, as respostas pessoais, o histórico e as outras provas ficam de fora.
 5. O colega abre **Gerenciar provas → Importar .rocketneuro** e confere a prévia. Se o código já existir, o aplicativo mostra a revisão, as diferenças e pede confirmação antes de substituir a prova. O histórico é mantido por código de prova e de questão. Preserve o ID ao corrigir uma questão e use um novo ID para uma questão diferente.
 
@@ -81,8 +81,10 @@ Para testar a importação, use o [pacote fictício EX-100](testes/exemplos/EX-1
 
 ### Formatos do editor
 
+Veja [como criar e importar questões interativas](docs/formatos.md). A compilação completa inclui `entregas/Formatos.rocketneuro`, uma prova de demonstração com seis questões e histórico separado.
+
 - CSV, XLSX e HTML usam uma tabela. Baixe o [modelo CSV](testes/exemplos/Modelo-RocketNeuro.csv) ou use o modelo do editor. Use a primeira aba da planilha com valores, sem fórmulas, ou a primeira tabela do HTML. A importação de HTML lê apenas a tabela estruturada. O limite é de 8 MB por arquivo e 3.000 questões por prova.
-- As colunas mínimas são Enunciado, A, B e Gabarito. O editor aceita até H. No gabarito, use `B` ou `A,C`. As demais colunas são ID, Tema, Trecho, Significado, Dica e Explicação. Ao omitir o ID, o aplicativo gera um. Para IDs próprios use letras seguidas de números, como Q12.
+- Para alternativas, as colunas mínimas são Enunciado, A, B e Gabarito. Para questões interativas, use Enunciado e Estrutura. O editor aceita até H. No gabarito, use `B` ou `A,C`. As demais colunas são ID, Tema, Trecho, Significado, Dica e Explicação. Ao omitir o ID, o aplicativo gera um. Para IDs próprios use letras seguidas de números, como Q12.
 - JSON aceita a lista do modelo questoes.json com uma linha de alternativas ou objetos com `question`, `options` e `correctIndex` iniciado em zero. Para várias respostas use `correct` com uma lista de índices. Para distribuir a prova pronta use a exportação .rocketneuro.
 - **Ajuda com IA** prepara uma instrução com enunciado e gabarito. Se o navegador já disponibilizar um modelo local compatível, o editor tenta sugerir uma dica. Caso contrário, copie o pedido para a IA de sua preferência e cole o JSON da resposta. Essa ajuda por questão funciona separadamente do conversor de documentos. Revise a sugestão antes de salvar.
 
@@ -220,3 +222,9 @@ Antes de compartilhar novos materiais, confira os direitos de uso e as fontes. O
 ## Traduções
 
 Os textos incluem traduções locais com OPUS-MT (Jörg Tiedemann e Santhosh Thottingal, 2020), modelos inglês–português e português–inglês distribuídos pelo Argos Translate. Os modelos não são necessários em tempo de execução. O conteúdo original e suas atribuições permanecem no projeto.
+
+## Proteção de arquivos locais
+
+Em um clone novo, execute `python app/protecao.py install` na raiz. O comando instala verificações locais de commit e push e preserva hooks personalizados já existentes. Para incluir termos privados, use um por linha em `.git/info/private-patterns`. Em execução automatizada, use a variável de ambiente `PROJECT_PRIVATE_TERMS` com o mesmo formato. Mantenha os termos fora do repositório.
+
+Use `python app/protecao.py index` para conferir todo o índice. O commit verifica os arquivos preparados. O push verifica os objetos novos, inclusive commits intermediários. O empacotamento também verifica o conteúdo de distribuição. Uma cópia exata de arquivos de instruções locais, credenciais reconhecidas ou termos reservados pode interromper essas operações. Confira a mensagem e remova o conteúdo indicado. Os hooks são locais e exigem instalação em cada clone.

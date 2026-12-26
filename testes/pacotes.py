@@ -60,13 +60,13 @@ def check():
     ab,ai,az=exams['AB-100'],exams['AI-103'],exams['AZ-104']
     assert len(az['qs'])==215 and len(az['cases'])==2 and len({q['id'] for q in az['qs']})==215
     assert sum(bool(q.get('amb')) for q in az['qs'])==20
-    assert az['metricsScored']['T']['long']==[97,155] and 'The AZ-104 Trainer authors' in az['license']
+    assert az['metricsScored']['T']['long']==[95,152] and 'The AZ-104 Trainer authors' in az['license']
     assert 'function generateLab()' in html and 'function cleanExercises(' in html
     assert Counter(q['bank'] for q in ab['qs'])=={'P':60,'E':239}
     assert Counter(q['bank'] for q in ai['qs'])=={'B':226}
     assert sum(bool(q.get('amb')) for q in ai['qs'])==0
     assert len(ab['audit'])==16 and sum(bool(q.get('amb')) for q in ab['qs'])==30
-    assert ab['metrics']['P']['long']==[10,40]
+    assert ab['metrics']['P']['long']==[10,39]
     assert ab['metrics']['E']['long']==[193,234] and ab['metrics']['E']['echo']==[116,166]
     assert ab['metricsScored']['E']['long']==[168,205]
     assert ai['metrics']['B']['long']==[41,95]

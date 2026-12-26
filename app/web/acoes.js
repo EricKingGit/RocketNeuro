@@ -20,6 +20,11 @@ function dispatchAction(event){
   case 'caseIntro': caseIntro();break
   case 'catalog': catalog();break
   case 'changeProvider': changeProvider();break
+  case 'fillBlank': fillBlank(+a,el.value);break
+  case 'placeStep': placeStep(+a);break
+  case 'removeStep': session.answers[+a]=[];refreshSequence();break
+  case 'areaPick': areaPick(+a);break
+  case 'zoomArea': document.querySelector('.rnCanvas').classList.toggle('zoom');break
   case 'checkAnswer': checkAnswer(+a,+b,el.checked);break
   case 'checkDocNo': checkDoc(false);break
   case 'checkDocYes': checkDoc(true);break
@@ -119,6 +124,7 @@ function dispatchAction(event){
   case 'runQuestion': $('popup').close();run([cert.qs[+a]]);break
   case 'runSelected': run(scoped(viewList,+$('size').value),$('mode').value);break
   case 'runTrail': run(trailQuestions(),'quiz');break
+  case 'runSeries': run(cert.qs.filter(q=>q.series===viewList[+a].series),'quiz');break
   case 'runVisible': run([viewList[+a]]);break
   case 'runWeak': run(cert.scored.filter(weak));break
   case 'saveExercise': saveExercise();break

@@ -30,3 +30,18 @@ RocketNeuro-????-??-??.json
 /certificacoes/AI-103/pistas-A.txt
 /certificacoes/AI-103/*.html
 /certificacoes/AI-103/*.pdf
+# Configuracoes locais e instrucoes de assistentes
+.agents/
+.codex/
+.claude/
+.cursor/
+.github/skills/
+**/skills/
+[Ss][Kk][Ii][Ll][Ll].md
+AGENTS.md
+CLAUDE.md
+*.bundle
+*.private
+*.local
+*.p12
+*.asc

@@ -40,10 +40,19 @@ let s=await ev(()=>{
      run([q]);if(document.querySelector('mark,.memory'))throw Error('leak');showOptions();
      if(!q.amb){
       confirmPick(false);if(session.done||document.querySelector('mark,.memory'))throw Error('leak on empty');
-      q.rows.forEach((row,i)=>row[2].forEach(k=>document.querySelector('input[name=g'+i+'][value="'+k+'"]').click()));
+      q.rows.forEach((row,i)=>row[2].forEach(k=>{
+        const select=document.querySelector('[data-change="fillBlank '+i+'"]')
+        if(select){select.value=k;select.dispatchEvent(new Event('change',{bubbles:true}))}
+        else if(q.form==='order')document.querySelector('[data-click="placeStep '+k+'"]').click()
+        else if(q.form==='area')document.querySelector('[data-click="areaPick '+k+'"]').click()
+        else document.querySelector('input[name=g'+i+'][value="'+k+'"]').click()
+      }));
       confirmPick(false);if(!session.ok||weak(q))throw Error('grade');
-      if(document.querySelectorAll('.pick.yes').length!==q.rows.map(r=>r[2].length).reduce((x,y)=>x+y,0))throw Error('marking')
-     }else if(seen(q))throw Error('graded');
+      if(document.querySelectorAll(q.form==='order'?'ol .rnFilled':'.pick.yes').length!==q.rows.map(r=>r[2].length).reduce((x,y)=>x+y,0))throw Error('marking')
+     }else{
+       if(q.form==='order'){q.rows.forEach(r=>placeStep(r[2][0]));confirmPick(false)}
+       if(seen(q))throw Error('graded')
+     }
      check(q);
      if(!document.querySelector('.stem mark,.case mark,.quiz pre mark,.quiz legend mark,.quiz .tip mark,.quiz .prompts mark'))ids.push(q.id);
      if(!q.amb){run([q],'flash');showOptions();check(q);record(false,true);if(!weak(q))throw Error('flash');flash++}
