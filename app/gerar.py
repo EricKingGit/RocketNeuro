@@ -48,7 +48,7 @@ def render(dataset):
     assets=web/'rocket'
     def uri(name,mime):
         return 'data:'+mime+';base64,'+base64.b64encode((assets/name).read_bytes()).decode('ascii')
-    styles='\n'.join(read(web/x) for x in ['style.css','temas.css','documentos.css','laboratorios.css','rocket.css','formatos.css'])
+    styles='\n'.join(read(web/x) for x in ['style.css','temas.css','documentos.css','laboratorios.css','rocket.css','formatos.css','conquistas.css'])
     images=''.join(f'--{p.stem}:url({uri(p.name,"image/webp")});' for p in sorted(assets.glob('*.webp')))
     source=source.replace('__CSS__',styles.replace('__FONT__',uri('manrope.ttf','font/ttf'))+'\n:root{'+images+'}')
     notices=[ROOT/'LICENSE',assets/'Manrope-OFL.txt',assets/'Lucide-LICENSE.txt',APP/'vendor/pdfjs/LICENSE']
@@ -67,7 +67,7 @@ def render(dataset):
         source=source.replace(f'__ICON_{size}__','data:image/png;base64,'+image)
     source=source.replace('__MANAGER__','\n'.join(read(web/x) for x in ['bancos.js','importar-formatos.js','editor-formatos.js','gerenciar.js','documentos.js']))
     languages=read(web/'idiomas.js').replace('__LABELS__',dumps(js(web/'en-US.json'))).replace('__CONTENT__',dumps(js(web/'conteudo-idiomas.json')))
-    source=source.replace('__JS__',languages+'\n'+read(web/'estudo.js')+'\n'+read(web/'formatos.js'))
+    source=source.replace('__JS__',languages+'\n'+read(web/'estudo.js')+'\n'+read(web/'formatos.js')+'\n'+read(web/'conquistas.js'))
     source=source.replace('__LABS__',read(CERT/'AZ-104/laboratorios.js')+'\n'+read(web/'laboratorios.js')+'\n'+read(web/'cenarios.js')+'\n'+read(web/'atlas-labs.js')+'\n'+read(web/'trilhas.js')+'\n'+read(web/'revisao.js'))
     for token,file in [('__PDFMAIN__','pdf.min.mjs'),('__PDFWORKER__','pdf.worker.min.mjs')]:
         source=source.replace(token,base64.b64encode((APP/'vendor/pdfjs'/file).read_bytes()).decode())
@@ -142,7 +142,7 @@ def create(html_only=False,make_zip=False,web_zip=False):
     notice='Cada pessoa deve usar o próprio perfil do Windows.'
     files['ROTEIRO-AZ-104.md']=read(CERT/'AZ-104/ROTEIRO.md').replace('\n','\r\n').encode('utf-8-sig')
     files['CONECTORES.txt']=read(ROOT/'CONECTORES.txt').replace('\n','\r\n').encode('utf-8-sig')
-    files['LEIA-ME.txt']=('RocketNeuro 1.7.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
+    files['LEIA-ME.txt']=('RocketNeuro 1.8.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
     check_files(files)
     ordered=sorted(files.items(),key=lambda pair:pair[0]!='RocketNeuro.exe')
     for path,b in ordered:

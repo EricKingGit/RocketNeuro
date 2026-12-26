@@ -33,7 +33,7 @@ function show(text,selectedNav=active,quiz=false){
  $('root').innerHTML=text;window.scrollTo(0,0)
 }
 function pickExam(i){cert=exams[i];save();go('home')}
-function go(name){session=null;filt={};({home,setup,catalog,review,study,labs,manage,atlas:rocket.start})[name]()}
+function go(name){session=null;filt={};({home,setup,catalog,review,study,labs,manage,achievements:achievements.home,atlas:rocket.start})[name]()}
 function title(n,tag=cert.id){return '<div class="spread top"><div><div class="cap">'+h(tag)+'</div><h1>'+h(n)+'</h1></div>'+chip('Estudo individual','gray')+'</div>'}
 function stats(){
  let a=cert.scored,t=sum(a,'attempts');
@@ -94,14 +94,14 @@ function review(){
  if(viewList.length)renderList()
 }
 
-function run(items,mode='recall'){
- if(!items.length)return;session={pages:[],items:grouped(items),mode,index:0,total:0,hits:0,redo:[],results:[],from:active};rocket.track(session);startQuestion()
+function run(items,mode='recall',challenge=0){
+ if(!items.length)return;session={challenge,pages:[],items:grouped(items),mode,index:0,total:0,hits:0,redo:[],results:[],from:active};rocket.track(session);startQuestion()
 }
-function leave(){let b=session.from,origin=session.origin;rocket.finish();session=null;if(b==='atlas')return rocket.atlas(origin);if(b==='catalog'||b==='review')go(b);else if(b==='study')study();else home()}
+function leave(){let b=session.from,origin=session.origin;rocket.finish();session=null;if(b==='atlas')return rocket.atlas(origin);if(b==='catalog'||b==='review'||b==='achievements')go(b);else if(b==='study')study();else home()}
 function startQuestion(){
  const s=session,q=s.items[s.index];
  if(s.pages[s.index]){Object.assign(s,s.pages[s.index]);paint();return}
- s.caseOpen=false;s.q=q;s.done=false;s.options=s.mode==='quiz'&&(!q.amb||q.form==='order');s.ok=null;s.flag=false;
+ s.earned='';s.caseOpen=false;s.q=q;s.done=false;s.options=s.mode==='quiz'&&(!q.amb||q.form==='order');s.ok=null;s.flag=false;
  s.answers=q.rows.map(()=>[]);s.order=q.rows.map(([l,opts],i)=>{
    let ids=opts.map((v,j)=>j);
    if(['decision','matrix'].includes(q.form)||['decision','yesno','matrix'].includes(q.kind))return ids;
@@ -169,7 +169,7 @@ function paint(){
    let expand='<details class="topline"><summary>'+(q.amb?'Ver gabarito original e contexto':'Ver explicação completa e fontes')+'</summary>'+(q.amb?answerList(q):'')+'<p>'+studyHelp(q.take)+'</p>'+(q.filled?'<pre>'+h(q.filled)+'</pre>':'')+(q.note&&!q.amb?'<p class="fine">'+h(q.note)+'</p>':'')+links(q.src)+'</details>';
    if(cert.custom&&!q.take)expand='';
    if(!q.amb&&s.ok!==null&&!q.context&&q.text.length<3500)expand+='<div class="flex mt"><button class="tiny" id="practiceFromQuestion" data-click="practicePrompt">'+ic('lab')+' Praticar com laboratório</button></div>';
-   body=verdict+prompt+bridge(q)+(q.amb&&q.note?'<p class="fine">'+h(q.note)+'</p>':'')+((q.rows.length>1&&!q.amb&&q.form!=='order'||flash&&!q.amb&&q.bank!=='E')?answerList(q):'')+next+expand+code;
+   body=verdict+(s.earned||'')+prompt+bridge(q)+(q.amb&&q.note?'<p class="fine">'+h(q.note)+'</p>':'')+((q.rows.length>1&&!q.amb&&q.form!=='order'||flash&&!q.amb&&q.bank!=='E')?answerList(q):'')+next+expand+code;
    if(q.form==='area')body+=areas(q)
    if(showOpts&&['code','dropdown','hotspot'].includes(q.form))body+=dropdowns(q)
    if(showOpts&&q.form==='order')body+=answerList(q)+'<h3>Sua sequência</h3><ol translate="no">'+s.answers.map(([k],i)=>'<li class="'+(q.amb?'':q.rows[i][2].includes(k)?'rnFilled':'rnWrong')+'">'+h(q.rows[i][1][k])+'</li>').join('')+'</ol>'
@@ -196,15 +196,19 @@ function record(ok,flag){
  let r=state(q),now=Date.now(),w=!ok||flag,level=w?0:Math.min(5,Math.max(1,(r.level||0)+(r.last&&now-r.last<day&&r.level?0:1)));
  s.results.push({bank:q.bank,ok,sure:ok&&!flag,fresh:!seen(q)});
  if(w)s.redo.push(q);
+ if(s.mode!=='flash')achievements.grade(r,!w,now);
  rememberGrade(r,s.mode,ok,flag,now);
  if(s.mode!=='flash'){if(!r.tries)r.first=!!ok&&!flag;r.attempts=(r.attempts||0)+1;r.hits=(r.hits||0)+Number(ok)}
  Object.assign(r,{tries:(r.tries||0)+1,weak:w,updated:now,last:now,due:now+(w?600000:day*[0,1,3,7,14,30][level]),level});
- db[q.uid]=r;save();paint();if(gained)rocket.award(q)
+ db[q.uid]=r;save();
+ if(s.mode!=='flash')s.earned=achievements.afterAnswer(s);
+ paint();if(gained)rocket.award(q)
 }
 function advance(){
  let s=session;if(!s.done)return;
  if(rocket.next(s))return;rocket.finish();
- show('<div class="content">'+title('Rodada concluída')+'<article><h2>'+(s.total?s.hits+' de '+s.total+(s.mode==='flash'?' lembradas':' corretas'):'Discussão encerrada')+'</h2><p>'+s.redo.length+' para rever · '+(s.items.length-s.total)+' sem nota</p>'+comparisonScore(s)+'<div class="chips">'+s.redo.map(q=>chip(q.id,'flag')).join('')+'</div><div class="flex mt">'+(s.redo.length?'<button class="primary" data-click="runAgain">Repetir erros e dúvidas</button>':'')+''+(s.redo.length&&s.mode!=='flash'?'<button id="roundTrail" data-click="reviewSession">'+ic('lab')+' Criar trilha desta rodada</button>':'')+'<button data-click="leave">Voltar</button><button data-click="review">Ver revisão</button></div></article></div>','review')
+ if(s.challenge)return achievements.finish(s);
+ show('<div class="content">'+title('Rodada concluída')+'<article><h2>'+(s.total?s.hits+' de '+s.total+(s.mode==='flash'?' lembradas':' corretas'):'Discussão encerrada')+'</h2><p>'+s.redo.length+' para rever · '+(s.items.length-s.total)+' sem nota</p>'+comparisonScore(s)+'<div class="chips">'+s.redo.map(q=>chip(q.id,'flag')).join('')+'</div><div class="flex mt">'+(s.redo.length?'<button class="primary" data-click="runAgain">Repetir erros e dúvidas</button>':'')+''+(s.redo.length&&s.mode!=='flash'?'<button id="roundTrail" data-click="reviewSession">'+ic('lab')+' Criar trilha desta rodada</button>':'')+'<button data-click="leave">Voltar</button><button data-click="review">Ver revisão</button><button data-click="go achievements">Ver conquistas</button></div></article></div>','review')
 }
 function auditView(){study();$('auditBlock').scrollIntoView({block:'start'})}
 function compareSources(){
@@ -231,11 +235,12 @@ function trainDay(i){let [a,b]=cert.dias[i];run(cert.qs.filter(q=>q.bank==='P'&&
 function modal(html){$('modal').innerHTML=html;$('popup').showModal()}
 function about(){modal('<h2 class="aboutBrand">'+rocket.mark+'RocketNeuro</h2><p>Material independente para estudo. As questões de treino são independentes das entidades certificadoras. Estrelas e acertos não conferem certificação. O treino funciona sem internet. Os links externos abrem o navegador.</p>'+exams.map(e=>'<details><summary>'+h(e.id)+' · Fonte e licença</summary>'+links(e.links)+'<pre class="sourcebox">'+h(e.license)+'</pre></details>').join(''))}
 function backup(){
- modal('<h2>Meu backup</h2><p>O progresso fica neste dispositivo. Para estudar em outro, baixe o JSON e importe o arquivo no Windows ou na web. Não há sincronização automática.</p><p>Se tiver provas pessoais ou laboratórios adicionais, transfira primeiro os arquivos <b>.rocketneuro</b> em Gerenciar provas. Para as provas incluídas, basta o JSON.</p><p>Vale o registro mais recente de cada questão, laboratório e trilha. O backup inclui favoritos, rascunhos, prazo do desafio e trilhas com gabaritos. A rodada em andamento fica de fora. Guarde o arquivo em local privado.</p><button class="primary" data-click="exportDb">Exportar progresso</button><div class="topline"><label class="label">Importar progresso do RocketNeuro<input type="file" accept=".json,application/json" data-change="importDb" style="display:block;margin:10px 0"></label></div><p id="backupStatus" class="fine" role="status"></p>')
+ modal('<h2>Meu backup</h2><p>O progresso fica neste dispositivo. Para estudar em outro, baixe o JSON e importe o arquivo no Windows ou na web. Não há sincronização automática.</p><p>Se tiver provas pessoais ou laboratórios adicionais, transfira primeiro os arquivos <b>.rocketneuro</b> em Gerenciar provas. Para as provas incluídas, basta o JSON.</p><p>Vale o registro mais recente de cada questão, laboratório e trilha. O backup inclui conquistas, aprovações informadas, favoritos, rascunhos, prazo do desafio e trilhas com gabaritos. A rodada em andamento fica de fora. Guarde o arquivo em local privado.</p><button class="primary" data-click="exportDb">Exportar progresso</button><div class="topline"><label class="label">Importar progresso do RocketNeuro<input type="file" accept=".json,application/json" data-change="importDb" style="display:block;margin:10px 0"></label></div><p id="backupStatus" class="fine" role="status"></p>')
 }
-function exportDb(){let blob=new Blob([JSON.stringify({version:1,records:db,labs104:labWork,reviewPaths})],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RocketNeuro-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-function mergeDb(input){
+function exportDb(){let blob=new Blob([JSON.stringify({version:1,records:db,labs104:labWork,reviewPaths,achievements:achievements.backup()})],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RocketNeuro-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function mergeDb(input,report={}){
  if(input?.version!==1||!input.records||Array.isArray(input.records)||typeof input.records!=='object')throw Error();
+ const medals=achievements.merge(input.achievements);
  const paths=mergeReviewPaths(input.reviewPaths);
  const incomingLabs=readLabs(input.labs104,[...allLabs.filter(l=>!l.personal),...privateLessons(paths)]);
  let copy={...db},changed=0;
@@ -245,12 +250,13 @@ function mergeDb(input){
    let v={};for(let field of ['attempts','hits','tries','level','due','last','updated']){let n=r[field]??0;if(!Number.isSafeInteger(n)||n<0||n>8640000000000000)throw Error();v[field]=n}
    if(v.hits>v.attempts||v.attempts>v.tries||v.level>5)throw Error();v.pin=r.pin===true;v.weak=r.weak===true;
    if(typeof r.first==='boolean'&&v.attempts)v.first=r.first;
-   restoreGrade(r,v);
+   restoreGrade(r,v);achievements.readGrade(r,v);
    if(all.get(k).amb)v={pin:v.pin,updated:v.updated};
    if(!db[k]||(v.updated||v.last)>(db[k].updated||db[k].last||0)){copy[k]=v;changed++}
  }
  if(paths!==reviewPaths)changed+=storeReviewPaths(paths);
- db=copy;save();return changed+mergeLabs(incomingLabs)
+ db=copy;save();report.achievements=achievements.restore(medals);
+ return changed+mergeLabs(incomingLabs)
 }
 async function importDb(input){
  const f=input.files[0],status=$('backupStatus');
@@ -258,9 +264,10 @@ async function importDb(input){
  input.value='';
  if(f.size>8*1024*1024){status.textContent='O backup excede o limite de 8 MB.';return}
  try{
-  const data=JSON.parse(await f.text()),count=mergeDb(data);
+  const data=JSON.parse(await f.text()),report={},count=mergeDb(data,report);
   const skipped=Object.keys(data.records).filter(id=>!all.has(id)).length;
   status.textContent=(count===1?'1 registro atualizado.':count+' registros atualizados.')+
+    (report.achievements?' Conquistas atualizadas.':'')+
     (skipped?' Registros sem questão correspondente neste dispositivo: '+skipped+'. Importe as provas e repita a restauração.':'');
   if(!session)go(active)
  }catch(e){status.textContent='Não foi possível restaurar. Confira o arquivo JSON e o espaço disponível neste dispositivo.'}

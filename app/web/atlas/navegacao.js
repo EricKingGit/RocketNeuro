@@ -24,6 +24,7 @@ function activate(ev){
  const [action,arg]=button.dataset.act.split(':'),j=Number(arg),r=button.getBoundingClientRect()
  let focus=button.dataset.act,up=false
  switch(action){
+  case 'achievements':return go('achievements')
   case 'summary':return go('home')
   case 'current':locate(cert.id);selectExam(selectedExam===cert?t:undefined);level=2;surface=true;pendingTurn=t;up=true;break
   case 'direct':chooseExam(j);up=true;break
@@ -110,4 +111,4 @@ function award(q){
 function openRoute(k,i){
  dialog.close();g=k;s=i;e=0;selectExam();level=2;surface=false;draw();window.scrollTo(0,0)
 }
-return {mount,award,openRoute,total,suggestions,fromPlanet:l=>l===openedLab,stop(){cancelAnimationFrame(spinFrame);world=null;root=null;app=null}}
+return {mount,award,labList,planet:c=>exam(c)[1],openRoute,total,suggestions,fromPlanet:l=>l===openedLab,stop(){cancelAnimationFrame(spinFrame);world=null;root=null;app=null}}

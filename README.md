@@ -130,6 +130,15 @@ As cinco novas trilhas trazem questões autorais, exercícios práticos e links 
 
 As provas importadas aparecem em **Meu universo**. Se uma prova pessoal já usava um dos cinco novos códigos, o RocketNeuro mantém o código pessoal e acrescenta `-ROCKETNEURO` ao identificador da prova incluída. Para mudar de dispositivo, importe os pacotes pessoais antes de restaurar o backup JSON.
 
+### Conquistas e domínio por assunto
+
+Abra **Conquistas** pelo troféu no topo do app. Em **Minhas provas**, você pode registrar uma aprovação ou remover a indicação. A bandeira é um registro pessoal, sem envio de documentos. O troféu dourado reconhece o desempenho no desafio do RocketNeuro. A validação oficial de credenciais cabe ao provedor da prova.
+
+- O domínio é a porcentagem de questões pontuáveis consolidadas no assunto ou na prova. Acerte a mesma questão sem dúvida duas vezes com intervalo mínimo de 24 horas. Erro ou dúvida reinicia a contagem dessa questão. Cartões e discussões ficam de fora. Um acerto antigo com data e resultado seguro pode valer como primeiro acerto.
+- As medalhas de bronze, prata, ouro e diamante são permanentes e correspondem a 25%, 50%, 80% e 100% de domínio por assunto. Selecione um assunto para ver o que falta e treinar.
+- O desafio opcional exige 80% de acertos sem dúvida. Ele sorteia uma questão por assunto, até dez, e completa cinco questões quando há poucos assuntos e o banco permite. Bancos menores usam todas as questões com nota. Cada resposta também conta para a revisão.
+- As conquistas e aprovações ficam no dispositivo e entram no backup JSON pessoal. O arquivo compartilhável da prova continua separado do histórico.
+
 ### Comece pela AB-100
 
 1. Em **Material**, siga o plano de sete dias com 60 perguntas autorais em inglês. Consulte as fontes da Microsoft.

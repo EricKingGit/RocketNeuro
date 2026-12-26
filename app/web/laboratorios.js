@@ -72,6 +72,7 @@ function finishCase(){
  const r=labWork[caseLab.id];if(!r||r.end)return;
  r.end=Math.min(Date.now(),r.start+labDuration);
  r.best=Math.max(r.best,labScore(caseLab));markLab(r)
+ achievements.checkLabs()
 }
 function expireCase(){
  const r=labWork[caseLab.id];
@@ -224,6 +225,7 @@ function revealLab(save=true){
 function checkLab(){
  const {row,r}=labPage;
  row.tries++;row.checked=true;markLab(r);
+ if(labDone(labPage.lesson))achievements.checkLabs()
  labFeedback();$('labFeedback').scrollIntoView({block:'nearest'})
 }
 function labFeedback(){

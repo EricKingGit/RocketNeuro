@@ -106,4 +106,5 @@ function saveLanguages(){
  ui.refresh()
  if(session?.q&&$('root').querySelector('.rnToolbar'))paint()
  else if(active==='catalog')catalog()
+ else if(active==='achievements')achievements.refresh()
 }

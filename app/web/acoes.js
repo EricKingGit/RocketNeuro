@@ -6,6 +6,7 @@ function dispatchAction(event){
  const [action,a,b]=el.dataset[key].split(' ');
  switch(action){
   case 'saveLanguages': saveLanguages();break
+  case 'achievement': achievements.action(a,b);break
   case 'about': about();break
   case 'addDocument': beginDocument(true);break
   case 'addOption': addOption();break

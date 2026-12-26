@@ -9,7 +9,7 @@ const colors=['#73aaff','#bd97f9','#5ad9c2','#ffad79','#94a9ff'];
 const symbol=i=>['ShieldCheck','Database','Server','Network','Activity'][i%5];
 const count=(n,one,many)=>n+' '+(n===1?one:many);
 const pending=q=>weak(q)||due(q);
-const saved=new WeakMap();
+const saved=new WeakMap(),challenges=new WeakMap();
 let topic=0;
 
 function navigation(quiz){
@@ -21,6 +21,7 @@ function navigation(quiz){
  nav.innerHTML=`<div class="rnHeader"><a class="rnBrand" href="#root" data-click="homeLink">${logo}</a>
  <div class="rnLinks">${link('go atlas','Orbit','Atlas','Atlas',active==='atlas'&&!quiz?'selected':'')}${link('go review','BookOpen','Revisão','Revisão',active==='review'?'selected':'')}${link('library','Library','Biblioteca','Biblioteca')}</div>
  ${link('searchAtlas','Search','Buscar prova','<span>Buscar prova</span><kbd>Ctrl K</kbd>','finder')}
+ ${link('go achievements','Trophy','Conquistas','<span>Conquistas</span>','awardsLink'+(active==='achievements'?' selected':''))}
  ${link('atlasStars','Star','Estrelas conquistadas',atlasUI.total(),'starCount')}
  ${themeButton}${link('appMenu','Menu','Menu')}</div>`
 }
@@ -28,7 +29,7 @@ function menu(library=false){
  const item=(a,i,name)=>`<button data-click="menuAction ${a}">${ic(i,18)}${name}</button>`
  const entries=library?
  [['planet','Globe','Abrir planeta'],['home','LayoutGrid','Visão geral'],['setup','Play','Personalizar treino'],['catalog','Library','Questões'],['labs','FlaskConical','Laboratórios'],['study','BookMarked','Material'],['favorites','Bookmark','Favoritos'],['manage','Settings2','Gerenciar provas']]:
- [['atlas','Galaxy','Atlas'],['library','Library','Biblioteca'],['review','BookOpen','Revisão'],['manage','Settings2','Gerenciar provas'],['backup','BookMarked','Meu backup'],['languages','Globe','Idiomas'],['theme','Sun','Alternar tema'],['about','CircleHelp','Sobre e licenças']]
+ [['atlas','Galaxy','Atlas'],['achievements','Trophy','Conquistas'],['library','Library','Biblioteca'],['review','BookOpen','Revisão'],['manage','Settings2','Gerenciar provas'],['backup','BookMarked','Meu backup'],['languages','Globe','Idiomas'],['theme','Sun','Alternar tema'],['about','CircleHelp','Sobre e licenças']]
  modal(`<h2>${library?'Biblioteca':'Menu'}</h2><p>${h(cert.id)} · ${h(cert.titulo)}</p><div class="rnList menuOptions">${entries.map(x=>item(...x)).join('')}</div>`+(library?'':`<footer class="rnCommunity"><a target="_blank" rel="noopener noreferrer" href="https://github.com/EricKingGit/RocketNeuro">${ic('GitHub')} Contribuir</a><a href="https://github.com/sponsors/EricKingGit?frequency=one-time" target="_blank" rel="noopener noreferrer">${ic('Coffee')} Pagar um café</a></footer>`))
 }
 function menuAction(a){
@@ -84,6 +85,7 @@ function home(){
  const description=s?`Questão ${s.index+1} de ${s.items.length} · Sessão em andamento`:n?'Retome as dúvidas, os erros e as revisões de hoje.':!size?'Este banco ainda não tem questões com nota.':`Pratique com ${count(size,'questão','questões')} e confira a explicação após responder.`;
  const metrics=[['CheckCheck','Questões vistas',a.filter(seen).length,`de ${a.length}`],['Target','Taxa de acertos',pct(sum(a,'hits'),t),count(t,'tentativa','tentativas')],['Clock3','Revisão',n,n===1?'pendente':'pendentes']];
  return `<div class="orbit"><div class="spread rnHead"><h1>Visão geral</h1><div class="flex">
+ <button class="plain" data-click="go achievements">${ic('Trophy',17)} Conquistas · ${achievements.mastery(a)} de domínio</button>
  ${themeButton}
  <button class="rnRound" title="Sobre e licenças" aria-label="Sobre e licenças" data-click="about">${ic('CircleHelp')}</button></div></div>
  <section class="hero"><div>${meta()}<h2>${message}</h2><p>${description}</p>
@@ -110,8 +112,8 @@ function practice(){
 }
 // Uma rodada por prova em memória. Voltar a uma resposta corrigida não a pontua outra vez.
 function snapshot(s){
- const {q,answers,order,done,ok,flag,options}=s;
- s.pages[s.index]={q,answers,order,done,ok,flag,options,caseOpen:document.querySelector('.case')?.open}
+ const {q,answers,order,done,ok,flag,options,earned}=s;
+ s.pages[s.index]={q,answers,order,done,ok,flag,options,earned,caseOpen:document.querySelector('.case')?.open}
 }
 function answered(page){return !!page?.done&&(page.q.amb||page.ok!==null)}
 function last(s){return s.items.every((q,i)=>answered(i===s.index?s:s.pages[i]))}
@@ -131,7 +133,7 @@ function questionTop(s){
  const q=s.q;
  return `<div class="pulsar"><div class="spread rnToolbar">${meta()}<div class="flex"><button class="plain" aria-pressed="${!!s.focused}" data-click="rocket.focus">${ic(s.focused?'Minimize':'Maximize',16)} ${s.focused?'Sair do foco':'Modo foco'}</button><button class="rnRound" aria-label="Pausar e voltar" title="Pausar e voltar" data-click="rocket.pause">${ic('X',18)}</button></div></div>
  <div class="rnGrid"><div class="quiz"><article>
- <div class="rnWave spread"><div><div class="cap">Questão ${String(s.index+1).padStart(2,'0')} de ${s.items.length}</div><h1>${h(q.tema)}</h1></div><button class="tiny" id="flag" data-click="toggleMark"></button></div>
+ <div class="rnWave spread"><div><div class="cap">${s.challenge?'Desafio · ':''}Questão ${String(s.index+1).padStart(2,'0')} de ${s.items.length}</div><h1>${h(q.tema)}</h1></div><button class="tiny" id="flag" data-click="toggleMark"></button></div>
  <div class="spread qhead">${tags(q)}</div>`
 }
 function rail(s){
@@ -142,16 +144,18 @@ function rail(s){
   const state={read:'Discussão',right:'Acerto',retry:'Revisar','':'Sem resposta'}[kind];
   return `<button class="${kind}" aria-label="Questão ${i+1} · ${state}" ${s.index===i?'aria-current="step"':''} ${lockedPage(i)?'disabled':''} data-click="rocket.jump ${i}">${String(i+1).padStart(2,'0')}${kind==='right'?' ✓':kind==='retry'?' ⚑':''}</button>`
  }).join('');
- return `<div class="rnRail"><article><div class="spread"><h2>Nesta sessão</h2>${ic('LayoutGrid',16)}</div>
+ return `<div class="rnRail"><article><div class="spread"><h2>${s.challenge?'Desafio · '+s.challenge+' / '+s.items.length:'Nesta sessão'}</h2>${ic('LayoutGrid',16)}</div>
  <small>${done} de ${pages.length} respondidas</small>${bar(done,pages.length)}
  <div class="rnTiles">${cells}</div><small>✓ Acerto &nbsp; ⚑ Revisar</small><button data-click="rocket.pause">${ic('Pause',16)} Pausar sessão</button></article>
  <p class="fine">${s.mode==='flash'?'Avalie se você se lembrou da resposta. Os cartões ficam fora da taxa de acertos.':'Use “Chutei ou tive dúvida” para rever a questão mesmo se acertar.'}</p></div>`
 }
 function resume(){if(saved.has(cert)){session=saved.get(cert);paint()}}
 function pause(){snapshot(session);session.focused=false;
+ if(session.challenge)return go('achievements')
  if(session.from==='atlas'){const i=session.origin;session=null;atlas(i)}else go('home')}
 function focus(){session.focused=!session.focused;paint();document.querySelector('.rnToolbar button').focus()}
 return {mark,navigation,home,atlas,start:()=>atlasUI.mount(undefined,true),menu,menuAction,atlasUI,award:atlasUI.award,favorites,practice,topicList,showDay,repeatDay:i=>run(practiceWeek()[i].questions),
  reviewNow:()=>run(scoped(cert.scored.filter(pending))),questionTop,rail,jump,next,last,pause,resume,focus,
- track:s=>{s.origin=topic;saved.set(cert,s)},finish:()=>saved.delete(cert)}
+ pendingChallenge:()=>challenges.has(cert),resumeChallenge:()=>{session=challenges.get(cert);paint()},
+ track:s=>{s.origin=topic;(s.challenge?challenges:saved).set(cert,s)},finish:()=>(session?.challenge?challenges:saved).delete(cert)}
 })();

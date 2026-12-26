@@ -182,3 +182,8 @@ strong{font-weight:790}small{font-size:12px;font-weight:630;color:var(--mid)}.ro
 }
 .arm{mix-blend-mode:screen}
 :host([data-motion=off]) .homeShell *{animation:none!important;transition:none!important}
+
+.sky .planetFlag svg{fill:none;color:#bed1e8}
+.sky .planetCup svg{fill:none;color:#ffdc75;filter:drop-shadow(0 0 5px #ffae38)}
+.detail .line .earned{color:light-dark(#895000,#ffd687);filter:drop-shadow(0 0 6px #f1ae4c50)}
+.practice .skill small{font-size:12px;white-space:nowrap}

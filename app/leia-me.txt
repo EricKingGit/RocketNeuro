@@ -5,6 +5,10 @@
 Mapa de estudos e sessões
 Na visão geral, explore o desempenho por tema. No Atlas, escolha uma galáxia (Microsoft, CertiProf ou GitHub), um sistema e um planeta. Gire o planeta ou escolha uma competência na lista. O primeiro acerto com nota em cada continente rende uma estrela. As provas pessoais aparecem em Meu universo. Para consultar os guias de estudo, abra Material. Use os números da sessão para navegar ou ative o modo foco. A pausa mantém a rodada aberta até você iniciar outra da mesma prova, recarregar ou fechar o programa. As correções já registradas permanecem no histórico. O gráfico semanal considera a data da última prática de cada questão.
 
+Conquistas
+Abra o troféu e escolha Minhas provas para registrar uma aprovação. A bandeira é uma informação pessoal. Para ganhar o troféu dourado do app, faça o desafio opcional e acerte pelo menos 80% sem indicar dúvida. O resultado não valida credenciais oficiais.
+Para consolidar uma questão, acerte duas vezes sem dúvida com intervalo mínimo de 24 horas. Um erro ou uma dúvida reinicia a contagem dessa questão. Você mantém as medalhas conquistadas. Meu backup inclui o progresso, as medalhas e as aprovações informadas.
+
 Minha trilha de revisão
 Quando acertar por chute, use Chutei ou tive dúvida ao responder. Depois da rodada, escolha Criar trilha desta rodada. Para usar as pendências da prova ou todo o histórico registrado, abra Revisão > Criar trilha com IA. O plano é local. Confira o material e autorize o provedor uma vez para gerar o lote de laboratórios. Revise os resultados antes de salvar. Depois, use Ampliar com IA para incluir questões novas.
 

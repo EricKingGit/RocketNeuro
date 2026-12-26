@@ -12,6 +12,12 @@ Start in the **Atlas**. Pick a galaxy, then a goal and an exam. Each planet is a
 
 The built-in catalog covers Microsoft AB-100, AI-103, AZ-104, AZ-305, AZ-400 and AZ-401, GitHub GH-900 and CertiProf SFPC. This independent study material includes original exercises and openly licensed content. A practice score does not predict your official score.
 
+## Achievements and topic mastery
+
+Select the trophy to view mastery across built-in and imported exams. Answer a scored question correctly twice with confidence at least 24 hours apart to master it. A mistake or guess resets that question. Flashcards and discussions are excluded. You keep your bronze (25%), silver (50%), gold (80%) and diamond (100%) medals.
+
+Under **My exams**, mark exams you have passed. This personal flag is independent of the gold trophy, which requires at least 80% confident correct answers in an optional challenge. The trophy recognizes practice performance within the app. Only the exam provider can verify an official credential. Achievements and self-reported passes are included in your local backup.
+
 ## Choose your language
 
 Open **Menu → Languages** to set the interface, question text and answers, and hints separately. English and Brazilian Portuguese are available. The app follows the browser language initially and falls back to Brazilian Portuguese. Your choices stay on this device. Some translations are automated and can contain errors. Imported content keeps its original language.
