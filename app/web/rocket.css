@@ -12,6 +12,11 @@ body button.primary,[data-theme] body button.primary:hover{background:var(--main
 body button.primary:hover{filter:brightness(1.1)}
 article{border-radius:16px;border-color:var(--border)}
 body .nav.on,body .tip,body .memory,body .result,body .chip{background:var(--soft);color:var(--sea)}
+body .memory{align-items:flex-start}
+.memory>div{min-width:0}
+.memory>.ico{flex:none;margin-top:.14em}
+.memoText{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.24em;color:var(--fg)}
+.memoText code{font:600 .92em/1.55 Consolas,monospace;color:var(--sea);white-space:pre-wrap;overflow-wrap:anywhere}
 body .chip.gray,body .bar{background:var(--border);color:var(--fg)}
 body .bar i,body .exam.sel i{background:var(--sea)}
 body .chip.flag{color:var(--warn);background:var(--field)}

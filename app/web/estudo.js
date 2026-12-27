@@ -138,12 +138,18 @@ function options(q){
 }
 function answerList(q){return '<div class="result"><b>'+(q.amb?'Gabarito do banco para discussão':'Respostas por item')+'</b><ul>'+q.rows.map(([l,o,idx],i)=>'<li>'+(l?'<b>'+highlighted(q,'row'+i,l)+'</b> → ':'')+idx.map(k=>h(o[k])).join(' + ')+'</li>').join('')+'</ul></div>'}
 function studyHelp(text){return '<span translate="no" lang="'+language('help')+'">'+h(text)+'</span>'}
+function memoryBox(q){
+ const text=q.memo||localMemo(q)
+ if(!text)return ''
+ const body=text.split(/`([^`\n]+)`/).map((s,i)=>i%2?'<code>'+h(s)+'</code>':h(s)).join('')
+ return '<div class="memory">'+ic('idea')+'<div><b>Para lembrar</b><div class="memoText" translate="no" lang="'+language('help')+'">'+body+'</div></div></div>'
+}
 function bridge(q){
- if(cert.custom&&(!q.clues.length||!q.meaning||!q.memo)){
-   return '<div class="bridge"><div class="summaryAnswer">'+q.clues.map(([,v])=>'<mark>'+h(v)+'</mark>').join(' ')+(q.meaning?'<p>'+studyHelp(q.meaning)+'</p>':'')+'<div class="cap">Resposta correta</div><b>'+studyHelp(q.result)+'</b></div>'+(q.memo?'<div class="memory">'+ic('idea')+'<span>'+studyHelp(q.memo)+'</span></div>':'')+'</div>'
+ if(cert.custom&&(!q.clues.length||!q.meaning)){
+   return '<div class="bridge"><div class="summaryAnswer">'+q.clues.map(([,v])=>'<mark>'+h(v)+'</mark>').join(' ')+(q.meaning?'<p>'+studyHelp(q.meaning)+'</p>':'')+'<div class="cap">Resposta correta</div><b>'+studyHelp(q.result)+'</b></div>'+memoryBox(q)+'</div>'
  }
  const clues=q.clues.map(([key,x])=>'<p><mark translate="no" lang="'+language('questions')+'">'+h(x)+'</mark></p>').join('');
- return '<div class="bridge"><div class="steps"><div class="step"><span class="cap">1 · '+'Trecho do enunciado'+'</span>'+clues+'</div><div class="step"><span class="cap">2 · O que significa</span>'+studyHelp(q.meaning)+'</div><div class="step"><span class="cap">'+(q.amb?(q.warning?'3 · Ressalva':'3 · Ponto-chave'):'3 · Resposta')+'</span>'+studyHelp(q.result)+'</div></div><div class="memory">'+ic('idea')+'<div><b>Para lembrar</b><br>'+studyHelp(q.memo)+'</div></div></div>'
+ return '<div class="bridge"><div class="steps"><div class="step"><span class="cap">1 · '+'Trecho do enunciado'+'</span>'+clues+'</div><div class="step"><span class="cap">2 · O que significa</span>'+studyHelp(q.meaning)+'</div><div class="step"><span class="cap">'+(q.amb?(q.warning?'3 · Ressalva':'3 · Ponto-chave'):'3 · Resposta')+'</span>'+studyHelp(q.result)+'</div></div>'+memoryBox(q)+'</div>'
 }
 function paint(){
  let s=session,q=s.q,flash=s.mode==='flash',showOpts=s.options&&(!q.amb||q.form==='order')&&!flash;

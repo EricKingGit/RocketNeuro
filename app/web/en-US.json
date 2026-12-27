@@ -1,4 +1,6 @@
 {
+ "Ligue a pista à decisão. Se ajudar, compare alternativas ou dê um exemplo. Use crases para destacar código. Sem dica, o app tenta associar a pista ao gabarito.": "Connect the clue to the decision. Compare choices or give an example when helpful. Use backticks to highlight code. Without a hint, the app tries to pair the clue with the answer.",
+ "Use Dica para ligar a pista à resposta. Comparação e Exemplo são opcionais. No JSON, use memo, comparison e example.": "Use Dica to link a clue to the answer. Comparação and Exemplo are optional. In JSON, use memo, comparison and example.",
  "Recuperar o portal de pedidos": "Recover the Order Portal",
  "O portal pode perder dez minutos de pedidos e precisa voltar em uma hora. Traduza o acordo em uma estratégia de recuperação.": "The portal can lose up to ten minutes of orders and must be online again within one hour. Define a recovery strategy that meets both requirements.",
  "Adaptação de Azure Cert Prep · A9, A10, A11": "Azure Cert Prep Adaptation · A9, A10, A11",

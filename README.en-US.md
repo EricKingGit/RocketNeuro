@@ -24,6 +24,8 @@ Under **My exams**, mark exams you have passed. This personal flag is independen
 
 ## Choose your language
 
+The **Remember** panel links each question’s decisive clue to a concept, a comparison or a short example. For personal imports you can use `memo`, `comparison` and `example` in JSON or the columns `Dica`, `Comparação` and `Exemplo` in tables. The editor saves them together as one editable note. Without a note, the app tries to pair a clue with the correct response or show the completed steps locally.
+
 Open **Menu → Languages** to set the interface, question text and answers, and hints separately. English and Brazilian Portuguese are available. The app follows the browser language initially and falls back to Brazilian Portuguese. Your choices stay on this device. Some translations are automated and can contain errors. Imported content keeps its original language.
 
 ## Windows and web

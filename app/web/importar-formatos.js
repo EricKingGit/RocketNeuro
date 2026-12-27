@@ -51,6 +51,35 @@ function cleanStructure(raw){
  return result
 }
 function questionRows(q){return q.rows||[['',q.options,q.correct]]}
+// A associação local usa só o gabarito validado. Não grava texto derivado em pacotes antigos.
+function localMemo(q){
+ const rows=questionRows(q)
+ const answer=([,options,keys])=>keys.map(i=>options[i]).join(' + ')
+ const clue=(q.clues||[]).map(c=>Array.isArray(c)?c[1]:c).join(' + ')
+ const short=s=>s&&s.length<=230?s:''
+ const pair=(a,b)=>a&&a!==b?a+' → '+b:b
+ let text=''
+ if(q.form==='order')text=rows.map(answer).join(' → ')
+ else if(q.code){
+  const parts=new Map(rows.map(r=>[r[0].split(' ')[0],answer(r)]))
+  text=q.code.split('\n').filter(line=>/{{[\w.-]+}}/.test(line))
+   .map(line=>'`'+line.trim().replace(/{{[\w.-]+}}/g,key=>parts.get(key))+'`').join('\n')
+ }else if(rows.length>1||rows[0][0]){
+  text=rows.map(r=>r[0].includes('___')?r[0].replace('___',()=>answer(r)):pair(r[0],answer(r))).join('\n')
+ }else{
+  const key=answer(rows[0])
+  const cue=q.form==='decision'?short(q.text)||short(clue):short(clue)||short(q.meaning)||short(q.text)
+  const detail=short(q.take?.split('\n\n')[0])
+  const reason=detail&&!detail.startsWith('Extração local ·')&&![key,cue,q.meaning].includes(detail)?detail:''
+  if(cue)text=pair(cue,key)
+  if(reason)text=[text,reason].filter(Boolean).join('\n')
+  if(q.form==='decision'&&cue&&short(q.intro)&&q.intro!==cue&&!reason)text=q.intro+'\n'+text
+ }
+ return text.length<=1000&&text!==answer(rows[0])?text:''
+}
+function memoryInstructions(name){
+ return ' Em '+name+', escreva um lembrete específico desta questão em até 350 caracteres. Associe a pista decisiva ao conceito e explique como reconhecê-lo em outro cenário. Quando útil, diferencie uma alternativa plausível ou inclua um exemplo curto com código entre crases. Para ordem, explique a dependência. Para Sim ou Não, indique a condição decisiva. Não repita a explicação ou o gabarito, não use letras de alternativas, não proponha exercícios genéricos e não invente fatos. Use apenas os dados fornecidos. '
+}
 function keyText(q){return questionRows(q).map(([l,o,keys])=>(l?l+' → ':'')+keys.map(i=>o[i]).join(' + ')).join('\n')}
 function customItem(q){
  return {...q,bank:'C',form:q.form||(q.correct.length===1?'single':'multi'),rows:questionRows(q),

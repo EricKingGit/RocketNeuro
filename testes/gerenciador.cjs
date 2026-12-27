@@ -8,7 +8,7 @@ async function sheet(){
  zip.file('xl/workbook.xml','<workbook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet r:id="rId1" /></sheets></workbook>');
  zip.file('xl/_rels/workbook.xml.rels','<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>');
  zip.file('xl/sharedStrings.xml','<sst><si><t>Who gets notified?</t></si></sst>');
- const rows=[['Enunciado','A','B','Gabarito'],['Notify','Owner','Buyer','A']];
+ const rows=[['Enunciado','A','B','Gabarito','Dica','Comparação','Exemplo'],['Notify','Owner','Buyer','A','Notificação → responsável.','Quem compra pode ser outra pessoa.','Avisa o dono do pedido.']];
  zip.file('xl/worksheets/sheet1.xml','<worksheet><sheetData>'+rows.map((r,n)=>'<row>'+r.map((v,i)=>'<c r="'+String.fromCharCode(65+i)+(n+1)+'" '+(n===1&&i===0?'t="s"><v>0</v>':'t="inlineStr"><is><t>'+v+'</t></is>')+'</c>').join('')+'</row>').join('')+'</sheetData></worksheet>');
  return zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'})
 }
@@ -40,7 +40,10 @@ async function sheet(){
    await click('#questionForm button[type=submit]');assert.match(await p.innerText('#dialogMsg'),/correta/);
    await p.locator('.answerRow input').nth(1).check();
    await click('button:has-text("Ajuda com IA")');
-   await fill('#qAnswer',JSON.stringify({trecho:'manager approval',significado:'O gerente deve aprovar o pedido.',dica:'Quem aprova é o gerente.'}));
+   assert.match(await p.inputValue('#qPrompt'),/alternativa plausível/)
+   assert.match(await p.inputValue('#qPrompt'),/Analyst/)
+   const tip='Quem aprova é o gerente.\nPedir e aprovar são ações diferentes.';
+   await fill('#qAnswer',JSON.stringify({trecho:'manager approval',significado:'O gerente deve aprovar o pedido.',dica:tip}));
    await click('#applyHints');await click('#questionForm button[type=submit]');await done();
    assert.equal(await p.evaluate(()=>editing.qs.length),1);
    const files=[
@@ -54,6 +57,7 @@ async function sheet(){
    }
    assert.equal(await p.evaluate(()=>editing.qs.length),5);
    assert.equal(await p.evaluate(()=>editing.qs.at(-1).text),'Who gets notified?');
+   assert.equal(await p.evaluate(()=>editing.qs.at(-1).memo),'Notificação → responsável.\nQuem compra pode ser outra pessoa.\nAvisa o dono do pedido.');
    assert.equal(await p.evaluate(()=>!!window.testLeak),false);
    await p.setInputFiles('#rowFile',files[0]);await p.waitForSelector('#bankMsg.bad');
    assert.equal(await p.evaluate(()=>editing.qs.length),5);
@@ -65,6 +69,7 @@ async function sheet(){
    const [fileName,content]=await download('.manager button:has-text("Exportar")');
    assert.equal(fileName,'EX-100.rocketneuro');
    const bank=JSON.parse(content);
+   assert.equal(bank.exam.qs[0].memo,tip);
    assert.equal(bank.exam.qs.length,5);assert.deepEqual(bank.exam.qs[1].correct,[0,1]);
    for(const key of ['pin','tries','records','theme','uid','last','hits','attempts','due','AB-100','AI-103'])assert.ok(!content.toString().includes('"'+key+'"'));
    await open();await manager();await pack(bank);await shot('previa-importacao');await apply();

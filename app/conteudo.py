@@ -20,7 +20,7 @@ def link(t,key):
 def attach(q,hint,phrases):
     seq,meaning,result,memo=hint
     q['clues']=[phrases[int(i)-1] for i in seq]
-    q.update(meaning=meaning,result=result,memo=memo)
+    q.update(meaning=meaning,result=result,memo=memo.replace('\\n','\n'))
     return q
 def ab(path):
     t=config(path);t['qs']=[];t['cases']={}
@@ -90,7 +90,7 @@ def atlas_bank(path):
             tema,lesson,exercise=line[2:].split('|')
             t['lessons'].append([tema,lesson,exercise])
             continue
-        key,marked,answer,b,c,d,why=line.split('|')
+        key,marked,answer,b,c,d,why,memo=line.split('|')
         before,clue,after=marked.split('*')
         options=[answer,b,c,d]
         assert len(set(options))==4 and all(options) and clue and why
@@ -98,7 +98,7 @@ def atlas_bank(path):
         options.insert(pos,options.pop(0))
         t['qs'].append(dict(id=key,bank='R',tema=tema,text=before+clue+after,form='single',
             rows=[['',options,[pos]]],clues=[['text',clue]],meaning=why,
-            result=answer,memo=exercise,take=lesson,src=t['links'][:2]))
+            result=answer,memo=memo.replace('\\n','\n'),take=lesson,src=t['links'][:2]))
     assert len({q['text'] for q in t['qs']})==len(t['qs'])
     return t
 

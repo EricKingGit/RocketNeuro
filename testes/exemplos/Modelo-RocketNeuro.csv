@@ -1,2 +1,2 @@
-﻿ID;Tema;Enunciado;A;B;C;D;Gabarito;Trecho;Significado;Dica;Explicação
-;Pedidos;Which role must sign off if every order requires manager approval?;Analyst;Manager;Supplier;Customer;B;manager approval;O gerente deve aprovar o pedido.;Approval indica quem autoriza.;A regra exige a aprovação do gerente.
+ID;Tema;Enunciado;A;B;C;D;Gabarito;Trecho;Significado;Dica;Explicação;Estrutura;Comparação;Exemplo
+;Pedidos;Which role must sign off if every order requires manager approval?;Analyst;Manager;Supplier;Customer;B;manager approval;O gerente deve aprovar o pedido.;Sign off → autorizar. Procure quem tem a palavra final.;A regra exige a aprovação do gerente.;;Solicitar e aprovar são ações diferentes.;O cliente solicita e o gerente aprova.

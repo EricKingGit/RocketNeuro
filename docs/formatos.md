@@ -15,12 +15,26 @@ Os filtros e o limite da rodada podem selecionar apenas parte de uma série. Os 
 
 ## Dados para importar
 
+### Para lembrar
+
+Ligue a pista que muda a decisão ao conceito. Se duas alternativas parecem servir, indique o que distingue uma da outra. Um exemplo curto ajuda a reconhecer a mesma regra com outros nomes. Evite repetir a explicação ou propor uma tarefa sobre o tema inteiro.
+
+| CSV, XLSX ou tabela HTML | JSON | Uso |
+|---|---|---|
+| Dica | `memo` | Associação principal |
+| Comparação | `comparison` | Diferença entre alternativas |
+| Exemplo | `example` | Aplicação ou código entre crases |
+
+Os três campos são opcionais e juntos comportam até 1.000 caracteres, contando quebras de linha. Ao importar dados prontos, o editor reúne as partes em um único lembrete editável, salvo como `memo` nos pacotes v1 e v2. Sem texto próprio, a revisão tenta mostrar uma associação local baseada nas pistas e no gabarito, por exemplo uma sequência em ordem ou um código preenchido. Essa associação acompanha mudanças no gabarito e não altera o pacote. Sem informação suficiente, o cartão pode ficar sem lembrete.
+
+### Exemplos de questões
+
 Salve a lista abaixo como JSON. Os índices das respostas começam em zero. Os IDs são opcionais na inclusão de um lote. Em uma atualização por pacote, mantenha os IDs das questões correspondentes para conservar o histórico.
 
 ```json
 [
   {"text":"Complete a regra.","form":"dropdown","rows":[["Aprovar quando o saldo for ___ ao custo.",["inferior","igual ou superior"],[1]]]},
-  {"text":"Complete a consulta.","form":"code","code":"Eventos | {{filtro}} Total > 10","rows":[["{{filtro}}",["where","project"],[0]]]},
+  {"text":"Complete a consulta.","form":"code","code":"Eventos | {{filtro}} Total > 10","rows":[["{{filtro}}",["where","project"],[0]]],"memo":"Uma condição decide quais linhas permanecem.","comparison":"where filtra linhas. project escolhe colunas.","example":"`Eventos | where Total > 10`"},
   {"text":"Prepare um arquivo novo e salve seu conteúdo.","form":"order","options":["Salvar","Criar","Digitar","Excluir"],"correct":[1,2,0]},
   {"text":"Ana pode editar o pedido?","form":"decision","series":"permissoes","intro":"Ana só tem acesso de leitura.","correct":[1]},
   {"text":"Ana pode consultar o pedido?","form":"decision","series":"permissoes","intro":"Ana só tem acesso de leitura.","correct":[0]},

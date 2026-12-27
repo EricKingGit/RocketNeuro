@@ -1,215 +1,215 @@
-1|department attribute|O atributo de departamento determina quem entra no grupo.|A regra dinâmica acompanha o usuário quando ele muda de área.
-2|Dynamic Device|Os membros são dispositivos.|Dispositivos entram em grupo de segurança.
-3|assignment fails|O enunciado omite o erro detalhado da licença.|Confira localização de uso, assentos e conflitos antes de concluir.
-4|licenses assigned automatically|Licenciamento por grupo depende do plano disponível.|Separe a licença que será atribuída da que habilita o recurso.
-5|from a spreadsheet|Cadastre em massa pelo centro de administração.|Baixe o modelo CSV antes de preencher.
-6|deleted 12 days ago|O usuário ainda está na janela de recuperação.|Restaurar a identidade não garante que tudo volte sem verificar licenças.
-7|their own Fabrikam credentials|O parceiro deve manter a identidade de origem.|B2B convida a identidade externa. Depois conceda acesso ao recurso.
-8|invite guests|A regra controla quem pode convidar pessoas externas.|Procure colaboração externa para limitar convites.
-9|"Selected" users|A pergunta trata da seleção no portal do SSPR.|Um grupo selecionado pode incluir grupos aninhados.
-10|only registered a mobile phone|Só um método foi registrado e são exigidos dois.|Inscreva o segundo método antes da redefinição.
-11|Global Administrator|A conta administrativa segue uma regra reforçada.|A política dos usuários comuns não reduz a proteção do administrador.
-12|must update on-premises|A nova senha precisa voltar ao diretório local.|Writeback escreve a alteração de volta na origem.
-13|only for users in the Pittsburgh office|Limite a administração a uma parte do diretório.|Unidade administrativa delimita usuários. Grupo de recursos delimita recursos.
-14|must NOT be able to grant access|Gerenciar o recurso sem delegar permissões.|Contributor opera. Owner também delega.
-15|manage role assignments|A tarefa é gerenciar acesso sem administrar o recurso.|O administrador de RBAC cuida das atribuições.
-16|Contributor on RG2|A VM está dentro do grupo com permissão adicional.|As concessões se somam no escopo aplicável.
-17|every role assignment|Investigue acesso direto e herdado no recurso.|Abra IAM no destino e verifique o acesso do usuário.
-18|deny assignments|Uma negação explícita pode bloquear uma permissão concedida.|Deny vence a concessão quando ambos se aplicam.
-19|not create or delete|O operador precisa só de ações específicas da VM.|Se nenhuma função atende, restrinja as ações da função personalizada.
-20|custom role property|Diferencie operação, exceção, acesso aos dados e escopo.|NotActions subtrai desta função. Não cria uma negação global.
-21|can't see any Azure subscriptions|Administrador do diretório não recebe acesso automático às assinaturas.|Eleve o acesso só quando autorizado e retire a elevação depois.
-22|broadest to narrowest|Ordene os níveis de herança do mais amplo ao recurso.|Grupo de gerenciamento contém assinaturas. A assinatura contém grupos de recursos.
-23|RBAC and Azure Policy|Separe permissão do usuário e conformidade do recurso.|RBAC trata de quem pode agir. Policy trata do que é permitido criar.
-24|only be created in East US and Central US|Impeça implantação fora das regiões aprovadas.|Allowed locations com Deny restringe novas implantações.
-25|already exist|A regra nova encontra VMs em execução.|Deny não apaga recursos antigos em desconformidade.
-26|without blocking deployments|Registre desvios sem interromper a criação.|Audit aponta o desvio e permite seguir.
-27|automatically receive|A política precisa acrescentar um valor ausente.|Modify ajusta propriedades compatíveis durante a operação.
-28|Agent should have it deployed|Há um componente relacionado ausente.|DeployIfNotExists implanta o recurso que falta.
-29|existing resources are still missing|O problema está nos recursos já criados.|Use uma tarefa de correção para aplicar a mudança retroativamente.
-30|support remediation tasks|Identifique os efeitos que permitem corrigir o que já existe.|Modify ajusta. DeployIfNotExists implanta.
-31|as one unit|Agrupe definições para uma atribuição conjunta.|Uma iniciativa reúne várias políticas.
-32|must not be evaluated|Retire um grupo do alcance da atribuição.|Excluir do escopo evita a avaliação do grupo.
-33|Owner tries to start|O bloqueio herdado restringe até a operação de iniciar.|ReadOnly também barra operações de controle que usam POST.
-34|opens Access keys|Listar chaves é uma ação no plano de controle.|Ver chaves exige mais que uma leitura comum.
-35|still allowing configuration changes|Preserve a edição e bloqueie apenas a exclusão.|CanNotDelete protege sem congelar a configuração.
-36|management locks|O usuário deve administrar o próprio bloqueio.|Procure autorização de escrita e remoção de locks.
-37|RG1 is tagged|A etiqueta pertence ao grupo, não necessariamente à VM.|Para herdar tags, configure uma política.
-38|maximum number of tag|O limite geral conta pares de nome e valor por recurso.|Confira também as exceções do tipo de recurso.
-39|RG2 has a CanNotDelete lock|O bloqueio foi descrito no destino da movimentação.|Verifique origem, destino e tipo de bloqueio antes de prever a falha.
-40|different Microsoft Entra tenant|A movimentação comum exige o mesmo diretório.|Alinhe os locatários das assinaturas antes de mover os recursos.
-41|During a resource move|A operação ainda está em andamento.|Os dois grupos ficam bloqueados para alterações durante a movimentação.
-42|budget of $1,000/month is reached|O limite é orçamentário, sem ação automática especificada.|Um orçamento alerta. Para desligar recursos, configure automação.
-43|resize underused VMs|Identifique oportunidades de economia.|Advisor recomenda otimizações. O orçamento acompanha o gasto.
-44|not counting the root|A contagem exclui a raiz e as assinaturas.|Conte só os níveis intermediários da hierarquia.
-45|parent management groups|A assinatura tem um único pai direto.|Pai direto é diferente de antepassados.
-46|12 subscriptions|Várias assinaturas precisam das mesmas regras.|Atribua uma vez no grupo de gerenciamento comum.
-47|CanNotDelete lock|Compare o alcance da função e do bloqueio em cada grupo.|A função pode permitir edição e o bloqueio impedir exclusão.
-48|IT department located in the United States|Duas condições simultâneas de associação.|Use AND quando as duas propriedades precisam coincidir.
-49|minimum license|Verifique o licenciamento de associação dinâmica para usuários.|Diferencie grupos dinâmicos de usuários e de dispositivos.
-50|registering applications|Controle se usuários comuns podem registrar aplicativos.|Busque a restrição nas configurações de usuário do Entra.
-51|deviates sharply|O gasto foge do padrão histórico.|Anomalia detecta desvio. Orçamento compara com um limite.
-52|no secondary region|A perda é de um datacenter e os dados ficam na região.|ZRS distribui cópias por zonas da mesma região.
-53|READ from the secondary|A aplicação precisa consultar a réplica antes do failover.|RA libera leitura da secundária. G indica outra região.
-54|least to most resilient|Resiliência depende da falha considerada.|Compare proteção contra perda de uma zona e de uma região separadamente.
-55|GRS maintain in total|Conte as cópias nas duas regiões.|GRS mantém três cópias locais em cada lado.
-56|premium file share|O compartilhamento requer armazenamento de arquivos premium.|FileStorage atende compartilhamentos em SSD.
-57|redundancy options|Examine as opções dos compartilhamentos premium.|Para SSD, avalie redundância local ou entre zonas.
-58|naming rules|O nome integra o endereço global do serviço.|De 3 a 24 caracteres com letras minúsculas e números.
-59|retrieval taking hours|O prazo tolera recuperar dados offline.|Archive economiza armazenamento à custa de espera.
-60|early deletion charge|O prazo afeta a cobrança por exclusão antecipada.|A camada mais fria pode exigir permanência maior. Confira o tipo de conta.
-61|default access tier|A configuração é para a conta inteira.|Archive é definido no blob, fora do padrão da conta.
-62|under an hour|A recuperação precisa de um prazo que o serviço não garante.|Alta prioridade acelera a reidratação. Não prometa um prazo fixo.
-63|without modification|A idade do conteúdo dispara ações em etapas.|O ciclo de vida altera camadas e remove objetos conforme as regras.
-64|since last accessed|Importa a última leitura ou gravação, além da modificação.|Para usar o último acesso, habilite o rastreamento.
-65|random read/write|O disco precisa alterar posições específicas.|Page blobs permitem escritas em páginas.
-66|can use Entra credentials|O parceiro precisa de uma concessão temporária sem chave de conta.|Para blobs, prefira uma SAS de delegação de usuário.
-67|without a stored access policy|A SAS de serviço não tem política revogável associada.|Rotacionar a chave de assinatura afeta também os outros clientes dessa chave.
-68|stored access policies|Quero controlar várias concessões com uma política.|Vincule a SAS de serviço à política para revogação conjunta.
-69|single blob container|A cota de políticas vale por contêiner.|Cinco políticas podem governar várias SAS.
-70|two access keys|O serviço deve continuar operando durante a rotação.|Transfira os clientes para a outra chave antes de renovar a anterior.
-71|block account-key access|Bloqueie autorização via chave compartilhada.|Para blobs, a delegação de usuário mantém a alternativa baseada em Entra.
-72|without giving st1 a private IP|Restrinja à sub-rede mantendo o endereço público do serviço.|Endpoint de serviço na sub-rede e regra de rede na conta.
-73|10.0.0.25|O endereço informado pertence a um intervalo privado.|Para a regra de IP, identifique o endereço público de saída.
-74|firewall rules enabled|O serviço precisa de uma exceção de rede compatível.|Serviço confiável ainda precisa de autorização nos dados.
-75|over SMB|A montagem falha fora do Azure.|Teste a saída TCP 445 para SMB.
-76|share-level permission|Diferencie o acesso ao compartilhamento das ACLs dos arquivos.|A permissão no compartilhamento é uma camada do acesso.
-77|without line of sight|A autenticação híbrida não deve depender de contato direto com o controlador de domínio.|Entra Kerberos pode emitir o tíquete para Azure Files.
-78|deploy Azure File Sync|Vincule o compartilhamento e o servidor à mesma sincronização.|Distinga pré-requisitos obrigatórios de tarefas paralelas.
-79|cloud endpoints|O destino de nuvem representa o compartilhamento Azure Files.|Um destino de nuvem pode atender vários servidores no grupo.
-80|Frequently used files must stay local|O disco local deve priorizar os arquivos acessados.|Cloud tiering mantém o conteúdo quente no servidor.
-81|Deleted blobs|Recupere objetos individuais durante o prazo definido.|Soft delete de blob protege o objeto apagado.
-82|entire container|Foi o contêiner inteiro que desapareceu.|Ative proteção de exclusão também para o contêiner.
-83|Each overwrite|Cada gravação deve preservar a versão anterior.|Versionamento guarda o histórico de alterações.
-84|object replication|O serviço precisa detectar alterações e manter versões.|Feed de alterações na origem, versionamento nos dois lados.
-85|point-in-time copy|Preserve o estado do compartilhamento antes da mudança.|Snapshot captura o momento.
-86|all subfolders|A transferência deve descer toda a árvore de diretórios.|Inclua a opção recursiva ao copiar.
-87|only changed files|Compare origem e destino antes de transferir diferenças.|Sync compara. A remoção do que sobra no destino requer opção específica.
-88|keys your company controls|Sua organização deve governar a rotação.|Use chaves gerenciadas pelo cliente.
-89|double encryption|É uma segunda camada na infraestrutura de armazenamento.|Escolha a proteção de infraestrutura ao criar a conta.
-90|at rest by default|A pergunta trata da proteção dos dados armazenados.|A criptografia de serviço já é aplicada pelo Azure Storage.
-91|write-once, read-many|Os registros devem resistir a alterações durante um período.|Retenção imutável protege o prazo de conformidade.
-92|general-purpose v2|Verifique os recursos da conta e o modo de replicação.|O tipo da conta e a redundância restringem as opções.
-93|GUI to browse|O trabalho pede uma interface gráfica no computador.|Storage Explorer é visual. AzCopy opera por comandos.
-94|internet link would take months|A transferência pela rede levaria tempo demais.|Data Box transporta dados em dispositivo físico.
-95|SAS design|Diferencie a credencial de assinatura, o escopo e a revogação.|Delegação usa Entra. Política armazenada é para SAS de serviço.
-96|as they normally appear|A questão pede uma convenção de leitura do modelo.|A ordem das propriedades JSON não determina a sequência de implantação.
-97|Complete mode|O recurso existente foi omitido ao reimplantar no grupo.|Em modo completo, revise a prévia de exclusões antes de aplicar.
-98|default ARM deployment mode|O modo de implantação não foi informado.|O incremental preserva os recursos omitidos do modelo.
-99|without editing the template|A estrutura é comum e os valores variam.|Use o mesmo modelo com parâmetros específicos de cada ambiente.
-100|globally unique and repeatable|Repetir o valor e garantir exclusividade global são exigências diferentes.|uniqueString é determinística. Verifique a disponibilidade do nome.
-101|only after its NIC exists|A criação depende de uma interface de rede.|Para uma dependência explícita, procure dependsOn.
-102|convert it to Bicep|O ponto de partida é um modelo ARM.|Decompile leva JSON para Bicep. Build faz o caminho inverso.
-103|reusable template of RG1|Quer reaproveitar a configuração que existe hoje.|Exporte o modelo do grupo e revise o resultado.
-104|deploys a Bicep file to a resource group|Observe o escopo de implantação do arquivo.|O comando de implantação usa group quando o destino é o grupo de recursos.
-105|Bicep resource declaration|Identifique o símbolo local e os dados do recurso.|O símbolo referencia o recurso. name define o nome implantado.
-106|99.99% VM availability|O serviço precisa sobreviver à falha de uma zona.|Distribua várias VMs entre zonas e confira os requisitos do SLA.
-107|VM SLA|Compare máquina isolada, conjunto e zonas.|Confira o disco e a configuração antes de associar o percentual.
-108|update domains|A ameaça é a reinicialização em manutenção programada.|Update separa manutenção. Fault separa falha física.
-109|maximum fault domains|Diferencie limites máximos da disponibilidade regional.|Até três domínios de falha e vinte de atualização no conjunto.
-110|already running|A VM existente está fora do conjunto solicitado.|O conjunto de disponibilidade é definido na criação da VM.
-111|new size isn't listed|O cluster atual pode limitar a escolha de tamanho.|Desalocar pode liberar outras opções. Verifique região e cota também.
-112|as an OS disk|A restrição se aplica ao disco de inicialização.|Ultra Disk serve como disco de dados.
-113|shrink it back|A expansão deveria ser reversível.|Aumentar um disco gerenciado não oferece a operação inversa.
-114|temp disk and disk caches|A proteção inclui componentes locais do host.|Criptografia no host alcança cache e disco temporário.
-115|Azure Disk Encryption|A VM usa criptografia no sistema operacional.|Identifique o cofre de chaves configurado para ADE.
-116|East US to West US|A origem e o destino são regiões diferentes.|Resource Mover coordena a mudança regional.
-117|another resource group|A movimentação é entre grupos de recursos.|Mapeie primeiro as dependências e as exigências do escopo.
-118|script must install IIS|É uma configuração dentro da VM após a implantação.|Custom Script Extension executa a personalização.
-119|add VMs automatically|O número de máquinas acompanha a carga.|Combine conjunto de dimensionamento com regras de escala.
-120|at most|A demanda continua alta, mas o conjunto tem teto.|O máximo limita as expansões sucessivas.
-121|manually upgrade|Aplicar a mudança ao modelo e às instâncias são etapas diferentes.|Na política manual, atualize as instâncias explicitamente.
-122|registry with geo-replication|O registro precisa replicar imagens entre regiões.|A replicação geográfica do ACR exige Premium.
-123|without Docker installed locally|A compilação precisa ocorrer no Azure.|acr build envia a compilação para o registro.
-124|short batch job|É uma execução curta sem orquestração.|ACI executa o contêiner sob demanda.
-125|if it crashes|Repita só a execução que falhar.|OnFailure respeita o término bem-sucedido.
-126|share a lifecycle|Os contêineres devem compartilhar rede e ciclo de vida.|O grupo é a unidade de implantação do ACI.
-127|scale to zero|A API deve parar de consumir réplicas quando ociosa.|Container Apps combina escala por tráfego e mínimo zero.
-128|deployment slots and autoscale|Encontre a primeira camada que oferece as duas funções.|No App Service, comece por Standard para slots e escala automática.
-129|App Service tier|Cada camada libera capacidades diferentes.|Diferencie recursos do plano e quantidade de instâncias.
-130|easy rollback|A versão anterior precisa estar disponível para reversão.|Valide em outro slot e use a troca para publicar.
-131|NOT move during a swap|O valor é específico do ambiente.|A configuração marcada fica no slot.
-132|S1 to P1v3|A mudança é de tamanho e categoria.|Scale up muda a capacidade. Scale out muda a quantidade.
-133|verification and mapping|Há duas tarefas de DNS para um subdomínio.|CNAME aponta o destino e TXT comprova a posse.
-134|(outbound)|A aplicação inicia a conexão com a rede virtual.|Integração de VNet resolve a saída. Endpoint privado recebe entrada.
-135|Basic B1|A capacidade depende do plano atual.|Basic permite escala manual. Slots exigem camada superior.
-136|can be evicted|A carga tolera perder a máquina para liberar capacidade.|Spot troca previsibilidade por economia.
-137|text-based access|A rede do sistema operacional não permite entrada.|O console serial oferece uma via de diagnóstico independente da rede da VM.
-138|how many IP addresses|Conte só os endereços atribuíveis na sub-rede.|Em um /24, subtraia cinco dos 256 endereços.
-139|first usable IP|Descubra o primeiro endereço que sobrou das reservas.|O Azure reserva os quatro primeiros e o último.
-140|10.0.0.0/16|Os dois espaços de endereço coincidem.|O emparelhamento de redes inteiras requer espaços sem sobreposição.
-141|VNet1 reach VNet3|Há uma rede intermediária entre as pontas.|O peering por si só não é transitivo.
-142|to VNet2 only|Só um lado do vínculo foi criado.|Um lado inicia. Os dois lados conectam.
-143|VPN gateway in the hub|As redes periféricas devem reutilizar o gateway central.|O hub oferece trânsito. Cada spoke usa o gateway remoto.
-144|different Azure regions|A distância entre regiões não impede o vínculo.|Use emparelhamento global para unir as redes.
-145|All internet-bound traffic|A saída precisa passar pelo dispositivo de inspeção.|A rota padrão aponta para a VM e a tabela entra na sub-rede.
-146|UDR next hop|Descubra o próximo salto exigido em cada rota.|Escolha o próximo salto pelo destino efetivo do pacote.
-147|Two routes match|O destino pertence a dois prefixos.|A rota mais específica vence antes da comparação de origem.
-148|Packets not addressed to it|A interface precisa aceitar pacotes de trânsito.|Habilite encaminhamento na interface e verifique também o sistema operacional.
-149|priority 100 Deny|A negação tem o menor número de prioridade.|No NSG, a primeira regra compatível decide.
-150|valid priority range|O intervalo pedido é para regras personalizadas.|Use de 100 a 4096. Menor número vem primeiro.
-151|NIC denies RDP|Há regras aplicáveis na sub-rede e na interface.|Ambos os NSGs precisam permitir a nova conexão.
-152|stateful|A conexão autorizada tem estado registrado.|O tráfego de resposta pertence à sessão permitida.
-153|without managing IP addresses|Agrupe interfaces pela função da aplicação.|O ASG organiza os destinos e o NSG controla o fluxo.
-154|application security groups|Examine onde as interfaces de um grupo podem residir.|As interfaces de um ASG compartilham a VNet.
-155|specific packet|Identifique a regra que decidiu um fluxo específico.|IP flow verify explica a decisão do NSG.
-156|route used|O problema provável é o encaminhamento do pacote.|Next hop mostra o próximo salto para o destino.
-157|combined NSG rules|Consulte as regras combinadas na interface de rede.|Regras efetivas reúnem interface e sub-rede.
-158|from the portal over TLS|A VM não deve ter IP público para administração.|Bastion intermedeia o acesso pelo portal.
-159|subnet requirements|Distinga implantação dedicada de opções compartilhadas.|Na implantação dedicada atual, reserve AzureBastionSubnet com /26 ou maior.
-160|native SSH/RDP client|O usuário quer manter o aplicativo de conexão local.|Cliente nativo pelo Bastion pede camada compatível.
-161|through a private IP|O serviço deve ter um endereço privado na rede.|Private endpoint cria a interface privada.
-162|still resolve|O recurso existe, mas o nome continua apontando para o endereço público.|Verifique a zona DNS privada, o registro e o vínculo à rede.
-163|service endpoints and private endpoints|Compare o endereço de destino em cada abordagem.|Endpoint de serviço usa o destino público. O privado recebe um IP da rede.
-164|authoritative|O domínio precisa delegar a resolução ao Azure.|Configure no registrador os servidores NS da zona.
-165|automatically register|A entrada DNS deve acompanhar a criação das VMs.|Habilite registro automático no vínculo da zona privada.
-166|apex|A raiz do domínio deve acompanhar o recurso de IP.|Um alias pode apontar para o recurso em vez de fixar o endereço.
-167|Azure-provided DNS|A resolução usa o serviço padrão da plataforma.|Reconheça o IP virtual do Azure e seu papel no DNS.
-168|packet passes through|Siga o tráfego pelo balanceador até a VM.|O frontend recebe e a regra direciona ao conjunto de destinos.
-169|probe shows them all down|As sondas falham apesar de as aplicações funcionarem.|Confira a porta e as regras efetivas da sonda, inclusive as padrão.
-170|no public exposure|O endereço do frontend precisa ser privado.|Para distribuir tráfego interno, use balanceador interno.
-171|URL path-based routing|A regra precisa ler o caminho da requisição web.|Application Gateway entende a URL e oferece WAF.
-172|individual backend VMs|Uma porta pública deve chegar a uma VM específica.|NAT de entrada mapeia uma porta para um destino.
-173|stick to the same backend|O cliente quer afinidade com o destino.|Persistência usa o IP do cliente para manter afinidade.
-174|Standard public IP|Considere o comportamento padrão da entrada.|Com IP Standard na VM, configure a permissão de entrada no NSG.
-175|site-to-site VPN|Conecte rede local e Azure por gateways.|Crie as dependências antes da conexão. Verifique etapas que podem ocorrer em paralelo.
-176|subnet for a VPN gateway|O gateway exige um nome de sub-rede reservado.|GatewaySubnet é a sub-rede do gateway de rede virtual.
-177|outbound internet access|As VMs precisam de saída previsível, sem IP público próprio.|NAT Gateway concentra a saída da sub-rede.
-178|continuously test|O diagnóstico exige medições ao longo do tempo.|Connection Monitor acompanha alcance e latência.
-179|guest performance counters|Os dados vêm de dentro do sistema operacional.|Agente coleta. A regra de coleta define os dados e o destino.
-180|Platform logs|O serviço da plataforma produz os registros.|Configurações de diagnóstico enviam os logs do serviço para o destino.
-181|Who deleted|Identifique o autor de uma operação do plano de controle.|O log de atividades registra a exclusão da VM.
-182|by default|A pergunta é sobre retenção nativa do log de atividades.|O histórico nativo cobre 90 dias. Para mais, planeje exportação.
-183|per computer over the last hour|Filtre pelo tempo e agrupe pela máquina.|Where filtra linhas. Summarize agrega por grupo.
-184|specific columns|Escolha quais campos devem aparecer no resultado.|Project escolhe colunas. Where escolhe linhas.
-185|notifications and actions|Reúna os destinatários e a automação.|A regra detecta. O grupo de ações responde.
-186|without disabling alert rules|Silencie as notificações na janela programada.|A regra de processamento suprime avisos sem desligar a detecção.
-187|alert type|Identifique o sinal monitorado.|Separe métricas numéricas, consultas de logs e eventos administrativos.
-188|Sev 0|A gravidade segue uma escala de prioridade.|Zero representa a gravidade crítica.
-189|dependency maps|A visualização deve relacionar máquinas e dependências.|VM insights reúne telemetria das máquinas. Confira a disponibilidade do mapa.
-190|back up Azure VMs|A carga protegida é uma VM inteira do Azure.|Para a VM, procure o cofre de Serviços de Recuperação.
-191|vault type|A escolha do cofre depende do que será protegido.|Confira a matriz de cargas antes de escolher o cofre.
-192|backs it up|Compare a região do cofre com a da VM.|No backup da VM, o cofre está na região de origem.
-193|from GRS to LRS|Quer mudar a redundância do cofre já criado.|Escolha a replicação antes de adicionar cargas protegidas.
-194|one file|Recupere um item sem restaurar a VM inteira.|File Recovery permite extrair arquivos de um ponto de recuperação compatível.
-195|restore options|Identifique os caminhos para recuperar a VM e seus discos.|Diferencie criar outra VM, restaurar discos e substituir os atuais.
-196|deletes backup data|Os próprios dados de backup foram apagados.|Confira a retenção padrão da exclusão reversível e a política efetiva.
-197|even when the primary region is healthy|A restauração secundária não pode depender de uma falha declarada.|Cross Region Restore permite restaurar na região pareada.
-198|files and folders on an on-premises Windows server|O Windows local precisa enviar arquivos diretamente para o Azure.|O agente MARS faz backup direto de arquivos e pastas.
-199|fail over to West US|A carga precisa entrar em operação na outra região.|Site Recovery replica para continuidade. Backup recupera pontos no tempo.
-200|where should the Recovery Services vault be|O cenário é de recuperação de desastre entre regiões.|Mantenha o cofre fora da região de origem. O destino é uma opção.
-201|failover and return|Planeje a ida e o retorno da carga.|Confirme a mudança e reative a proteção no sentido inverso.
-202|without affecting production|Valide o plano sem desviar o tráfego real.|Failover de teste usa uma rede isolada.
-203|with scripts in between|O failover tem uma sequência entre camadas.|O plano de recuperação coordena grupos e automação.
-204|reports across vaults|Centralize os dados de diversos cofres.|Envie diagnósticos ao workspace antes de consultar os relatórios.
-205|daily points for 30 days|Diferencie frequência de cópia e prazo para restauração.|A agenda cria os pontos. A retenção decide por quanto tempo preservá-los.
-206|flowed through a VNet|É necessário registrar o tráfego observado, não simular um pacote.|Logs de fluxo da VNet mostram os fluxos da rede.
-207|App VMs reach SQL VMs|As duas redes periféricas precisam conversar diretamente.|O hub sozinho não torna o peering transitivo.
-208|requirement 2|Os engenheiros precisam administrar máquinas sem IP público próprio.|Bastion no hub pode alcançar redes emparelhadas.
-209|requirement 3|O cenário exige a etiqueta de centro de custo nas novas implantações.|Uma política exige a tag ou a preenche conforme a regra.
-210|production VMs|As VMs devem sobreviver à perda de um datacenter.|Distribua instâncias entre zonas.
-211|requirement 5|Um time consulta e o outro administra máquinas sem delegar acesso.|Separe Reader da função específica de operação das VMs.
-212|requirement 1|A idade dos blobs determina quando mudar a camada.|Regras de ciclo de vida automatizam as transições.
-213|requirement 2|O aplicativo deve ler a réplica secundária quando quiser.|RA acrescenta leitura da região secundária.
-214|requirement 3|Revogue as concessões de parceiros sem trocar chaves da conta.|Associe a SAS de serviço a uma política armazenada.
-215|requirements 4 and 5|O plano precisa oferecer slots e escala automática.|Mude a camada antes de aumentar a quantidade de instâncias.
+1|department attribute|O atributo de departamento determina quem entra no grupo.|Mudou o departamento → a regra reavalia a associação. Como o atributo pertence à pessoa, selecione Dynamic User.
+2|Dynamic Device|Os membros são dispositivos.|Máquinas como membros → grupo de segurança com Dynamic Device. Grupos Microsoft 365 reúnem usuários.
+3|assignment fails|O enunciado omite o erro detalhado da licença.|Falha de licença é sintoma. Verifique o código do erro, a localização de uso, vagas disponíveis e planos incompatíveis antes de concluir.
+4|licenses assigned automatically|Licenciamento por grupo depende do plano disponível.|Atribuir licenças por grupo exige um plano elegível. Confira os direitos da suíte contratada antes de exigir uma licença avulsa.
+5|from a spreadsheet|Cadastre em massa pelo centro de administração.|Muitos usuários novos → criação em massa. Baixe o CSV do próprio portal para preservar cabeçalhos e campos obrigatórios.
+6|deleted 12 days ago|O usuário ainda está na janela de recuperação.|Usuário excluído há menos de 30 dias? Procure em usuários excluídos antes de recriar. Após restaurar, confira grupos e licenças.
+7|their own Fabrikam credentials|O parceiro deve manter a identidade de origem.|Parceiro continua entrando pela organização de origem → convite B2B. O diretório de destino concede acesso ao convidado.
+8|invite guests|A regra controla quem pode convidar pessoas externas.|Quem pode convidar externos? Configurações de colaboração externa. O acesso ao recurso depois do convite é outra decisão.
+9|"Selected" users|A pergunta trata da seleção no portal do SSPR.|SSPR em Selected → selecione um grupo no portal. Para organizar várias equipes, considere associações aninhadas.
+10|only registered a mobile phone|Só um método foi registrado e são exigidos dois.|Métodos exigidos = 2 e cadastrados = 1 → falta um. Habilitar SSPR não cadastra automaticamente o segundo método.
+11|Global Administrator|A conta administrativa segue uma regra reforçada.|Se a conta é administrativa, confira a política reforçada de dois métodos antes de aplicar a regra dos usuários comuns.
+12|must update on-premises|A nova senha precisa voltar ao diretório local.|Senha alterada na nuvem precisa valer no AD local → password writeback. A direção nuvem → local é a pista.
+13|only for users in the Pittsburgh office|Limite a administração a uma parte do diretório.|Helpdesk só de uma filial → unidade administrativa com função limitada à unidade. Um grupo de recursos delimita recursos do Azure.
+14|must NOT be able to grant access|Gerenciar o recurso sem delegar permissões.|Contributor gerencia recursos. Owner também pode conceder acesso. Se a tarefa termina na configuração da VM, Contributor basta.
+15|manage role assignments|A tarefa é gerenciar acesso sem administrar o recurso.|Tarefa é atribuir funções → RBAC Administrator. Criar ou redimensionar a VM exigiria permissão de gestão do recurso.
+16|Contributor on RG2|A VM está dentro do grupo com permissão adicional.|Reader na assinatura + Contributor no grupo → a VM dentro do grupo recebe as duas concessões. As permissões se somam.
+17|every role assignment|Investigue acesso direto e herdado no recurso.|Em IAM, View my access mostra seus direitos. Check access consulta outra pessoa. Add role assignment altera permissões.
+18|deny assignments|Uma negação explícita pode bloquear uma permissão concedida.|Uma permissão concedida ainda pode encontrar um Deny assignment aplicável. Verifique as negações no escopo e nos ancestrais.
+19|not create or delete|O operador precisa só de ações específicas da VM.|Se a função pronta inclui ações demais, crie uma função personalizada só com as operações de VM exigidas e limite o escopo.
+20|custom role property|Diferencie operação, exceção, acesso aos dados e escopo.|Actions → gestão. DataActions → dados. NotActions retira da própria função. AssignableScopes delimita onde ela pode ser atribuída.
+21|can't see any Azure subscriptions|Administrador do diretório não recebe acesso automático às assinaturas.|Global Administrator atua no diretório. Para administrar o acesso aos recursos Azure, use a elevação em Access management for Azure resources.
+22|broadest to narrowest|Ordene os níveis de herança do mais amplo ao recurso.|Do mais amplo ao específico → raiz, grupo de gerenciamento, assinatura, grupo de recursos, recurso. A herança segue para baixo.
+23|RBAC and Azure Policy|Separe permissão do usuário e conformidade do recurso.|RBAC pergunta “quem pode criar?”. Policy pergunta “qual configuração pode existir?”. Mesmo um Owner precisa respeitar a política.
+24|only be created in East US and Central US|Impeça implantação fora das regiões aprovadas.|Somente regiões aprovadas → Allowed locations + Deny. Com Audit, a implantação fora da lista seria apenas registrada.
+25|already exist|A regra nova encontra VMs em execução.|Deny bloqueia operações incompatíveis futuras. Uma VM já existente pode continuar ligada e aparecer como não conforme.
+26|without blocking deployments|Registre desvios sem interromper a criação.|Permitir e registrar o desvio → Audit. Impedir a criação → Deny. Observe se a operação deve chegar ao fim.
+27|automatically receive|A política precisa acrescentar um valor ausente.|Falta uma propriedade ou tag no próprio recurso → Modify. Falta outro recurso relacionado → DeployIfNotExists.
+28|Agent should have it deployed|Há um componente relacionado ausente.|Se a VM existe e a extensão obrigatória falta, DeployIfNotExists pode implantar a peça ausente.
+29|existing resources are still missing|O problema está nos recursos já criados.|Atribuir a política detecta o legado. Uma tarefa de remediação aplica a correção aos recursos existentes elegíveis.
+30|support remediation tasks|Identifique os efeitos que permitem corrigir o que já existe.|Remediação de recursos existentes → Modify altera propriedades e DeployIfNotExists implanta dependências ausentes.
+31|as one unit|Agrupe definições para uma atribuição conjunta.|Definição é uma regra. Iniciativa reúne regras. Atribuição escolhe o escopo em que elas valem.
+32|must not be evaluated|Retire um grupo do alcance da atribuição.|Para deixar um grupo inteiro fora da atribuição, use exclusão de escopo. Os grupos irmãos continuam cobertos.
+33|Owner tries to start|O bloqueio herdado restringe até a operação de iniciar.|Iniciar a VM exige uma ação de gestão via POST. O bloqueio ReadOnly herdado do grupo impede a ação mesmo para Owner.
+34|opens Access keys|Listar chaves é uma ação no plano de controle.|“Listar chaves” parece leitura, mas listKeys usa POST no plano de controle. ReadOnly impede a operação mesmo para Contributor.
+35|still allowing configuration changes|Preserve a edição e bloqueie apenas a exclusão.|CanNotDelete protege contra exclusão e permite editar a VNet com autorização. ReadOnly bloquearia também a edição.
+36|management locks|O usuário deve administrar o próprio bloqueio.|Gerenciar o bloqueio exige direitos sobre Microsoft.Authorization/locks. Owner e User Access Administrator incluem esses direitos.
+37|RG1 is tagged|A etiqueta pertence ao grupo, não necessariamente à VM.|Tags no grupo não passam automaticamente para a VM. Para copiá-las, aplique uma regra de herança com Azure Policy.
+38|maximum number of tag|O limite geral conta pares de nome e valor por recurso.|Conte cada par nome-valor como uma tag. Antes de aplicar o limite geral, identifique o tipo de recurso e suas exceções.
+39|RG2 has a CanNotDelete lock|O bloqueio foi descrito no destino da movimentação.|Mover para RG2 difere de excluir RG2. Verifique o tipo e o escopo do bloqueio antes de concluir que a movimentação falha.
+40|different Microsoft Entra tenant|A movimentação comum exige o mesmo diretório.|Movimentação comum entre assinaturas exige o mesmo tenant. Compare os IDs de diretório antes de revisar as permissões.
+41|During a resource move|A operação ainda está em andamento.|Durante a movimentação, origem e destino ficam bloqueados para mudanças de gestão. Os recursos em execução continuam atendendo.
+42|budget of $1,000/month is reached|O limite é orçamentário, sem ação automática especificada.|Estourou o orçamento → alerta. Para desligar uma VM, é preciso ligar o alerta a uma automação com essa ação.
+43|resize underused VMs|Identifique oportunidades de economia.|Quer oportunidades de economia? Advisor recomenda otimizações. Para saber quanto já gastou, use a análise de custos.
+44|not counting the root|A contagem exclui a raiz e as assinaturas.|Raiz → até seis níveis intermediários → assinatura. Deixe as duas pontas fora da contagem dos seis níveis.
+45|parent management groups|A assinatura tem um único pai direto.|Uma assinatura tem um pai direto. Ela pode herdar regras de vários ancestrais ao longo desse mesmo caminho.
+46|12 subscriptions|Várias assinaturas precisam das mesmas regras.|Regra igual para várias assinaturas → encontre o ancestral comum e atribua a política uma vez nesse nível.
+47|CanNotDelete lock|Compare o alcance da função e do bloqueio em cada grupo.|Contributor permite editar nos dois grupos. Ao avaliar exclusão, aplique CanNotDelete só aos recursos de RG1.
+48|IT department located in the United States|Duas condições simultâneas de associação.|TI e Estados Unidos ao mesmo tempo → `(user.department -eq "IT") -and (user.country -eq "United States")`.
+49|minimum license|Verifique o licenciamento de associação dinâmica para usuários.|Associação dinâmica de usuários → verifique cobertura P1 para os usuários únicos envolvidos. Conte pessoas, não associações repetidas.
+50|registering applications|Controle se usuários comuns podem registrar aplicativos.|Quem pode registrar aplicativos → User settings no Entra. Permissões concedidas a um aplicativo ficam em outra configuração.
+51|deviates sharply|O gasto foge do padrão histórico.|Gasto fora do comportamento esperado → anomalia. Gasto acima de um valor que você definiu → orçamento.
+52|no secondary region|A perda é de um datacenter e os dados ficam na região.|Perda de uma zona com dados na mesma região → ZRS replica entre zonas. LRS concentra as cópias num local.
+53|READ from the secondary|A aplicação precisa consultar a réplica antes do failover.|G → outra região. RA → leitura da réplica antes do failover. Com GRS simples, a cópia remota não atende leituras normais.
+54|least to most resilient|Resiliência depende da falha considerada.|Compare dois riscos. Z protege entre zonas na primária. G acrescenta outra região. GZRS reúne as duas proteções.
+55|GRS maintain in total|Conte as cópias nas duas regiões.|GRS → três cópias na região primária + três na secundária = seis. Cópias e regiões são contagens diferentes.
+56|premium file share|O compartilhamento requer armazenamento de arquivos premium.|SMB com desempenho premium → compartilhamento de arquivos em FileStorage. “Premium” sozinho também aparece em outros tipos de conta.
+57|redundancy options|Examine as opções dos compartilhamentos premium.|No compartilhamento premium do cenário, compare LRS e ZRS. Se precisar de zonas, confirme suporte regional a ZRS.
+58|naming rules|O nome integra o endereço global do serviço.|O nome faz parte do DNS global. Use de 3 a 24 letras minúsculas ou dígitos, sem hífen, e confira disponibilidade global.
+59|retrieval taking hours|O prazo tolera recuperar dados offline.|Pouca leitura + tolerância de horas → Archive. Se precisar abrir agora, escolha uma camada online mesmo com leitura rara.
+60|early deletion charge|O prazo afeta a cobrança por exclusão antecipada.|Na conta GPv2 por consumo do exemplo, lembre a sequência Cool 30, Cold 90 e Archive 180 dias para cobrança antecipada.
+61|default access tier|A configuração é para a conta inteira.|Camada padrão vale para a conta. Archive é escolhido no blob individual, inclusive por regra de ciclo de vida.
+62|under an hour|A recuperação precisa de um prazo que o serviço não garante.|Alta prioridade pode acelerar a reidratação. Se a leitura em menos de uma hora for obrigatória, mantenha os dados online.
+63|without modification|A idade do conteúdo dispara ações em etapas.|Após X dias, mudar camada. Após Y dias, excluir. Essa sequência por idade é uma política de ciclo de vida.
+64|since last accessed|Importa a última leitura ou gravação, além da modificação.|Arquivo antigo lido hoje → última modificação antiga e último acesso recente. Ative o rastreamento de acesso para usar essa diferença.
+65|random read/write|O disco precisa alterar posições específicas.|Gravações aleatórias em posições de um disco → page blob. Acréscimos contínuos ao fim de um log → append blob.
+66|can use Entra credentials|O parceiro precisa de uma concessão temporária sem chave de conta.|Acesso temporário a blobs sem chave da conta → SAS de delegação de usuário. Defina operação, recurso e validade mínimos.
+67|without a stored access policy|A SAS de serviço não tem política revogável associada.|Service SAS sem política armazenada depende da chave que a assinou. Regenerá-la afeta também outras concessões assinadas com ela.
+68|stored access policies|Quero controlar várias concessões com uma política.|Para cancelar vários acessos juntos, associe as service SAS à mesma política armazenada. Altere ou remova a política depois.
+69|single blob container|A cota de políticas vale por contêiner.|Até cinco políticas armazenadas por contêiner. Várias SAS podem apontar para uma política, então conte políticas, não links.
+70|two access keys|O serviço deve continuar operando durante a rotação.|Duas chaves permitem alternar. Migre clientes para a segunda, regenere a primeira e só então inverta os papéis.
+71|block account-key access|Bloqueie autorização via chave compartilhada.|Desativar acesso por chave bloqueia Shared Key e SAS assinadas pela conta. Para blobs, considere delegação com Entra.
+72|without giving st1 a private IP|Restrinja à sub-rede mantendo o endereço público do serviço.|Endereço continua público → service endpoint na sub-rede e regra de VNet no firewall. IP privado exigiria private endpoint.
+73|10.0.0.25|O endereço informado pertence a um intervalo privado.|10.x.x.x é privado. Regras de IP do Storage aceitam IPs públicos. Para a sub-rede interna, avalie uma regra de VNet.
+74|firewall rules enabled|O serviço precisa de uma exceção de rede compatível.|A exceção permite chegar à conta. A identidade ainda precisa de acesso aos dados. Verifique rede e autorização separadamente.
+75|over SMB|A montagem falha fora do Azure.|Azure Files por SMB → TCP 445 de saída. Teste a porta a partir do cliente antes de alterar permissões do compartilhamento.
+76|share-level permission|Diferencie o acesso ao compartilhamento das ACLs dos arquivos.|Reader lê. Contributor também grava e exclui. Elevated Contributor inclui alteração das ACLs NTFS. Confira também a ACL do arquivo.
+77|without line of sight|A autenticação híbrida não deve depender de contato direto com o controlador de domínio.|Identidade híbrida acessando Azure Files sem contato direto com o controlador no cenário → Microsoft Entra Kerberos.
+78|deploy Azure File Sync|Vincule o compartilhamento e o servidor à mesma sincronização.|Compartilhamento → endpoint de nuvem. Servidor registrado → endpoint de servidor. Ambos entram no mesmo grupo de sincronização.
+79|cloud endpoints|O destino de nuvem representa o compartilhamento Azure Files.|Um grupo de sincronização aponta para um compartilhamento na nuvem. Ele pode reunir vários endpoints de servidor.
+80|Frequently used files must stay local|O disco local deve priorizar os arquivos acessados.|Cloud tiering deixa os arquivos frequentes no disco local e libera espaço dos pouco usados mantendo o caminho visível.
+81|Deleted blobs|Recupere objetos individuais durante o prazo definido.|Excluiu um blob e quer 14 dias para recuperá-lo? Configure exclusão reversível de blobs com essa retenção.
+82|entire container|Foi o contêiner inteiro que desapareceu.|O contêiner inteiro desapareceu → proteção do contêiner. Proteger blobs isolados cobre outra unidade de exclusão.
+83|Each overwrite|Cada gravação deve preservar a versão anterior.|Sobrescreveu por engano → versionamento guarda o estado anterior. Exclusão reversível trata o caso de apagar.
+84|object replication|O serviço precisa detectar alterações e manter versões.|Replicação de objetos precisa de versões nos dois lados. O change feed na origem identifica o que mudou.
+85|point-in-time copy|Preserve o estado do compartilhamento antes da mudança.|Antes da alteração, capture um snapshot do compartilhamento. Ele registra como os arquivos estavam naquele instante.
+86|all subfolders|A transferência deve descer toda a árvore de diretórios.|`azcopy copy ORIGEM DESTINO --recursive` inclui subpastas. A opção recursive é a pista quando a árvore inteira precisa viajar.
+87|only changed files|Compare origem e destino antes de transferir diferenças.|`azcopy sync` compara origem e destino. Para remover itens extras no destino, avalie separadamente a opção de exclusão.
+88|keys your company controls|Sua organização deve governar a rotação.|Se a organização precisa controlar a rotação, procure chaves gerenciadas pelo cliente no Key Vault. A conta usa essas chaves na proteção dos dados.
+89|double encryption|É uma segunda camada na infraestrutura de armazenamento.|A criptografia de infraestrutura adiciona uma segunda camada. No cenário, decida ao criar a conta, antes de gravar dados.
+90|at rest by default|A pergunta trata da proteção dos dados armazenados.|Dados em repouso no Storage já têm criptografia AES de 256 bits. Escolher quem gerencia as chaves é outra decisão.
+91|write-once, read-many|Os registros devem resistir a alterações durante um período.|“Nem o administrador pode alterar durante o prazo” → retenção imutável bloqueada. Recuperar uma versão depois não impede a alteração.
+92|general-purpose v2|Verifique os recursos da conta e o modo de replicação.|Na GPv2 descrita, GRS e compartilhamentos são possíveis. Archive é por blob e a camada extra de criptografia é decisão de criação.
+93|GUI to browse|O trabalho pede uma interface gráfica no computador.|Interface gráfica instalada no computador → Storage Explorer. Transferência por script ou terminal → AzCopy.
+94|internet link would take months|A transferência pela rede levaria tempo demais.|Volume ÷ velocidade efetiva dá o tempo de envio. Se a rede estoura o prazo, compare com o transporte físico do Data Box.
+95|SAS design|Diferencie a credencial de assinatura, o escopo e a revogação.|Entra → user delegation SAS. Revogação por política → service SAS. Vários serviços da conta → account SAS.
+96|as they normally appear|A questão pede uma convenção de leitura do modelo.|Leia o ARM por função. Esquema e versão identificam o modelo, parâmetros entram, variáveis ajudam, recursos são criados e outputs retornam valores. A ordem textual é convenção.
+97|Complete mode|O recurso existente foi omitido ao reimplantar no grupo.|Modo Complete no grupo → a conta de armazenamento omitida entra no risco de exclusão. Use what-if para conferir antes de aplicar.
+98|default ARM deployment mode|O modo de implantação não foi informado.|Sem modo explícito, pense em Incremental. Recursos omitidos permanecem. Propriedades omitidas de um recurso redeclarado podem mudar.
+99|without editing the template|A estrutura é comum e os valores variam.|Um modelo para teste e produção → separe os valores em arquivos de parâmetros. Mude o arquivo ao escolher o ambiente.
+100|globally unique and repeatable|Repetir o valor e garantir exclusividade global são exigências diferentes.|`uniqueString()` com as mesmas entradas repete o valor. Para um nome global, combine um prefixo e confira disponibilidade.
+101|only after its NIC exists|A criação depende de uma interface de rede.|A VM precisa da interface pronta. Em ARM, use dependsOn na VM apontando para a NIC. A posição no JSON não impõe a ordem.
+102|convert it to Bicep|O ponto de partida é um modelo ARM.|ARM JSON → Bicep usa `az bicep decompile --file main.json`. No sentido Bicep → JSON, use build.
+103|reusable template of RG1|Quer reaproveitar a configuração que existe hoje.|Partir do grupo existente → Export template. Revise o arquivo exportado e transforme valores específicos em parâmetros antes de reutilizar.
+104|deploys a Bicep file to a resource group|Observe o escopo de implantação do arquivo.|A palavra após deployment indica o escopo. Para RG1 → `az deployment group create --resource-group RG1 --template-file main.bicep`.
+105|Bicep resource declaration|Identifique o símbolo local e os dados do recurso.|Em Bicep, stg é o símbolo local. Tipo e versão vêm depois de stg. `name: stgName` usa a variável e `kind: 'StorageV2'` usa texto literal.
+106|99.99% VM availability|O serviço precisa sobreviver à falha de uma zona.|Falha de zona → distribua ao menos duas VMs por zonas distintas. Duas máquinas na mesma zona ainda compartilham esse risco.
+107|VM SLA|Compare máquina isolada, conjunto e zonas.|Antes do percentual, identifique discos, número de VMs e distribuição por conjunto ou zonas. O SLA depende da configuração contratada.
+108|update domains|A ameaça é a reinicialização em manutenção programada.|Update domain separa reinicializações planejadas. Fault domain separa falhas de infraestrutura compartilhada.
+109|maximum fault domains|Diferencie limites máximos da disponibilidade regional.|No conjunto do exemplo, até 3 domínios de falha e 20 de atualização. O máximo de falha disponível varia conforme a região.
+110|already running|A VM existente está fora do conjunto solicitado.|O conjunto de disponibilidade é escolhido na criação. Para incluir VM1 depois, planeje recriar a VM no conjunto preservando os discos.
+111|new size isn't listed|O cluster atual pode limitar a escolha de tamanho.|Tamanho ausente na lista da VM ativa → pode faltar suporte no cluster atual. Desaloque para permitir realocação e tente redimensionar.
+112|as an OS disk|A restrição se aplica ao disco de inicialização.|Ultra Disk é opção para dados de alto desempenho. Se o enunciado exige disco do sistema operacional, elimine Ultra.
+113|shrink it back|A expansão deveria ser reversível.|Um disco gerenciado pode crescer. Para reduzir a capacidade alocada, planeje migrar os dados para um disco menor.
+114|temp disk and disk caches|A proteção inclui componentes locais do host.|Cache e disco temporário ficam no host. Quando entram no requisito, procure Encryption at host.
+115|Azure Disk Encryption|A VM usa criptografia no sistema operacional.|No Azure Disk Encryption, proteja as chaves no Key Vault habilitado para criptografia de disco. Confira a opção do cofre.
+116|East US to West US|A origem e o destino são regiões diferentes.|Grupo diferente → movimentação de recursos. Outra região → migração regional com Resource Mover ou replicação e failover.
+117|another resource group|A movimentação é entre grupos de recursos.|Dependência entre VM e NIC não obriga que morem sempre no mesmo grupo. Confira se a mudança é de grupo ou de assinatura.
+118|script must install IIS|É uma configuração dentro da VM após a implantação.|Já criou a VM e falta instalar o software? Custom Script Extension executa o script dentro do sistema convidado.
+119|add VMs automatically|O número de máquinas acompanha a carga.|VM Scale Set organiza as instâncias. A regra de autoscale diz quando adicionar ou remover máquinas conforme a carga.
+120|at most|A demanda continua alta, mas o conjunto tem teto.|A regra pode pedir mais duas VMs, mas o limite é dez. Com nove ativas, só uma adicional cabe.
+121|manually upgrade|Aplicar a mudança ao modelo e às instâncias são etapas diferentes.|No modo Manual, mudar o modelo do conjunto prepara a configuração. Atualizar as instâncias existentes exige uma ação separada.
+122|registry with geo-replication|O registro precisa replicar imagens entre regiões.|Uma imagem disponível em várias regiões a partir do mesmo registro → replicação geográfica do ACR Premium.
+123|without Docker installed locally|A compilação precisa ocorrer no Azure.|`az acr build` envia o contexto para compilar no Azure. `docker push` envia uma imagem que já foi construída.
+124|short batch job|É uma execução curta sem orquestração.|Contêiner isolado que executa um trabalho e termina → ACI. A pista é a ausência de necessidade de orquestração.
+125|if it crashes|Repita só a execução que falhar.|OnFailure repete se o processo falhar. Never encerra após a tentativa. Always reinicia mesmo depois do sucesso.
+126|share a lifecycle|Os contêineres devem compartilhar rede e ciclo de vida.|Aplicação e contêiner auxiliar precisam de localhost e ciclo de vida comum? Coloque os dois no mesmo container group.
+127|scale to zero|A API deve parar de consumir réplicas quando ociosa.|API sem requisições → zero réplicas. Em Container Apps, confira mínimo zero e uma regra que reative a aplicação com tráfego.
+128|deployment slots and autoscale|Encontre a primeira camada que oferece as duas funções.|Exigiu slots e autoscale juntos? Basic permite escala manual. Standard é a primeira camada do cenário com os dois recursos.
+129|App Service tier|Cada camada libera capacidades diferentes.|Free ou Shared → testes. Basic → escala manual. Standard → autoscale e slots. Premium v3 → mais capacidade.
+130|easy rollback|A versão anterior precisa estar disponível para reversão.|Publique em staging e faça swap com produção. A versão anterior fica no outro slot, pronta para a troca de volta.
+131|NOT move during a swap|O valor é específico do ambiente.|A conexão de produção deve ficar em produção após o swap? Marque como deployment slot setting para prender o valor ao slot.
+132|S1 to P1v3|A mudança é de tamanho e categoria.|Scale up → muda tamanho ou camada do plano. Scale out → aumenta o número de instâncias.
+133|verification and mapping|Há duas tarefas de DNS para um subdomínio.|CNAME direciona o subdomínio ao aplicativo. TXT com asuid comprova a propriedade. Um registro resolve cada tarefa.
+134|(outbound)|A aplicação inicia a conexão com a rede virtual.|App chama serviço na VNet → integração de saída. Cliente privado chama o app → private endpoint de entrada.
+135|Basic B1|A capacidade depende do plano atual.|No Basic B1 do cenário, domínio com TLS e até três instâncias manuais são possíveis. Para slots e autoscale, suba de camada.
+136|can be evicted|A carga tolera perder a máquina para liberar capacidade.|O trabalho pode ser interrompido e retomado? Spot reduz custo em troca do risco de remoção quando faltar capacidade.
+137|text-based access|A rede do sistema operacional não permite entrada.|SSH ou RDP bloqueado dentro da VM → console serial com diagnóstico de inicialização. Ele independe da rede do sistema convidado.
+138|how many IP addresses|Conte só os endereços atribuíveis na sub-rede.|Uma /24 tem 256 endereços. O Azure reserva os quatro primeiros e o último → 256 − 5 = 251 utilizáveis.
+139|first usable IP|Descubra o primeiro endereço que sobrou das reservas.|Na 10.0.1.0/24, pule .0, .1, .2 e .3. O primeiro endereço atribuível é 10.0.1.4.
+140|10.0.0.0/16|Os dois espaços de endereço coincidem.|Antes de criar peering, compare os intervalos completos das VNets. Uma sobreposição parcial já impede o vínculo.
+141|VNet1 reach VNet3|Há uma rede intermediária entre as pontas.|A ↔ B e B ↔ C não criam A ↔ C. Para comunicação direta entre as pontas, crie o peering que falta.
+142|to VNet2 only|Só um lado do vínculo foi criado.|Vínculo criado só de um lado → Initiated. Configure o sentido inverso para completar o par e chegar a Connected.
+143|VPN gateway in the hub|As redes periféricas devem reutilizar o gateway central.|O hub oferece o gateway → Allow gateway transit. O spoke consome o gateway do hub → Use remote gateways.
+144|different Azure regions|A distância entre regiões não impede o vínculo.|Regiões diferentes → global VNet peering. Mesmo à distância, os intervalos de endereço precisam ser distintos.
+145|All internet-bound traffic|A saída precisa passar pelo dispositivo de inspeção.|Saída padrão → 0.0.0.0/0. Inspeção → Virtual appliance em 10.0.0.4. Associe a tabela à sub-rede de origem.
+146|UDR next hop|Descubra o próximo salto exigido em cada rota.|Virtual appliance → IP do firewall. Virtual network gateway → VPN. None → descarte. Internet → saída externa.
+147|Two routes match|O destino pertence a dois prefixos.|Destino dentro de /16 e /24 → vence /24. Mais bits fixos significam uma rota mais específica.
+148|Packets not addressed to it|A interface precisa aceitar pacotes de trânsito.|Uma NVA precisa aceitar pacotes destinados a outros endereços. Habilite IP forwarding na NIC e confira o encaminhamento no sistema.
+149|priority 100 Deny|A negação tem o menor número de prioridade.|NSG percorre prioridades do menor número ao maior. Deny 100 já corresponde ao tráfego, então Allow 200 nem é avaliada.
+150|valid priority range|O intervalo pedido é para regras personalizadas.|Regras próprias de NSG usam prioridades de 100 a 4096. Entre 100 e 200, a de 100 é examinada primeiro.
+151|NIC denies RDP|Há regras aplicáveis na sub-rede e na interface.|NSG da sub-rede e NSG da NIC precisam permitir o fluxo. Uma negação em qualquer um encerra o caminho.
+152|stateful|A conexão autorizada tem estado registrado.|NSG registra o estado da conexão. A resposta a um fluxo autorizado retorna automaticamente. Outra conexão iniciada do lado oposto exige avaliação.
+153|without managing IP addresses|Agrupe interfaces pela função da aplicação.|Web → banco de dados pode ser uma regra entre ASGs. Agrupe as NICs por função para evitar listas de IPs na regra do NSG.
+154|application security groups|Examine onde as interfaces de um grupo podem residir.|Um ASG pode reunir interfaces de sub-redes diferentes dentro da mesma VNet. Confira a VNet antes de comparar sub-redes.
+155|specific packet|Identifique a regra que decidiu um fluxo específico.|“Qual regra permite ou nega este pacote?” → IP flow verify. Informe direção, protocolo, IPs e portas do fluxo.
+156|route used|O problema provável é o encaminhamento do pacote.|“Para onde o pacote vai?” → Next hop mostra o próximo salto. “Qual regra bloqueia?” → IP flow verify.
+157|combined NSG rules|Consulte as regras combinadas na interface de rede.|Para ver todas as regras aplicáveis à NIC, abra Effective security rules. Para testar um fluxo específico, use IP flow verify.
+158|from the portal over TLS|A VM não deve ter IP público para administração.|Administração SSH ou RDP sem expor IP público na VM → Bastion alcança a máquina pelo endereço privado.
+159|subnet requirements|Distinga implantação dedicada de opções compartilhadas.|Bastion dedicado novo → AzureBastionSubnet com /26 ou maior, como /25. Developer compartilhado segue outro modelo.
+160|native SSH/RDP client|O usuário quer manter o aplicativo de conexão local.|Manter o cliente SSH ou RDP nativo → procure suporte a cliente nativo. No cenário, comece pelo Bastion Standard.
+161|through a private IP|O serviço deve ter um endereço privado na rede.|Se o serviço precisa ganhar um IP dentro da sub-rede, escolha private endpoint. Um service endpoint mantém o endereço público.
+162|still resolve|O recurso existe, mas o nome continua apontando para o endereço público.|Nome de blob ainda resolve publicamente? Confira a zona privatelink.blob.core.windows.net e o vínculo com a VNet do cliente.
+163|service endpoints and private endpoints|Compare o endereço de destino em cada abordagem.|Service endpoint é configurado na sub-rede. Private endpoint recebe IP privado e precisa de roteamento e DNS também para clientes locais.
+164|authoritative|O domínio precisa delegar a resolução ao Azure.|Criar a zona coloca os registros no Azure. Delegar os NS no registrador informa à internet quem responde pelo domínio.
+165|automatically register|A entrada DNS deve acompanhar a criação das VMs.|Link da zona privada → permite resolver nomes. Registro automático no link → cria registros das VMs elegíveis quando elas surgem.
+166|apex|A raiz do domínio deve acompanhar o recurso de IP.|Raiz do domínio precisa acompanhar o IP público do Azure → registro alias ligado ao recurso. Um A comum guarda só o valor atual.
+167|Azure-provided DNS|A resolução usa o serviço padrão da plataforma.|168.63.129.16 é o IP virtual de plataforma associado ao DNS fornecido pelo Azure. Primeiro confira se a VNet usa o DNS padrão.
+168|packet passes through|Siga o tráfego pelo balanceador até a VM.|Cliente → frontend → regra → backend saudável. A sonda avalia os destinos em paralelo, fora do caminho do pacote do cliente.
+169|probe shows them all down|As sondas falham apesar de as aplicações funcionarem.|Sonda falhou? Confira porta, resposta da aplicação e regras anteriores à permissão padrão para AzureLoadBalancer.
+170|no public exposure|O endereço do frontend precisa ser privado.|Quem inicia a conexão? Se o cliente interno acessa um frontend com IP privado, procure um balanceador interno.
+171|URL path-based routing|A regra precisa ler o caminho da requisição web.|/loja e /suporte vão para destinos diferentes → leia o caminho HTTP na camada 7 com Application Gateway.
+172|individual backend VMs|Uma porta pública deve chegar a uma VM específica.|Porta pública específica → uma VM específica exige NAT de entrada. Uma regra de balanceamento distribui entre várias VMs.
+173|stick to the same backend|O cliente quer afinidade com o destino.|Mesmo cliente em conexões diferentes precisa manter o destino → persistência de sessão baseada no IP de origem.
+174|Standard public IP|Considere o comportamento padrão da entrada.|No Load Balancer Standard, criar a regra de balanceamento não abre a porta no NSG. Confira a permissão de entrada no backend.
+175|site-to-site VPN|Conecte rede local e Azure por gateways.|GatewaySubnet recebe o gateway Azure. O local network gateway representa o escritório. A conexão une os dois com a chave compartilhada.
+176|subnet for a VPN gateway|O gateway exige um nome de sub-rede reservado.|Para o gateway de rede virtual, o nome reservado é `GatewaySubnet`. Para Bastion dedicado, é `AzureBastionSubnet`.
+177|outbound internet access|As VMs precisam de saída previsível, sem IP público próprio.|Várias VMs precisam sair pelo mesmo IP público → NAT Gateway na sub-rede. A tradução atende conexões iniciadas de dentro.
+178|continuously test|O diagnóstico exige medições ao longo do tempo.|Falha intermitente → Connection Monitor mede o caminho repetidamente. Um teste pontual pode coincidir com um intervalo saudável.
+179|guest performance counters|Os dados vêm de dentro do sistema operacional.|Contadores e eventos do sistema convidado → Azure Monitor Agent. A regra de coleta define quais dados enviar e para onde.
+180|Platform logs|O serviço da plataforma produz os registros.|Logs do próprio recurso Azure → configurações de diagnóstico. Eventos dentro do sistema operacional → agente e regra de coleta.
+181|Who deleted|Identifique o autor de uma operação do plano de controle.|“Quem excluiu a VM?” → Activity log. Filtre pelo recurso, operação e horário e confira o autor do evento.
+182|by default|A pergunta é sobre retenção nativa do log de atividades.|Activity log mantém 90 dias nativamente. Para investigar além desse período, configure a exportação antes que o histórico expire.
+183|per computer over the last hour|Filtre pelo tempo e agrupe pela máquina.|Primeiro reduza as linhas e depois conte por máquina.\n`where TimeGenerated > ago(1h)` → última hora.\n`summarize count() by Computer` → total por computador.
+184|specific columns|Escolha quais campos devem aparecer no resultado.|KQL → where seleciona linhas e project seleciona colunas. `project Computer, TimeGenerated` mantém só esses dois campos.
+185|notifications and actions|Reúna os destinatários e a automação.|A regra de alerta define quando disparar. O grupo de ações define quem recebe o aviso e qual automação roda.
+186|without disabling alert rules|Silencie as notificações na janela programada.|Manutenção programada → regra de processamento de alertas com janela de supressão. O sinal continua sendo monitorado.
+187|alert type|Identifique o sinal monitorado.|CPU → métrica. Resultado KQL → alerta de log. Exclusão → Activity log. Incidente regional → Service Health.
+188|Sev 0|A gravidade segue uma escala de prioridade.|No Azure Monitor, o menor número é o mais grave. Sev 0 é crítico e Sev 4 é informativo.
+189|dependency maps|A visualização deve relacionar máquinas e dependências.|“Quais máquinas conversam?” pede um mapa de dependências. Confira se a visualização e a coleta necessárias estão disponíveis no ambiente.
+190|back up Azure VMs|A carga protegida é uma VM inteira do Azure.|Proteger a VM inteira → Recovery Services vault. Snapshot do disco gerenciado isolado → Backup vault.
+191|vault type|A escolha do cofre depende do que será protegido.|No cenário, VM e Azure Files → Recovery Services vault. Disco gerenciado e backup operacional de blobs → Backup vault.
+192|backs it up|Compare a região do cofre com a da VM.|Backup da VM em East US → cofre em East US. A réplica geográfica do backup é uma escolha separada.
+193|from GRS to LRS|Quer mudar a redundância do cofre já criado.|Ao configurar o cofre, escolha a redundância antes de proteger o primeiro item. Criar o cofre e iniciar a proteção são etapas distintas.
+194|one file|Recupere um item sem restaurar a VM inteira.|Só um arquivo foi perdido → monte o ponto de recuperação com o script, copie o arquivo e desmonte ao terminar.
+195|restore options|Identifique os caminhos para recuperar a VM e seus discos.|Recuperar em paralelo → nova VM. Controlar a montagem → restaurar discos. Voltar a VM atual → substituir discos.
+196|deletes backup data|Os próprios dados de backup foram apagados.|Apagaram o próprio backup → verifique o soft delete do cofre. No padrão desta questão, a janela é de 14 dias.
+197|even when the primary region is healthy|A restauração secundária não pode depender de uma falha declarada.|GRS cria a réplica. Cross Region Restore permite restaurar na região secundária sem aguardar a declaração de desastre.
+198|files and folders on an on-premises Windows server|O Windows local precisa enviar arquivos diretamente para o Azure.|Arquivos de um Windows local diretamente para o Azure → agente MARS. A unidade protegida aqui são arquivos e pastas.
+199|fail over to West US|A carga precisa entrar em operação na outra região.|Recuperar um ponto antigo → Backup. Manter uma réplica para assumir a operação em outra região → Site Recovery.
+200|where should the Recovery Services vault be|O cenário é de recuperação de desastre entre regiões.|Para Site Recovery entre regiões, exclua a região de origem ao escolher o cofre. No backup da VM, a regra é outra.
+201|failover and return|Planeje a ida e o retorno da carga.|Replicar → failover → confirmar → reproteger no sentido inverso → failback. Reproteger envia as mudanças de volta antes do retorno.
+202|without affecting production|Valide o plano sem desviar o tráfego real.|Ensaio de recuperação → test failover em rede isolada. A produção continua ativa e o teste pode ser limpo ao final.
+203|with scripts in between|O failover tem uma sequência entre camadas.|Banco antes da API e API antes do site → organize grupos e ordem de inicialização em um plano de recuperação.
+204|reports across vaults|Centralize os dados de diversos cofres.|Vários cofres, uma consulta → configure o diagnóstico de cada cofre para enviar dados ao mesmo workspace do Log Analytics.
+205|daily points for 30 days|Diferencie frequência de cópia e prazo para restauração.|Backup diário define frequência. Reter 30 dias cobre o ponto de 20 dias atrás. Os 14 dias de exclusão reversível tratam de outro evento.
+206|flowed through a VNet|É necessário registrar o tráfego observado, não simular um pacote.|Tráfego que realmente ocorreu → VNet flow logs. Para saber se um pacote hipotético seria liberado, use IP flow verify.
+207|App VMs reach SQL VMs|As duas redes periféricas precisam conversar diretamente.|App e Data têm peering com Hub. Para falar diretamente entre si, precisam do vínculo App ↔ Data porque o peering é intransitivo.
+208|requirement 2|Os engenheiros precisam administrar máquinas sem IP público próprio.|Centralize o Bastion no hub e alcance as VMs das redes pareadas pelo IP privado. As VMs dispensam IP público individual.
+209|requirement 3|O cenário exige a etiqueta de centro de custo nas novas implantações.|CostCenter ausente → Deny rejeita a implantação. Se houver uma origem para preencher a tag automaticamente, considere Modify.
+210|production VMs|As VMs devem sobreviver à perda de um datacenter.|Para tolerar a perda de um datacenter, separe as réplicas entre zonas. Aumentar só o tamanho de uma VM mantém um ponto único de falha.
+211|requirement 5|Um time consulta e o outro administra máquinas sem delegar acesso.|IT só consulta → Reader. Ops administra VMs → Virtual Machine Contributor. Delegar acesso exigiria permissões adicionais.
+212|requirement 1|A idade dos blobs determina quando mudar a camada.|“Depois de tantos dias” é a pista para ciclo de vida. Defina idade, condição e camada de destino em uma regra automática.
+213|requirement 2|O aplicativo deve ler a réplica secundária quando quiser.|A aplicação quer ler antes de uma falha. Em RA-GRS, RA habilita leitura no endpoint secundário sem executar failover.
+214|requirement 3|Revogue as concessões de parceiros sem trocar chaves da conta.|Para revogar acessos dos parceiros em conjunto, vincule as service SAS a uma política armazenada. Revogue a política e preserve as chaves.
+215|requirements 4 and 5|O plano precisa oferecer slots e escala automática.|Slots e escala automática exigem subir a camada do plano para Standard ou superior no cenário. Adicionar instâncias Basic só aumenta a quantidade.

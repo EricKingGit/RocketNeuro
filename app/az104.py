@@ -83,6 +83,7 @@ def make():
     for n,(row,note) in enumerate(zip(data,notes),1):
         kind,d,text,*values,ex,url,case=row
         idx,clue,meaning,memo=note
+        memo=memo.replace('\\n','\n')
         assert int(idx)==n
         extra={}
         if case:

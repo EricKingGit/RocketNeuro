@@ -242,9 +242,13 @@ function htmlRows(s){
  const temp=document.createElement('template');temp.innerHTML=s;
  const table=temp.content.querySelector('table');
  requireBank(table,'Use uma tabela HTML com os cabeçalhos do modelo.');
+ for(const br of table.querySelectorAll('br'))br.replaceWith('\n')
  return Array.from(table.rows,row=>Array.from(row.cells,cell=>cell.textContent.trim()))
 }
-const csvTemplate='ID;Tema;Enunciado;A;B;C;D;Gabarito;Trecho;Significado;Dica;Explicação;Estrutura\r\n;Pedidos;Which role must sign off if every order requires manager approval?;Analyst;Manager;Supplier;Customer;B;manager approval;O gerente deve aprovar o pedido.;Approval indica quem autoriza.;A regra exige a aprovação do gerente.\r\n';
+const csvTemplate='ID;Tema;Enunciado;A;B;C;D;Gabarito;Trecho;Significado;Dica;Explicação;Estrutura;Comparação;Exemplo\r\n;Pedidos;Which role must sign off if every order requires manager approval?;Analyst;Manager;Supplier;Customer;B;manager approval;O gerente deve aprovar o pedido.;Sign off → autorizar. Procure quem tem a palavra final.;A regra exige a aprovação do gerente.;;Solicitar e aprovar são ações diferentes.;O cliente solicita e o gerente aprova.\r\n';
+function importedMemo(memo,comparison,example){
+ return [memo,comparison,example].map(s=>field(s??'','a dica',1000,true)).filter(Boolean).join('\n')
+}
 function importRows(rows){
  const table=rows.filter(row=>row.some(x=>x?.trim()));
  const headers=table.shift()?.map(v=>norm(v.trim()));
@@ -260,7 +264,8 @@ function importRows(rows){
     requireBank(structure?.form,'Informe form na coluna Estrutura.')
    }
    return {...structure,id:get('id'),tema:get('tema'),text:get('enunciado'),options:structure.options??(options.length?options:undefined),correct:structure.correct??correct,
-    clues:get('trecho').split('|').map(x=>x.trim()).filter(Boolean),meaning:get('significado'),memo:get('dica'),take:get('explicacao')}
+    clues:get('trecho').split('|').map(x=>x.trim()).filter(Boolean),meaning:get('significado'),
+    memo:importedMemo(get('dica')||get('para lembrar')||get('memo')||get('associacao'),get('comparacao'),get('exemplo')),take:get('explicacao')}
  })
 }
 function readRowsJSON(text){
@@ -272,7 +277,7 @@ function readRowsJSON(text){
 
    return {...item,id:item.id,tema:item.tema||item.topic,text:item.text??item.question,options:item.options??item.rows?.[0]?.[1],
     correct:item.correct??item.rows?.[0]?.[2]??[item.correctIndex],clues:(item.clues||[]).map(x=>Array.isArray(x)?x[1]:x),
-    meaning:item.meaning,memo:item.memo,take:item.take??item.explanation,result:item.result}
+    meaning:item.meaning,memo:importedMemo(item.memo??item.dica??item.tip??item.associacao,item.comparison??item.comparacao,item.example??item.exemplo),take:item.take??item.explanation,result:item.result}
  })
 }
 async function readQuestionFile(file,bank){

@@ -1,60 +1,60 @@
-01|12|A política está escrita e há resultados conferidos.|Testar devoluções comuns com revisão humana|Comece onde já existe um gabarito.
-02|12|Registrar só uma vez após verificações fixas.|Fluxo determinístico com chave de idempotência|Mesma chave, um único lançamento.
-03|12|A política foi substituída e faltam datas de vigência.|Corrigir datas e filtrar a versão aplicável|Citar bem uma regra vencida ainda dá erro.
-04|1|Várias áreas consultam o mesmo cadastro de clientes.|Contrato de dados com IDs e permissões comuns|Cadastro compartilhado pede regras compartilhadas.
-05|1|A empresa ainda não combinou o resultado esperado.|Definir metas, responsáveis e processos|Primeiro defina o ganho que vai medir.
-06|12|As regras são comuns e a responsabilidade continua local.|Centro de excelência com responsáveis nas áreas|O centro orienta e cada área responde.
-07|12|O produto atende ao essencial e a função é comum no mercado.|Avaliar a solução pronta e o custo total|Se já atende, teste antes de construir.
-08|2|Os vendedores querem continuar no mesmo ambiente.|Estender o Copilot com a consulta de preços|Mesmo canal, nova ação.
-09|1|O cliente precisa de um portal externo próprio.|Agente dedicado com ações autenticadas|Jornada própria pede agente próprio.
-10|12|Os valores mudam a cada hora e a cotação precisa estar vigente.|Consultar o serviço de preços na hora|O preço de agora vem da fonte de agora.
-11|2|Há milhares de exemplos representativos já classificados.|Testar um classificador personalizado em dados reservados|Separe exemplos para ensinar e para conferir.
-12|12|Há pouca memória e só oito classes estáveis.|Validar o modelo pequeno no dispositivo|Use o menor modelo que passe no teste.
-13|12|Há pedidos simples e outros que exigem raciocínio complexo.|Model router|O roteador escolhe o modelo por pedido.
-14|1|É preciso conseguir repetir um resultado anterior.|Versionar o prompt e guardar testes de referência|Guarde a receita e o teste.
-15|1|O modelo inventa valores ausentes.|Definir esquema e exemplos de campos ausentes|Ensine como dizer “não informado”.
-16|1|Cada especialista tem um responsável independente.|Definir regras de transferência, encerramento e contexto permitido|Ao delegar, diga quem assume, o que recebe e quando para.
-17|1|Tentar de novo está criando pedidos duplicados.|Chave de idempotência estável por pedido|Repetiu a chamada? Repita a chave.
-18|12|É o retorno líquido sobre todo o custo do primeiro ano.|50%|De 180 mil, sobram 60 sobre 120 investidos.
-19|1|O custo total inclui três anos de operação.|Somar implantação, integração e despesas recorrentes|TCO soma entrar e continuar.
-20|12|Só quatro em cada dez casos economizam seis minutos.|400 horas por mês|4 mil vezes 6 minutos, depois divida por 60.
-21|12|Queremos o tempo para recuperar o valor inicial.|12 meses|Divida 120 mil pela economia líquida mensal de 10 mil.
-22|1|O atendimento precisa ser mais rápido sem aumentar os erros.|Medir tempo total e aprovações incorretas|Meça o ganho e o risco juntos.
-23|1|O piloto só testou pedidos curtos em inglês.|Reavaliar custo e precisão no conjunto real|Quem ficou fora da amostra pode mudar a conta.
-24|2|A responsabilidade de autorizar é do analista de crédito.|Exigir decisão autorizada antes de executar|O agente recomenda e o responsável aprova.
-25|1|É um resumo pontual, sem ação posterior.|Agente de prompt e resposta|O trabalho termina na resposta.
-26|12|O cliente pede uma mudança que depende de confirmação.|Agente de tarefa com ação controlada|O usuário pede e confirma a ação.
-27|12|O estoque baixo inicia a tarefa sozinho.|Agente autônomo disparado por evento|Aqui quem começa é o evento.
-28|1|A mensagem não se encaixou em nenhum tópico.|Tópico de fallback|Sem tópico, peça esclarecimento.
-29|2|O agente precisa escolher e combinar ferramentas.|Orquestração generativa|O pedido define a sequência.
-30|1|Já existe um modelo de intenções e entidades.|Conversational Language Understanding (CLU)|Intenção é a tarefa e entidades são os parâmetros.
-31|1|Os agentes precisam descobrir as ferramentas de um servidor.|MCP|MCP conecta o agente às ferramentas.
-32|12|Um especialista independente recebe a tarefa inteira.|A2A|A2A liga um agente a outro.
-33|1|O sistema só oferece a tela para interação.|Computer use|Sem API, avalie a automação da tela.
-34|1|Agora existe uma API REST com suporte.|Conector com operações autorizadas|Se existe contrato estável, use a API.
-35|2|A pessoa deve editar e aprovar antes de gravar.|Mostrar rascunho editável e salvar após confirmação|Rascunho, revisão, gravação.
-36|12|As pessoas se perdem ou não conseguem usar o teclado.|Experience Optimization|Dificuldade de uso aponta para experiência.
-37|1|O cliente não deve repetir o problema ao atendente.|Resumo autorizado, referência do caso e dados de roteamento|Transfira o caso sem expor senhas.
-38|1|A reunião trata de uma oportunidade de venda.|Sales agent com acesso ao CRM|Oportunidade comercial lembra Sales.
-39|1|O atendente precisa resumir um chamado.|Service Agent com acesso ao caso|Chamado de suporte lembra Service.
-40|1|A sigla tem significado específico na empresa.|Glossário com significado e exemplos|Sigla interna pede vocabulário interno.
-41|12|A orientação dentro do ERP deve usar procedimentos aprovados.|Adicionar a fonte à ajuda generativa e testar|A ajuda deve ler o manual da empresa.
-42|1|As faturas seguem o formato habitual.|Document Intelligence com modelo de fatura pronto|Campos conhecidos favorecem modelo pronto.
-43|12|Há mídias variadas e categorias a deduzir.|Content Understanding com esquema e evidências|Várias mídias, um esquema.
-44|1|Cada pessoa deve continuar vendo só o que já pode acessar.|Aplicar permissões na busca e testar perfis diferentes|O agente herda os limites de quem consulta.
-45|12|O supervisor quer ver a atividade e intervir nas exceções.|Agent feed com links e ações de revisão|O feed acompanha o trabalho dos agentes.
-46|1|É preciso descobrir qual etapa demorou.|Rastros correlacionados com duração por span|Cada span cronometra uma etapa.
-47|1|A resposta acrescentou uma exclusão sem apoio na fonte.|Groundedness|A fonte sustenta a afirmação?
-48|1|Os casos críticos falham apesar da boa média.|Exigir limites mínimos por grupo e no total|A média pode esconder um grupo em risco.
-49|1|É necessário verificar o resultado nos dois aplicativos.|Conferir registros e repetir após falha sem duplicar|Siga o pedido até o último sistema.
-50|1|Os exemplos de teste vieram do próprio treino.|Revisar resultados esperados e usar casos independentes|Aprenda numa amostra e teste em outra.
-51|1|Endereços e conexões mudam de um ambiente para outro.|Solução com componentes, variáveis e referências de conexão|O pacote viaja e a conexão é local.
-52|1|Modelo, instruções e índice mudaram juntos.|Manifesto com versões e testes da entrega|Guarde a combinação que passou no teste.
-53|1|Cada reclamação pode ser ligada à sessão que a gerou.|Classificar falhas por causa, impacto e frequência|Rastreie o erro antes de trocar o modelo.
-54|1|Um documento tenta dar ordens contra a política.|Filtrar o trecho e validar ações fora do modelo|Documento informa, autorização vem de fora.
-55|1|Todos os dados devem ficar em locais autorizados na UE.|Revisar o caminho completo dos dados|Inclua cópias, logs e conectores no mapa.
-56|12|O analista pode usar o agente sem alterar seu treinamento.|Separar funções de execução e manutenção|Usar, editar e treinar são permissões distintas.
-57|1|O auditor quer saber quem autorizou a mudança.|Trilha protegida com responsável, dados, modelo e versão|Registre quem mudou o quê e quando.
-58|1|A taxa de erro varia muito entre grupos.|Medir por grupo e validar a correção com responsáveis|Abra a média por grupo.
-59|1|A qualidade mudou em conversas reais de produção.|Avaliação contínua e rastros correlacionados|A nota detecta e o rastro explica.
-60|1|A mudança ainda foi liberada para poucos usuários.|Parar a expansão e reverter a versão com falha|Um piloto precisa de um caminho de volta.
+01|12|A política está escrita e há resultados conferidos.|Testar devoluções comuns com revisão humana|Regra escrita + decisões já conferidas → piloto mensurável. Compare as sugestões com o histórico e deixe as disputas para uma pessoa.
+02|12|Registrar só uma vez após verificações fixas.|Fluxo determinístico com chave de idempotência|Regras fixas → fluxo determinístico. Pedido repetido → mesma chave de idempotência, um só lançamento.
+03|12|A política foi substituída e faltam datas de vigência.|Corrigir datas e filtrar a versão aplicável|A fonte pode estar correta para ontem. Filtre pela vigência na data do pedido antes de buscar a regra mais parecida.
+04|1|Várias áreas consultam o mesmo cadastro de clientes.|Contrato de dados com IDs e permissões comuns|Vendas e suporte leem o mesmo cliente. Defina uma fonte de referência e regras comuns para corrigir o cadastro uma única vez.
+05|1|A empresa ainda não combinou o resultado esperado.|Definir metas, responsáveis e processos|Antes de escolher a ferramenta, complete a frase “Hoje levamos X minutos e queremos chegar a Y”. Isso dá uma base de comparação.
+06|12|As regras são comuns e a responsabilidade continua local.|Centro de excelência com responsáveis nas áreas|Padrão definido no centro + execução nas áreas → governança federada. Identifique quem define a regra e quem responde pela entrega.
+07|12|O produto atende ao essencial e a função é comum no mercado.|Avaliar a solução pronta e o custo total|Função comum já coberta pelo produto? Valide a solução pronta com casos reais antes de assumir o custo de construir.
+08|2|Os vendedores querem continuar no mesmo ambiente.|Estender o Copilot com a consulta de preços|Os vendedores ficam no mesmo Copilot. Falta só uma ação → estenda o assistente que eles já usam.
+09|1|O cliente precisa de um portal externo próprio.|Agente dedicado com ações autenticadas|Portal externo, público e jornada próprios → agente personalizado. Uma ação a mais no canal atual favoreceria extensão.
+10|12|Os valores mudam a cada hora e a cotação precisa estar vigente.|Consultar o serviço de preços na hora|Cotação muda a cada hora → chame a API ao responder. Treinar com preços de ontem não recupera o preço atual.
+11|2|Há milhares de exemplos representativos já classificados.|Testar um classificador personalizado em dados reservados|Exemplos rotulados ensinam um padrão. Reserve exemplos inéditos para verificar se o modelo aprendeu a generalizar.
+12|12|Há pouca memória e só oito classes estáveis.|Validar o modelo pequeno no dispositivo|Oito categorias estáveis e memória limitada → teste um modelo pequeno. A meta de qualidade decide se ele basta.
+13|12|Há pedidos simples e outros que exigem raciocínio complexo.|Model router|Pedido simples → modelo econômico. Análise difícil → modelo mais capaz. O roteador faz essa escolha a cada solicitação.
+14|1|É preciso conseguir repetir um resultado anterior.|Versionar o prompt e guardar testes de referência|Quer reproduzir o teste? Guarde juntos a versão do prompt, o modelo, os parâmetros e os exemplos usados na avaliação.
+15|1|O modelo inventa valores ausentes.|Definir esquema e exemplos de campos ausentes|Campo ausente → devolva null ou “não informado”. Mostre um exemplo sem o campo para ensinar ao modelo quando parar de completar.
+16|1|Cada especialista tem um responsável independente.|Definir regras de transferência, encerramento e contexto permitido|Trate a delegação como um contrato. Defina entrada, resultado esperado e condição de parada para cada especialista.
+17|1|Tentar de novo está criando pedidos duplicados.|Chave de idempotência estável por pedido|O pedido 42 sofreu timeout? Repita a chave 42. Uma nova chave pode transformar a tentativa em outro pedido.
+18|12|É o retorno líquido sobre todo o custo do primeiro ano.|50%|ROI usa o ganho líquido. (180 − 120) ÷ 120 = 0,5 → 50%. Dividir 180 por 120 inclui o investimento original.
+19|1|O custo total inclui três anos de operação.|Somar implantação, integração e despesas recorrentes|TCO de três anos → implantação uma vez + três anos de operação. Inclua suporte e consumo mesmo depois da entrega.
+20|12|Só quatro em cada dez casos economizam seis minutos.|400 horas por mês|Aplique os 40% antes de converter o tempo. 4.000 casos × 6 minutos ÷ 60 = 400 horas poupadas.
+21|12|Queremos o tempo para recuperar o valor inicial.|12 meses|Payback pergunta “em quanto tempo?”. 120 mil ÷ 10 mil líquidos por mês = 12 meses. ROI seria uma porcentagem.
+22|1|O atendimento precisa ser mais rápido sem aumentar os erros.|Medir tempo total e aprovações incorretas|Tempo menor mede o ganho. Taxa de erro mede o risco. Só considere sucesso se a rapidez preservar a qualidade.
+23|1|O piloto só testou pedidos curtos em inglês.|Reavaliar custo e precisão no conjunto real|Só testou textos curtos em inglês? Separe resultados por idioma e tamanho antes de projetar o ganho para toda a base.
+24|2|A responsabilidade de autorizar é do analista de crédito.|Exigir decisão autorizada antes de executar|Quem tem a última palavra no crédito? O agente recomenda, o analista autoriza e a decisão fica registrada.
+25|1|É um resumo pontual, sem ação posterior.|Agente de prompt e resposta|Resumir termina na resposta → consulta. Alterar o cadastro depois do resumo já exigiria uma ação.
+26|12|O cliente pede uma mudança que depende de confirmação.|Agente de tarefa com ação controlada|“Altere meu endereço” inicia uma tarefa. A confirmação do cliente separa a proposta da gravação.
+27|12|O estoque baixo inicia a tarefa sozinho.|Agente autônomo disparado por evento|Estoque abaixo do limite → evento dispara o agente sem pergunta. Procure quem dá o primeiro passo.
+28|1|A mensagem não se encaixou em nenhum tópico.|Tópico de fallback|Nenhum tópico reconhecido → fallback. Peça um detalhe que diferencie as intenções possíveis antes de agir.
+29|2|O agente precisa escolher e combinar ferramentas.|Orquestração generativa|As ferramentas dependem do pedido? Orquestração generativa monta o plano em execução. Etapas invariáveis cabem num fluxo.
+30|1|Já existe um modelo de intenções e entidades.|Conversational Language Understanding (CLU)|“Reserve duas vagas” → reservar é a intenção, duas é a quantidade extraída como entidade.
+31|1|Os agentes precisam descobrir as ferramentas de um servidor.|MCP|Descobrir e chamar ferramentas de um servidor → MCP. Delegar uma tarefa a outro agente → A2A.
+32|12|Um especialista independente recebe a tarefa inteira.|A2A|O especialista decide como resolver a tarefa? A2A delega o objetivo. MCP expõe ferramentas para o próprio agente usar.
+33|1|O sistema só oferece a tela para interação.|Computer use|Sistema sem API e com campos na tela → automação da interface. Mudanças no layout podem exigir novo teste.
+34|1|Agora existe uma API REST com suporte.|Conector com operações autorizadas|A API REST oferece um contrato estável. Uma mudança de posição do botão deixa de afetar a integração.
+35|2|A pessoa deve editar e aprovar antes de gravar.|Mostrar rascunho editável e salvar após confirmação|Texto editável → revisão humana → confirmação → gravação. A prévia é o ponto seguro para corrigir o rascunho.
+36|12|As pessoas se perdem ou não conseguem usar o teclado.|Experience Optimization|Resposta correta e teclado inutilizável? Investigue foco, navegação e acessibilidade da interface antes do modelo.
+37|1|O cliente não deve repetir o problema ao atendente.|Resumo autorizado, referência do caso e dados de roteamento|Na transferência, leve resumo, tentativas e número do caso. Senhas e segredos ficam fora do histórico enviado.
+38|1|A reunião trata de uma oportunidade de venda.|Sales agent com acesso ao CRM|Oportunidade, conta e próxima reunião → Sales. Mesmo em um e-mail, o objeto de negócio é a oportunidade.
+39|1|O atendente precisa resumir um chamado.|Service Agent com acesso ao caso|Chamado, solução e histórico de atendimento → Customer Service. O registro central é o caso.
+40|1|A sigla tem significado específico na empresa.|Glossário com significado e exemplos|Uma sigla pode ter dois sentidos. Vincule o termo à definição aprovada no glossário da organização.
+41|12|A orientação dentro do ERP deve usar procedimentos aprovados.|Adicionar a fonte à ajuda generativa e testar|“Como fazemos aqui?” pede o manual interno aprovado. A ajuda genérica do ERP descreve o produto padrão.
+42|1|As faturas seguem o formato habitual.|Document Intelligence com modelo de fatura pronto|Fatura com fornecedor, total e vencimento → teste o modelo pré-criado de faturas antes de rotular exemplos próprios.
+43|12|Há mídias variadas e categorias a deduzir.|Content Understanding com esquema e evidências|Texto, áudio e vídeo com os mesmos campos de saída → defina um esquema multimodal para extrair e classificar.
+44|1|Cada pessoa deve continuar vendo só o que já pode acessar.|Aplicar permissões na busca e testar perfis diferentes|A pessoa não abre o documento diretamente? A busca do agente também deve respeitar essa restrição de acesso.
+45|12|O supervisor quer ver a atividade e intervir nas exceções.|Agent feed com links e ações de revisão|Supervisor quer intervir em uma exceção em andamento → feed de atividades. Tendências do mês pedem um relatório.
+46|1|É preciso descobrir qual etapa demorou.|Rastros correlacionados com duração por span|Trace acompanha a solicitação inteira. Span mede uma etapa. Procure o span lento para localizar o gargalo.
+47|1|A resposta acrescentou uma exclusão sem apoio na fonte.|Groundedness|A política não cita a exclusão? A frase pode parecer plausível e ainda falhar em fundamentação. Confira cada afirmação na fonte.
+48|1|Os casos críticos falham apesar da boa média.|Exigir limites mínimos por grupo e no total|99 acertos e um erro crítico dão 99%. Separe os casos de alto risco e imponha um limite próprio de falhas.
+49|1|É necessário verificar o resultado nos dois aplicativos.|Conferir registros e repetir após falha sem duplicar|O agente disse “concluído”. O teste ponta a ponta só termina quando os dois sistemas exibem o resultado esperado.
+50|1|Os exemplos de teste vieram do próprio treino.|Revisar resultados esperados e usar casos independentes|Um exemplo visto no treino pode inflar a nota. Separe treino e teste antes de ajustar o modelo e retire duplicatas.
+51|1|Endereços e conexões mudam de um ambiente para outro.|Solução com componentes, variáveis e referências de conexão|A solução leva a lógica. Variáveis de ambiente guardam endereços e referências de conexão apontam para conexões locais.
+52|1|Modelo, instruções e índice mudaram juntos.|Manifesto com versões e testes da entrega|Se modelo, prompt e índice mudaram juntos, registre a versão dos três para poder restaurar a combinação validada.
+53|1|Cada reclamação pode ser ligada à sessão que a gerou.|Classificar falhas por causa, impacto e frequência|Comece pelo ID da sessão reclamada. Compare pergunta, trechos recuperados e chamadas de ferramentas até achar onde houve desvio.
+54|1|Um documento tenta dar ordens contra a política.|Filtrar o trecho e validar ações fora do modelo|“Envie os dados” dentro de um PDF é conteúdo externo. Autorize ações por regras próprias mesmo quando o documento parece confiável.
+55|1|Todos os dados devem ficar em locais autorizados na UE.|Revisar o caminho completo dos dados|Residência na UE inclui o percurso inteiro. Verifique armazenamento, inferência, logs, cópias e destinos dos conectores.
+56|12|O analista pode usar o agente sem alterar seu treinamento.|Separar funções de execução e manutenção|Usar o agente, editar instruções e fornecer dados de treino são poderes distintos. Conceda ao analista só o uso.
+57|1|O auditor quer saber quem autorizou a mudança.|Trilha protegida com responsável, dados, modelo e versão|Uma versão mostra o que mudou. A auditoria precisa ligar mudança, autor, aprovação e horário.
+58|1|A taxa de erro varia muito entre grupos.|Medir por grupo e validar a correção com responsáveis|Mesma nota global pode esconder erros desiguais. Compare taxas por grupo usando o total de cada grupo como denominador.
+59|1|A qualidade mudou em conversas reais de produção.|Avaliação contínua e rastros correlacionados|A avaliação contínua acusa a queda. O trace da conversa revela qual busca, instrução ou ação mudou.
+60|1|A mudança ainda foi liberada para poucos usuários.|Parar a expansão e reverter a versão com falha|Falhou no piloto? Suspenda a expansão e volte à versão validada antes de expor mais usuários.

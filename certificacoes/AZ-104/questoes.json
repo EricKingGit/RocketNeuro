@@ -34,7 +34,7 @@
     ],
     "meaning": "O atributo de departamento determina quem entra no grupo.",
     "result": "A security group with Dynamic User membership",
-    "memo": "A regra dinâmica acompanha o usuário quando ele muda de área."
+    "memo": "Mudou o departamento → a regra reavalia a associação. Como o atributo pertence à pessoa, selecione Dynamic User."
   },
   {
     "id": "T2",
@@ -71,7 +71,7 @@
     ],
     "meaning": "Os membros são dispositivos.",
     "result": "Security group",
-    "memo": "Dispositivos entram em grupo de segurança."
+    "memo": "Máquinas como membros → grupo de segurança com Dynamic Device. Grupos Microsoft 365 reúnem usuários."
   },
   {
     "id": "T3",
@@ -108,7 +108,7 @@
     ],
     "meaning": "O enunciado omite o erro detalhado da licença.",
     "result": "O enunciado não fornece o erro nem o inventário de licenças. Localização de uso é uma hipótese.",
-    "memo": "Confira localização de uso, assentos e conflitos antes de concluir.",
+    "memo": "Falha de licença é sintoma. Verifique o código do erro, a localização de uso, vagas disponíveis e planos incompatíveis antes de concluir.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -148,7 +148,7 @@
     ],
     "meaning": "Licenciamento por grupo depende do plano disponível.",
     "result": "Há suites com direito a licenciamento em grupo. Confira o plano contratado antes de generalizar P1 como mínimo.",
-    "memo": "Separe a licença que será atribuída da que habilita o recurso.",
+    "memo": "Atribuir licenças por grupo exige um plano elegível. Confira os direitos da suíte contratada antes de exigir uma licença avulsa.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -188,7 +188,7 @@
     ],
     "meaning": "Cadastre em massa pelo centro de administração.",
     "result": "Bulk create with the downloadable CSV template",
-    "memo": "Baixe o modelo CSV antes de preencher."
+    "memo": "Muitos usuários novos → criação em massa. Baixe o CSV do próprio portal para preservar cabeçalhos e campos obrigatórios."
   },
   {
     "id": "T6",
@@ -225,7 +225,7 @@
     ],
     "meaning": "O usuário ainda está na janela de recuperação.",
     "result": "A janela de recuperação do usuário é de 30 dias. Confirme licenças e associações restauradas no ambiente.",
-    "memo": "Restaurar a identidade não garante que tudo volte sem verificar licenças.",
+    "memo": "Usuário excluído há menos de 30 dias? Procure em usuários excluídos antes de recriar. Após restaurar, confira grupos e licenças.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -265,7 +265,7 @@
     ],
     "meaning": "O parceiro deve manter a identidade de origem.",
     "result": "Invite them as a B2B guest user",
-    "memo": "B2B convida a identidade externa. Depois conceda acesso ao recurso."
+    "memo": "Parceiro continua entrando pela organização de origem → convite B2B. O diretório de destino concede acesso ao convidado."
   },
   {
     "id": "T8",
@@ -302,7 +302,7 @@
     ],
     "meaning": "A regra controla quem pode convidar pessoas externas.",
     "result": "External collaboration settings",
-    "memo": "Procure colaboração externa para limitar convites."
+    "memo": "Quem pode convidar externos? Configurações de colaboração externa. O acesso ao recurso depois do convite é outra decisão."
   },
   {
     "id": "T9",
@@ -339,7 +339,7 @@
     ],
     "meaning": "A pergunta trata da seleção no portal do SSPR.",
     "result": "One",
-    "memo": "Um grupo selecionado pode incluir grupos aninhados.",
+    "memo": "SSPR em Selected → selecione um grupo no portal. Para organizar várias equipes, considere associações aninhadas.",
     "checked": true
   },
   {
@@ -377,7 +377,7 @@
     ],
     "meaning": "Só um método foi registrado e são exigidos dois.",
     "result": "User1 can't reset until a second method is registered",
-    "memo": "Inscreva o segundo método antes da redefinição."
+    "memo": "Métodos exigidos = 2 e cadastrados = 1 → falta um. Habilitar SSPR não cadastra automaticamente o segundo método."
   },
   {
     "id": "T11",
@@ -414,7 +414,7 @@
     ],
     "meaning": "A conta administrativa segue uma regra reforçada.",
     "result": "It fails: administrators always use a stronger two-method policy",
-    "memo": "A política dos usuários comuns não reduz a proteção do administrador."
+    "memo": "Se a conta é administrativa, confira a política reforçada de dois métodos antes de aplicar a regra dos usuários comuns."
   },
   {
     "id": "T12",
@@ -451,7 +451,7 @@
     ],
     "meaning": "A nova senha precisa voltar ao diretório local.",
     "result": "Password writeback in Entra Connect or Cloud Sync (Entra ID P1)",
-    "memo": "Writeback escreve a alteração de volta na origem."
+    "memo": "Senha alterada na nuvem precisa valer no AD local → password writeback. A direção nuvem → local é a pista."
   },
   {
     "id": "T13",
@@ -488,7 +488,7 @@
     ],
     "meaning": "Limite a administração a uma parte do diretório.",
     "result": "An administrative unit with a scoped Helpdesk Administrator role",
-    "memo": "Unidade administrativa delimita usuários. Grupo de recursos delimita recursos."
+    "memo": "Helpdesk só de uma filial → unidade administrativa com função limitada à unidade. Um grupo de recursos delimita recursos do Azure."
   },
   {
     "id": "T14",
@@ -525,7 +525,7 @@
     ],
     "meaning": "Gerenciar o recurso sem delegar permissões.",
     "result": "Contributor",
-    "memo": "Contributor opera. Owner também delega."
+    "memo": "Contributor gerencia recursos. Owner também pode conceder acesso. Se a tarefa termina na configuração da VM, Contributor basta."
   },
   {
     "id": "T15",
@@ -562,7 +562,7 @@
     ],
     "meaning": "A tarefa é gerenciar acesso sem administrar o recurso.",
     "result": "Role Based Access Control Administrator",
-    "memo": "O administrador de RBAC cuida das atribuições."
+    "memo": "Tarefa é atribuir funções → RBAC Administrator. Criar ou redimensionar a VM exigiria permissão de gestão do recurso."
   },
   {
     "id": "T16",
@@ -599,7 +599,7 @@
     ],
     "meaning": "A VM está dentro do grupo com permissão adicional.",
     "result": "Manage it (Contributor)",
-    "memo": "As concessões se somam no escopo aplicável."
+    "memo": "Reader na assinatura + Contributor no grupo → a VM dentro do grupo recebe as duas concessões. As permissões se somam."
   },
   {
     "id": "T17",
@@ -636,7 +636,7 @@
     ],
     "meaning": "Investigue acesso direto e herdado no recurso.",
     "result": "Storage account > Access control (IAM) > Check access",
-    "memo": "Abra IAM no destino e verifique o acesso do usuário."
+    "memo": "Em IAM, View my access mostra seus direitos. Check access consulta outra pessoa. Add role assignment altera permissões."
   },
   {
     "id": "T18",
@@ -673,7 +673,7 @@
     ],
     "meaning": "Uma negação explícita pode bloquear uma permissão concedida.",
     "result": "Deny assignments block actions even when a role assignment allows them",
-    "memo": "Deny vence a concessão quando ambos se aplicam."
+    "memo": "Uma permissão concedida ainda pode encontrar um Deny assignment aplicável. Verifique as negações no escopo e nos ancestrais."
   },
   {
     "id": "T19",
@@ -710,7 +710,7 @@
     ],
     "meaning": "O operador precisa só de ações específicas da VM.",
     "result": "Create a custom role with only the needed Actions",
-    "memo": "Se nenhuma função atende, restrinja as ações da função personalizada."
+    "memo": "Se a função pronta inclui ações demais, crie uma função personalizada só com as operações de VM exigidas e limite o escopo."
   },
   {
     "id": "T20",
@@ -783,7 +783,7 @@
     ],
     "meaning": "Diferencie operação, exceção, acesso aos dados e escopo.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "NotActions subtrai desta função. Não cria uma negação global."
+    "memo": "Actions → gestão. DataActions → dados. NotActions retira da própria função. AssignableScopes delimita onde ela pode ser atribuída."
   },
   {
     "id": "T21",
@@ -820,7 +820,7 @@
     ],
     "meaning": "Administrador do diretório não recebe acesso automático às assinaturas.",
     "result": "Turn on \"Access management for Azure resources\" in Entra ID properties",
-    "memo": "Eleve o acesso só quando autorizado e retire a elevação depois."
+    "memo": "Global Administrator atua no diretório. Para administrar o acesso aos recursos Azure, use a elevação em Access management for Azure resources."
   },
   {
     "id": "T22",
@@ -910,7 +910,7 @@
     ],
     "meaning": "Ordene os níveis de herança do mais amplo ao recurso.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "Grupo de gerenciamento contém assinaturas. A assinatura contém grupos de recursos."
+    "memo": "Do mais amplo ao específico → raiz, grupo de gerenciamento, assinatura, grupo de recursos, recurso. A herança segue para baixo."
   },
   {
     "id": "T23",
@@ -947,7 +947,7 @@
     ],
     "meaning": "Separe permissão do usuário e conformidade do recurso.",
     "result": "RBAC controls who can act; Policy controls what can be created and how it's configured",
-    "memo": "RBAC trata de quem pode agir. Policy trata do que é permitido criar."
+    "memo": "RBAC pergunta “quem pode criar?”. Policy pergunta “qual configuração pode existir?”. Mesmo um Owner precisa respeitar a política."
   },
   {
     "id": "T24",
@@ -984,7 +984,7 @@
     ],
     "meaning": "Impeça implantação fora das regiões aprovadas.",
     "result": "Allowed locations — Deny",
-    "memo": "Allowed locations com Deny restringe novas implantações."
+    "memo": "Somente regiões aprovadas → Allowed locations + Deny. Com Audit, a implantação fora da lista seria apenas registrada."
   },
   {
     "id": "T25",
@@ -1021,7 +1021,7 @@
     ],
     "meaning": "A regra nova encontra VMs em execução.",
     "result": "They keep running and show as Non-compliant",
-    "memo": "Deny não apaga recursos antigos em desconformidade."
+    "memo": "Deny bloqueia operações incompatíveis futuras. Uma VM já existente pode continuar ligada e aparecer como não conforme."
   },
   {
     "id": "T26",
@@ -1058,7 +1058,7 @@
     ],
     "meaning": "Registre desvios sem interromper a criação.",
     "result": "Audit",
-    "memo": "Audit aponta o desvio e permite seguir."
+    "memo": "Permitir e registrar o desvio → Audit. Impedir a criação → Deny. Observe se a operação deve chegar ao fim."
   },
   {
     "id": "T27",
@@ -1095,7 +1095,7 @@
     ],
     "meaning": "A política precisa acrescentar um valor ausente.",
     "result": "Modify",
-    "memo": "Modify ajusta propriedades compatíveis durante a operação."
+    "memo": "Falta uma propriedade ou tag no próprio recurso → Modify. Falta outro recurso relacionado → DeployIfNotExists."
   },
   {
     "id": "T28",
@@ -1132,7 +1132,7 @@
     ],
     "meaning": "Há um componente relacionado ausente.",
     "result": "DeployIfNotExists",
-    "memo": "DeployIfNotExists implanta o recurso que falta."
+    "memo": "Se a VM existe e a extensão obrigatória falta, DeployIfNotExists pode implantar a peça ausente."
   },
   {
     "id": "T29",
@@ -1169,7 +1169,7 @@
     ],
     "meaning": "O problema está nos recursos já criados.",
     "result": "Create a remediation task",
-    "memo": "Use uma tarefa de correção para aplicar a mudança retroativamente."
+    "memo": "Atribuir a política detecta o legado. Uma tarefa de remediação aplica a correção aos recursos existentes elegíveis."
   },
   {
     "id": "T30",
@@ -1208,7 +1208,7 @@
     ],
     "meaning": "Identifique os efeitos que permitem corrigir o que já existe.",
     "result": "Modify + DeployIfNotExists",
-    "memo": "Modify ajusta. DeployIfNotExists implanta."
+    "memo": "Remediação de recursos existentes → Modify altera propriedades e DeployIfNotExists implanta dependências ausentes."
   },
   {
     "id": "T31",
@@ -1245,7 +1245,7 @@
     ],
     "meaning": "Agrupe definições para uma atribuição conjunta.",
     "result": "An initiative (policy set)",
-    "memo": "Uma iniciativa reúne várias políticas."
+    "memo": "Definição é uma regra. Iniciativa reúne regras. Atribuição escolhe o escopo em que elas valem."
   },
   {
     "id": "T32",
@@ -1282,7 +1282,7 @@
     ],
     "meaning": "Retire um grupo do alcance da atribuição.",
     "result": "An exclusion on the policy assignment",
-    "memo": "Excluir do escopo evita a avaliação do grupo."
+    "memo": "Para deixar um grupo inteiro fora da atribuição, use exclusão de escopo. Os grupos irmãos continuam cobertos."
   },
   {
     "id": "T33",
@@ -1319,7 +1319,7 @@
     ],
     "meaning": "O bloqueio herdado restringe até a operação de iniciar.",
     "result": "The start fails",
-    "memo": "ReadOnly também barra operações de controle que usam POST.",
+    "memo": "Iniciar a VM exige uma ação de gestão via POST. O bloqueio ReadOnly herdado do grupo impede a ação mesmo para Owner.",
     "checked": true
   },
   {
@@ -1357,7 +1357,7 @@
     ],
     "meaning": "Listar chaves é uma ação no plano de controle.",
     "result": "Listing the keys fails",
-    "memo": "Ver chaves exige mais que uma leitura comum.",
+    "memo": "“Listar chaves” parece leitura, mas listKeys usa POST no plano de controle. ReadOnly impede a operação mesmo para Contributor.",
     "checked": true
   },
   {
@@ -1395,7 +1395,7 @@
     ],
     "meaning": "Preserve a edição e bloqueie apenas a exclusão.",
     "result": "CanNotDelete",
-    "memo": "CanNotDelete protege sem congelar a configuração.",
+    "memo": "CanNotDelete protege contra exclusão e permite editar a VNet com autorização. ReadOnly bloquearia também a edição.",
     "checked": true
   },
   {
@@ -1433,7 +1433,7 @@
     ],
     "meaning": "O usuário deve administrar o próprio bloqueio.",
     "result": "Owner and User Access Administrator",
-    "memo": "Procure autorização de escrita e remoção de locks."
+    "memo": "Gerenciar o bloqueio exige direitos sobre Microsoft.Authorization/locks. Owner e User Access Administrator incluem esses direitos."
   },
   {
     "id": "T37",
@@ -1470,7 +1470,7 @@
     ],
     "meaning": "A etiqueta pertence ao grupo, não necessariamente à VM.",
     "result": "No tags",
-    "memo": "Para herdar tags, configure uma política."
+    "memo": "Tags no grupo não passam automaticamente para a VM. Para copiá-las, aplique uma regra de herança com Azure Policy."
   },
   {
     "id": "T38",
@@ -1507,7 +1507,7 @@
     ],
     "meaning": "O limite geral conta pares de nome e valor por recurso.",
     "result": "O limite de tags tem exceções por tipo de recurso. Faltou indicar o tipo.",
-    "memo": "Confira também as exceções do tipo de recurso.",
+    "memo": "Conte cada par nome-valor como uma tag. Antes de aplicar o limite geral, identifique o tipo de recurso e suas exceções.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -1547,7 +1547,7 @@
     ],
     "meaning": "O bloqueio foi descrito no destino da movimentação.",
     "result": "O gabarito atribui falha automática a CanNotDelete. A Microsoft indica que esse bloqueio normalmente não impede a movimentação. ReadOnly no grupo é um cenário diferente.",
-    "memo": "Verifique origem, destino e tipo de bloqueio antes de prever a falha.",
+    "memo": "Mover para RG2 difere de excluir RG2. Verifique o tipo e o escopo do bloqueio antes de concluir que a movimentação falha.",
     "checked": true,
     "amb": true,
     "warning": true,
@@ -1588,7 +1588,7 @@
     ],
     "meaning": "A movimentação comum exige o mesmo diretório.",
     "result": "Transfer the target subscription into the same tenant",
-    "memo": "Alinhe os locatários das assinaturas antes de mover os recursos."
+    "memo": "Movimentação comum entre assinaturas exige o mesmo tenant. Compare os IDs de diretório antes de revisar as permissões."
   },
   {
     "id": "T41",
@@ -1625,7 +1625,7 @@
     ],
     "meaning": "A operação ainda está em andamento.",
     "result": "Both resource groups are locked for create, update and delete until the move finishes",
-    "memo": "Os dois grupos ficam bloqueados para alterações durante a movimentação.",
+    "memo": "Durante a movimentação, origem e destino ficam bloqueados para mudanças de gestão. Os recursos em execução continuam atendendo.",
     "checked": true
   },
   {
@@ -1663,7 +1663,7 @@
     ],
     "meaning": "O limite é orçamentário, sem ação automática especificada.",
     "result": "Nothing — budgets only alert, unless you attach an action group that triggers automation",
-    "memo": "Um orçamento alerta. Para desligar recursos, configure automação."
+    "memo": "Estourou o orçamento → alerta. Para desligar uma VM, é preciso ligar o alerta a uma automação com essa ação."
   },
   {
     "id": "T43",
@@ -1700,7 +1700,7 @@
     ],
     "meaning": "Identifique oportunidades de economia.",
     "result": "Azure Advisor (Cost)",
-    "memo": "Advisor recomenda otimizações. O orçamento acompanha o gasto."
+    "memo": "Quer oportunidades de economia? Advisor recomenda otimizações. Para saber quanto já gastou, use a análise de custos."
   },
   {
     "id": "T44",
@@ -1737,7 +1737,7 @@
     ],
     "meaning": "A contagem exclui a raiz e as assinaturas.",
     "result": "6",
-    "memo": "Conte só os níveis intermediários da hierarquia."
+    "memo": "Raiz → até seis níveis intermediários → assinatura. Deixe as duas pontas fora da contagem dos seis níveis."
   },
   {
     "id": "T45",
@@ -1774,7 +1774,7 @@
     ],
     "meaning": "A assinatura tem um único pai direto.",
     "result": "One",
-    "memo": "Pai direto é diferente de antepassados."
+    "memo": "Uma assinatura tem um pai direto. Ela pode herdar regras de vários ancestrais ao longo desse mesmo caminho."
   },
   {
     "id": "T46",
@@ -1811,7 +1811,7 @@
     ],
     "meaning": "Várias assinaturas precisam das mesmas regras.",
     "result": "Place the subscriptions under one management group and assign there",
-    "memo": "Atribua uma vez no grupo de gerenciamento comum."
+    "memo": "Regra igual para várias assinaturas → encontre o ancestral comum e atribua a política uma vez nesse nível."
   },
   {
     "id": "T47",
@@ -1876,7 +1876,7 @@
     ],
     "meaning": "Compare o alcance da função e do bloqueio em cada grupo.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "A função pode permitir edição e o bloqueio impedir exclusão."
+    "memo": "Contributor permite editar nos dois grupos. Ao avaliar exclusão, aplique CanNotDelete só aos recursos de RG1."
   },
   {
     "id": "T48",
@@ -1923,7 +1923,7 @@
     ],
     "meaning": "Duas condições simultâneas de associação.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "Use AND quando as duas propriedades precisam coincidir."
+    "memo": "TI e Estados Unidos ao mesmo tempo → `(user.department -eq \"IT\") -and (user.country -eq \"United States\")`."
   },
   {
     "id": "T49",
@@ -1960,7 +1960,7 @@
     ],
     "meaning": "Verifique o licenciamento de associação dinâmica para usuários.",
     "result": "P1",
-    "memo": "Diferencie grupos dinâmicos de usuários e de dispositivos."
+    "memo": "Associação dinâmica de usuários → verifique cobertura P1 para os usuários únicos envolvidos. Conte pessoas, não associações repetidas."
   },
   {
     "id": "T50",
@@ -1997,7 +1997,7 @@
     ],
     "meaning": "Controle se usuários comuns podem registrar aplicativos.",
     "result": "Entra ID > User settings",
-    "memo": "Busque a restrição nas configurações de usuário do Entra."
+    "memo": "Quem pode registrar aplicativos → User settings no Entra. Permissões concedidas a um aplicativo ficam em outra configuração."
   },
   {
     "id": "T51",
@@ -2034,7 +2034,7 @@
     ],
     "meaning": "O gasto foge do padrão histórico.",
     "result": "Anomaly alert",
-    "memo": "Anomalia detecta desvio. Orçamento compara com um limite."
+    "memo": "Gasto fora do comportamento esperado → anomalia. Gasto acima de um valor que você definiu → orçamento."
   },
   {
     "id": "T52",
@@ -2071,7 +2071,7 @@
     ],
     "meaning": "A perda é de um datacenter e os dados ficam na região.",
     "result": "ZRS",
-    "memo": "ZRS distribui cópias por zonas da mesma região.",
+    "memo": "Perda de uma zona com dados na mesma região → ZRS replica entre zonas. LRS concentra as cópias num local.",
     "checked": true
   },
   {
@@ -2109,7 +2109,7 @@
     ],
     "meaning": "A aplicação precisa consultar a réplica antes do failover.",
     "result": "RA-GRS",
-    "memo": "RA libera leitura da secundária. G indica outra região.",
+    "memo": "G → outra região. RA → leitura da réplica antes do failover. Com GRS simples, a cópia remota não atende leituras normais.",
     "checked": true
   },
   {
@@ -2183,7 +2183,7 @@
     ],
     "meaning": "Resiliência depende da falha considerada.",
     "result": "Resiliência não tem uma única ordem. GRS acrescenta outra região e ZRS dá redundância síncrona entre zonas na primária.",
-    "memo": "Compare proteção contra perda de uma zona e de uma região separadamente.",
+    "memo": "Compare dois riscos. Z protege entre zonas na primária. G acrescenta outra região. GZRS reúne as duas proteções.",
     "checked": true,
     "amb": true,
     "warning": true,
@@ -2224,7 +2224,7 @@
     ],
     "meaning": "Conte as cópias nas duas regiões.",
     "result": "6",
-    "memo": "GRS mantém três cópias locais em cada lado.",
+    "memo": "GRS → três cópias na região primária + três na secundária = seis. Cópias e regiões são contagens diferentes.",
     "checked": true
   },
   {
@@ -2262,7 +2262,7 @@
     ],
     "meaning": "O compartilhamento requer armazenamento de arquivos premium.",
     "result": "Premium file shares (FileStorage)",
-    "memo": "FileStorage atende compartilhamentos em SSD."
+    "memo": "SMB com desempenho premium → compartilhamento de arquivos em FileStorage. “Premium” sozinho também aparece em outros tipos de conta."
   },
   {
     "id": "T57",
@@ -2299,7 +2299,7 @@
     ],
     "meaning": "Examine as opções dos compartilhamentos premium.",
     "result": "LRS and ZRS",
-    "memo": "Para SSD, avalie redundância local ou entre zonas."
+    "memo": "No compartilhamento premium do cenário, compare LRS e ZRS. Se precisar de zonas, confirme suporte regional a ZRS."
   },
   {
     "id": "T58",
@@ -2336,7 +2336,7 @@
     ],
     "meaning": "O nome integra o endereço global do serviço.",
     "result": "3–24 characters, lowercase letters and numbers, globally unique",
-    "memo": "De 3 a 24 caracteres com letras minúsculas e números."
+    "memo": "O nome faz parte do DNS global. Use de 3 a 24 letras minúsculas ou dígitos, sem hífen, e confira disponibilidade global."
   },
   {
     "id": "T59",
@@ -2373,7 +2373,7 @@
     ],
     "meaning": "O prazo tolera recuperar dados offline.",
     "result": "Archive",
-    "memo": "Archive economiza armazenamento à custa de espera."
+    "memo": "Pouca leitura + tolerância de horas → Archive. Se precisar abrir agora, escolha uma camada online mesmo com leitura rara."
   },
   {
     "id": "T60",
@@ -2431,7 +2431,7 @@
     ],
     "meaning": "O prazo afeta a cobrança por exclusão antecipada.",
     "result": "A tarifa mínima depende também do tipo de conta e da operação. O exemplo presume GPv2 e cobrança por uso.",
-    "memo": "A camada mais fria pode exigir permanência maior. Confira o tipo de conta.",
+    "memo": "Na conta GPv2 por consumo do exemplo, lembre a sequência Cool 30, Cold 90 e Archive 180 dias para cobrança antecipada.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -2471,7 +2471,7 @@
     ],
     "meaning": "A configuração é para a conta inteira.",
     "result": "No — Archive can only be set on individual blobs",
-    "memo": "Archive é definido no blob, fora do padrão da conta."
+    "memo": "Camada padrão vale para a conta. Archive é escolhido no blob individual, inclusive por regra de ciclo de vida."
   },
   {
     "id": "T62",
@@ -2508,7 +2508,7 @@
     ],
     "meaning": "A recuperação precisa de um prazo que o serviço não garante.",
     "result": "Alta prioridade pode levar menos de uma hora em condições favoráveis. O prazo não é garantido.",
-    "memo": "Alta prioridade acelera a reidratação. Não prometa um prazo fixo.",
+    "memo": "Alta prioridade pode acelerar a reidratação. Se a leitura em menos de uma hora for obrigatória, mantenha os dados online.",
     "checked": true,
     "amb": true,
     "warning": true,
@@ -2549,7 +2549,7 @@
     ],
     "meaning": "A idade do conteúdo dispara ações em etapas.",
     "result": "A lifecycle management policy",
-    "memo": "O ciclo de vida altera camadas e remove objetos conforme as regras."
+    "memo": "Após X dias, mudar camada. Após Y dias, excluir. Essa sequência por idade é uma política de ciclo de vida."
   },
   {
     "id": "T64",
@@ -2586,7 +2586,7 @@
     ],
     "meaning": "Importa a última leitura ou gravação, além da modificação.",
     "result": "Last access time tracking",
-    "memo": "Para usar o último acesso, habilite o rastreamento."
+    "memo": "Arquivo antigo lido hoje → última modificação antiga e último acesso recente. Ative o rastreamento de acesso para usar essa diferença."
   },
   {
     "id": "T65",
@@ -2623,7 +2623,7 @@
     ],
     "meaning": "O disco precisa alterar posições específicas.",
     "result": "Page blob",
-    "memo": "Page blobs permitem escritas em páginas."
+    "memo": "Gravações aleatórias em posições de um disco → page blob. Acréscimos contínuos ao fim de um log → append blob."
   },
   {
     "id": "T66",
@@ -2660,7 +2660,7 @@
     ],
     "meaning": "O parceiro precisa de uma concessão temporária sem chave de conta.",
     "result": "User delegation SAS",
-    "memo": "Para blobs, prefira uma SAS de delegação de usuário."
+    "memo": "Acesso temporário a blobs sem chave da conta → SAS de delegação de usuário. Defina operação, recurso e validade mínimos."
   },
   {
     "id": "T67",
@@ -2697,7 +2697,7 @@
     ],
     "meaning": "A SAS de serviço não tem política revogável associada.",
     "result": "Regenerate the account key used to sign them",
-    "memo": "Rotacionar a chave de assinatura afeta também os outros clientes dessa chave."
+    "memo": "Service SAS sem política armazenada depende da chave que a assinou. Regenerá-la afeta também outras concessões assinadas com ela."
   },
   {
     "id": "T68",
@@ -2734,7 +2734,7 @@
     ],
     "meaning": "Quero controlar várias concessões com uma política.",
     "result": "They let you change or revoke a group of service SAS tokens by editing or deleting the policy",
-    "memo": "Vincule a SAS de serviço à política para revogação conjunta."
+    "memo": "Para cancelar vários acessos juntos, associe as service SAS à mesma política armazenada. Altere ou remova a política depois."
   },
   {
     "id": "T69",
@@ -2771,7 +2771,7 @@
     ],
     "meaning": "A cota de políticas vale por contêiner.",
     "result": "5",
-    "memo": "Cinco políticas podem governar várias SAS."
+    "memo": "Até cinco políticas armazenadas por contêiner. Várias SAS podem apontar para uma política, então conte políticas, não links."
   },
   {
     "id": "T70",
@@ -2808,7 +2808,7 @@
     ],
     "meaning": "O serviço deve continuar operando durante a rotação.",
     "result": "So you can rotate one key while apps use the other",
-    "memo": "Transfira os clientes para a outra chave antes de renovar a anterior."
+    "memo": "Duas chaves permitem alternar. Migre clientes para a segunda, regenere a primeira e só então inverta os papéis."
   },
   {
     "id": "T71",
@@ -2845,7 +2845,7 @@
     ],
     "meaning": "Bloqueie autorização via chave compartilhada.",
     "result": "Allow storage account key access = Disabled",
-    "memo": "Para blobs, a delegação de usuário mantém a alternativa baseada em Entra."
+    "memo": "Desativar acesso por chave bloqueia Shared Key e SAS assinadas pela conta. Para blobs, considere delegação com Entra."
   },
   {
     "id": "T72",
@@ -2882,7 +2882,7 @@
     ],
     "meaning": "Restrinja à sub-rede mantendo o endereço público do serviço.",
     "result": "A service endpoint for Microsoft.Storage on Subnet1 and a VNet rule on the st1 firewall",
-    "memo": "Endpoint de serviço na sub-rede e regra de rede na conta."
+    "memo": "Endereço continua público → service endpoint na sub-rede e regra de VNet no firewall. IP privado exigiria private endpoint."
   },
   {
     "id": "T73",
@@ -2919,7 +2919,7 @@
     ],
     "meaning": "O endereço informado pertence a um intervalo privado.",
     "result": "IP rules don't accept private (RFC 1918) addresses",
-    "memo": "Para a regra de IP, identifique o endereço público de saída."
+    "memo": "10.x.x.x é privado. Regras de IP do Storage aceitam IPs públicos. Para a sub-rede interna, avalie uma regra de VNet."
   },
   {
     "id": "T74",
@@ -2956,7 +2956,7 @@
     ],
     "meaning": "O serviço precisa de uma exceção de rede compatível.",
     "result": "O caminho depende do tipo de proteção e das permissões. A exceção de rede por si só não autoriza a operação.",
-    "memo": "Serviço confiável ainda precisa de autorização nos dados.",
+    "memo": "A exceção permite chegar à conta. A identidade ainda precisa de acesso aos dados. Verifique rede e autorização separadamente.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -2996,7 +2996,7 @@
     ],
     "meaning": "A montagem falha fora do Azure.",
     "result": "Port 445 outbound is blocked by the ISP or firewall",
-    "memo": "Teste a saída TCP 445 para SMB."
+    "memo": "Azure Files por SMB → TCP 445 de saída. Teste a porta a partir do cliente antes de alterar permissões do compartilhamento."
   },
   {
     "id": "T76",
@@ -3054,7 +3054,7 @@
     ],
     "meaning": "Diferencie o acesso ao compartilhamento das ACLs dos arquivos.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "A permissão no compartilhamento é uma camada do acesso."
+    "memo": "Reader lê. Contributor também grava e exclui. Elevated Contributor inclui alteração das ACLs NTFS. Confira também a ACL do arquivo."
   },
   {
     "id": "T77",
@@ -3091,7 +3091,7 @@
     ],
     "meaning": "A autenticação híbrida não deve depender de contato direto com o controlador de domínio.",
     "result": "Microsoft Entra Kerberos",
-    "memo": "Entra Kerberos pode emitir o tíquete para Azure Files."
+    "memo": "Identidade híbrida acessando Azure Files sem contato direto com o controlador no cenário → Microsoft Entra Kerberos."
   },
   {
     "id": "T78",
@@ -3181,7 +3181,7 @@
     ],
     "meaning": "Vincule o compartilhamento e o servidor à mesma sincronização.",
     "result": "Há etapas independentes. A sequência apresentada é uma possibilidade de implantação.",
-    "memo": "Distinga pré-requisitos obrigatórios de tarefas paralelas.",
+    "memo": "Compartilhamento → endpoint de nuvem. Servidor registrado → endpoint de servidor. Ambos entram no mesmo grupo de sincronização.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -3221,7 +3221,7 @@
     ],
     "meaning": "O destino de nuvem representa o compartilhamento Azure Files.",
     "result": "One",
-    "memo": "Um destino de nuvem pode atender vários servidores no grupo."
+    "memo": "Um grupo de sincronização aponta para um compartilhamento na nuvem. Ele pode reunir vários endpoints de servidor."
   },
   {
     "id": "T80",
@@ -3258,7 +3258,7 @@
     ],
     "meaning": "O disco local deve priorizar os arquivos acessados.",
     "result": "Cloud tiering",
-    "memo": "Cloud tiering mantém o conteúdo quente no servidor."
+    "memo": "Cloud tiering deixa os arquivos frequentes no disco local e libera espaço dos pouco usados mantendo o caminho visível."
   },
   {
     "id": "T81",
@@ -3295,7 +3295,7 @@
     ],
     "meaning": "Recupere objetos individuais durante o prazo definido.",
     "result": "Blob soft delete with 14-day retention",
-    "memo": "Soft delete de blob protege o objeto apagado.",
+    "memo": "Excluiu um blob e quer 14 dias para recuperá-lo? Configure exclusão reversível de blobs com essa retenção.",
     "checked": true
   },
   {
@@ -3333,7 +3333,7 @@
     ],
     "meaning": "Foi o contêiner inteiro que desapareceu.",
     "result": "Container soft delete",
-    "memo": "Ative proteção de exclusão também para o contêiner.",
+    "memo": "O contêiner inteiro desapareceu → proteção do contêiner. Proteger blobs isolados cobre outra unidade de exclusão.",
     "checked": true
   },
   {
@@ -3371,7 +3371,7 @@
     ],
     "meaning": "Cada gravação deve preservar a versão anterior.",
     "result": "Blob versioning",
-    "memo": "Versionamento guarda o histórico de alterações."
+    "memo": "Sobrescreveu por engano → versionamento guarda o estado anterior. Exclusão reversível trata o caso de apagar."
   },
   {
     "id": "T84",
@@ -3410,7 +3410,7 @@
     ],
     "meaning": "O serviço precisa detectar alterações e manter versões.",
     "result": "Blob versioning on both accounts + Change feed on the source account",
-    "memo": "Feed de alterações na origem, versionamento nos dois lados."
+    "memo": "Replicação de objetos precisa de versões nos dois lados. O change feed na origem identifica o que mudou."
   },
   {
     "id": "T85",
@@ -3447,7 +3447,7 @@
     ],
     "meaning": "Preserve o estado do compartilhamento antes da mudança.",
     "result": "Share snapshot",
-    "memo": "Snapshot captura o momento."
+    "memo": "Antes da alteração, capture um snapshot do compartilhamento. Ele registra como os arquivos estavam naquele instante."
   },
   {
     "id": "T86",
@@ -3484,7 +3484,7 @@
     ],
     "meaning": "A transferência deve descer toda a árvore de diretórios.",
     "result": "azcopy copy 'C:\\data' 'https://st1.blob.core.windows.net/c1?<SAS>' --recursive",
-    "memo": "Inclua a opção recursiva ao copiar."
+    "memo": "`azcopy copy ORIGEM DESTINO --recursive` inclui subpastas. A opção recursive é a pista quando a árvore inteira precisa viajar."
   },
   {
     "id": "T87",
@@ -3521,7 +3521,7 @@
     ],
     "meaning": "Compare origem e destino antes de transferir diferenças.",
     "result": "azcopy sync",
-    "memo": "Sync compara. A remoção do que sobra no destino requer opção específica."
+    "memo": "`azcopy sync` compara origem e destino. Para remover itens extras no destino, avalie separadamente a opção de exclusão."
   },
   {
     "id": "T88",
@@ -3558,7 +3558,7 @@
     ],
     "meaning": "Sua organização deve governar a rotação.",
     "result": "Customer-managed keys in Azure Key Vault",
-    "memo": "Use chaves gerenciadas pelo cliente."
+    "memo": "Se a organização precisa controlar a rotação, procure chaves gerenciadas pelo cliente no Key Vault. A conta usa essas chaves na proteção dos dados."
   },
   {
     "id": "T89",
@@ -3595,7 +3595,7 @@
     ],
     "meaning": "É uma segunda camada na infraestrutura de armazenamento.",
     "result": "Only when creating the account",
-    "memo": "Escolha a proteção de infraestrutura ao criar a conta."
+    "memo": "A criptografia de infraestrutura adiciona uma segunda camada. No cenário, decida ao criar a conta, antes de gravar dados."
   },
   {
     "id": "T90",
@@ -3632,7 +3632,7 @@
     ],
     "meaning": "A pergunta trata da proteção dos dados armazenados.",
     "result": "Yes, always, with 256-bit AES",
-    "memo": "A criptografia de serviço já é aplicada pelo Azure Storage."
+    "memo": "Dados em repouso no Storage já têm criptografia AES de 256 bits. Escolher quem gerencia as chaves é outra decisão."
   },
   {
     "id": "T91",
@@ -3669,7 +3669,7 @@
     ],
     "meaning": "Os registros devem resistir a alterações durante um período.",
     "result": "Immutable storage with a time-based retention policy",
-    "memo": "Retenção imutável protege o prazo de conformidade."
+    "memo": "“Nem o administrador pode alterar durante o prazo” → retenção imutável bloqueada. Recuperar uma versão depois não impede a alteração."
   },
   {
     "id": "T92",
@@ -3734,7 +3734,7 @@
     ],
     "meaning": "Verifique os recursos da conta e o modo de replicação.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "O tipo da conta e a redundância restringem as opções."
+    "memo": "Na GPv2 descrita, GRS e compartilhamentos são possíveis. Archive é por blob e a camada extra de criptografia é decisão de criação."
   },
   {
     "id": "T93",
@@ -3771,7 +3771,7 @@
     ],
     "meaning": "O trabalho pede uma interface gráfica no computador.",
     "result": "Azure Storage Explorer",
-    "memo": "Storage Explorer é visual. AzCopy opera por comandos."
+    "memo": "Interface gráfica instalada no computador → Storage Explorer. Transferência por script ou terminal → AzCopy."
   },
   {
     "id": "T94",
@@ -3808,7 +3808,7 @@
     ],
     "meaning": "A transferência pela rede levaria tempo demais.",
     "result": "Azure Data Box",
-    "memo": "Data Box transporta dados em dispositivo físico."
+    "memo": "Volume ÷ velocidade efetiva dá o tempo de envio. Se a rede estoura o prazo, compare com o transporte físico do Data Box."
   },
   {
     "id": "T95",
@@ -3866,7 +3866,7 @@
     ],
     "meaning": "Diferencie a credencial de assinatura, o escopo e a revogação.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "Delegação usa Entra. Política armazenada é para SAS de serviço.",
+    "memo": "Entra → user delegation SAS. Revogação por política → service SAS. Vários serviços da conta → account SAS.",
     "fix": true,
     "note": "Atualização do RocketNeuro. A delegação de usuário também atende outros serviços nas versões compatíveis da API.",
     "checked": true
@@ -3978,7 +3978,7 @@
     ],
     "meaning": "A questão pede uma convenção de leitura do modelo.",
     "result": "A ordem textual de propriedades de um objeto JSON é uma convenção. Dependências definem a ordem de implantação.",
-    "memo": "A ordem das propriedades JSON não determina a sequência de implantação.",
+    "memo": "Leia o ARM por função. Esquema e versão identificam o modelo, parâmetros entram, variáveis ajudam, recursos são criados e outputs retornam valores. A ordem textual é convenção.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -4018,7 +4018,7 @@
     ],
     "meaning": "O recurso existente foi omitido ao reimplantar no grupo.",
     "result": "It's deleted",
-    "memo": "Em modo completo, revise a prévia de exclusões antes de aplicar."
+    "memo": "Modo Complete no grupo → a conta de armazenamento omitida entra no risco de exclusão. Use what-if para conferir antes de aplicar."
   },
   {
     "id": "T98",
@@ -4055,7 +4055,7 @@
     ],
     "meaning": "O modo de implantação não foi informado.",
     "result": "Incremental",
-    "memo": "O incremental preserva os recursos omitidos do modelo."
+    "memo": "Sem modo explícito, pense em Incremental. Recursos omitidos permanecem. Propriedades omitidas de um recurso redeclarado podem mudar."
   },
   {
     "id": "T99",
@@ -4092,7 +4092,7 @@
     ],
     "meaning": "A estrutura é comum e os valores variam.",
     "result": "A separate parameters file per environment",
-    "memo": "Use o mesmo modelo com parâmetros específicos de cada ambiente."
+    "memo": "Um modelo para teste e produção → separe os valores em arquivos de parâmetros. Mude o arquivo ao escolher o ambiente."
   },
   {
     "id": "T100",
@@ -4129,7 +4129,7 @@
     ],
     "meaning": "Repetir o valor e garantir exclusividade global são exigências diferentes.",
     "result": "uniqueString é repetível para as mesmas entradas, mas não garante exclusividade global.",
-    "memo": "uniqueString é determinística. Verifique a disponibilidade do nome.",
+    "memo": "`uniqueString()` com as mesmas entradas repete o valor. Para um nome global, combine um prefixo e confira disponibilidade.",
     "checked": true,
     "amb": true,
     "warning": true,
@@ -4170,7 +4170,7 @@
     ],
     "meaning": "A criação depende de uma interface de rede.",
     "result": "dependsOn",
-    "memo": "Para uma dependência explícita, procure dependsOn."
+    "memo": "A VM precisa da interface pronta. Em ARM, use dependsOn na VM apontando para a NIC. A posição no JSON não impõe a ordem."
   },
   {
     "id": "T102",
@@ -4207,7 +4207,7 @@
     ],
     "meaning": "O ponto de partida é um modelo ARM.",
     "result": "az bicep decompile",
-    "memo": "Decompile leva JSON para Bicep. Build faz o caminho inverso."
+    "memo": "ARM JSON → Bicep usa `az bicep decompile --file main.json`. No sentido Bicep → JSON, use build."
   },
   {
     "id": "T103",
@@ -4244,7 +4244,7 @@
     ],
     "meaning": "Quer reaproveitar a configuração que existe hoje.",
     "result": "Export template from the resource group",
-    "memo": "Exporte o modelo do grupo e revise o resultado."
+    "memo": "Partir do grupo existente → Export template. Revise o arquivo exportado e transforme valores específicos em parâmetros antes de reutilizar."
   },
   {
     "id": "T104",
@@ -4281,7 +4281,7 @@
     ],
     "meaning": "Observe o escopo de implantação do arquivo.",
     "result": "az deployment group create --resource-group RG1 --template-file main.bicep",
-    "memo": "O comando de implantação usa group quando o destino é o grupo de recursos."
+    "memo": "A palavra após deployment indica o escopo. Para RG1 → `az deployment group create --resource-group RG1 --template-file main.bicep`."
   },
   {
     "id": "T105",
@@ -4339,7 +4339,7 @@
     ],
     "meaning": "Identifique o símbolo local e os dados do recurso.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "O símbolo referencia o recurso. name define o nome implantado."
+    "memo": "Em Bicep, stg é o símbolo local. Tipo e versão vêm depois de stg. `name: stgName` usa a variável e `kind: 'StorageV2'` usa texto literal."
   },
   {
     "id": "T106",
@@ -4376,7 +4376,7 @@
     ],
     "meaning": "O serviço precisa sobreviver à falha de uma zona.",
     "result": "Two or more VMs across availability zones",
-    "memo": "Distribua várias VMs entre zonas e confira os requisitos do SLA."
+    "memo": "Falha de zona → distribua ao menos duas VMs por zonas distintas. Duas máquinas na mesma zona ainda compartilham esse risco."
   },
   {
     "id": "T107",
@@ -4434,7 +4434,7 @@
     ],
     "meaning": "Compare máquina isolada, conjunto e zonas.",
     "result": "O SLA depende dos discos, da arquitetura e dos termos vigentes. Confira o contrato aplicável.",
-    "memo": "Confira o disco e a configuração antes de associar o percentual.",
+    "memo": "Antes do percentual, identifique discos, número de VMs e distribuição por conjunto ou zonas. O SLA depende da configuração contratada.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -4474,7 +4474,7 @@
     ],
     "meaning": "A ameaça é a reinicialização em manutenção programada.",
     "result": "Planned maintenance rebooting all VMs at once",
-    "memo": "Update separa manutenção. Fault separa falha física."
+    "memo": "Update domain separa reinicializações planejadas. Fault domain separa falhas de infraestrutura compartilhada."
   },
   {
     "id": "T109",
@@ -4511,7 +4511,7 @@
     ],
     "meaning": "Diferencie limites máximos da disponibilidade regional.",
     "result": "3 FD, 20 UD",
-    "memo": "Até três domínios de falha e vinte de atualização no conjunto."
+    "memo": "No conjunto do exemplo, até 3 domínios de falha e 20 de atualização. O máximo de falha disponível varia conforme a região."
   },
   {
     "id": "T110",
@@ -4548,7 +4548,7 @@
     ],
     "meaning": "A VM existente está fora do conjunto solicitado.",
     "result": "Redeploy VM1 into AS1 (recreate it)",
-    "memo": "O conjunto de disponibilidade é definido na criação da VM."
+    "memo": "O conjunto de disponibilidade é escolhido na criação. Para incluir VM1 depois, planeje recriar a VM no conjunto preservando os discos."
   },
   {
     "id": "T111",
@@ -4585,7 +4585,7 @@
     ],
     "meaning": "O cluster atual pode limitar a escolha de tamanho.",
     "result": "Stop (deallocate) VM1, then resize",
-    "memo": "Desalocar pode liberar outras opções. Verifique região e cota também."
+    "memo": "Tamanho ausente na lista da VM ativa → pode faltar suporte no cluster atual. Desaloque para permitir realocação e tente redimensionar."
   },
   {
     "id": "T112",
@@ -4622,7 +4622,7 @@
     ],
     "meaning": "A restrição se aplica ao disco de inicialização.",
     "result": "Ultra Disk",
-    "memo": "Ultra Disk serve como disco de dados."
+    "memo": "Ultra Disk é opção para dados de alto desempenho. Se o enunciado exige disco do sistema operacional, elimine Ultra."
   },
   {
     "id": "T113",
@@ -4659,7 +4659,7 @@
     ],
     "meaning": "A expansão deveria ser reversível.",
     "result": "No, managed disks can't be shrunk",
-    "memo": "Aumentar um disco gerenciado não oferece a operação inversa."
+    "memo": "Um disco gerenciado pode crescer. Para reduzir a capacidade alocada, planeje migrar os dados para um disco menor."
   },
   {
     "id": "T114",
@@ -4696,7 +4696,7 @@
     ],
     "meaning": "A proteção inclui componentes locais do host.",
     "result": "Encryption at host",
-    "memo": "Criptografia no host alcança cache e disco temporário."
+    "memo": "Cache e disco temporário ficam no host. Quando entram no requisito, procure Encryption at host."
   },
   {
     "id": "T115",
@@ -4733,7 +4733,7 @@
     ],
     "meaning": "A VM usa criptografia no sistema operacional.",
     "result": "In Azure Key Vault (enabled for disk encryption)",
-    "memo": "Identifique o cofre de chaves configurado para ADE."
+    "memo": "No Azure Disk Encryption, proteja as chaves no Key Vault habilitado para criptografia de disco. Confira a opção do cofre."
   },
   {
     "id": "T116",
@@ -4770,7 +4770,7 @@
     ],
     "meaning": "A origem e o destino são regiões diferentes.",
     "result": "Azure Resource Mover (or Azure Site Recovery)",
-    "memo": "Resource Mover coordena a mudança regional."
+    "memo": "Grupo diferente → movimentação de recursos. Outra região → migração regional com Resource Mover ou replicação e failover."
   },
   {
     "id": "T117",
@@ -4807,7 +4807,7 @@
     ],
     "meaning": "A movimentação é entre grupos de recursos.",
     "result": "Recursos dependentes não precisam necessariamente estar no mesmo grupo dentro de uma assinatura. Confirme as dependências da movimentação específica.",
-    "memo": "Mapeie primeiro as dependências e as exigências do escopo.",
+    "memo": "Dependência entre VM e NIC não obriga que morem sempre no mesmo grupo. Confira se a mudança é de grupo ou de assinatura.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -4847,7 +4847,7 @@
     ],
     "meaning": "É uma configuração dentro da VM após a implantação.",
     "result": "Custom Script Extension",
-    "memo": "Custom Script Extension executa a personalização."
+    "memo": "Já criou a VM e falta instalar o software? Custom Script Extension executa o script dentro do sistema convidado."
   },
   {
     "id": "T119",
@@ -4884,7 +4884,7 @@
     ],
     "meaning": "O número de máquinas acompanha a carga.",
     "result": "Virtual Machine Scale Set with autoscale rules",
-    "memo": "Combine conjunto de dimensionamento com regras de escala."
+    "memo": "VM Scale Set organiza as instâncias. A regra de autoscale diz quando adicionar ou remover máquinas conforme a carga."
   },
   {
     "id": "T120",
@@ -4921,7 +4921,7 @@
     ],
     "meaning": "A demanda continua alta, mas o conjunto tem teto.",
     "result": "10",
-    "memo": "O máximo limita as expansões sucessivas."
+    "memo": "A regra pode pedir mais duas VMs, mas o limite é dez. Com nove ativas, só uma adicional cabe."
   },
   {
     "id": "T121",
@@ -4958,7 +4958,7 @@
     ],
     "meaning": "Aplicar a mudança ao modelo e às instâncias são etapas diferentes.",
     "result": "Manual",
-    "memo": "Na política manual, atualize as instâncias explicitamente."
+    "memo": "No modo Manual, mudar o modelo do conjunto prepara a configuração. Atualizar as instâncias existentes exige uma ação separada."
   },
   {
     "id": "T122",
@@ -4995,7 +4995,7 @@
     ],
     "meaning": "O registro precisa replicar imagens entre regiões.",
     "result": "Premium",
-    "memo": "A replicação geográfica do ACR exige Premium."
+    "memo": "Uma imagem disponível em várias regiões a partir do mesmo registro → replicação geográfica do ACR Premium."
   },
   {
     "id": "T123",
@@ -5032,7 +5032,7 @@
     ],
     "meaning": "A compilação precisa ocorrer no Azure.",
     "result": "az acr build",
-    "memo": "acr build envia a compilação para o registro."
+    "memo": "`az acr build` envia o contexto para compilar no Azure. `docker push` envia uma imagem que já foi construída."
   },
   {
     "id": "T124",
@@ -5069,7 +5069,7 @@
     ],
     "meaning": "É uma execução curta sem orquestração.",
     "result": "Azure Container Instances",
-    "memo": "ACI executa o contêiner sob demanda."
+    "memo": "Contêiner isolado que executa um trabalho e termina → ACI. A pista é a ausência de necessidade de orquestração."
   },
   {
     "id": "T125",
@@ -5106,7 +5106,7 @@
     ],
     "meaning": "Repita só a execução que falhar.",
     "result": "OnFailure",
-    "memo": "OnFailure respeita o término bem-sucedido."
+    "memo": "OnFailure repete se o processo falhar. Never encerra após a tentativa. Always reinicia mesmo depois do sucesso."
   },
   {
     "id": "T126",
@@ -5143,7 +5143,7 @@
     ],
     "meaning": "Os contêineres devem compartilhar rede e ciclo de vida.",
     "result": "A container group",
-    "memo": "O grupo é a unidade de implantação do ACI."
+    "memo": "Aplicação e contêiner auxiliar precisam de localhost e ciclo de vida comum? Coloque os dois no mesmo container group."
   },
   {
     "id": "T127",
@@ -5180,7 +5180,7 @@
     ],
     "meaning": "A API deve parar de consumir réplicas quando ociosa.",
     "result": "Azure Container Apps",
-    "memo": "Container Apps combina escala por tráfego e mínimo zero."
+    "memo": "API sem requisições → zero réplicas. Em Container Apps, confira mínimo zero e uma regra que reative a aplicação com tráfego."
   },
   {
     "id": "T128",
@@ -5217,7 +5217,7 @@
     ],
     "meaning": "Encontre a primeira camada que oferece as duas funções.",
     "result": "Standard",
-    "memo": "No App Service, comece por Standard para slots e escala automática."
+    "memo": "Exigiu slots e autoscale juntos? Basic permite escala manual. Standard é a primeira camada do cenário com os dois recursos."
   },
   {
     "id": "T129",
@@ -5290,7 +5290,7 @@
     ],
     "meaning": "Cada camada libera capacidades diferentes.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "Diferencie recursos do plano e quantidade de instâncias."
+    "memo": "Free ou Shared → testes. Basic → escala manual. Standard → autoscale e slots. Premium v3 → mais capacidade."
   },
   {
     "id": "T130",
@@ -5327,7 +5327,7 @@
     ],
     "meaning": "A versão anterior precisa estar disponível para reversão.",
     "result": "Deployment slots with swap",
-    "memo": "Valide em outro slot e use a troca para publicar.",
+    "memo": "Publique em staging e faça swap com produção. A versão anterior fica no outro slot, pronta para a troca de volta.",
     "checked": true
   },
   {
@@ -5365,7 +5365,7 @@
     ],
     "meaning": "O valor é específico do ambiente.",
     "result": "Mark it as a deployment slot setting (sticky)",
-    "memo": "A configuração marcada fica no slot.",
+    "memo": "A conexão de produção deve ficar em produção após o swap? Marque como deployment slot setting para prender o valor ao slot.",
     "checked": true
   },
   {
@@ -5403,7 +5403,7 @@
     ],
     "meaning": "A mudança é de tamanho e categoria.",
     "result": "Scale up",
-    "memo": "Scale up muda a capacidade. Scale out muda a quantidade."
+    "memo": "Scale up → muda tamanho ou camada do plano. Scale out → aumenta o número de instâncias."
   },
   {
     "id": "T133",
@@ -5440,7 +5440,7 @@
     ],
     "meaning": "Há duas tarefas de DNS para um subdomínio.",
     "result": "CNAME to the app's azurewebsites.net name plus a TXT asuid record",
-    "memo": "CNAME aponta o destino e TXT comprova a posse."
+    "memo": "CNAME direciona o subdomínio ao aplicativo. TXT com asuid comprova a propriedade. Um registro resolve cada tarefa."
   },
   {
     "id": "T134",
@@ -5477,7 +5477,7 @@
     ],
     "meaning": "A aplicação inicia a conexão com a rede virtual.",
     "result": "VNet integration",
-    "memo": "Integração de VNet resolve a saída. Endpoint privado recebe entrada."
+    "memo": "App chama serviço na VNet → integração de saída. Cliente privado chama o app → private endpoint de entrada."
   },
   {
     "id": "T135",
@@ -5542,7 +5542,7 @@
     ],
     "meaning": "A capacidade depende do plano atual.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "Basic permite escala manual. Slots exigem camada superior."
+    "memo": "No Basic B1 do cenário, domínio com TLS e até três instâncias manuais são possíveis. Para slots e autoscale, suba de camada."
   },
   {
     "id": "T136",
@@ -5579,7 +5579,7 @@
     ],
     "meaning": "A carga tolera perder a máquina para liberar capacidade.",
     "result": "Spot VM",
-    "memo": "Spot troca previsibilidade por economia."
+    "memo": "O trabalho pode ser interrompido e retomado? Spot reduz custo em troca do risco de remoção quando faltar capacidade."
   },
   {
     "id": "T137",
@@ -5616,7 +5616,7 @@
     ],
     "meaning": "A rede do sistema operacional não permite entrada.",
     "result": "Serial console (with boot diagnostics enabled)",
-    "memo": "O console serial oferece uma via de diagnóstico independente da rede da VM."
+    "memo": "SSH ou RDP bloqueado dentro da VM → console serial com diagnóstico de inicialização. Ele independe da rede do sistema convidado."
   },
   {
     "id": "T138",
@@ -5653,7 +5653,7 @@
     ],
     "meaning": "Conte só os endereços atribuíveis na sub-rede.",
     "result": "251",
-    "memo": "Em um /24, subtraia cinco dos 256 endereços.",
+    "memo": "Uma /24 tem 256 endereços. O Azure reserva os quatro primeiros e o último → 256 − 5 = 251 utilizáveis.",
     "checked": true
   },
   {
@@ -5691,7 +5691,7 @@
     ],
     "meaning": "Descubra o primeiro endereço que sobrou das reservas.",
     "result": "10.0.1.4",
-    "memo": "O Azure reserva os quatro primeiros e o último.",
+    "memo": "Na 10.0.1.0/24, pule .0, .1, .2 e .3. O primeiro endereço atribuível é 10.0.1.4.",
     "checked": true
   },
   {
@@ -5729,7 +5729,7 @@
     ],
     "meaning": "Os dois espaços de endereço coincidem.",
     "result": "Peering fails because address spaces overlap",
-    "memo": "O emparelhamento de redes inteiras requer espaços sem sobreposição."
+    "memo": "Antes de criar peering, compare os intervalos completos das VNets. Uma sobreposição parcial já impede o vínculo."
   },
   {
     "id": "T141",
@@ -5766,7 +5766,7 @@
     ],
     "meaning": "Há uma rede intermediária entre as pontas.",
     "result": "No, peering is not transitive",
-    "memo": "O peering por si só não é transitivo.",
+    "memo": "A ↔ B e B ↔ C não criam A ↔ C. Para comunicação direta entre as pontas, crie o peering que falta.",
     "checked": true
   },
   {
@@ -5804,7 +5804,7 @@
     ],
     "meaning": "Só um lado do vínculo foi criado.",
     "result": "Initiated",
-    "memo": "Um lado inicia. Os dois lados conectam."
+    "memo": "Vínculo criado só de um lado → Initiated. Configure o sentido inverso para completar o par e chegar a Connected."
   },
   {
     "id": "T143",
@@ -5841,7 +5841,7 @@
     ],
     "meaning": "As redes periféricas devem reutilizar o gateway central.",
     "result": "Allow gateway transit on the hub; Use remote gateways on the spokes",
-    "memo": "O hub oferece trânsito. Cada spoke usa o gateway remoto."
+    "memo": "O hub oferece o gateway → Allow gateway transit. O spoke consome o gateway do hub → Use remote gateways."
   },
   {
     "id": "T144",
@@ -5878,7 +5878,7 @@
     ],
     "meaning": "A distância entre regiões não impede o vínculo.",
     "result": "Yes, global VNet peering",
-    "memo": "Use emparelhamento global para unir as redes."
+    "memo": "Regiões diferentes → global VNet peering. Mesmo à distância, os intervalos de endereço precisam ser distintos."
   },
   {
     "id": "T145",
@@ -5915,7 +5915,7 @@
     ],
     "meaning": "A saída precisa passar pelo dispositivo de inspeção.",
     "result": "Route table with 0.0.0.0/0 next hop Virtual appliance 10.0.0.4, associated with Subnet1",
-    "memo": "A rota padrão aponta para a VM e a tabela entra na sub-rede."
+    "memo": "Saída padrão → 0.0.0.0/0. Inspeção → Virtual appliance em 10.0.0.4. Associe a tabela à sub-rede de origem."
   },
   {
     "id": "T146",
@@ -5988,7 +5988,7 @@
     ],
     "meaning": "Descubra o próximo salto exigido em cada rota.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "Escolha o próximo salto pelo destino efetivo do pacote."
+    "memo": "Virtual appliance → IP do firewall. Virtual network gateway → VPN. None → descarte. Internet → saída externa."
   },
   {
     "id": "T147",
@@ -6025,7 +6025,7 @@
     ],
     "meaning": "O destino pertence a dois prefixos.",
     "result": "10.0.1.0/24, longest prefix match",
-    "memo": "A rota mais específica vence antes da comparação de origem."
+    "memo": "Destino dentro de /16 e /24 → vence /24. Mais bits fixos significam uma rota mais específica."
   },
   {
     "id": "T148",
@@ -6062,7 +6062,7 @@
     ],
     "meaning": "A interface precisa aceitar pacotes de trânsito.",
     "result": "IP forwarding on the NIC",
-    "memo": "Habilite encaminhamento na interface e verifique também o sistema operacional."
+    "memo": "Uma NVA precisa aceitar pacotes destinados a outros endereços. Habilite IP forwarding na NIC e confira o encaminhamento no sistema."
   },
   {
     "id": "T149",
@@ -6099,7 +6099,7 @@
     ],
     "meaning": "A negação tem o menor número de prioridade.",
     "result": "No",
-    "memo": "No NSG, a primeira regra compatível decide.",
+    "memo": "NSG percorre prioridades do menor número ao maior. Deny 100 já corresponde ao tráfego, então Allow 200 nem é avaliada.",
     "checked": true
   },
   {
@@ -6137,7 +6137,7 @@
     ],
     "meaning": "O intervalo pedido é para regras personalizadas.",
     "result": "100–4096",
-    "memo": "Use de 100 a 4096. Menor número vem primeiro.",
+    "memo": "Regras próprias de NSG usam prioridades de 100 a 4096. Entre 100 e 200, a de 100 é examinada primeiro.",
     "checked": true
   },
   {
@@ -6175,7 +6175,7 @@
     ],
     "meaning": "Há regras aplicáveis na sub-rede e na interface.",
     "result": "No",
-    "memo": "Ambos os NSGs precisam permitir a nova conexão."
+    "memo": "NSG da sub-rede e NSG da NIC precisam permitir o fluxo. Uma negação em qualquer um encerra o caminho."
   },
   {
     "id": "T152",
@@ -6212,7 +6212,7 @@
     ],
     "meaning": "A conexão autorizada tem estado registrado.",
     "result": "Return traffic for an allowed connection is allowed automatically",
-    "memo": "O tráfego de resposta pertence à sessão permitida."
+    "memo": "NSG registra o estado da conexão. A resposta a um fluxo autorizado retorna automaticamente. Outra conexão iniciada do lado oposto exige avaliação."
   },
   {
     "id": "T153",
@@ -6249,7 +6249,7 @@
     ],
     "meaning": "Agrupe interfaces pela função da aplicação.",
     "result": "Application security groups referenced in NSG rules",
-    "memo": "O ASG organiza os destinos e o NSG controla o fluxo."
+    "memo": "Web → banco de dados pode ser uma regra entre ASGs. Agrupe as NICs por função para evitar listas de IPs na regra do NSG."
   },
   {
     "id": "T154",
@@ -6286,7 +6286,7 @@
     ],
     "meaning": "Examine onde as interfaces de um grupo podem residir.",
     "result": "All NICs in an ASG must be in the same VNet",
-    "memo": "As interfaces de um ASG compartilham a VNet."
+    "memo": "Um ASG pode reunir interfaces de sub-redes diferentes dentro da mesma VNet. Confira a VNet antes de comparar sub-redes."
   },
   {
     "id": "T155",
@@ -6323,7 +6323,7 @@
     ],
     "meaning": "Identifique a regra que decidiu um fluxo específico.",
     "result": "IP flow verify",
-    "memo": "IP flow verify explica a decisão do NSG.",
+    "memo": "“Qual regra permite ou nega este pacote?” → IP flow verify. Informe direção, protocolo, IPs e portas do fluxo.",
     "checked": true
   },
   {
@@ -6361,7 +6361,7 @@
     ],
     "meaning": "O problema provável é o encaminhamento do pacote.",
     "result": "Next hop",
-    "memo": "Next hop mostra o próximo salto para o destino."
+    "memo": "“Para onde o pacote vai?” → Next hop mostra o próximo salto. “Qual regra bloqueia?” → IP flow verify."
   },
   {
     "id": "T157",
@@ -6398,7 +6398,7 @@
     ],
     "meaning": "Consulte as regras combinadas na interface de rede.",
     "result": "Effective security rules",
-    "memo": "Regras efetivas reúnem interface e sub-rede."
+    "memo": "Para ver todas as regras aplicáveis à NIC, abra Effective security rules. Para testar um fluxo específico, use IP flow verify."
   },
   {
     "id": "T158",
@@ -6435,7 +6435,7 @@
     ],
     "meaning": "A VM não deve ter IP público para administração.",
     "result": "Azure Bastion",
-    "memo": "Bastion intermedeia o acesso pelo portal."
+    "memo": "Administração SSH ou RDP sem expor IP público na VM → Bastion alcança a máquina pelo endereço privado."
   },
   {
     "id": "T159",
@@ -6472,7 +6472,7 @@
     ],
     "meaning": "Distinga implantação dedicada de opções compartilhadas.",
     "result": "O requisito de sub-rede pressupõe implantação dedicada nova. O SKU Developer usa infraestrutura compartilhada.",
-    "memo": "Na implantação dedicada atual, reserve AzureBastionSubnet com /26 ou maior.",
+    "memo": "Bastion dedicado novo → AzureBastionSubnet com /26 ou maior, como /25. Developer compartilhado segue outro modelo.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -6512,7 +6512,7 @@
     ],
     "meaning": "O usuário quer manter o aplicativo de conexão local.",
     "result": "Standard",
-    "memo": "Cliente nativo pelo Bastion pede camada compatível."
+    "memo": "Manter o cliente SSH ou RDP nativo → procure suporte a cliente nativo. No cenário, comece pelo Bastion Standard."
   },
   {
     "id": "T161",
@@ -6549,7 +6549,7 @@
     ],
     "meaning": "O serviço deve ter um endereço privado na rede.",
     "result": "Private endpoint",
-    "memo": "Private endpoint cria a interface privada."
+    "memo": "Se o serviço precisa ganhar um IP dentro da sub-rede, escolha private endpoint. Um service endpoint mantém o endereço público."
   },
   {
     "id": "T162",
@@ -6586,7 +6586,7 @@
     ],
     "meaning": "O recurso existe, mas o nome continua apontando para o endereço público.",
     "result": "Private DNS zone privatelink.blob.core.windows.net linked to the VNet",
-    "memo": "Verifique a zona DNS privada, o registro e o vínculo à rede."
+    "memo": "Nome de blob ainda resolve publicamente? Confira a zona privatelink.blob.core.windows.net e o vínculo com a VNet do cliente."
   },
   {
     "id": "T163",
@@ -6651,7 +6651,7 @@
     ],
     "meaning": "Compare o endereço de destino em cada abordagem.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "Endpoint de serviço usa o destino público. O privado recebe um IP da rede."
+    "memo": "Service endpoint é configurado na sub-rede. Private endpoint recebe IP privado e precisa de roteamento e DNS também para clientes locais."
   },
   {
     "id": "T164",
@@ -6688,7 +6688,7 @@
     ],
     "meaning": "O domínio precisa delegar a resolução ao Azure.",
     "result": "Update the NS records at the registrar to Azure DNS name servers",
-    "memo": "Configure no registrador os servidores NS da zona."
+    "memo": "Criar a zona coloca os registros no Azure. Delegar os NS no registrador informa à internet quem responde pelo domínio."
   },
   {
     "id": "T165",
@@ -6725,7 +6725,7 @@
     ],
     "meaning": "A entrada DNS deve acompanhar a criação das VMs.",
     "result": "Private DNS zone linked to VNet1 with autoregistration enabled",
-    "memo": "Habilite registro automático no vínculo da zona privada."
+    "memo": "Link da zona privada → permite resolver nomes. Registro automático no link → cria registros das VMs elegíveis quando elas surgem."
   },
   {
     "id": "T166",
@@ -6762,7 +6762,7 @@
     ],
     "meaning": "A raiz do domínio deve acompanhar o recurso de IP.",
     "result": "Alias record",
-    "memo": "Um alias pode apontar para o recurso em vez de fixar o endereço."
+    "memo": "Raiz do domínio precisa acompanhar o IP público do Azure → registro alias ligado ao recurso. Um A comum guarda só o valor atual."
   },
   {
     "id": "T167",
@@ -6799,7 +6799,7 @@
     ],
     "meaning": "A resolução usa o serviço padrão da plataforma.",
     "result": "168.63.129.16",
-    "memo": "Reconheça o IP virtual do Azure e seu papel no DNS."
+    "memo": "168.63.129.16 é o IP virtual de plataforma associado ao DNS fornecido pelo Azure. Primeiro confira se a VNet usa o DNS padrão."
   },
   {
     "id": "T168",
@@ -6872,7 +6872,7 @@
     ],
     "meaning": "Siga o tráfego pelo balanceador até a VM.",
     "result": "A sonda avalia a integridade em separado. O pacote do cliente não passa por uma sonda como etapa intermediária.",
-    "memo": "O frontend recebe e a regra direciona ao conjunto de destinos.",
+    "memo": "Cliente → frontend → regra → backend saudável. A sonda avalia os destinos em paralelo, fora do caminho do pacote do cliente.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -6912,7 +6912,7 @@
     ],
     "meaning": "As sondas falham apesar de as aplicações funcionarem.",
     "result": "A regra padrão AllowAzureLoadBalancerInBound normalmente permite a sonda. Confira se há um bloqueio de maior prioridade e a porta efetivamente sondada.",
-    "memo": "Confira a porta e as regras efetivas da sonda, inclusive as padrão.",
+    "memo": "Sonda falhou? Confira porta, resposta da aplicação e regras anteriores à permissão padrão para AzureLoadBalancer.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -6952,7 +6952,7 @@
     ],
     "meaning": "O endereço do frontend precisa ser privado.",
     "result": "Internal load balancer",
-    "memo": "Para distribuir tráfego interno, use balanceador interno."
+    "memo": "Quem inicia a conexão? Se o cliente interno acessa um frontend com IP privado, procure um balanceador interno."
   },
   {
     "id": "T171",
@@ -6989,7 +6989,7 @@
     ],
     "meaning": "A regra precisa ler o caminho da requisição web.",
     "result": "Application Gateway",
-    "memo": "Application Gateway entende a URL e oferece WAF."
+    "memo": "/loja e /suporte vão para destinos diferentes → leia o caminho HTTP na camada 7 com Application Gateway."
   },
   {
     "id": "T172",
@@ -7026,7 +7026,7 @@
     ],
     "meaning": "Uma porta pública deve chegar a uma VM específica.",
     "result": "Inbound NAT rule",
-    "memo": "NAT de entrada mapeia uma porta para um destino."
+    "memo": "Porta pública específica → uma VM específica exige NAT de entrada. Uma regra de balanceamento distribui entre várias VMs."
   },
   {
     "id": "T173",
@@ -7063,7 +7063,7 @@
     ],
     "meaning": "O cliente quer afinidade com o destino.",
     "result": "Session persistence (client IP)",
-    "memo": "Persistência usa o IP do cliente para manter afinidade."
+    "memo": "Mesmo cliente em conexões diferentes precisa manter o destino → persistência de sessão baseada no IP de origem."
   },
   {
     "id": "T174",
@@ -7100,7 +7100,7 @@
     ],
     "meaning": "Considere o comportamento padrão da entrada.",
     "result": "They're secure by default and need an NSG to allow inbound traffic",
-    "memo": "Com IP Standard na VM, configure a permissão de entrada no NSG."
+    "memo": "No Load Balancer Standard, criar a regra de balanceamento não abre a porta no NSG. Confira a permissão de entrada no backend."
   },
   {
     "id": "T175",
@@ -7190,7 +7190,7 @@
     ],
     "meaning": "Conecte rede local e Azure por gateways.",
     "result": "A criação de alguns componentes e a configuração do dispositivo podem ocorrer em ordens diferentes.",
-    "memo": "Crie as dependências antes da conexão. Verifique etapas que podem ocorrer em paralelo.",
+    "memo": "GatewaySubnet recebe o gateway Azure. O local network gateway representa o escritório. A conexão une os dois com a chave compartilhada.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -7230,7 +7230,7 @@
     ],
     "meaning": "O gateway exige um nome de sub-rede reservado.",
     "result": "GatewaySubnet",
-    "memo": "GatewaySubnet é a sub-rede do gateway de rede virtual."
+    "memo": "Para o gateway de rede virtual, o nome reservado é `GatewaySubnet`. Para Bastion dedicado, é `AzureBastionSubnet`."
   },
   {
     "id": "T177",
@@ -7267,7 +7267,7 @@
     ],
     "meaning": "As VMs precisam de saída previsível, sem IP público próprio.",
     "result": "NAT gateway",
-    "memo": "NAT Gateway concentra a saída da sub-rede."
+    "memo": "Várias VMs precisam sair pelo mesmo IP público → NAT Gateway na sub-rede. A tradução atende conexões iniciadas de dentro."
   },
   {
     "id": "T178",
@@ -7304,7 +7304,7 @@
     ],
     "meaning": "O diagnóstico exige medições ao longo do tempo.",
     "result": "Connection Monitor",
-    "memo": "Connection Monitor acompanha alcance e latência."
+    "memo": "Falha intermitente → Connection Monitor mede o caminho repetidamente. Um teste pontual pode coincidir com um intervalo saudável."
   },
   {
     "id": "T179",
@@ -7341,7 +7341,7 @@
     ],
     "meaning": "Os dados vêm de dentro do sistema operacional.",
     "result": "Azure Monitor Agent with a data collection rule",
-    "memo": "Agente coleta. A regra de coleta define os dados e o destino."
+    "memo": "Contadores e eventos do sistema convidado → Azure Monitor Agent. A regra de coleta define quais dados enviar e para onde."
   },
   {
     "id": "T180",
@@ -7378,7 +7378,7 @@
     ],
     "meaning": "O serviço da plataforma produz os registros.",
     "result": "Diagnostic settings",
-    "memo": "Configurações de diagnóstico enviam os logs do serviço para o destino."
+    "memo": "Logs do próprio recurso Azure → configurações de diagnóstico. Eventos dentro do sistema operacional → agente e regra de coleta."
   },
   {
     "id": "T181",
@@ -7415,7 +7415,7 @@
     ],
     "meaning": "Identifique o autor de uma operação do plano de controle.",
     "result": "Activity log",
-    "memo": "O log de atividades registra a exclusão da VM."
+    "memo": "“Quem excluiu a VM?” → Activity log. Filtre pelo recurso, operação e horário e confira o autor do evento."
   },
   {
     "id": "T182",
@@ -7452,7 +7452,7 @@
     ],
     "meaning": "A pergunta é sobre retenção nativa do log de atividades.",
     "result": "90 days",
-    "memo": "O histórico nativo cobre 90 dias. Para mais, planeje exportação."
+    "memo": "Activity log mantém 90 dias nativamente. Para investigar além desse período, configure a exportação antes que o histórico expire."
   },
   {
     "id": "T183",
@@ -7499,7 +7499,7 @@
     ],
     "meaning": "Filtre pelo tempo e agrupe pela máquina.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "Where filtra linhas. Summarize agrega por grupo."
+    "memo": "Primeiro reduza as linhas e depois conte por máquina.\n`where TimeGenerated > ago(1h)` → última hora.\n`summarize count() by Computer` → total por computador."
   },
   {
     "id": "T184",
@@ -7536,7 +7536,7 @@
     ],
     "meaning": "Escolha quais campos devem aparecer no resultado.",
     "result": "project",
-    "memo": "Project escolhe colunas. Where escolhe linhas."
+    "memo": "KQL → where seleciona linhas e project seleciona colunas. `project Computer, TimeGenerated` mantém só esses dois campos."
   },
   {
     "id": "T185",
@@ -7573,7 +7573,7 @@
     ],
     "meaning": "Reúna os destinatários e a automação.",
     "result": "Action group",
-    "memo": "A regra detecta. O grupo de ações responde."
+    "memo": "A regra de alerta define quando disparar. O grupo de ações define quem recebe o aviso e qual automação roda."
   },
   {
     "id": "T186",
@@ -7610,7 +7610,7 @@
     ],
     "meaning": "Silencie as notificações na janela programada.",
     "result": "Alert processing rule",
-    "memo": "A regra de processamento suprime avisos sem desligar a detecção."
+    "memo": "Manutenção programada → regra de processamento de alertas com janela de supressão. O sinal continua sendo monitorado."
   },
   {
     "id": "T187",
@@ -7683,7 +7683,7 @@
     ],
     "meaning": "Identifique o sinal monitorado.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "Separe métricas numéricas, consultas de logs e eventos administrativos."
+    "memo": "CPU → métrica. Resultado KQL → alerta de log. Exclusão → Activity log. Incidente regional → Service Health."
   },
   {
     "id": "T188",
@@ -7720,7 +7720,7 @@
     ],
     "meaning": "A gravidade segue uma escala de prioridade.",
     "result": "Critical",
-    "memo": "Zero representa a gravidade crítica."
+    "memo": "No Azure Monitor, o menor número é o mais grave. Sev 0 é crítico e Sev 4 é informativo."
   },
   {
     "id": "T189",
@@ -7757,7 +7757,7 @@
     ],
     "meaning": "A visualização deve relacionar máquinas e dependências.",
     "result": "Recursos de mapa e suas dependências estão sujeitos a mudanças. Verifique o recurso disponível no ambiente.",
-    "memo": "VM insights reúne telemetria das máquinas. Confira a disponibilidade do mapa.",
+    "memo": "“Quais máquinas conversam?” pede um mapa de dependências. Confira se a visualização e a coleta necessárias estão disponíveis no ambiente.",
     "amb": true,
     "warning": true,
     "note": "Gabarito da fonte mantido apenas para comparação."
@@ -7797,7 +7797,7 @@
     ],
     "meaning": "A carga protegida é uma VM inteira do Azure.",
     "result": "Recovery Services vault",
-    "memo": "Para a VM, procure o cofre de Serviços de Recuperação."
+    "memo": "Proteger a VM inteira → Recovery Services vault. Snapshot do disco gerenciado isolado → Backup vault."
   },
   {
     "id": "T191",
@@ -7862,7 +7862,7 @@
     ],
     "meaning": "A escolha do cofre depende do que será protegido.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "Confira a matriz de cargas antes de escolher o cofre.",
+    "memo": "No cenário, VM e Azure Files → Recovery Services vault. Disco gerenciado e backup operacional de blobs → Backup vault.",
     "fix": true,
     "note": "As opções idênticas de cofre foram consolidadas. Pode repetir a mesma resposta em várias linhas."
   },
@@ -7901,7 +7901,7 @@
     ],
     "meaning": "Compare a região do cofre com a da VM.",
     "result": "East US (same region as the VM)",
-    "memo": "No backup da VM, o cofre está na região de origem.",
+    "memo": "Backup da VM em East US → cofre em East US. A réplica geográfica do backup é uma escolha separada.",
     "checked": true
   },
   {
@@ -7939,7 +7939,7 @@
     ],
     "meaning": "Quer mudar a redundância do cofre já criado.",
     "result": "Only before any items are protected",
-    "memo": "Escolha a replicação antes de adicionar cargas protegidas."
+    "memo": "Ao configurar o cofre, escolha a redundância antes de proteger o primeiro item. Criar o cofre e iniciar a proteção são etapas distintas."
   },
   {
     "id": "T194",
@@ -7976,7 +7976,7 @@
     ],
     "meaning": "Recupere um item sem restaurar a VM inteira.",
     "result": "File Recovery (mount the recovery point with a script)",
-    "memo": "File Recovery permite extrair arquivos de um ponto de recuperação compatível."
+    "memo": "Só um arquivo foi perdido → monte o ponto de recuperação com o script, copie o arquivo e desmonte ao terminar."
   },
   {
     "id": "T195",
@@ -8016,7 +8016,7 @@
     ],
     "meaning": "Identifique os caminhos para recuperar a VM e seus discos.",
     "result": "Create a new VM + Restore disks + Replace existing disks",
-    "memo": "Diferencie criar outra VM, restaurar discos e substituir os atuais."
+    "memo": "Recuperar em paralelo → nova VM. Controlar a montagem → restaurar discos. Voltar a VM atual → substituir discos."
   },
   {
     "id": "T196",
@@ -8053,7 +8053,7 @@
     ],
     "meaning": "Os próprios dados de backup foram apagados.",
     "result": "14 days",
-    "memo": "Confira a retenção padrão da exclusão reversível e a política efetiva."
+    "memo": "Apagaram o próprio backup → verifique o soft delete do cofre. No padrão desta questão, a janela é de 14 dias."
   },
   {
     "id": "T197",
@@ -8090,7 +8090,7 @@
     ],
     "meaning": "A restauração secundária não pode depender de uma falha declarada.",
     "result": "Cross Region Restore (on a GRS vault)",
-    "memo": "Cross Region Restore permite restaurar na região pareada."
+    "memo": "GRS cria a réplica. Cross Region Restore permite restaurar na região secundária sem aguardar a declaração de desastre."
   },
   {
     "id": "T198",
@@ -8127,7 +8127,7 @@
     ],
     "meaning": "O Windows local precisa enviar arquivos diretamente para o Azure.",
     "result": "MARS agent",
-    "memo": "O agente MARS faz backup direto de arquivos e pastas."
+    "memo": "Arquivos de um Windows local diretamente para o Azure → agente MARS. A unidade protegida aqui são arquivos e pastas."
   },
   {
     "id": "T199",
@@ -8164,7 +8164,7 @@
     ],
     "meaning": "A carga precisa entrar em operação na outra região.",
     "result": "Azure Site Recovery",
-    "memo": "Site Recovery replica para continuidade. Backup recupera pontos no tempo."
+    "memo": "Recuperar um ponto antigo → Backup. Manter uma réplica para assumir a operação em outra região → Site Recovery."
   },
   {
     "id": "T200",
@@ -8201,7 +8201,7 @@
     ],
     "meaning": "O cenário é de recuperação de desastre entre regiões.",
     "result": "O cofre não pode estar na região de origem. A região de destino é uma opção, mas outra região compatível também pode servir.",
-    "memo": "Mantenha o cofre fora da região de origem. O destino é uma opção.",
+    "memo": "Para Site Recovery entre regiões, exclua a região de origem ao escolher o cofre. No backup da VM, a regra é outra.",
     "checked": true,
     "amb": true,
     "warning": true,
@@ -8295,7 +8295,7 @@
     ],
     "meaning": "Planeje a ida e o retorno da carga.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "Confirme a mudança e reative a proteção no sentido inverso."
+    "memo": "Replicar → failover → confirmar → reproteger no sentido inverso → failback. Reproteger envia as mudanças de volta antes do retorno."
   },
   {
     "id": "T202",
@@ -8332,7 +8332,7 @@
     ],
     "meaning": "Valide o plano sem desviar o tráfego real.",
     "result": "Test failover into an isolated VNet",
-    "memo": "Failover de teste usa uma rede isolada."
+    "memo": "Ensaio de recuperação → test failover em rede isolada. A produção continua ativa e o teste pode ser limpo ao final."
   },
   {
     "id": "T203",
@@ -8369,7 +8369,7 @@
     ],
     "meaning": "O failover tem uma sequência entre camadas.",
     "result": "Recovery plan",
-    "memo": "O plano de recuperação coordena grupos e automação."
+    "memo": "Banco antes da API e API antes do site → organize grupos e ordem de inicialização em um plano de recuperação."
   },
   {
     "id": "T204",
@@ -8406,7 +8406,7 @@
     ],
     "meaning": "Centralize os dados de diversos cofres.",
     "result": "Diagnostic settings sending vault data to a Log Analytics workspace",
-    "memo": "Envie diagnósticos ao workspace antes de consultar os relatórios."
+    "memo": "Vários cofres, uma consulta → configure o diagnóstico de cada cofre para enviar dados ao mesmo workspace do Log Analytics."
   },
   {
     "id": "T205",
@@ -8471,7 +8471,7 @@
     ],
     "meaning": "Diferencie frequência de cópia e prazo para restauração.",
     "result": "Confira abaixo a resposta de cada etapa.",
-    "memo": "A agenda cria os pontos. A retenção decide por quanto tempo preservá-los."
+    "memo": "Backup diário define frequência. Reter 30 dias cobre o ponto de 20 dias atrás. Os 14 dias de exclusão reversível tratam de outro evento."
   },
   {
     "id": "T206",
@@ -8508,7 +8508,7 @@
     ],
     "meaning": "É necessário registrar o tráfego observado, não simular um pacote.",
     "result": "VNet flow logs",
-    "memo": "Logs de fluxo da VNet mostram os fluxos da rede."
+    "memo": "Tráfego que realmente ocorreu → VNet flow logs. Para saber se um pacote hipotético seria liberado, use IP flow verify."
   },
   {
     "id": "T207",
@@ -8545,7 +8545,7 @@
     ],
     "meaning": "As duas redes periféricas precisam conversar diretamente.",
     "result": "Peer VNet-App directly with VNet-Data",
-    "memo": "O hub sozinho não torna o peering transitivo.",
+    "memo": "App e Data têm peering com Hub. Para falar diretamente entre si, precisam do vínculo App ↔ Data porque o peering é intransitivo.",
     "context": true,
     "section": "c1"
   },
@@ -8584,7 +8584,7 @@
     ],
     "meaning": "Os engenheiros precisam administrar máquinas sem IP público próprio.",
     "result": "Deploy Azure Bastion in VNet-Hub",
-    "memo": "Bastion no hub pode alcançar redes emparelhadas.",
+    "memo": "Centralize o Bastion no hub e alcance as VMs das redes pareadas pelo IP privado. As VMs dispensam IP público individual.",
     "context": true,
     "section": "c1"
   },
@@ -8623,7 +8623,7 @@
     ],
     "meaning": "O cenário exige a etiqueta de centro de custo nas novas implantações.",
     "result": "Assign an Azure Policy requiring the CostCenter tag (Deny) or adding it (Modify)",
-    "memo": "Uma política exige a tag ou a preenche conforme a regra.",
+    "memo": "CostCenter ausente → Deny rejeita a implantação. Se houver uma origem para preencher a tag automaticamente, considere Modify.",
     "context": true,
     "section": "c1"
   },
@@ -8662,7 +8662,7 @@
     ],
     "meaning": "As VMs devem sobreviver à perda de um datacenter.",
     "result": "Two or more VMs across availability zones",
-    "memo": "Distribua instâncias entre zonas.",
+    "memo": "Para tolerar a perda de um datacenter, separe as réplicas entre zonas. Aumentar só o tamanho de uma VM mantém um ponto único de falha.",
     "context": true,
     "section": "c1"
   },
@@ -8702,7 +8702,7 @@
     ],
     "meaning": "Um time consulta e o outro administra máquinas sem delegar acesso.",
     "result": "Reader for IT + Virtual Machine Contributor for Ops",
-    "memo": "Separe Reader da função específica de operação das VMs.",
+    "memo": "IT só consulta → Reader. Ops administra VMs → Virtual Machine Contributor. Delegar acesso exigiria permissões adicionais.",
     "context": true,
     "section": "c1"
   },
@@ -8741,7 +8741,7 @@
     ],
     "meaning": "A idade dos blobs determina quando mudar a camada.",
     "result": "Lifecycle management policy",
-    "memo": "Regras de ciclo de vida automatizam as transições.",
+    "memo": "“Depois de tantos dias” é a pista para ciclo de vida. Defina idade, condição e camada de destino em uma regra automática.",
     "context": true,
     "section": "c2"
   },
@@ -8780,7 +8780,7 @@
     ],
     "meaning": "O aplicativo deve ler a réplica secundária quando quiser.",
     "result": "RA-GRS",
-    "memo": "RA acrescenta leitura da região secundária.",
+    "memo": "A aplicação quer ler antes de uma falha. Em RA-GRS, RA habilita leitura no endpoint secundário sem executar failover.",
     "context": true,
     "section": "c2"
   },
@@ -8819,7 +8819,7 @@
     ],
     "meaning": "Revogue as concessões de parceiros sem trocar chaves da conta.",
     "result": "Service SAS tied to a stored access policy",
-    "memo": "Associe a SAS de serviço a uma política armazenada.",
+    "memo": "Para revogar acessos dos parceiros em conjunto, vincule as service SAS a uma política armazenada. Revogue a política e preserve as chaves.",
     "context": true,
     "section": "c2"
   },
@@ -8858,7 +8858,7 @@
     ],
     "meaning": "O plano precisa oferecer slots e escala automática.",
     "result": "Scale Plan1 up to Standard (or higher)",
-    "memo": "Mude a camada antes de aumentar a quantidade de instâncias.",
+    "memo": "Slots e escala automática exigem subir a camada do plano para Standard ou superior no cenário. Adicionar instâncias Basic só aumenta a quantidade.",
     "context": true,
     "section": "c2"
   }
