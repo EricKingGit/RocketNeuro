@@ -168,10 +168,13 @@ function syncScope(){
 }
 
 function draw(){
+ flybys?.stop();flybys=null
  root.host.dataset.motion=moving?'on':'off'
  if(level===0){
-  app.innerHTML='<div class="homeShell"><div class="field darkbg galaxies"><div class="dust"></div>'+sky()+galaxies()+'</div>'+atlasContinue()+'</div>'
-  stars();startGlobe();return
+  app.innerHTML='<div class="homeShell"><div class="field darkbg galaxies"><div class="dust"></div>'+starfield+'<canvas class="flybys" aria-hidden="true"></canvas>'+galaxies()+'</div>'+atlasContinue()+'</div>'
+  stars();startGlobe()
+  flybys=startFlybys($('.flybys'))
+  return
  }
   const crumbsUI=`<div class="crumbs">${btn('galaxies',ic('Galaxy',20)+'Galáxias','homecrumb')}${ic('ChevronRight',14)}${btn('systems',ic(gs[g].icon,16)+gs[g].name,'middle')}${level===2?ic('ChevronRight',14)+btn('pathpick',esc(path()[0])+ic('ChevronRight',14),'lastcrumb'):''}</div>`
   const controls=`<div class="tools">${level===1?btn('all','Todas as provas','outline'):btn('change',ic('Route',17)+'Trocar rota','outline')}${btn('motion',ic(moving?'Pause':'Play',16),'square',moving?'Pausar animações':'Ativar animações')}</div>`

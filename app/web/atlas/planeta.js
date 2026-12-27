@@ -64,7 +64,8 @@ function stars(){
   }
  })
 }
-const sky=()=>`<div class="comet"></div><canvas class="stars" aria-hidden="true"></canvas>`
+const starfield='<canvas class="stars" aria-hidden="true"></canvas>'
+const sky=()=>'<div class="comet"></div>'+starfield
 function globe(i,ring=false){
  return `<span class="body p${i}">${img(i)}${ring?'<span class="saturn"></span>':''}</span>`
 }

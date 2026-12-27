@@ -54,7 +54,7 @@ def render(dataset):
     notices=[ROOT/'LICENSE',assets/'Manrope-OFL.txt',assets/'Lucide-LICENSE.txt',APP/'vendor/pdfjs/LICENSE']
     source=source.replace('__NOTICES__','\n'.join(read(p) for p in notices))
     atlas=web/'atlas'
-    atlas_js='const atlasUI=(()=>{\n'+'\n'.join(read(atlas/x) for x in ('catalogo.js','planeta.js','telas.js','exploracao.js','navegacao.js'))+'\n})();'
+    atlas_js='const atlasUI=(()=>{\n'+'\n'.join(read(atlas/x) for x in ('catalogo.js','planeta.js','passagens.js','telas.js','exploracao.js','navegacao.js'))+'\n})();'
     atlas_js=atlas_js.replace('__DISKS__',dumps(['data:image/webp;base64,'+base64.b64encode((atlas/f'disk-{n}.webp').read_bytes()).decode('ascii') for n in range(4)]))
     for token,pattern,prefix in [('__COAST__','land-{}.bin',''),('__SKINS__','atlas-{}.webp','data:image/webp;base64,')]:
         atlas_js=atlas_js.replace(token,dumps({n:prefix+base64.b64encode((atlas/pattern.format(n)).read_bytes()).decode('ascii') for n in range(1,8)}))
@@ -143,7 +143,7 @@ def create(html_only=False,make_zip=False,web_zip=False):
     notice='Cada pessoa deve usar o próprio perfil do Windows.'
     files['ROTEIRO-AZ-104.md']=read(CERT/'AZ-104/ROTEIRO.md').replace('\n','\r\n').encode('utf-8-sig')
     files['CONECTORES.txt']=read(ROOT/'CONECTORES.txt').replace('\n','\r\n').encode('utf-8-sig')
-    files['LEIA-ME.txt']=('RocketNeuro 1.10.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
+    files['LEIA-ME.txt']=('RocketNeuro 1.11.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
     check_files(files)
     ordered=sorted(files.items(),key=lambda pair:pair[0]!='RocketNeuro.exe')
     for path,b in ordered:

@@ -10,6 +10,8 @@ RocketNeuro is a free, open-source study app for certification exams. Practice q
 
 Start in the **Atlas**. Pick a galaxy, then a goal and an exam. Each planet is an exam and each continent represents a skill. Switch between **Questions** and **Labs**. Choose **One continent** to focus on a skill or **Whole planet** to mix topics. Search by exam code to open a planet directly.
 
+On the galaxy map, the Pioneiro rocket, comets and meteorites cross the sky in three sizes. Use the pause button to stop the animations. If your device prefers reduced motion, they start paused.
+
 The built-in catalog covers Microsoft AB-100, AI-103, AZ-104, AZ-305, AZ-400 and AZ-401, GitHub GH-900 and CertiProf SFPC. This independent study material includes original exercises and openly licensed content. A practice score does not predict your official score.
 
 ## Achievements and topic mastery

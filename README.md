@@ -18,6 +18,8 @@ Em **Gerenciar provas**, galáxia e objetivo são opcionais. Os arquivos antigos
 
 Você pode pausar uma rodada por prova enquanto o aplicativo estiver aberto. Iniciar outra rodada da mesma prova substitui a anterior. As respostas corrigidas continuam no histórico após fechar.
 
+Na tela **Explorar galáxias**, o foguete Pioneiro, cometas e meteoritos cruzam o mapa em três tamanhos. O botão de pausa interrompe as animações. Se você prefere movimento reduzido no dispositivo, elas começam pausadas.
+
 ## Usar a partir do código-fonte
 
 Baixe e extraia o repositório ou clone-o pelo Git. Na pasta do projeto, com Python 3.10 ou superior, execute o comando abaixo.
