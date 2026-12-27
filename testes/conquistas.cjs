@@ -24,14 +24,14 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
   await click('open '+index)
   assert.equal(await p.innerText('.banner strong'),'0%')
   assert.equal(await p.locator('.shelf .locked').count(),5)
-  // A entrada segue a própria esfera por dois segundos. Inspecione o relógio
+  // A entrada segue o Pioneiro por dois segundos. Inspecione o relógio
   // local do componente sem depender da taxa de quadros do computador.
   const animation=await p.evaluate(()=>{
    const el=document.querySelector('#rn-next')
    const frames=[0,1,1.5,1.9,2,3].map(seconds=>{
     el.elapsed=seconds
     el.paint(true)
-    return [el.p,el.lights.getAttribute('opacity')!=='0',el.dots[1].getAttribute('transform'),el.waves[0].getAttribute('d')]
+    return [el.p,el.lights.getAttribute('opacity')!=='0',el.ship.getAttribute('transform'),el.waves[0].getAttribute('d')]
    })
    return frames
   })
@@ -39,6 +39,32 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
   assert.notEqual(animation[0][2],animation[1][2])
   assert.notEqual(animation[4][2],animation[5][2])
   assert.notEqual(animation[4][3],animation[5][3])
+  // Em coordenadas SVG, o produto vetorial positivo indica sentido horário.
+  const flight=await p.locator('#rn-next').evaluate(el=>{
+   const ship=el.querySelector('.pioneiro'),points=[]
+   for(let i=0;i<=100;i++){
+    el.elapsed=2+i/10
+    el.paint(true)
+    const transforms=ship.transform.baseVal
+    const {e:x,f:y}=transforms.getItem(0).matrix
+    const {a:dx,b:dy}=transforms.getItem(1).matrix
+    points.push({x,y,dx,dy,front:el.dots[1].contains(ship)})
+   }
+   return points
+  })
+  assert.ok(flight.some(pt=>pt.front)&&flight.some(pt=>!pt.front))
+  for(let i=1;i<flight.length;i++){
+   const a=flight[i-1],b=flight[i]
+   assert.ok(a.x*b.y-a.y*b.x>0)
+   assert.equal(b.front,b.y>=0)
+   assert.ok(a.dx*b.dx+a.dy*b.dy>.98)
+   assert.ok(a.dx*(b.x-a.x)+a.dy*(b.y-a.y)>0)
+  }
+  const rocketColor=el=>{
+   const color=(id,i)=>el.querySelectorAll('[id$="-'+id+'"] stop')[i].getAttribute('stop-color')
+   const metal=color('metal',3)
+   return color('hull',0)===metal&&color('fuel',2)===metal?metal:null
+  }
   await click('motion')
   assert.equal(await p.locator('rn-medal:not([data-still])').count(),0)
   await click('motion')
@@ -48,6 +74,9 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
    await click('badge '+badge)
    assert.equal(await p.getAttribute('#rn-detail','data-symbol'),await p.getAttribute('#rn-'+badge,'data-symbol'))
    assert.equal(await p.locator('#rn-detail[data-intro] .wave').count(),12)
+   const color=await p.locator('#rn-detail').evaluate(rocketColor)
+   assert.ok(color)
+   assert.equal(await p.locator('#rn-'+badge).evaluate(rocketColor),color)
   }
   assert.equal(await p.locator('.shelf .locked').count(),5)
   await click('offer')
@@ -69,6 +98,7 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
   for(let i=0;i<5;i++)await answer(i===1)
   assert.equal(await p.locator('.win .medal').count(),1)
   assert.equal(await p.locator('.win #rn-result[data-intro] .wave').count(),12)
+  assert.equal(await p.locator('.win #rn-result .pioneiro').count(),1)
   await p.click('#nav .awardsLink')
   await click('flag '+index)
   await p.reload();await p.evaluate(()=>window.rocketNeuroReady)
@@ -102,7 +132,7 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
     const icons=new Set([...document.querySelectorAll('.subject .orb')].map(el=>el.innerHTML))
     const art=document.querySelector('#rn-next')
     const valid=art?.querySelectorAll('.wave').length===12&&art.querySelector('.crest')?.childElementCount>0&&
-     (cert.lessons||icons.size===rows)&&document.querySelectorAll('.shelf .satellite').length===2*document.querySelectorAll('.shelf button').length
+     (cert.lessons||icons.size===rows)&&[...document.querySelectorAll('rn-medal')].every(m=>m.querySelectorAll('.pioneiro .burn').length===1)
     achievements.action('challenge')
     const {items,challenge}=session
     const size=Math.min(cert.scored.length,Math.min(10,Math.max(5,new Set(cert.scored.map(q=>q.tema)).size)))
@@ -148,11 +178,17 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
   await click('help')
   assert.match(await p.innerText('.panels'),/24 horas/)
   await click('subject 0')
+  const colors=new Set()
   for(const level of [1,2,3,4]){
    await click('tier '+level)
-   assert.equal(await p.locator('#rn-next[data-intro] .satellite').count(),2)
+   assert.equal(await p.locator('#rn-next[data-intro] .pioneiro').count(),1)
+   const color=await p.locator('#rn-next').evaluate(rocketColor)
+   assert.ok(color)
+   colors.add(color)
+   assert.equal(await p.locator('#rn-tier'+(level-1)).evaluate(rocketColor),color)
    assert.equal(await p.locator('#rn-next .wave').count(),12)
   }
+  assert.equal(colors.size,4)
   await click('practice')
   assert.equal(await p.evaluate(()=>session.items.every(q=>q.tema===cert.topics[0])),true)
   const dl=p.waitForEvent('download')

@@ -143,7 +143,7 @@ def create(html_only=False,make_zip=False,web_zip=False):
     notice='Cada pessoa deve usar o próprio perfil do Windows.'
     files['ROTEIRO-AZ-104.md']=read(CERT/'AZ-104/ROTEIRO.md').replace('\n','\r\n').encode('utf-8-sig')
     files['CONECTORES.txt']=read(ROOT/'CONECTORES.txt').replace('\n','\r\n').encode('utf-8-sig')
-    files['LEIA-ME.txt']=('RocketNeuro 1.9.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
+    files['LEIA-ME.txt']=('RocketNeuro 1.10.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
     check_files(files)
     ordered=sorted(files.items(),key=lambda pair:pair[0]!='RocketNeuro.exe')
     for path,b in ordered:

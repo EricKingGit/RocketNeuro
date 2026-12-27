@@ -91,7 +91,7 @@
 @container(max-width:415px){#rn-acervo #rnEmblem{right:2%;width:22%}#rn-acervo .banner:has(#rnEmblem) .declared{max-width:78%}}
 @media(max-width:375px){#nav .rnHeader .logo>span{display:none}}
 
-/* A esfera, a órbita e a medalha usam a mesma câmera durante a entrada. */
+/* O Pioneiro, a órbita e a medalha usam a mesma câmera durante a entrada. */
 rn-medal{display:block;position:relative;width:160px;max-width:100%;aspect-ratio:302/248;pointer-events:none}
 rn-medal svg.medal,rn-medal canvas{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 rn-medal canvas[hidden]{display:none}

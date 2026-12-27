@@ -16,6 +16,21 @@ const cross='M0 -11 Q.65 -1 9 0 Q.65 1 0 11 Q-.65 1 -9 0 Q-.65 -1 0 -11'
 function sparkle(x,y,k,color,i=0){
  return '<g transform="translate('+x+' '+y+') scale('+k+')"><path class="twinkle" style="animation-delay:-'+(i*.59)+'s" d="'+cross+'" fill="'+color+'"/></g>'
 }
+// A trilha e o voo usam a mesma curva. Os ombros mais largos suavizam as duas voltas.
+function orbit(a,outer=0){
+ const c=Math.cos(a),s=Math.sin(a),rx=139+outer,ry=56+outer
+ const x=rx*c,y=ry*s*(1+.25*c**4)
+ const dx=-rx*s,dy=ry*c*(1+.25*c*c*(5*c*c-4))
+ const ddy=-ry*s*(1+.25*c*c*(25*c*c-12))
+ return {x,y,heading:Math.atan2(dy,dx)*180/Math.PI,curvature:(dx*ddy+x*dy)/Math.hypot(dx,dy)**3}
+}
+function arc(front,outer){
+ return repeat(61,i=>{
+  const {x,y}=orbit((front?1:-1)*Math.PI*i/60,outer)
+  return (i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)
+ })
+}
+const rails=[false,true].map(front=>[arc(front,0),arc(front,6)])
 let serial=0
 function artwork(t,shape,path,big){
  const key='rnGem'+(++serial)+'-',id=s=>key+s,paint=s=>'url(#'+id(s)+')'
@@ -32,7 +47,7 @@ function artwork(t,shape,path,big){
  rad('mist',[['#171159',0],['#3a33e5',.13],['#9651ff',.43],['#5d57ff',0]])+
  grad('ice',[[white,0],[white,.08],[white,.7],[white,.03],[white,0]],'x1="0" y1="0" x2="1" y2="0"')+
  rad('face',['#1c5ab0','#0a2559','#060e26','#3174b9'],'cx=".43" cy=".31" r=".74"')+
- rad('halo',[[accent,.8],[accent,.5],[accent,0]])+rad('beam',[[white,1],[pale,.52],[base,0]])+
+ rad('halo',[[accent,.8],[accent,.5],[accent,0]])+
  rad('lens',[['#96ddff',0],['#0f2248',.13],['#00132e',.85],['#76ccff',.72]],'cx=".44" cy=".4" r=".61"')+
  grad('glass',[['#fff',.52],['#def8ff',.13],['#c8eaff',0]],'x1="0" y1="0" x2=".45" y2=".85"')+
  '<clipPath id="'+id('disc')+'"><circle r="74"/></clipPath>'
@@ -50,26 +65,51 @@ function artwork(t,shape,path,big){
  const stars=big?repeat(32,i=>{const [x,y]=polar(97+(i*17%52),i*2.399);return '<circle class="twinkle" cx="'+x+'" cy="'+y+'" r="'+(.5+i%5*.23)+'" fill="'+(i%3?accent:white)+'" style="animation-delay:-'+i*.32+'s"/>'}):''
  const gloss='<path d="M-59 -12A60 60 0 0 1 51 -32Q-5 -26 -46 19Q-59 29 -59 -12Z" fill="'+paint('glass')+'" opacity=".67"/>'
  const halo=big?circle(151,paint('halo'),'none',0,'class="softglow"'):''
- const planet=rad('pearl',[white,pale,base,deep,shade,base,white],'cx=".5" cy=".5" r=".5" fx=".27" fy=".16"')+
- grad('lightBand',[[white,0],[white,.12],[white,.64],[white,.01],[white,0]],'x1="0" y1="0" x2=".1" y2="1"')+
- rad('flare',[[white,1],[white,.35],[pale,.08],[base,0]])+
- rad('veil',[[white,0],[base,.016],[base,.14],[white,.95]])+
- '<clipPath id="'+id('round')+'"><circle r="5.2"/></clipPath>'
- const sphere=big?circle(13,paint('flare'))+circle(5.2,paint('pearl'),white,.12)+
- '<g clip-path="'+paint('round')+'"><path d="M-6 -2Q0 1.4 6 -2L6 5Q1 1 -6 3Z" fill="'+paint('lightBand')+'" opacity=".65"/><path d="M-6 -1 Q0 1.9 6 -.75" stroke="'+pale+'" stroke-width=".025" fill="none"/>'+
- '<ellipse cx="-1" cy="-3.4" rx="3.35" ry="1.35" fill="'+paint('glass')+'" opacity=".8"/>'+circle(5.2,paint('veil'))+
- '<ellipse cx="2" cy="3.85" rx="2.7" ry=".2" transform="rotate(-19)" fill="'+pale+'" opacity=".44"/></g>'+
- '<g class="glint">'+circle(4.5,paint('beam'))+'<ellipse rx="8" ry=".24" fill="'+paint('flare')+'"/><ellipse ry="2.1" rx=".11" fill="'+paint('flare')+'"/>'+circle(.25,white)+'</g>':circle(19,paint('beam'))+circle(5.2,glossy,white,1.5)
- const orbitSide=front=>'<g transform="rotate(-21)"><path class="rail" d="M-139 0A139 41 0 0 '+(front?0:1)+' 139 0" stroke="'+metal+'" stroke-width="3.4" fill="none"/><path class="thread" d="M-146 0A146 47 0 0 '+(front?0:1)+' 146 0" fill="none" stroke="'+pale+'" stroke-width=".9" opacity=".7"/><g class="satellite" data-front="'+(front?1:0)+'" opacity="0">'+sphere+'</g></g>'
+ // Pioneiro: as cores do casco, das aletas e do motor vêm do metal da conquista.
+ const vertical='x1="0" x2="0" y1="0" y2="1"'
+ const rocketDefs=grad('hull',[base,pale,white,'#ffffff',pale,base,deep,pale],vertical)+
+  grad('fin',[pale,base,deep,shade,base],vertical)+
+  grad('engine',[white,deep,'#0b142d',base,shade],vertical)+
+  grad('window',['#030c23','#122542','#245683',pale,'#102342'],'x1=".2" x2=".65" y1="0" y2="1"')+
+  grad('fuel',[[base,0],[base,.32],[base,.82],pale,'#ffffff'],'x1="0" x2="1" y1="0" y2="0"')+
+  rad('engineHalo',[[pale,.96],[base,.5],[base,.14],[base,0]])+
+  rad('beacon',[['#ffffff',1],[pale,.5],[base,.05],[base,0]])
+ const panel=(d,fill,stroke='none',width=.6)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linejoin="round"/>'
+ const ellipse=(x,y,rx,ry,fill)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'"/>'
+ const hull=paint('hull'),fin=paint('fin'),engine=paint('engine'),fuel=paint('fuel'),lit=paint('beacon')
+ const port='<g transform="translate(11 0)">'+circle(11.5,engine,white,.75)+circle(9.7,hull)+circle(8.3,paint('window'),'#061836',1.2)+
+  panel('M-7 -1Q-4 -10 4 -6Q2 -2 -7 -1Z','#ebffffa8')+ellipse(-3,-4,2,1,'#fff')+panel('M0 7Q6 7 7 0','none',pale,1.1)+'</g>'
+ const wing=panel('M1 -9C-6 -23 -27 -34 -43 -29L-34 -20L-30 -10Z',fin,pale,1)+
+  panel('M-43 -29Q-24 -35 -3 -14Q-28 -30 -43 -29',white)+
+  panel('M-36 -25L-23 -22L-7 -13L-28 -16Z',base)
+ const jet='<g transform="translate(-42 0)"><g class="burn" transform="scale(.76 .8)">'+
+  ellipse(-20,0,94,37,paint('engineHalo'))+
+  panel('M0 -10Q-22 -12 -128 0Q-25 10 0 10Z',fuel)+
+  panel('M0 -7Q-15 -7 -74 0Q-15 8 0 7Z',fuel)+
+  panel('M1 -4Q-12 -5 -39 0Q-12 5 1 4Z','#f5ffff')+
+  ellipse(-2,0,13,20,lit)+ellipse(0,0,1.7,9,'#fff')+'</g></g>'
+ const wake=big?'<g class="wake">'+repeat(22,i=>circle(1,i%4?pale:base))+'</g>':''
+ const rocket='<g class="pioneiro">'+wake+jet+
+  panel('M-30 -8L-42 -10L-42 10L-30 8Z',engine,pale,.8)+wing+'<g transform="scale(1 -1)">'+wing+'</g>'+
+  panel('M-33 -11C-12 -19 23 -22 51 0C24 22 -12 19 -33 11Q-38 0 -33 -11Z',hull,white,1.2)+
+  panel('M27 -12Q42 -8 51 0Q41 8 27 12Q32 0 27 -12',fin)+
+  panel('M-26 -13Q-31 0 -26 13L-32 11Q-36 0 -32 -11Z',fin)+
+  panel('M-19 -15Q-22 0 -19 15','none',deep+'85')+
+  panel('M-33 0L-10 -4L-3 0L-10 4Z',fin)+port+
+  panel('M-19 -12Q9 -19 33 -9','none','#fff',1.35)+ellipse(28,-9,5,5,lit)+'</g>'
+ const orbitSide=front=>'<g transform="rotate(-21)">'+
+  '<path class="rail" d="'+rails[+front][0]+'" stroke="'+metal+'" stroke-width="3.4" fill="none"/>'+
+  '<path class="thread" d="'+rails[+front][1]+'" fill="none" stroke="'+pale+'" stroke-width=".9" opacity=".7"/>'+
+  '<g class="satellite">'+(front?rocket:'')+'</g></g>'
  const dots=(r,count,size)=>repeat(count,i=>{const [x,y]=polar(r,2*Math.PI*i/count);return '<circle cx="'+x+'" cy="'+y+'" r="'+(i%4?size:1.7*size)+'" fill="'+(i%4?pale:white)+'"/>'})
  const aurora=big?'<g class="lights" opacity="0">'+circle(156,paint('mist'))+
   '<g class="plasma">'+repeat(12,i=>'<path class="wave" fill="none" stroke="'+paint(i===0||i===10?'rim':'haze')+'" stroke-linejoin="round" stroke-width="'+(i===0?2.25:i===6?2:1.1)+'" opacity="'+(i===0||i===10?.92:.3+i%4*.135)+'"/>')+'</g>'+
   '<g class="wisps">'+repeat(12,i=>{const [px,py]=polar(109+7*Math.sin(i*7),i*Math.PI/6+.2);return i%4===1?sparkle(px,py,.57,'#c3faff',i):'<circle cx="'+px+'" cy="'+py+'" r="'+(i%3?1.12:1.68)+'" fill="'+(i%2?'#89efff':'#d9aeff')+'"/>'})+'</g>'+
   ring(100,paint('rim'),1.6,'class="pulse"')+'</g>':'<g class="miniLights" stroke="'+paint('haze')+'" fill="none" stroke-width="3">'+repeat(3,i=>'<path d="'+wavePath(i/2,0,48)+'"/>')+'</g>'
- const jewel=(big?'<defs>'+planet+'</defs>':'')+aurora+orbitSide(false)+circle(86,glossy,white,.8)+circle(82,metal,shade,1.5)+circle(76,paint('face'),pale,1.4)+
+ const jewel=aurora+orbitSide(false)+circle(86,glossy,white,.8)+circle(82,metal,shade,1.5)+circle(76,paint('face'),pale,1.4)+
  '<g clip-path="'+paint('disc')+'">'+(big?'<image href="__MEDAL_SKIN__" x="-74" y="-74" width="148" height="148" opacity=".82"/>':'')+circle(74,paint('lens'))+circle(74,'#03183a60')+'</g>'+
  '<g class="spinning">'+dots(68,52,1)+'</g>'+ring(62,'#9fddff66',1)+gloss+'<g transform="translate(0 -9) scale(.94)">'+crest()+'</g>'+flash()+orbitSide(true)+sparkle(-57,-62,1.05,white,1)+sparkle(86,-51,.84,white,3)+sparkle(28,80,.69,white,2)
- return '<svg class="medal '+(big?'live':'mini')+'" aria-hidden="true" viewBox="'+(big?'-165 -143 330 286':'-151 -124 302 248')+'" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs>'+stars+'<g class="burst"><g class="float">'+halo+jewel+'</g></g></svg>'
+ return '<svg class="medal '+(big?'live':'mini')+'" aria-hidden="true" viewBox="'+(big?'-165 -143 330 286':'-151 -124 302 248')+'" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+rocketDefs+'</defs>'+stars+'<g class="burst"><g class="float">'+halo+jewel+'</g></g></svg>'
 }
 
 const duration=2
@@ -94,28 +134,62 @@ function halo(c,x,y,r,color,a){
  c.fillStyle=gradient;c.fillRect(x-r,y-r,2*r,2*r)
 }
 
-// O mesmo satélite segue a elipse durante a aproximação e o movimento contínuo.
-const angle=p=>.33+.55*p+2.975*p*p-1.635*p*p*p
+// A entrada termina na mesma posição e velocidade do início da volta.
+const angle=p=>-.82+.16*p+.10*p*p+.27*p*p*p
+// Solução de da/dt = .57 + .18 sen²(a), em sentido horário na tela.
+// O tempo absoluto mantém a curva independente da taxa de quadros.
+const stretch=Math.sqrt(.75/.57),rate=Math.sqrt(.75*.57)
+function flightAngle(big,p,time){
+ if(p<1)return angle(p)
+ const start=big?angle(1):2.34
+ const phase=Math.atan2(Math.sin(start),stretch*Math.cos(start))+time*rate
+ return Math.atan2(stretch*Math.sin(phase),Math.cos(phase))
+}
+function fly(s,p,time){
+ const a=flightAngle(s.big,p,time)
+ const {x,y,heading,curvature}=orbit(a)
+ const pull=smooth(.065,.84,p)
+ const size=s.big ? .33+(.21+.026*Math.sin(a)-.33)*pull:.31
+ // Uma única nave troca de camada nos extremos, fora do disco da medalha.
+ const layer=s.dots[Number(Math.sin(a)>=0)]
+ if(s.ship.parentNode!==layer)layer.append(s.ship)
+ s.ship.setAttribute('transform','translate('+x+' '+y+') rotate('+heading+') scale('+size+')')
+ if(!s.big)return
+ const bend=curvature*size*pull,tick=s.elapsed
+ const flutter=1+.055*Math.sin(36*tick)+.035*Math.cos(49*tick)
+ const length=.76*flutter*(1-.2*Math.min(1,35*curvature)*pull)
+ const width=.8*(.94+.06*Math.cos(35*tick))
+ s.burn.setAttribute('transform','scale('+length+' '+width+')')
+ const dy=d=>Math.min(.38,bend*d*length*.5)*d*length/width
+ s.flames[0].setAttribute('d','M0 -10Q-32 -12 -128 '+dy(128)+'Q-32 11 0 10Z')
+ s.flames[1].setAttribute('d','M0 -7Q-19 -7 -74 '+dy(74)+'Q-19 8 0 7Z')
+ for(let i=0;i<s.embers.length;i++){
+  const spark=s.embers[i],age=(i/s.embers.length+tick*(.78+i%4*.16))%1
+  const dist=70+age*124,tail=dist-40
+  spark.setAttribute('cx',-dist)
+  spark.setAttribute('cy',Math.sin(11*i+age*2)*(3+age*6)+tail*Math.min(.48,tail*bend*.5))
+  spark.setAttribute('opacity',Math.sin(Math.PI*age)*.85)
+  spark.setAttribute('r',(.65+i%5*.37)*(1-age*.5))
+ }
+}
 function frame(box,p){
  const w=box.clientWidth,h=box.clientHeight
  if(!w||!h)return
  const u=Math.min(w/330,h/286)
- const scale=Math.min(w*.265,h*.33)/(u*5.2)
- const pull=smooth(.035,.785,p),release=smooth(.37,.79,p)
+ const scale=Math.min(w*.21,h*.32)/(u*16)
+ const pull=smooth(.065,.84,p),release=smooth(.24,.83,p)
  const zoom=Math.pow(scale,1-pull)
- const a=angle(p)
- const x=139*Math.cos(a),y=41*Math.sin(a),rot=-21*Math.PI/180
+ const roll=-34*(1-smooth(.12,.83,p))
+ const {x,y}=orbit(angle(p)),rot=(-21+roll)*Math.PI/180
  const sx=x*Math.cos(rot)-y*Math.sin(rot),sy=x*Math.sin(rot)+y*Math.cos(rot)
- const tx=w*(.53-.08*pull),ty=h*(.48+.06*pull)
+ const tx=w*(.54+.04*pull),ty=h*(.43+.04*pull)
  const followX=(tx-w/2)/u-zoom*sx,followY=(ty-h/2)/u-zoom*sy
  const medal=box.querySelector('.burst')
- medal.setAttribute('transform','translate('+followX*(1-release)+' '+followY*(1-release)+') scale('+zoom+')')
+ medal.setAttribute('transform','translate('+followX*(1-release)+' '+followY*(1-release)+') rotate('+roll+') scale('+zoom+')')
  const reveal=smooth(.32,.65,p)
- for(const rail of box.querySelectorAll('.rail'))rail.setAttribute('stroke-width',.42+2.98*reveal)
- for(const rail of box.querySelectorAll('.thread'))rail.setAttribute('stroke-width',.09+.81*reveal)
- for(const glint of box.querySelectorAll('.glint')){
-  const shine=-1.83+1.22*smooth(0,.5,p)
-  glint.setAttribute('transform','translate('+5.14*Math.cos(shine)+' '+5.14*Math.sin(shine)+') rotate(21)')
+ for(const rail of box.querySelectorAll('.rail,.thread')){
+  rail.setAttribute('stroke-width',rail.classList.contains('rail') ? .2+3.2*reveal:.08+.82*reveal)
+  rail.setAttribute('opacity',smooth(.12,.56,p))
  }
  box.querySelector('.softglow').style.visibility=p<.27?'hidden':'visible'
  box.querySelector('.softglow').setAttribute('r',90+61*reveal)
@@ -187,8 +261,12 @@ class OrbitalMedal extends HTMLElement{
  connectedCallback(){
   this.big=this.hasAttribute('data-stage')
   this.dots=this.querySelectorAll('.satellite')
+  this.ship=this.querySelector('.pioneiro')
   this.ring=this.querySelector('.float')
   if(this.big){
+   this.burn=this.ship.querySelector('.burn')
+   this.flames=this.burn.querySelectorAll('path')
+   this.embers=this.ship.querySelector('.wake').children
    this.lights=this.querySelector('.lights')
    this.waves=this.querySelectorAll('.wave')
    this.wisps=this.querySelector('.wisps')
@@ -236,11 +314,7 @@ class OrbitalMedal extends HTMLElement{
    this.ring.setAttribute('transform','translate(0 '+3*Math.sin(time*1.2)+')')
   }
   this.p=p
-  const a=angle(p)+time*.83
-  for(const dot of this.dots){
-   dot.setAttribute('transform','translate('+139*Math.cos(a)+' '+41*Math.sin(a)+')')
-   dot.setAttribute('opacity',Number((Math.sin(a)>=0)===Boolean(+dot.dataset.front)))
-  }
+  fly(this,p,time)
  }
 }
 customElements.define('rn-medal',OrbitalMedal)
