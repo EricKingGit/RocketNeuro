@@ -104,7 +104,7 @@ function home(){
 __ATLAS__
 function atlas(index){atlasUI.mount(index)}
 function topicList(){
- modal(`<h2>Temas de ${h(cert.id)}</h2><div class="rnList">${topics().map(t=>`<button data-click="show.atlas ${t.i}">${h(t.name)} ${ic('ChevronRight',16)}</button>`).join('')}</div>`)
+ modal(`<h2>Temas de ${h(cert.id)}</h2><div class="rnList">${topics().map(t=>`<button data-click="show.atlas ${t.i}">${t.i+1}. ${h(t.name)} · ${achievements.mastery(t.scored)} ${ic('ChevronRight',16)}</button>`).join('')}</div>`)
 }
 function practice(){
  const t=topics()[topic];

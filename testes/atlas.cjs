@@ -16,6 +16,11 @@ const {pathToFileURL}=require('node:url')
    assert.equal(await page.locator('.comet').count(),0)
    assert(await layer.evaluate(c=>c.clientWidth===c.parentElement.clientWidth&&
     c.clientHeight>c.parentElement.clientHeight*.6&&getComputedStyle(c).pointerEvents==='none'))
+   if(kind==='system'||kind==='surface'){
+    const ship=page.locator('.strip .cruiser img')
+    await ship.evaluate(el=>el.decode())
+    assert.equal(await ship.evaluate(el=>el.naturalWidth),420)
+   }
    const original=await layer.elementHandle()
    const nursery=page.locator('.sector > canvas.nursery')
    assert.equal(await nursery.count(),kind==='sector'?1:0)
@@ -28,6 +33,16 @@ const {pathToFileURL}=require('node:url')
    const initial=await motion()
    await act('motion')
    assert.notEqual(await motion(),initial)
+   if(kind==='system'||kind==='surface'){
+    const flight=await page.locator('.cruiser').evaluate(async ship=>{
+     const anim=ship.getAnimations()[0]
+     await anim.ready
+     const t=anim.currentTime
+     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
+     return [anim.effect.getTiming().duration,anim.playState,anim.currentTime===t]
+    })
+    assert.deepEqual(flight,[16000,initial==='on'?'paused':'running',initial==='on'])
+   }
    if(kind==='sector'&&initial==='on'){
     // A pausa também congela as rotas e o fundo, inclusive ao mover o ponteiro.
     const pixels=()=>nursery.evaluate(c=>c.toDataURL())
@@ -108,6 +123,30 @@ const {pathToFileURL}=require('node:url')
    }),[1,2])
    await page.evaluate(()=>rocket.atlas())
   }
+  // Todas as rotas, incluindo as provas compartilhadas entre dois objetivos.
+  const paths=[['AZ-104','AZ-305'],['AI-103','AB-100'],['AZ-104','AZ-400'],['AZ-401'],['AZ-104'],['AI-103'],['SFPC'],['GH-900']]
+  for(const [i,ids] of paths.entries()){
+   await page.evaluate(i=>rocket.atlasUI.openRoute(i<6?0:i-5,i<6?i:0),i)
+   const strip=page.locator('.strip')
+   assert.deepEqual(await strip.locator('[data-act^="leg:"] strong').allTextContents(),ids)
+   assert.deepEqual(await strip.locator('small b').allTextContents(),await page.evaluate(ids=>
+    ids.map(id=>achievements.mastery(byCode.get(id).scored)),ids))
+   assert(await strip.evaluate(el=>{
+    const area=el.getBoundingClientRect()
+    let left=area.left
+    return [...el.querySelectorAll('button')].every(btn=>{
+     const box=btn.getBoundingClientRect(),ok=box.left>=left&&box.right<=area.right&&box.top-area.top>33
+     left=box.right
+     return ok
+    })
+   }))
+   await act('leg:'+(ids.length-1))
+   await page.waitForSelector('.terrain.ready')
+   assert.equal(await strip.locator('[aria-pressed=true] strong').textContent(),ids.at(-1))
+   assert.equal(await page.evaluate(()=>cert.id),ids.at(-1))
+  }
+  await page.locator('.strip .target').click()
+  assert.match(await page.innerText('#modal'),/GitHub Foundations/)
   assert.deepEqual(errors,[])
   console.log('Atlas offline OK · 3 galáxias, rota AZ-305, conquista, busca, 5 mapas, material e laboratórios.')
  }finally{await browser.close()}

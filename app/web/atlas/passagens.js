@@ -149,16 +149,21 @@ function flybySchedule(){
  }
 }
 
+// A trilha e as travessias do Atlas usam a mesma nave.
+const pioneerSrc=(()=>{
+ const vertical=(id,colors)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>'
+ const wing='<path d="M1 -9C-6 -23 -27 -34 -43 -29L-34 -20L-30 -10Z" fill="url(#fin)" stroke="#9fe4ff"/><path d="M-43 -29Q-24 -35 -3 -14Q-28 -30 -43 -29" fill="#73caff"/><path d="M-36 -25L-23 -22L-7 -13L-28 -16Z" fill="#163f98"/>'
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="-49 -35 105 70"><defs>'+
+  vertical('fin',['8ae9ff','297fff','174acd','092681','4993ff'])+vertical('hull',['99cfff','fbffff','ffffff','e3f1ff','9cbcf6','5e81cc','cefaff'])+vertical('engine',['d9eeff','354f89','0b1940','5477bc','1b2f61'])+vertical('port',['061435','0660a3','39ecff','20369c'])+
+  '</defs><path d="M-30 -8L-42 -10L-42 10L-30 8Z" fill="url(#engine)" stroke="#a1ccff"/>'+wing+'<g transform="scale(1 -1)">'+wing+'</g><path d="M-33 -11C-12 -19 23 -22 51 0C24 22 -12 19 -33 11Q-38 0 -33 -11Z" fill="url(#hull)" stroke="#bdedff" stroke-width="1.2"/><path d="M27 -12Q42 -8 51 0Q41 8 27 12Q32 0 27 -12M-26 -13Q-31 0 -26 13L-32 11Q-36 0 -32 -11ZM-33 0L-10 -4L-3 0L-10 4Z" fill="url(#fin)"/><circle cx="11" r="11.5" fill="url(#engine)" stroke="#ecfcff"/><circle cx="11" r="9.7" fill="url(#hull)"/><circle cx="11" r="8.3" fill="url(#port)" stroke="#061836"/><ellipse cx="8" cy="-4" rx="2.5" ry="1.7" fill="white"/><path d="M-19 -12Q9 -19 33 -9" stroke="white" stroke-width="1.6" fill="none"/></svg>')
+})()
+
 let flybys=null
 function startFlybys(canvas,kind){
  const ship=new Image()
  const two=Math.PI*2,clamp=x=>Math.min(1,Math.max(0,x))
  const rng=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- const vertical=(id,colors)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>'
- const wing='<path d="M1 -9C-6 -23 -27 -34 -43 -29L-34 -20L-30 -10Z" fill="url(#fin)" stroke="#9fe4ff"/><path d="M-43 -29Q-24 -35 -3 -14Q-28 -30 -43 -29" fill="#73caff"/><path d="M-36 -25L-23 -22L-7 -13L-28 -16Z" fill="#163f98"/>'
- ship.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="-49 -35 105 70"><defs>'+
-  vertical('fin',['8ae9ff','297fff','174acd','092681','4993ff'])+vertical('hull',['99cfff','fbffff','ffffff','e3f1ff','9cbcf6','5e81cc','cefaff'])+vertical('engine',['d9eeff','354f89','0b1940','5477bc','1b2f61'])+vertical('port',['061435','0660a3','39ecff','20369c'])+
-  '</defs><path d="M-30 -8L-42 -10L-42 10L-30 8Z" fill="url(#engine)" stroke="#a1ccff"/>'+wing+'<g transform="scale(1 -1)">'+wing+'</g><path d="M-33 -11C-12 -19 23 -22 51 0C24 22 -12 19 -33 11Q-38 0 -33 -11Z" fill="url(#hull)" stroke="#bdedff" stroke-width="1.2"/><path d="M27 -12Q42 -8 51 0Q41 8 27 12Q32 0 27 -12M-26 -13Q-31 0 -26 13L-32 11Q-36 0 -32 -11ZM-33 0L-10 -4L-3 0L-10 4Z" fill="url(#fin)"/><circle cx="11" r="11.5" fill="url(#engine)" stroke="#ecfcff"/><circle cx="11" r="9.7" fill="url(#hull)"/><circle cx="11" r="8.3" fill="url(#port)" stroke="#061836"/><ellipse cx="8" cy="-4" rx="2.5" ry="1.7" fill="white"/><path d="M-19 -12Q9 -19 33 -9" stroke="white" stroke-width="1.6" fill="none"/></svg>')
+ ship.src=pioneerSrc
  function glow(c,x,y,r,color,alpha=1){
   c.save();c.globalAlpha*=alpha
   const g=c.createRadialGradient(x,y,0,x,y,r)

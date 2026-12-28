@@ -65,13 +65,13 @@ function selectExam(index){
  cert=byCode.get(code())
  if(cert!==selectedExam){scope='one';labIndex=0}
  save()
- groups=topics()
+ groups=topics().map(group=>({...group,star:studyStar(group)}))
  const next=groups.findIndex(x=>x.review.length)
  const start=groups.findIndex(x=>x.done<x.scored.length)
  t=groups[index]?index:next>=0?next:start>=0?start:0
  topic=t;selectedExam=cert;offset=Math.floor(t/7)*7
 }
-function skillPage(){return skills().slice(offset,offset+7)}
+function skillPage(){return groups.slice(offset,offset+7)}
 
 function travel(from){
  const target=$('.terrain')||$('.systemspace')||$('.skyfield')||$('.route')||$('.sky')

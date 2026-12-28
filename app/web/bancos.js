@@ -131,7 +131,7 @@ async function loadLibrary(){
      catch{libraryIssue='Uma prova local está incompatível. Confira seus pacotes de origem.'}
    }
  }catch{libraryIssue='O armazenamento de provas está indisponível. Abra o aplicativo em um perfil com armazenamento local habilitado.'}
- cert=byCode.get(previous)||exams[0];initialTracks();rocket.start();
+ cert=byCode.get(previous)||exams[0];initialTracks();achievements.syncPeaks();rocket.start();
  if(libraryIssue)$('error').textContent=libraryIssue;
  return true
 }
@@ -154,7 +154,10 @@ async function persistBank(id,raw,expected=library.get(id),recover=false){
     tx.oncomplete=resolve;tx.onabort=()=>reject(Error(reason))
  });
  if(alias)reservePersonalCode(id,library);
- if(b)installBank(b);
+ if(b){
+  installBank(b)
+  if(b.qs.length)achievements.syncPeaks([byCode.get(id)])
+ }
  else{installBank({id,qs:[]});library.delete(id);if(cert.id!==previous)save()}
  rebuildTracks()
  return b

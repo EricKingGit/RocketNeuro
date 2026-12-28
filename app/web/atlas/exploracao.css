@@ -6,7 +6,6 @@
 .detail .row,.skill{line-height:1.33}
 .detail .kicker{flex:none}
 .crumbs .middle{color:var(--blue)}
-.surface .strip .planet,.system .strip .planet{background-size:contain}
 .waypoint .skyname{line-height:1.3}
 .macro .w2{top:66%}.sky .caption{bottom:4%}
 @media(min-width:821px){
@@ -27,7 +26,7 @@
  .context:has(nav) .crumbs .lastcrumb{margin-left:auto;max-width:48%;line-height:1.2;justify-content:flex-end;text-align:right}
  .sky .waypoint .skyname{max-width:38vw;padding:8px;font-size:12px}.macro .caption{font-size:12px}
  .sky .waypoint .skyname small{font-size:10px}.sky .skyhead{pointer-events:none}.detail h2{font-size:20px}
- .sky.macro{height:clamp(383px,100vw,478px)}.sky.surface{height:clamp(473px,123vw,560px)}
+ .sky.macro{height:clamp(383px,100vw,478px)}.sky.surface{height:clamp(540px,calc(123vw + 67px),627px)}
  .sky .planetnode .skyname{white-space:nowrap}.sky .w2{top:65%}.sky .macro .w1{top:24%}
  .planethead .rotateGroup [data-act=spin]{width:44px;padding:0}
 }
@@ -77,15 +76,14 @@
 .practice p.helper{font-size:13px;line-height:1.5;color:var(--dim);margin:9px 0 13px;min-height:38px}
 .practice .skillsHead,.practice .labShelf{margin:9px 0 3px;min-height:31px}.practice .skillsHead h3{font-size:14px}.practice .skills{margin:4px 0 0;gap:5px}
 .practice .skill{min-height:44px;padding:6px 10px;font-size:13px}.practice .skill.selected{box-shadow:inset 0 0 0 1px var(--rim)}
-.practice .inclusive .skill.selected{box-shadow:none;background:var(--well)}.practice .inclusive .skill i{background:var(--on);color:var(--blue)}
-.practice .inclusive .skill i svg{margin:0;color:var(--blue);fill:none}.practice .summary{font-size:12px;color:var(--dim);text-align:center;padding:6px 0 9px}.practice .summary strong{color:var(--txt)}
+.practice .inclusive .skill.selected{box-shadow:none;background:var(--well)}
+.practice .summary{font-size:12px;color:var(--dim);text-align:center;padding:6px 0 9px}.practice .summary strong{color:var(--txt)}
 .practice .push{min-height:6px}.practice .primary{margin-top:2px;min-height:48px;font-size:14px}.practice .primary[data-act=launchLab] svg{fill:none}.practice .plain{color:var(--blue)}.practice .labShelf strong{line-height:1.3}
 .labcount{font-size:12px;color:var(--dim);margin-bottom:8px}
 .labsList{display:grid;gap:6px;max-height:258px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:3px;margin:0 -3px 12px}
 .labPick{display:flex;text-align:left;align-items:center;justify-content:flex-start;gap:11px;background:var(--well);padding:10px 12px;min-height:73px;border:1px solid transparent}
 .labPick strong,.labPick small{display:block;white-space:normal;line-height:1.38}.labPick small{font-size:11px;margin-top:4px}.labPick strong{font-size:13px}.labPick .grow{flex:1}
 .labPick.chosen,.labPick:hover{background:var(--on);border-color:var(--rim)}.labPick .labNum{color:var(--blue);font-size:12px}.labPick.chosen>svg{color:var(--blue)}
-.fullPlanet .pinpoint button span{background:#195ec6;outline:2px solid #c8e7ff;outline-offset:3px}
 .fullPlanet .selectPlace button{display:none}
 @media(max-width:1100px){.practice{padding:16px}.node .coord{font-size:13px;max-width:17vw}.practice .toggle button{padding:0 4px}.skyTabs button{padding:0 9px}}
 @media(max-width:965px){.skyTabs{width:auto}.skyTabs button{font-size:12px;gap:4px;padding:0 9px}.skyTabs svg{display:none}.node .coord{max-width:17vw}.practice h2{font-size:20px}.practice .skills{grid-template-columns:1fr}.practice .toggle button{min-width:0;padding:0 4px}.practice .activity button svg{width:16px}}
@@ -182,7 +180,7 @@ strong{font-weight:790}small{font-size:12px;font-weight:630;color:var(--mid)}.ro
  .chart.galaxies{inset:18% 1% 9%}.gtitle,.gal.g1 .gtitle{flex-direction:row;align-items:center;gap:6px;min-width:118px;padding:7px 12px;top:calc(50% + clamp(29px,7cqw,39px));border-radius:12px}.gtitle>svg:first-child{width:16px}.gtitle>svg:last-child{display:none}.gtitle strong{font-size:14px}.gtitle small{font-size:11px}.gal.g0 .gtitle{top:calc(50% + clamp(35px,9cqw,47px))}.gal>img{max-width:310px}.four .gal>img{max-width:228px}.gal{height:42%}.gal.g0{z-index:1}
  .next{gap:9px 12px;margin-top:10px;padding:14px;min-height:0;border-radius:16px;display:grid;grid-template-columns:1fr 44px}.next .stack{grid-column:1/-1;gap:4px}.next .stack .label{font-size:10px}.next .stack strong{font-size:16px;line-height:1.35}.next .primary{min-height:44px}.next .square{grid-column:2}
  .world.field{display:flex;flex-direction:column;min-height:0}.world .hud{position:relative;padding:10px;top:auto;left:0;right:0;gap:3px}.hud .softback,.hud .jump{font-size:12px;gap:5px;padding:0 6px}.hud .glass{font-size:12px;padding:0 8px}.hud svg{width:16px}.hud .ico{width:44px}.hud>span{display:none}.world:after{background:linear-gradient(0deg,#081428e6 35%,transparent 68%)}.world .rotor{min-height:0;height:clamp(236px,73vw,362px);width:100%}.world .terrain{width:min(88cqh,80cqw)}
- .pinpoint button span{width:27px;height:27px;font-size:12px}.brief{margin:14px 18px 19px;max-width:none}.brief h1{font-size:24px;margin:7px 0}.brief .label{font-size:10px}.brief>.row{margin-top:7px}.brief .focusBox{padding:13px;margin:14px 0}.focusBox .progress{margin-top:8px;font-size:12px}.focusBox h3{font-size:17px}.brief .primary{flex:1;padding:0 8px;min-height:45px;white-space:nowrap}.brief .cta{flex-wrap:nowrap;gap:4px}.brief .more{font-size:12px;gap:3px}.brief .row small{font-size:11px}
+ .brief{margin:14px 18px 19px;max-width:none}.brief h1{font-size:24px;margin:7px 0}.brief .label{font-size:10px}.brief>.row{margin-top:7px}.brief .focusBox{padding:13px;margin:14px 0}.focusBox .progress{margin-top:8px;font-size:12px}.focusBox h3{font-size:17px}.brief .primary{flex:1;padding:0 8px;min-height:45px;white-space:nowrap}.brief .cta{flex-wrap:nowrap;gap:4px}.brief .more{font-size:12px;gap:3px}.brief .row small{font-size:11px}
  .dock{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.dock button{min-height:60px;padding:8px 10px;gap:9px}.dock .mini{display:grid;width:30px;height:32px}.dock .stack{margin:0;align-items:flex-start}.dock .stack b{font-size:13px}.dock .stack small{font-size:10px}.dock button:last-child{grid-column:1/-1}
  .fleet{grid-auto-flow:row;grid-auto-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:4px;inset:24% 3% 14%}.station{flex-direction:row;justify-content:flex-start;gap:12px;height:100%}.station .title{text-align:left;align-items:flex-start}.stationArt{height:100%;width:38%;flex:none}.station .title strong{font-size:16px}.stationArt img{max-width:125px}.station .title small{font-size:12px}.single .station{flex-direction:column;justify-content:center;gap:0}.single .stationArt{width:84%;height:68%}.single .stationArt img{max-width:240px}.single .title{align-items:center}.single .title strong{font-size:20px}
  .field.road{min-height:clamp(530px,calc(100dvh - 270px),710px)}.road .maphead h1{font-size:22px;margin-top:2px;line-height:1.16}.road .maphead p{font-size:12px;margin-top:6px}.road .chart{inset:24% 4% 5%}.stop{min-width:54px}.stopArt{width:clamp(77px,23cqw,120px)}.stop.hot .stopArt{width:clamp(90px,25cqw,140px)}.waytag{top:calc(100% + 10px);min-width:136px;gap:2px}.waytag b{font-size:16px}.waytag small{font-size:11px}.medal{width:clamp(61px,17cqw,90px)}.current{bottom:calc(100% + 8px);padding:4px 8px;font-size:10px;gap:4px}.ship{width:46px}
@@ -208,4 +206,3 @@ strong{font-weight:790}small{font-size:12px;font-weight:630;color:var(--mid)}.ro
 .sky .planetFlag svg{fill:none;color:#bed1e8}
 .sky .planetCup svg{fill:none;color:#ffdc75;filter:drop-shadow(0 0 5px #ffae38)}
 .detail .line .earned{color:light-dark(#895000,#ffd687);filter:drop-shadow(0 0 6px #f1ae4c50)}
-.practice .skill small{font-size:12px;white-space:nowrap}

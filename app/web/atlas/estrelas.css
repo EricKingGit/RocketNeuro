@@ -1,0 +1,42 @@
+.starOrbit{
+ display:block;width:42px;height:42px;flex:none;overflow:visible;
+ border-radius:50%;background:#071730f5;pointer-events:none;
+ box-shadow:0 0 0 1px #afdaff42,0 3px 10px #0006;
+ font-family:Manrope,Arial,sans-serif;letter-spacing:-.04em
+}
+.starOrbit .crystal{filter:drop-shadow(0 1px 2px #02091ca8) drop-shadow(0 0 3px color-mix(in srgb,var(--tone) 45%,transparent))}
+.starOrbit[data-rank="0"] .crystal{filter:none}
+.pinpoint .starOrbit{width:50px;height:50px;transition:scale .18s}
+.pinpoint button:is(.chosen,:hover,:focus-visible) .starOrbit,.fullPlanet .pinpoint .starOrbit{
+ outline:1px dashed #e1f4ff;outline-offset:4px;box-shadow:0 0 20px color-mix(in srgb,var(--tone) 62%,transparent),0 3px 10px #0009
+}
+.pinpoint button:hover .starOrbit{scale:1.08}
+:host([data-motion=on]) .pinpoint .chosen .starOrbit{animation:starSelect .48s ease-out}
+:host([data-motion=on]) .starOrbit .glint{transform-box:fill-box;transform-origin:center;animation:starGlint 2.6s ease-in-out infinite}
+@keyframes starSelect{0%{transform:scale(.8) rotate(-12deg)}60%{transform:scale(1.12) rotate(4deg)}100%{transform:none}}
+@keyframes starGlint{0%,65%,100%{transform:scale(.6);opacity:.55}82%{transform:scale(1.75) rotate(90deg);opacity:1}}
+.detail .skill{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;
+ padding:5px 10px;line-height:1.28;min-height:54px;background:transparent;
+ --ink:var(--tone);--track:#293e5a
+}
+:host-context([data-theme=light]) .detail .skill{
+ --ink:color-mix(in srgb,var(--tone) 32%,#081932);
+ --track:#c7d8ed
+}
+.detail .skill.selected{background:var(--on);color:var(--txt);box-shadow:inset 0 0 0 1px var(--rim)}
+.detail .skill .subject{min-width:0}
+.detail .skill small{white-space:nowrap;font-size:14px;font-weight:800;color:var(--ink);min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.masteryBar{display:block;background:var(--track);height:4px;border-radius:5px;margin-top:6px}
+.masteryBar b{display:block;height:100%;background:var(--tone);border-radius:inherit}
+:host-context([data-theme=light]) .masteryBar b{background:color-mix(in srgb,var(--tone) 58%,#203156)}
+.surface:not(.fullPlanet) .placetitle small{font-size:12px;letter-spacing:0;line-height:1.3;color:var(--tone);margin-top:4px}
+.surface:not(.fullPlanet) .placetitle strong{margin:0;font-size:17px}
+@media(max-width:620px){
+ .pinpoint .starOrbit{width:44px;height:44px}
+ .pinpoint button{width:44px;height:44px}
+ .detail .skill{padding:5px 8px;gap:9px}
+ .detail .skill small{font-size:13px}
+ .surface:not(.fullPlanet) .placetitle strong{font-size:13px}
+ .surface:not(.fullPlanet) .placetitle small{margin-top:2px;font-size:11px}
+}

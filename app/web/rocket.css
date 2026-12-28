@@ -219,7 +219,7 @@ body.focused #nav,.focused .rnRail{display:none}
 #nav .exam{overflow-wrap:anywhere}
 #modal [hidden]{display:none!important}
 .rnPrize{display:flex;align-items:center;gap:8px;color:var(--warn);font-weight:800;margin-bottom:8px}
-.rnPrize svg{fill:currentColor}
+.rnPrize svg{fill:white;stroke:#8da9ce;filter:drop-shadow(0 0 4px #97baff80)}
 body[data-v="2"] main{padding-top:14px}
 @media(max-width:950px){#nav.unfold .exams .cap{display:block;flex-basis:100%}#nav.unfold{max-height:85vh;overflow:auto}}
 

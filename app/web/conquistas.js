@@ -30,7 +30,7 @@ flask:'<path d="M8 2h8m-7 0v7L3 19q-1 3 2 3h14q3 0 2-3L15 9V2M6 14h12"/><circle 
 trophy:'<path d="M6 3h12v6a6 6 0 0 1-12 0zm0 2H2v2q0 6 5 6m11-8h4v2q0 6-5 6m-5 2v6m-5 0h10"/>'
 }
 const icon=n=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[n]+'</svg>'
-const tiers=['','Bronze','Prata','Ouro','Diamante'],cuts=[0,.25,.5,.8,1]
+const tiers=['','Bronze','Prata','Ouro','Diamante'],cuts=[0,.25,.5,.75,1]
 const palette=[['#a0aec3','#405578'],['#ffc89d','#bd5c33'],['#effaff','#6c8fb4'],['#fff19e','#f59621'],['#b0fbff','#27bce3'],['#9bd6ff','#3571ed'],['#dabaff','#9655f4'],['#aaffdf','#1cbe97']]
 const medal=(i,shape,key,big=false,intro=false)=>medals.render(i,shape,paths[shape],key,big,intro)
 const replayIcon='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.6 7"/></svg>'
@@ -77,6 +77,7 @@ function restore(copy){
  let count=0
  for(const [k,r] of copy)if(archive.get(k)!==r)count++
  if(count){archive=copy;persist()}
+ syncPeaks()
  return count
 }
 try{archive=merge(JSON.parse(localStorage.getItem(store)||'[]'))}catch{warning()}
@@ -108,8 +109,11 @@ function readGrade(r,v){
   v.recovered=true
  }
 }
-const percent=(n,total)=>total?Math.floor(100*n/total)+'%':'—'
-const mastery=qs=>percent(qs.filter(mastered).length,qs.length)
+const percentage=(n,total)=>total?Math.floor(100*n/total):null
+const percent=(n,total)=>total?percentage(n,total)+'%':'—'
+const masteryValue=qs=>percentage(qs.filter(mastered).length,qs.length)
+const mastery=qs=>qs.length?masteryValue(qs)+'%':'—'
+const masteryTier=value=>cuts.reduce((best,cut,i)=>value>=cut*100?i:best,0)
 function stats(e=cert){
  const map=new Map(e.topics.map(name=>[name,{name,qs:[],count:0,hits:0}]))
  let count=0,recovered=0
@@ -123,7 +127,7 @@ function stats(e=cert){
  const peaks=new Map(entry(e).peaks),rows=[...map.values()]
  for(const t of rows){
   t.size=t.qs.length
-  t.tier=t.size?cuts.reduce((best,c,i)=>t.count>=Math.ceil(t.size*c)?i:best,0):0
+  t.tier=masteryTier(percentage(t.count,t.size))
   t.peak=Math.max(t.tier,peaks.get(t.name)||0)
  }
  const scored=rows.filter(t=>t.size)
@@ -132,14 +136,29 @@ function stats(e=cert){
 }
 const score=s=>s.results.filter(r=>r.sure).length
 const passed=s=>s.challenge&&s.total===s.items.length&&score(s)>=s.challenge
-function unlock(d,s,labs){
- const record=entry(cert),peaks=new Map(record.peaks),news=[]
+function updatePeaks(record,d){
+ const peaks=new Map(record.peaks),news=[]
  for(const t of d.rows){
   if(t.tier>(peaks.get(t.name)||0)){
    peaks.set(t.name,t.tier)
-   news.push({label:tiers[t.tier]+' · '+h(t.name),art:[t.tier,topicShape(t.name)]})
+   news.push(t)
   }
  }
+ if(news.length)record.peaks=[...peaks]
+ return news
+}
+// Atualiza os marcos também para quem já tinha progresso antes da mudança de faixas.
+function syncPeaks(catalog=exams){
+ if(!Object.keys(db).length)return
+ let changed=false
+ for(const e of catalog){
+  const record=entry(e)
+  if(updatePeaks(record,stats(e)).length){archive.set(id(e),record);changed=true}
+ }
+ if(changed)persist()
+}
+function unlock(d,s,labs){
+ const record=entry(cert),news=updatePeaks(record,d).map(t=>({label:tiers[t.tier]+' · '+h(t.name),art:[t.tier,topicShape(t.name)]}))
  const win=(key,label,ok)=>{
   if(ok&&!record.won.includes(key)){record.won.push(key);news.push({key,label,art:emblems[key]})}
  }
@@ -148,7 +167,7 @@ function unlock(d,s,labs){
  win('recovery','Volta por cima',d.recovered&&d.recovered>=Math.min(5,cert.scored.length))
  win('science','Cientista',labs?.goal&&labs.done>=labs.goal)
  win('challenge','Desafio '+h(cert.id),s&&passed(s))
- if(news.length){record.peaks=[...peaks];archive.set(id(cert),record);persist()}
+ if(news.length){archive.set(id(cert),record);persist()}
  return news
 }
 function labStats(){
@@ -294,7 +313,7 @@ function dashboard(intro){
  <div class="box"><div class="row between"><h3>Domínio por assunto</h3>
  <button class="help" data-click="achievement help" aria-expanded="${help}">Como funciona?</button></div>
  ${help?`<p class="helper">Para consolidar uma questão, acerte duas vezes sem dúvida com pelo menos 24 horas de intervalo. Erro ou dúvida reinicia a contagem dessa questão. Cartões e discussões ficam fora do cálculo.</p>
- <p class="helper">O domínio mede a parcela de questões com nota já consolidadas. Bronze aos 25%, prata aos 50%, ouro aos 80% e diamante aos 100%. Você mantém as medalhas mesmo se o domínio cair.</p>`:''}
+ <p class="helper">O domínio mede a parcela de questões com nota já consolidadas. Bronze aos 25%, prata aos 50%, ouro aos 75% e diamante aos 100%. Você mantém as medalhas mesmo se o domínio cair.</p>`:''}
  <div class="subjects">${d.rows.map(row).join('')}</div></div>
  ${nextAward(d.rows[sel],intro==='next')}</div>
  ${collection(d,labs,intro==='detail')}`
@@ -362,5 +381,5 @@ function finish(s){
  <button class="cta" data-click="go achievements">Ver conquistas ${icon('right')}</button>
  <button data-click="achievement challenge">Refazer desafio</button></div></div>`,'achievements')
 }
-return {home,refresh,action,mastery,entry,trophy,grade,readGrade,afterAnswer,finish,checkLabs,labAward,backup,merge,restore}
+return {home,refresh,action,mastery,masteryValue,masteryTier,syncPeaks,entry,trophy,grade,readGrade,afterAnswer,finish,checkLabs,labAward,backup,merge,restore}
 })()

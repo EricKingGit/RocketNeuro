@@ -18,7 +18,7 @@ Em **Gerenciar provas**, galáxia e objetivo são opcionais. Os arquivos antigos
 
 Você pode pausar uma rodada por prova enquanto o aplicativo estiver aberto. Iniciar outra rodada da mesma prova substitui a anterior. As respostas corrigidas continuam no histórico após fechar.
 
-Na tela **Explorar galáxias**, o foguete Pioneiro, cometas e meteoritos cruzam o mapa em três tamanhos. O botão de pausa interrompe as animações. Se você prefere movimento reduzido no dispositivo, elas começam pausadas.
+Cada galáxia tem sua própria combinação de cores, nebulosas e aglomerados de estrelas. O foguete Pioneiro, cometas e meteoritos cruzam o mapa em três tamanhos e também aparecem ao explorar sistemas e planetas. O botão de pausa interrompe as animações. Se você prefere movimento reduzido no dispositivo, elas começam pausadas.
 
 ## Usar a partir do código-fonte
 
@@ -126,7 +126,7 @@ As provas locais ficam em IndexedDB, no perfil do aplicativo ou do navegador. **
 | GitHub | GH-900 | 14 | 14 |
 | **Total** | **8 provas** | **822** | **772** |
 
-No **Mapa de estudos**, abra **Galáxias** e escolha a instituição. Cada sistema reúne as provas de um objetivo. Escolha um planeta e toque em um continente para estudar aquela competência. Você pode girar o planeta, pausar o movimento ou escolher um tema na lista. O primeiro acerto com nota em cada competência rende uma estrela. A AZ-104 aparece em mais de um sistema e mantém um único histórico.
+No **Mapa de estudos**, abra **Galáxias** e escolha a instituição. Cada sistema reúne as provas de um objetivo. Escolha um planeta e toque em um continente para estudar aquela competência. Você pode girar o planeta, pausar o movimento ou escolher um tema na lista. O número dentro da estrela identifica a competência. O primeiro acerto com nota deixa a estrela branca. O anel, a cor e o percentual na lista mostram o domínio atual, que pode subir ou cair. Na trilha abaixo do sistema ou planeta, o anel ao redor de cada prova mostra o domínio da prova inteira. Selecione uma prova para abrir o planeta ou **Objetivo** para consultar os requisitos. A AZ-104 aparece em mais de um sistema e mantém um único histórico.
 
 As cinco novas trilhas trazem questões autorais, exercícios práticos e links para os guias dos provedores. Veja as [fontes e licenças dos laboratórios](certificacoes/FONTES-ATLAS.md). O mapa apresenta uma seleção de caminhos de estudo. Consulte o provedor para conferir os requisitos da credencial e a disponibilidade do exame.
 
@@ -137,7 +137,7 @@ As provas importadas aparecem em **Meu universo**. Se uma prova pessoal já usav
 Abra **Conquistas** pelo troféu no topo do app. Em **Minhas provas**, você pode registrar uma aprovação ou remover a indicação. A bandeira é um registro pessoal, sem envio de documentos. O troféu dourado reconhece o desempenho no desafio do RocketNeuro. A validação oficial de credenciais cabe ao provedor da prova.
 
 - O domínio é a porcentagem de questões pontuáveis consolidadas no assunto ou na prova. Acerte a mesma questão sem dúvida duas vezes com intervalo mínimo de 24 horas. Erro ou dúvida reinicia a contagem dessa questão. Cartões e discussões ficam de fora. Um acerto antigo com data e resultado seguro pode valer como primeiro acerto.
-- As medalhas de bronze, prata, ouro e diamante são permanentes e correspondem a 25%, 50%, 80% e 100% de domínio por assunto. Selecione um assunto para ver o que falta e treinar.
+- As medalhas de bronze, prata, ouro e diamante são permanentes e correspondem a 25%, 50%, 75% e 100% de domínio por assunto. Selecione um assunto para ver o que falta e treinar.
 - Selecione uma medalha ou uma conquista da coleção para ver a animação Órbita com Aurora. O foguete Pioneiro e seu rastro acompanham a cor da medalha. A seta circular repete a entrada de dois segundos. Use o botão de pausa para interromper o movimento. O app respeita a preferência do dispositivo por movimento reduzido.
 - As provas importadas recebem medalhas automaticamente. O símbolo identifica o assunto e a cor indica o nível. Para assuntos com o mesmo nome do catálogo, o app reutiliza o símbolo correspondente. Para os demais, escolhe pela ordem dos assuntos. O desafio usa um troféu e o código da prova.
 - O desafio opcional exige 80% de acertos sem dúvida. Ele sorteia uma questão por assunto, até dez, e completa cinco questões quando há poucos assuntos e o banco permite. Bancos menores usam todas as questões com nota. Cada resposta também conta para a revisão.

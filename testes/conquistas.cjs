@@ -174,7 +174,7 @@ const {pathToFileURL}=require('node:url'),fs=require('node:fs')
    return [levels,new Map(achievements.entry(cert).peaks).get(qs[0].tema),achievements.mastery(qs)]
   })
   assert.equal(tiers[1],4);assert.notEqual(tiers[2],'100%')
-  assert.deepEqual(tiers[0],tiers[0].map((_,i)=>[.25,.5,.8,1].filter(x=>i+1>=x*tiers[0].length).length||undefined))
+  assert.deepEqual(tiers[0],tiers[0].map((_,i)=>[.25,.5,.75,1].filter(x=>i+1>=x*tiers[0].length).length||undefined))
   await click('help')
   assert.match(await p.innerText('.panels'),/24 horas/)
   await click('subject 0')

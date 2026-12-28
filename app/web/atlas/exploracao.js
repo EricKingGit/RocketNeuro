@@ -51,7 +51,7 @@ function suggestions(search=true){
  let group=-1,pageNum=0
  const personal=gs[3].paths.length
  const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f\s-]/g,'').toLowerCase()
- modal(`<h2>${search?'Buscar prova':points()+' estrelas de estudo'}</h2>${search?'':'<p>O primeiro acerto com nota em cada competência rende uma estrela, compartilhada entre as rotas da mesma prova.</p>'}
+ modal(`<h2>${search?'Buscar prova':points()+' estrelas de estudo'}</h2>${search?'':'<p>O primeiro acerto com nota deixa a estrela branca. A cor e o anel acompanham o domínio atual. Cada competência conta uma vez por prova, mesmo em rotas diferentes.</p>'}
  <input class="mt" id="findAtlas" autocomplete="off" placeholder="Código, nome ou objetivo" aria-label="Buscar prova">
  <div id="atlasFilters" class="atlasFilters"></div><div id="atlasResults" aria-live="polite"></div>`)
  const field=document.getElementById('findAtlas'),filters=document.getElementById('atlasFilters'),results=document.getElementById('atlasResults')
@@ -143,7 +143,7 @@ function studyPanel(){
    cta=allLabs.length?btn('scope:all','Ver todos os laboratórios','primary wide'):btn('activity:quiz','Praticar com questões','primary wide')
   }
  }else{
-  body=`<div class="line skillsHead"><h3>Competências</h3><small>${all?groups.length:1} de ${groups.length} no treino</small></div><div class="skills ${all?'inclusive':''}">${groups.slice(offset,offset+7).map((name,k)=>{const i=k+offset;return btn('skill:'+i,`<i>${all?ic('Check',15):i+1}</i><span>${esc(name)}</span><small>${achievements.mastery(cert.scored.filter(q=>q.tema===name))}</small>${ic('Star',16)}`,'skill'+(done(code(),i)?' won':'')+(all||i===t?' selected':''),all?'Estudar só '+name:name,`aria-pressed="${all||t===i}"`)}).join('')}</div>${groups.length>7?`<div class="line">${btn('page:-1',ic('ChevronLeft'),'square','Anteriores')}<small>${offset/7+1} / ${Math.ceil(groups.length/7)}</small>${btn('page:1',ic('ChevronRight'),'square','Próximas')}</div>`:''}`
+  body=`<div class="line skillsHead"><h3>Competências</h3><small>${all?groups.length:1} de ${groups.length} no treino</small></div>${skillsList(all)}${groups.length>7?`<div class="line">${btn('page:-1',ic('ChevronLeft'),'square','Anteriores')}<small>${offset/7+1} / ${Math.ceil(groups.length/7)}</small>${btn('page:1',ic('ChevronRight'),'square','Próximas')}</div>`:''}`
   cta=btn('runQ',ic('Play',17)+phase()+ic('ArrowRight',18),'primary wide')
  }
  return `<aside class="detail pane practice">${planetHeader()}<h2>${examName}</h2>
@@ -156,14 +156,18 @@ function syncScope(){
  const panel=app.querySelector('.practice')
  if(!panel)return
  const names=app.querySelector('.placetitle')
- names.innerHTML=all?`<small>PLANETA INTEIRO</small><strong>${groups.length} competências</strong>`:`<small>CONTINENTE ${String(t+1).padStart(2,'0')}</small><strong>${esc(groups[t])}</strong>`
+ names.innerHTML=all?`<small>PLANETA INTEIRO</small><strong>${groups.length} competências</strong>`:skillCaption()
  app.querySelector('.surface').classList.toggle('fullPlanet',all)
- app.querySelectorAll('.pinpoint button').forEach((node,i)=>node.classList.toggle('chosen',!all&&i+offset===t))
+ app.querySelectorAll('.pinpoint button').forEach((node,i)=>{
+  node.classList.toggle('chosen',!all&&i+offset===t)
+  node.setAttribute('aria-pressed',String(all||i+offset===t))
+ })
  const selected=panel.querySelector('.labPick.chosen'),box=panel.querySelector('.labsList')
  if(selected&&box)box.scrollTop=Math.max(0,selected.offsetTop-box.offsetTop-68)
 }
 
 function draw(){
+ cruise?.stop();cruise=null
  flybys?.stop();flybys=null
  root.host.dataset.motion=moving?'on':'off'
  if(level===0){
@@ -177,6 +181,7 @@ function draw(){
   syncScope()
  }
  stars();startGlobe()
+ cruise=startCruise($('.strip .route'))
  flybys=startFlybys($('.flybys'),level===0?'galaxies':level===1?'sector':surface?'surface':'system')
 }
 function updatePanel(){

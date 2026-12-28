@@ -53,7 +53,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   assert.equal(await p.locator('#results .qcard').count(),1);
   await ev(()=>pickExam(1));await nav('planet');
   await click('.skill:nth-child(6)');
-  assert.equal(await ev(()=>document.querySelector('#atlasView').shadowRoot.querySelector('.placetitle strong').textContent===cert.topics[5]),true);
+  assert.equal(await p.innerText('.placetitle strong'),'6. '+await ev(()=>cert.topics[5]));
   await click('.detail .primary');assert.equal(await ev(()=>session.items.every(q=>q.tema===cert.topics[5])),true);
   await ev(()=>pickExam(0));await nav('planet');assert.equal(await p.locator('.pinpoint').count(),3);
   await ev(()=>pickExam(2));

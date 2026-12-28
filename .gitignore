@@ -33,6 +33,7 @@ RocketNeuro-????-??-??.json
 # Configuracoes locais e instrucoes de assistentes
 .agents/
 .codex/
+.codex-attachments/
 .claude/
 .cursor/
 .github/skills/

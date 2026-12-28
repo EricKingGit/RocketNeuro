@@ -50,7 +50,7 @@ function activate(ev){
   case 'organize':return go('manage')
   case 'train':return practice()
   case 'search':case 'stars':return suggestions(action==='search')
-  case 'info':return modal('<h2>Como explorar o Atlas</h2><p>Galáxias agrupam instituições. Cada sistema mostra um objetivo e os planetas representam provas. Você pode praticar em qualquer ordem.</p><p>Gire o planeta com o dedo, o mouse ou as setas. Cada continente é uma competência. Selecione o nome para centralizar a região.</p><p>Ganhe uma estrela no primeiro acerto com nota de cada competência. As tentativas anteriores já contam. Para rever uma questão, abra as estatísticas abaixo da lista.</p>')
+  case 'info':return modal('<h2>Como explorar o Atlas</h2><p>Galáxias agrupam instituições. Cada sistema mostra um objetivo e os planetas representam provas. Você pode praticar em qualquer ordem.</p><p>Gire o planeta com o dedo, o mouse ou as setas. Cada continente é uma competência. Selecione o nome para centralizar a região.</p><p>O número na estrela identifica a competência. Ela fica branca no primeiro acerto com nota, mesmo com 0% de domínio. O anel mostra o percentual de questões consolidadas.</p><p>A estrela muda com o domínio atual. Bronze aos 25%, prata aos 50%, ouro aos 75% e diamante aos 100%. As medalhas guardam o nível mais alto que você alcançou.</p><p>Para rever uma questão, abra as estatísticas abaixo da lista.</p>')
   case 'credential':return modal(`<h2>${esc(path()[2])}</h2><p>${esc(path()[3])}</p><p>A ordem sugerida não bloqueia a prática. Consulte os requisitos oficiais em Material.</p><div class="rnList">${path()[1].map(c=>`<button data-click="atlasOpen ${exams.indexOf(byCode.get(c))}">${esc(c)} · ${exam(c)[0]}</button>`).join('')}</div>`)
   case 'questions':{
    const a=groups[t],qs=a.review.length?a.review:a.qs
@@ -62,6 +62,7 @@ function activate(ev){
    else turning=!turning
    root.host.dataset.motion=moving?'on':'off'
    flybys.sync()
+   cruise?.sync()
    $('[data-act="motion"]').outerHTML=pause()
    const spin=$('[data-act="spin"]')
    if(spin)spin.outerHTML=spinButton()
@@ -123,5 +124,6 @@ function openRoute(k,i){
 }
 return {mount,award,labList,planet:c=>exam(c)[1],openRoute,total,suggestions,fromPlanet:l=>l===openedLab,stop(){
  flybys?.stop();flybys=null
+ cruise?.stop();cruise=null
  cancelAnimationFrame(spinFrame);world=null;root=null;app=null
 }}

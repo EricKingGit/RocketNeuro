@@ -10,13 +10,13 @@ RocketNeuro is a free, open-source study app for certification exams. Practice q
 
 Start in the **Atlas**. Pick a galaxy, then a goal and an exam. Each planet is an exam and each continent represents a skill. Switch between **Questions** and **Labs**. Choose **One continent** to focus on a skill or **Whole planet** to mix topics. Search by exam code to open a planet directly.
 
-On the galaxy map, the Pioneiro rocket, comets and meteorites cross the sky in three sizes. Use the pause button to stop the animations. If your device prefers reduced motion, they start paused.
+Each galaxy has its own colors, nebulae and star clusters. The Pioneiro rocket, comets and meteorites cross the sky in three sizes on the galaxy map and as you explore systems and planets. Use the pause button to stop the animations. If your device prefers reduced motion, they start paused.
 
 The built-in catalog covers Microsoft AB-100, AI-103, AZ-104, AZ-305, AZ-400 and AZ-401, GitHub GH-900 and CertiProf SFPC. This independent study material includes original exercises and openly licensed content. A practice score does not predict your official score.
 
 ## Achievements and topic mastery
 
-Select the trophy to view mastery across built-in and imported exams. Answer a scored question correctly twice with confidence at least 24 hours apart to master it. A mistake or guess resets that question. Flashcards and discussions are excluded. You keep your bronze (25%), silver (50%), gold (80%) and diamond (100%) medals.
+Select the trophy to view mastery across built-in and imported exams. Answer a scored question correctly twice with confidence at least 24 hours apart to master it. A mistake or guess resets that question. Flashcards and discussions are excluded. In the Atlas, the number inside each star identifies a topic. The first correct scored answer turns the star white. Its color, progress ring and percentage reflect current mastery. The route below each system or planet shows overall mastery for each exam. Select an exam to open its planet or **Goal** to see the requirements. You keep your bronze (25%), silver (50%), gold (75%) and diamond (100%) medals.
 
 Select a medal or an achievement in your collection to see the Orbit and Aurora animation. The Pioneiro rocket and its trail match the medal’s color. Use the circular arrow to replay the two-second reveal or the pause button to stop motion. The app respects your device’s reduced motion preference.
 

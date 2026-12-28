@@ -84,7 +84,7 @@ const skins=__SKINS__
 let surface=true,turning=true,spinFrame=0,world=null,remember='',yaw=-12,pendingTurn=null
 const pi=Math.PI,RAD=pi/180,wrap=a=>a-360*Math.floor((a+180)/360)
 function terrain(){
- return `<div class="terrain" tabindex="0" role="group" aria-label="Planeta ${code()}. Arraste ou use as setas para girar."><canvas width="600" height="600" aria-hidden="true"></canvas>${skillPage().map(([title],i)=>`<div class="pinpoint" hidden>${btn('skill:'+(i+offset),`<span>${i+offset+1}${done(code(),i+offset)?ic('Star',14):''}</span>`,(i+offset===t?'chosen ':'')+(done(code(),i)?'won':''),title)}</div>`).join('')}</div>`
+ return `<div class="terrain" tabindex="0" role="group" aria-label="Planeta ${code()}. Arraste ou use as setas para girar."><canvas width="600" height="600" aria-hidden="true"></canvas>${skillPage().map(group=>`<div class="pinpoint" hidden>${skillButton(group,true)}</div>`).join('')}</div>`
 }
 function project(size){
  const data=[],half=size/2

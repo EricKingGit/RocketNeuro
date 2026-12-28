@@ -54,13 +54,14 @@ def render(dataset):
     notices=[ROOT/'LICENSE',assets/'Manrope-OFL.txt',assets/'Lucide-LICENSE.txt',APP/'vendor/pdfjs/LICENSE']
     source=source.replace('__NOTICES__','\n'.join(read(p) for p in notices))
     atlas=web/'atlas'
-    atlas_js='const atlasUI=(()=>{\n'+'\n'.join(read(atlas/x) for x in ('catalogo.js','planeta.js','bercario.js','passagens.js','telas.js','exploracao.js','navegacao.js'))+'\n})();'
+    atlas_js='const atlasUI=(()=>{\n'+'\n'.join(read(atlas/x) for x in ('catalogo.js','estrelas.js','planeta.js','bercario.js','passagens.js','trilha.js','telas.js','exploracao.js','navegacao.js'))+'\n})();'
     atlas_js=atlas_js.replace('__NEBULAS__',dumps(['data:image/webp;base64,'+base64.b64encode((atlas/f'bercario-{n}.webp').read_bytes()).decode('ascii') for n in range(4)]))
     atlas_js=atlas_js.replace('__DISKS__',dumps(['data:image/webp;base64,'+base64.b64encode((atlas/f'disk-{n}.webp').read_bytes()).decode('ascii') for n in range(4)]))
     for token,pattern,prefix in [('__COAST__','land-{}.bin',''),('__SKINS__','atlas-{}.webp','data:image/webp;base64,')]:
         atlas_js=atlas_js.replace(token,dumps({n:prefix+base64.b64encode((atlas/pattern.format(n)).read_bytes()).decode('ascii') for n in range(1,8)}))
     source=source.replace('__ROCKET__',read(web/'rocket.js').replace('__ROCKET_ICONS__',read(assets/'icons.json')).replace('__ATLAS__',atlas_js))
-    source=source.replace('</main>','</main><template id="atlasTheme"><style>'+read(atlas/'atlas.css')+'\n'+read(atlas/'exploracao.css')+'</style></template>')
+    atlas_css='\n'.join(read(atlas/x) for x in ('atlas.css','exploracao.css','estrelas.css','trilha.css'))
+    source=source.replace('</main>','</main><template id="atlasTheme"><style>'+atlas_css+'</style></template>')
     source=source.replace('__SINAPSE__',uri('sinapse.svg','image/svg+xml'))
     frames=icon_frames()
     for size in (16,32,256):
@@ -144,7 +145,7 @@ def create(html_only=False,make_zip=False,web_zip=False):
     notice='Cada pessoa deve usar o próprio perfil do Windows.'
     files['ROTEIRO-AZ-104.md']=read(CERT/'AZ-104/ROTEIRO.md').replace('\n','\r\n').encode('utf-8-sig')
     files['CONECTORES.txt']=read(ROOT/'CONECTORES.txt').replace('\n','\r\n').encode('utf-8-sig')
-    files['LEIA-ME.txt']=('RocketNeuro 1.11.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
+    files['LEIA-ME.txt']=('RocketNeuro 1.12.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
     check_files(files)
     ordered=sorted(files.items(),key=lambda pair:pair[0]!='RocketNeuro.exe')
     for path,b in ordered:
