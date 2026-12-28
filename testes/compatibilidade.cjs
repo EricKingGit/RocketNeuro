@@ -16,14 +16,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const legacy={name:'AZ-400.rocketneuro',mimeType:'application/octet-stream',buffer:Buffer.from(pack)}
   await p.setInputFiles('#packFile',legacy)
   await p.locator('#popup [data-click="closeDialog"]').click()
-  assert.equal(await p.evaluate(()=>byCode.get('AZ-400').qs.length),20)
+  assert.equal(await p.evaluate(()=>byCode.get('AZ-400').qs.length),120)
   await p.setInputFiles('#packFile',legacy)
   await p.click('#applyBank');await p.waitForSelector('#popup',{state:'hidden'})
   for(let i=0;i<2;i++){
    assert.deepEqual(await p.evaluate(()=>{
     const own=byCode.get('AZ-400'),atlas=byCode.get('AZ-400-ROCKETNEURO')
     return [own.custom,own.qs.length,atlas.qs.length,state(atlas.qs[0]).hits,!!state(own.qs[0]).tries,allLabs.some(l=>l.id==='@AZ-400/atlas01')]
-   }),[true,178,20,1,false,true])
+   }),[true,178,120,1,false,true])
    await p.reload();await p.evaluate(()=>window.rocketNeuroReady)
   }
   // Simula um perfil onde o código da prova particular foi reservado em uma atualização.
@@ -36,7 +36,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   await p.reload();await p.evaluate(()=>window.rocketNeuroReady);
   await p.evaluate(()=>{studyBank('AZ-104');run([cert.qs[0]],'quiz');session.answers=session.q.rows.map(r=>r[2]);confirmPick(false)});
   await p.reload();await p.evaluate(()=>window.rocketNeuroReady);
-  assert.deepEqual(await p.evaluate(()=>[library.get('AZ-104').qs.length,mainAZ.qs.length,cert.id,state(cert.qs[0]).hits,!!state(mainAZ.qs[0]).tries]),[178,215,'AZ-104',1,false]);
+  assert.deepEqual(await p.evaluate(()=>[library.get('AZ-104').qs.length,mainAZ.qs.length,cert.id,state(cert.qs[0]).hits,!!state(mainAZ.qs[0]).tries]),[178,315,'AZ-104',1,false]);
   await p.click('[data-click=appMenu]');await p.click('[data-click="menuAction library"]');await p.click('[data-click="menuAction labs"]');await p.selectOption('#courseExam','AZ-104-ROCKETNEURO');assert.equal(await p.locator('[data-lab]').count(),12);
   console.log('RocketNeuro importou as 178 questões e preservou os históricos separados em caso de colisão de códigos.')
  }finally{await browser.close()}

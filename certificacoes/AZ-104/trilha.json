@@ -1,4 +1,5 @@
 {
+ "practiceWeights": {"Identidades e governança":24,"Armazenamento":18,"Computação":24,"Redes virtuais":20,"Monitoramento e recuperação":14},
   "id": "AZ-104",
   "titulo": "Microsoft Azure Administrator",
   "grupos": [
@@ -28,8 +29,8 @@
       "10–15%"
     ]
   ],
-  "sobre": "215 questões de estudo da comunidade adaptadas do projeto AZ-104 Trainer. As pistas, interpretações e frases em português foram preparadas no RocketNeuro. A Microsoft não é autora deste simulado.",
-  "meta": "195 itens com nota e 20 discussões. A conferência técnica foi por amostragem. As referências permitem verificar o contexto e as mudanças dos serviços. Pratique também os 12 laboratórios.",
+  "sobre": "100 questões autorais com abas e 215 questões adaptadas do projeto AZ-104 Trainer. As pistas, interpretações e frases em português foram preparadas no RocketNeuro. A Microsoft não é autora deste simulado.",
+  "meta": "295 itens com nota e 20 discussões. A conferência técnica foi por amostragem. As referências permitem verificar o contexto e as mudanças dos serviços. Pratique também os 12 laboratórios.",
   "links": [
     [
       "Guia da AZ-104",

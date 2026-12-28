@@ -36,6 +36,7 @@ internal sealed class Contratos:HttpMessageHandler{
           res="{\"content\":[{\"type\":\"text\",\"text\":\"ok\"}]}";break;
         case "ollama":
           Check(url=="http://127.0.0.1:11434/api/generate"&&req.Headers.Authorization==null);
+          Check(text.Contains("\"think\":false")==text.Contains("qwen3:8b"));
           res="{\"response\":\"ok\"}";break;
       }
     }
@@ -46,9 +47,13 @@ internal sealed class Contratos:HttpMessageHandler{
      foreach(string p in new []{"openai","anthropic","m365","ollama"}){
         var handler=new Contratos{provider=p};
         using(var client=new HttpClient(handler)){
-          string res=Run("Ask",client,p,"mock","MOCK-KEY","JSON","arquivoSintetico","UTC",CancellationToken.None).GetAwaiter().GetResult();
+          string res=Run("Ask",client,p,"mock","MOCK-KEY","JSON","arquivoSintetico","UTC",CancellationToken.None,false).GetAwaiter().GetResult();
           Check(res=="ok"&&handler.calls==(p=="m365"?2:1));Console.WriteLine(p+" HTTP simulado OK");
         }
+     }
+     using(var local=new HttpClient(new Contratos{provider="ollama"})){
+       Check(Run("Ask",local,"ollama","qwen3:8b","","JSON","arquivoSintetico","UTC",CancellationToken.None,true).GetAwaiter().GetResult()=="ok");
+       Console.WriteLine("Qwen3 para editor visual OK");
      }
      var msal=PublicClientApplicationBuilder.Create(Guid.NewGuid().ToString()).WithAuthority("https://login.microsoftonline.com/"+Guid.NewGuid().ToString()).WithRedirectUri("http://localhost").Build();
      Check(msal.AcquireTokenInteractive(new[]{"https://graph.microsoft.com/Sites.Read.All"}).WithUseEmbeddedWebView(false)!=null);

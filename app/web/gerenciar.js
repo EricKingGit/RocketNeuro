@@ -64,7 +64,7 @@ function bankForm(id){
    try{
      let meta=bankInfo({...atlasInfo(),id:$('bankCode').value,titulo:$('bankTitle').value,sobre:$('bankAbout').value,license:$('bankLicense').value});
      requireBank(b||!library.has(meta.id),'Este código já existe. Escolha outro ou edite a prova existente.');
-     await persistBank(meta.id,{...meta,labs:b?.labs,revision:b?b.revision+1:1,nextId:b?.nextId,qs:b?.qs||[]},b);
+     await persistBank(meta.id,{...meta,labs:b?.labs,exhibitSets:b?.exhibitSets,revision:b?b.revision+1:1,nextId:b?.nextId,qs:b?.qs||[]},b);
      $('popup').close();openEditor(meta.id)
    }catch(e){bankStatus(e.message,true)}
  }
@@ -90,7 +90,9 @@ async function previewFile(input,append=false){
    const oldById=new Map(last?.qs.map(q=>[q.id,q])||[]);
    const ids=new Set(next.qs.map(q=>q.id));
    const added=next.qs.filter(q=>!oldById.has(q.id)).length;
-   const changed=next.qs.filter(q=>oldById.has(q.id)&&JSON.stringify(q)!==JSON.stringify(oldById.get(q.id))).length;
+   const oldSets=new Map(last?.exhibitSets?.map(s=>[s.name,s.tabs]))
+   const changedSets=new Set(next.exhibitSets?.filter(s=>JSON.stringify(s.tabs)!==JSON.stringify(oldSets.get(s.name))).map(s=>s.name))
+   const changed=next.qs.filter(q=>oldById.has(q.id)&&(changedSets.has(q.exhibitSet)||JSON.stringify(q)!==JSON.stringify(oldById.get(q.id)))).length;
    const removed=last?last.qs.filter(q=>!ids.has(q.id)).length:0;
    pendingBank={next,last,append,preferred:next.qs.filter(q=>!oldById.has(q.id)).map(q=>q.id)};
    managerDialog('<div class="cap">'+(append?'Adicionar questões':'Importar .rocketneuro')+'</div><h2 class="mt">'+h(next.id)+' · '+h(next.titulo)+'</h2>'+
@@ -138,6 +140,7 @@ function openEditor(id){
  '<p>Selecione <b>Importar dados prontos</b> para carregar seu JSON ou tabela diretamente. Esse caminho sempre funciona offline. Use a primeira aba de uma planilha XLSX, um CSV ou a primeira tabela de um HTML. Siga as colunas do modelo e use letras no gabarito, como B ou A,C. Separe trechos com |. O ID em branco é gerado automaticamente.</p>'+
  '<p class="fine">Também aceitamos o questoes.json do modelo RocketNeuro e listas JSON com question, options e correctIndex a partir de zero. Os novos itens serão acrescentados. Máximo de 8 MB por arquivo e 3.000 questões por prova.</p>'+
  '<p class="fine">Para lacunas, sequências, imagens e séries de Sim ou Não, use JSON ou a coluna Estrutura com os campos do formato em JSON. Crie uma questão no editor e exporte a prova para obter um exemplo.</p>'+
+ '<p class="fine">Use exhibits no JSON ou na coluna Estrutura para incluir abas de referência.</p>'+
  '<p>Use Dica para ligar a pista à resposta. Comparação e Exemplo são opcionais. No JSON, use memo, comparison e example.</p>'+
  '<button class="tiny" data-click="csvTemplate">'+ic('download')+'Baixar modelo CSV</button></details>'+
  (count?'<details class="panel mt"><summary>Avaliação do banco · '+missing+' com dicas incompletas</summary>'+
@@ -150,8 +153,9 @@ function openEditor(id){
 }
 function editorList(limit=40){
  const term=norm($('editorSearch')?.value||'');
- let items=editing.qs.map((q,i)=>[q,i]).filter(([q])=>norm(q.id+' '+q.text+' '+q.tema).includes(term));
+ let items=editing.qs.map((q,i)=>[q,i]).filter(([q])=>norm(q.id+' '+q.text+' '+q.tema+' '+(q.exhibitSet||'')).includes(term));
  $('editorList').innerHTML=items.slice(0,limit).map(([q,i])=>'<div class="line"><div class="spread"><div class="chips">'+chip(q.id)+chip(q.tema,'gray')+
+ (q.exhibitSet||q.exhibits?chip(q.exhibitSet||'Abas de referência'):'')+
  (!q.memo||!q.clues.length||!q.meaning?chip('Completar dica','flag'):'')+'</div><div class="flex"><button class="plain tiny" data-click="questionForm '+i+'">'+ic('pencil')+'Editar</button>'+
  '<button class="plain tiny danger" aria-label="Excluir '+q.id+'" data-click="confirmRemoval '+i+'">'+ic('trash')+'</button></div></div><p class="mt">'+h(q.text.slice(0,260))+'</p></div>').join('')+
  (items.length>limit?'<button class="mt" data-click="editorList '+(limit+40)+'">Ver mais questões</button>':'')
@@ -187,7 +191,7 @@ function questionForm(index=-1){
  managerDialog('<div class="cap">'+h(b.id)+' · '+id+'</div><h2 class="mt">'+(q?'Editar questão':'Nova questão')+'</h2>'+
    '<form id="questionForm"><label class="label">Tema<input id="qTopic" maxlength="120" value="'+h(q?.tema)+'" placeholder="Geral"></label>'+
    '<label class="label">Enunciado<textarea id="qText" rows="3" maxlength="12000" required>'+h(q?.text)+'</textarea></label>'+
-   formatEditor(q)+'<section id="qSimple"><b>Alternativas</b><p class="fine">Marque uma ou várias corretas. Linhas vazias serão ignoradas.</p>'+
+   '<section id="qReferences"></section>'+formatEditor(q)+'<section id="qSimple"><b>Alternativas</b><p class="fine">Marque uma ou várias corretas. Linhas vazias serão ignoradas.</p>'+
    '<div id="answers"></div><button class="plain tiny" type="button" id="moreOptions" data-click="addOption">'+ic('add')+'Alternativa</button></section>'+
    '<div class="spread topline"><h3>Dica de memorização</h3><button type="button" class="tiny" data-click="helpHints">Ajuda com IA</button></div>'+
    '<label class="label">Trecho do enunciado<input id="qClue" placeholder="Separe dois ou mais trechos com |" value="'+h(q?.clues.join(' | '))+'"></label>'+
@@ -201,18 +205,20 @@ function questionForm(index=-1){
    '<button type="button" id="applyHints" data-click="readHints">Aplicar sugestão</button></section>'+
    '<div class="flex formFooter"><button class="primary" type="submit">Salvar questão</button><button type="button" data-click="closeDialog">Cancelar</button></div></form>');
  bindEditor(q);
+ const references=bindReferences(b,q);
  (q?.options||['','','','']).forEach((x,i)=>addOption(x,q?.correct?.includes(i)));
  $('questionForm').onsubmit=async event=>{
    event.preventDefault();
    try{
-     let item=cleanQuestion({id,tema:$('qTopic').value,...formQuestion(),clues:$('qClue').value.split('|').map(v=>v.trim()).filter(Boolean),
+     const {fields,exhibitSets}=references()
+     let item=cleanQuestion({id,tema:$('qTopic').value,...formQuestion(),...fields,clues:$('qClue').value.split('|').map(v=>v.trim()).filter(Boolean),
        meaning:$('qMeaning').value,take:$('qTake').value,memo:$('qMemo').value,result:$('qResult').value});
      if(q?.result&&q.result===item.result&&keyText(q)!==keyText(item)){
        $('qResult').value='';$('qResult').focus();
        throw new Error('O gabarito mudou. A resposta resumida anterior foi limpa. Confira a dica e salve novamente.')
      }
      let qs=b.qs.slice();if(q)qs[index]=item;else qs.push(item);
-     await persistBank(b.id,{...b,revision:b.revision+1,qs},b);
+     await persistBank(b.id,{...b,exhibitSets,revision:b.revision+1,qs},b);
      $('popup').close();openEditor(b.id);bankStatus(item.id+' salva. Você já pode estudar ou exportar a prova.')
    }catch(e){bankStatus(e.message,true)}
  }

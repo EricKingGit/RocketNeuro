@@ -40,7 +40,7 @@ function mergeReviewPaths(data){
      !Array.isArray(p.items)||p.items.length>1000)throw Error();
   if((paths[id]?.updated||0)>=p.updated)continue;
   const ids=new Set(),items=p.items.map(item=>{
-   const [lab]=cleanExercises([item.lab]);
+   const [lab]=cleanExercises([item.lab],false);
    if(ids.has(lab.id)||!Array.isArray(item.refs)||item.refs.length<1||item.refs.length>2)throw Error();
    ids.add(lab.id);
    return {lab,refs:item.refs.map(ref=>field(ref,'o código da questão',60)),topic:field(item.topic,'o tema',180)}
@@ -127,9 +127,9 @@ function clearPersonal(){
 function trailSource(rows){
  return JSON.stringify(rows.map(({q})=>({
   id:q.id,topic:q.tema,question:q.text,intro:q.intro||undefined,code:q.code||undefined,
-  scenario:cert.cases[q.section]?.tabs,
+  scenario:cert.cases[q.section]?.tabs||studyScenario(q),
   answers:q.rows.map(([label,options,indices])=>[label,indices.map(j=>options[j])]),
-  explanation:q.take||q.memo||undefined
+  explanation:q.exhibitSet&&q.bank==='R'?q.meaning:q.take||q.memo||undefined
  })))
 }
 // Prioridade vem da lista de pendências. Dentro do tema, aproximamos conceitos do gabarito e das pistas.
@@ -159,6 +159,7 @@ function buildReviewPlan(rows,covered,limit){
     let weight=0;
     for(const t of first.terms)if(candidate.terms.has(t))weight++;
     if(first.row.q.context&&first.row.q.section===candidate.row.q.section)weight+=3;
+    if(first.row.q.exhibitSet&&first.row.q.exhibitSet===candidate.row.q.exhibitSet)weight+=3;
     if(weight<=score||trailSource([first.row,candidate.row]).length>30000)continue;
     best=i;score=weight
    }
@@ -225,7 +226,7 @@ function decodeTrailLab(response,b,provider){
  const raw=JSON.parse(response.trim().replace(/^\x60{3}(?:json)?\s*|\s*\x60{3}$/gi,''));
  const refs=b.rows.map(r=>r.q.id);
  const origin='IA · '+docProviders[provider][0]+' · '+refs.join(', ');
- const [lab]=cleanExercises([{...raw,id:uniqueLessonId(),origin}]);
+ const [lab]=cleanExercises([{...raw,id:uniqueLessonId(),origin}],false);
  lab.steps.forEach((t,i)=>{
   const q=(b.rows[i]||b.rows[0]).q;
   requireBank(t.clue.length>=4&&q.text.includes(t.clue),'A pista da tarefa '+(i+1)+' não corresponde à questão '+q.id+'.')

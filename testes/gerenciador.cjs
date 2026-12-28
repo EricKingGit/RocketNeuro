@@ -84,7 +84,7 @@ async function sheet(){
    assert.equal(await p.evaluate(()=>cert.titulo),revised.exam.titulo);
    assert.equal(await p.evaluate(()=>state(cert.qs[0]).tries),1);
    assert.ok(await p.evaluate(()=>weak(cert.qs[0])));
-   for(const bad of ['{','{}',{...bank,version:3},{...bank,exam:{...bank.exam,id:'AB-100'}},{...bank,exam:{...bank.exam,qs:[{...bank.exam.qs[0],correct:[500]}]}}]){
+   for(const bad of ['{','{}',{...bank,version:6},{...bank,exam:{...bank.exam,id:'AB-100'}},{...bank,exam:{...bank.exam,qs:[{...bank.exam.qs[0],correct:[500]}]}}]){
      await manager();await pack(bad);await p.waitForSelector('#bankMsg.bad');assert.equal(await p.evaluate(()=>library.size),1)
    }
    await manager();await p.setViewportSize({width:375,height:825});await shot('gerenciador-celular');

@@ -13,6 +13,67 @@ O pacote de exemplo `entregas/Formatos.rocketneuro` é gerado por `python app/ge
 
 Os filtros e o limite da rodada podem selecionar apenas parte de uma série. Os cartões continuam com autoavaliação. A nota de uma questão exige todas as partes corretas. As cinco ordenações com ressalvas da AZ-104 continuam sem nota.
 
+## Abas de referência
+
+Abra **Gerenciar provas → Editar → Nova questão → Abas de referência**. Use **Adicionar aba**, dê um título e inclua uma ou mais fontes de consulta. Para montar uma tabela, copie as células da planilha com o cabeçalho. A captura de uma aba serve para consulta, inclusive nas questões de área clicável, que têm sua própria imagem para responder.
+
+Para reutilizar as abas, informe um nome de conjunto antes de salvar. Na próxima questão, selecione esse conjunto. Marque **Editar estas abas em todas as questões do conjunto** para fazer uma alteração em comum. Escolha **Somente nesta questão** para desvincular a questão e criar referências individuais. O aplicativo remove um conjunto quando a última questão deixa de usá-lo.
+
+Na prática, a primeira aba é sempre **Questão**. As setas para a esquerda e para a direita alternam entre abas quando uma delas tem foco. Home e End levam à primeira e à última. As respostas permanecem selecionadas. Use **Tela cheia** para ler detalhes da imagem e Esc para voltar. As abas continuam disponíveis após a correção.
+
+O comando `python app/gerar.py` gera `entregas/Referencias.rocketneuro`, um exemplo independente com duas capturas do Azure e duas questões. O comando `node testes/referencias.cjs` testa o editor, a troca de abas e a transferência entre perfis.
+
+### Como importar referências
+
+No JSON, use `exhibits` na questão. Cada aba precisa de um `label` exclusivo e de conteúdo em `text`, `image`, `table` ou `code`. Para imagens, use uma URL de dados PNG, JPEG ou WebP em base64, com descrição em `alt` e fonte em `credit`. O editor faz a conversão de arquivos locais. Não são aceitas URLs externas. Use até 12 abas por questão e tabelas de até 100 linhas por 16 colunas, com texto em cada célula. O limite de 8 MB por prova inclui as imagens.
+
+Para compartilhar, defina `exhibitSet` e `exhibits` em uma questão. Nas demais, informe apenas o mesmo `exhibitSet`. Em tabelas HTML, CSV e XLSX, inclua esses campos no JSON da coluna **Estrutura**.
+
+```json
+[
+  {
+    "text": "Em qual região está a VM de testes?",
+    "options": ["East US", "Brazil South"],
+    "correct": [1],
+    "exhibitSet": "Ambiente de testes",
+    "exhibits": [
+      {"label": "Recursos", "table": [["Nome", "Região"], ["vm-test", "Brazil South"]]},
+      {"label": "Consulta", "code": "az vm list --output table"}
+    ]
+  },
+  {
+    "text": "A consulta lista as máquinas virtuais em formato de tabela?",
+    "form": "decision",
+    "correct": [0],
+    "exhibitSet": "Ambiente de testes"
+  }
+]
+```
+
+O pacote v3 armazena cada conjunto uma vez em `exam.exhibitSets`, uma lista de objetos com `name` e `tabs`. As questões em `exam.qs` apontam para o nome em `exhibitSet`. As abas individuais ficam em `exhibits`. A importação de dados prontos também aceita um objeto JSON com `qs` e `exhibitSets`. Provas sem abas nem laboratórios interativos continuam usando v1 ou v2.
+
+## Laboratórios interativos
+
+O [exemplo da Central de serviços](../app/web/pratica/Central-de-servicos.rocketneuro) contém duas questões e um laboratório completo. Importe o arquivo em **Gerenciar provas**. Abra **SD-101 → Laboratórios** para executar ou editar o exemplo.
+
+- Provas próprias com laboratórios interativos usam `format` igual a `RocketNeuro`, `version` 4 e a lista `exam.labs`. As abas de referência e as questões seguem os formatos anteriores.
+- Suplementos para as provas incluídas usam `RocketNeuro.Labs`, versão 2, com `examId` e `labs` na raiz. Suplementos só com práticas rápidas continuam na versão 1.
+- Cada laboratório interativo contém `id` (L e 16 dígitos hexadecimais maiúsculos), `interactive` igual a `true`, `title`, `intro`, `challenge`, `code` e seis orientações em `tips`. O campo opcional `tema` associa o exercício a uma competência. Para usar um ambiente do catálogo, informe em `code` o código da prova que fornece o modelo. As ações e validações são as do aplicativo.
+- Para uma sequência própria, use `CUSTOM`, o nome do ambiente em `environment` e seis objetos em `actions`. Cada objeto traz `name`, `goal`, `reason`, `value` para a prática e `variant` para o desafio. Pelo menos uma resposta precisa variar. A comparação de texto ignora caixa e espaços extras. As respostas ficam visíveis no arquivo.
+- A importação aceita apenas dados declarativos. O progresso fica no backup pessoal. Atualizar um laboratório com o mesmo ID e mudanças de conteúdo reinicia a tentativa desse exercício.
+
+## Projetos do editor visual
+
+O editor exporta um arquivo JSON de até 8 MB com `format` igual a `RocketNeuro.Visual`, `version` 1 e `project`. Aceita também `RocketNeuro.Visual.Preview` v1. Os projetos têm título, introdução e até 16 telas em `pages`, com até 60 componentes em `items` por tela. A importação aceita imagens PNG, JPEG e WebP de até 1,8 MB cada. Use **Arquivo → Importar projeto** para revisar e salvar um exercício na prova selecionada.
+
+O tipo `VISUAL` usa `interactive` verdadeiro, `revision` e `project`. Os pacotes completos com esse tipo usam `RocketNeuro` v5 ou `RocketNeuro.Labs` v3. Os arquivos levam imagens, instruções e respostas. O backup de progresso contém os valores preenchidos de prática e desafio. Instale a mesma revisão do laboratório antes de restaurar o progresso.
+
+Em **Criar com IA**, a resposta é um roteiro de formulários em `screens`. O aplicativo cria os identificadores, posições, regras e transições localmente e abre o rascunho. O botão de copiar pedido fornece um exemplo completo para uso com outra IA.
+
+### Capturas com reconhecimento de controles
+
+O assistente aceita até 16 arquivos PNG, JPG ou WebP de até 15 MB cada. Normaliza cada imagem para PNG ou JPEG, com no máximo 1600 × 1400 pixels e 1,8 MB. O projeto final continua limitado a 8 MB. O modo manual aceita uma lista JSON ordenada com um objeto por tela. O botão **Copiar pedido completo** fornece o esquema. Cada resposta contém `title`, `fields`, uma ação principal em `action` ou `null` e um comentário opcional em `review`. As caixas usam [esquerda, topo, direita, base] de 0 a 1000. O editor converte as posições para a área de 920 × 700 preservando a proporção da imagem. Em projetos com capturas reconhecidas, `fit` mantém a proporção e `overlay` evita repetir o rótulo impresso. O arquivo inclui imagens e gabaritos.
+
 ## Dados para importar
 
 ### Para lembrar
@@ -25,7 +86,7 @@ Ligue a pista que muda a decisão ao conceito. Se duas alternativas parecem serv
 | Comparação | `comparison` | Diferença entre alternativas |
 | Exemplo | `example` | Aplicação ou código entre crases |
 
-Os três campos são opcionais e juntos comportam até 1.000 caracteres, contando quebras de linha. Ao importar dados prontos, o editor reúne as partes em um único lembrete editável, salvo como `memo` nos pacotes v1 e v2. Sem texto próprio, a revisão tenta mostrar uma associação local baseada nas pistas e no gabarito, por exemplo uma sequência em ordem ou um código preenchido. Essa associação acompanha mudanças no gabarito e não altera o pacote. Sem informação suficiente, o cartão pode ficar sem lembrete.
+Os três campos são opcionais e juntos comportam até 1.000 caracteres, contando quebras de linha. Ao importar dados prontos, o editor reúne as partes em um único lembrete editável, salvo como `memo` nos pacotes. Sem texto próprio, a revisão tenta mostrar uma associação local baseada nas pistas e no gabarito, por exemplo uma sequência em ordem ou um código preenchido. Essa associação acompanha mudanças no gabarito e não altera o pacote. Sem informação suficiente, o cartão pode ficar sem lembrete.
 
 ### Exemplos de questões
 

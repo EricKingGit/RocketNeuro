@@ -1,4 +1,5 @@
 {
+ "practiceWeights": {"Git e GitHub":25,"Repositórios":15,"Colaboração":15,"Ambiente e automação":15,"Gestão de projetos":7,"Acesso e segurança":14,"Comunidade":9},
   "id": "GH-900",
   "titulo": "GitHub Foundations",
   "goal": "GitHub Foundations",

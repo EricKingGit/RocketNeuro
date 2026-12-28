@@ -8,11 +8,21 @@ RocketNeuro is a free, open-source study app for certification exams. Practice q
 
 ## Find your next practice session
 
-Start in the **Atlas**. Pick a galaxy, then a goal and an exam. Each planet is an exam and each continent represents a skill. Switch between **Questions** and **Labs**. Choose **One continent** to focus on a skill or **Whole planet** to mix topics. Search by exam code to open a planet directly.
+Start in the **Atlas**. Pick a galaxy, then a goal and an exam. Each planet is an exam and each continent represents a skill. Switch between **Questions** and **Labs**. Choose **One skill** or **All skills**. Search by exam code to open a planet directly.
+
+Under **Questions → All skills**, select **Mock exam** to practice up to 50 graded questions, prioritizing unseen items. You can also choose mock exam mode in practice settings, filter by skill, change the length and toggle the stopwatch or topic weights. Flag questions to revisit before submitting. Mark guesses for review even if correct. Grading, review and achievements update on submission. Paused mock exams and the latest detailed report for each exam last until you close or reload the app. Submitted question progress stays in your profile.
+
+AB-100, AI-103 and AZ-104 each include 100 new graded questions with reference tabs (R1–R100). Filter by the RocketNeuro bank to practice just those items. Each variation starts from the original configuration. AZ-104 R1–R5 cover the Malha Sul case.
+
+AZ-400 includes 120 graded questions. The original D1–D20 keep their identifiers, and D21–D120 share 20 scenarios with reference tabs.
 
 Each galaxy has its own colors, nebulae and star clusters. The Pioneiro rocket, comets and meteorites cross the sky in three sizes on the galaxy map and as you explore systems and planets. Use the pause button to stop the animations. If your device prefers reduced motion, they start paused.
 
 The built-in catalog covers Microsoft AB-100, AI-103, AZ-104, AZ-305, AZ-400 and AZ-401, GitHub GH-900 and CertiProf SFPC. This independent study material includes original exercises and openly licensed content. A practice score does not predict your official score.
+
+## Reference tabs
+
+In the question editor, open **Reference tabs** to add screenshots, text, tables and code to any question type. Name a set to reuse it in other questions. During practice, switch tabs without losing your answer. Try AZ-104 questions T207 through T215 or import `entregas/Referencias.rocketneuro`. Exams with reference tabs use the v3 package format and require an app with tab support. Other exams still export as v1 or v2.
 
 ## Achievements and topic mastery
 
@@ -29,6 +39,22 @@ Under **My exams**, mark exams you have passed. This personal flag is independen
 The **Remember** panel links each question’s decisive clue to a concept, a comparison or a short example. For personal imports you can use `memo`, `comparison` and `example` in JSON or the columns `Dica`, `Comparação` and `Exemplo` in tables. The editor saves them together as one editable note. Without a note, the app tries to pair a clue with the correct response or show the completed steps locally.
 
 Open **Menu → Languages** to set the interface, question text and answers, and hints separately. English and Brazilian Portuguese are available. The app follows the browser language initially and falls back to Brazilian Portuguese. Your choices stay on this device. Some translations are automated and can contain errors. Imported content keeps its original language.
+
+## Interactive labs
+
+Open **Labs** from the exam planet or the library. Each of the eight built-in exams has a six-step interactive lab. The guidance is in Brazilian Portuguese. Switch between **Guiado** and **Assistido** to show instructions or request hints while working on the same case. **Desafio** opens a separate case without hints. Both save locally. Simulated tools run offline with fictional data.
+
+In the lab editor, adapt the instructions of an existing simulation or select **Ambiente próprio** for a custom six-step console with separate expected text values for practice and challenge. Personal exams with interactive labs use RocketNeuro v4. Additional labs for built-in exams use RocketNeuro.Labs v2. Import the package before restoring your progress.
+
+### Screenshot-based labs
+
+Choose **Criar a partir de prints** to arrange up to 16 screenshots. Remove private information first. On Windows the app can send each image and the task to a local Ollama vision model after confirmation. The web version supports pasting JSON from a vision assistant. Review the proposed controls, inferred options and answers before saving. Screenshot backgrounds are static and included in exported projects.
+
+### Visual lab editor
+
+In **Labs → Create lab**, open **Editor visual** for any built-in or personal exam. Add screens, interactive controls and optional screenshots, connect actions and test the result before saving. Use the File menu to import or export individual `.rnlab.json` projects. Packages containing visual labs use RocketNeuro v5 for personal exams and RocketNeuro.Labs v3 for supplements. Projects include answers and images.
+
+**Criar com IA** takes a short description. On Windows, confirm the provider and model for one request. On the web, copy the prepared instructions and paste the JSON response. The request includes the exam code, your description and formatting instructions. Review generated forms and answer keys before saving.
 
 ## Windows and web
 

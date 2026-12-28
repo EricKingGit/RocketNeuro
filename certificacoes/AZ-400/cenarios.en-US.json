@@ -1,0 +1,3305 @@
+{
+ "exhibitSets": [
+  {
+   "name": "Oficina • Fluxo de trabalho",
+   "title": "Oficina • Workflow",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "Azure Boards is connected to the GitHub repository oficina/api. All times are 09:00 in March. Dates use day/month. Count calendar days unless specified. No items were reopened."
+    },
+    {
+     "label": "History",
+     "table": [
+      [
+       "Item",
+       "Created",
+       "Active",
+       "Completed"
+      ],
+      [
+       "481",
+       "01/03",
+       "05/03",
+       "08/03"
+      ],
+      [
+       "482",
+       "02/03",
+       "03/03",
+       "09/03"
+      ],
+      [
+       "483",
+       "03/03",
+       "04/03",
+       "07/03"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Boreal • Governança de PRs",
+   "title": "Boreal • PR governance",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "Azure Repos Git. No bypass rights. Automatic build validation is required on the target branch. No other push triggers exist. An external HTTPS service must receive events without polling."
+    },
+    {
+     "label": "Policies",
+     "table": [
+      [
+       "Property",
+       "main"
+      ],
+      [
+       "Minimum reviewers",
+       "2"
+      ],
+      [
+       "Author vote counts",
+       "No"
+      ],
+      [
+       "Most recent pusher vote counts",
+       "No"
+      ],
+      [
+       "After new pushes",
+       "Reset all approval votes"
+      ],
+      [
+       "Allowed merge",
+       "Squash"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Farol • Validação contínua",
+   "title": "Farol • Continuous validation",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "The Azure Repos Git team usually merges into main via PR. Local tags have not been pushed. The excerpt shows the only CI definition. There are no UI overrides or build validation policies."
+    },
+    {
+     "label": "azure-pipelines.yml",
+     "code": "trigger:\n  branches:\n    include: [main]\n  paths:\n    include: [src/**]\npr:\n  branches:\n    include: [main]\n\n# HEAD points to main\n# Previous stable version: v3.0.0"
+    }
+   ]
+  },
+  {
+   "name": "Ponte • Azure Pipelines",
+   "title": "Ponte • Azure Pipelines",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "The jobs share a stage and use Microsoft-hosted agents. Pack must read Build's output and publish only from main after Build succeeds. Consider each proposed change independently."
+    },
+    {
+     "label": "Jobs",
+     "code": "jobs:\n- job: Build\n  steps:\n  - bash: |\n      echo \"##vso[task.setvariable variable=ver;isOutput=true]2.7.4\"\n    name: emit\n- job: Pack\n  dependsOn: Build\n  variables:\n    release: <EXPRESSÃO>\n  condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')\n  steps:\n  - bash: echo \"$(release)\""
+    }
+   ]
+  },
+  {
+   "name": "Órbita • GitHub Actions",
+   "title": "Órbita • GitHub Actions",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "This is a public repository. Only the displayed trigger is enabled. The changed file lists are complete. There are no skip directives. Other workflows in the repository also use github.ref as the concurrency group."
+    },
+    {
+     "label": "ci.yml",
+     "code": "name: verify\non:\n  pull_request:\n    branches: [main]\n    paths: ['api/**']\nconcurrency:\n  group: ${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  test:\n    strategy:\n      matrix:\n        os: [ubuntu-latest, windows-latest]\n        node: [20, 22, 24]\n      fail-fast: true\n    runs-on: ${{ matrix.os }}\n    steps:\n      - run: echo test"
+    }
+   ]
+  },
+  {
+   "name": "Oficina • Pacotes e testes",
+   "title": "Oficina • Packages and tests",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "Azure Artifacts uses an approved upstream. The build identity is a Feed Reader. Fiscal 2.4.0 is a public SemVer library. The test runner exits with zero even when JUnit reports failures."
+    },
+    {
+     "label": "Quality",
+     "code": "- task: PublishTestResults@2\n  inputs:\n    testResultsFormat: JUnit\n    testResultsFiles: '**/junit.xml'\n    failTaskOnFailedTests: false\n    failTaskOnMissingResultsFile: false\n\n# Feed: oficina\n# Views: @Local, @Prerelease, @Release"
+    }
+   ]
+  },
+  {
+   "name": "Horizonte • Produção",
+   "title": "Horizonte • Production",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "Two YAML pipelines consume prod. Its administrator controls checks. Each release must run its migration in sequence. App Service has staging and production slots."
+    },
+    {
+     "label": "Delivery",
+     "table": [
+      [
+       "Parameter",
+       "Value"
+      ],
+      [
+       "Exclusive lock",
+       "Enabled on prod"
+      ],
+      [
+       "lockBehavior",
+       "runLatest"
+      ],
+      [
+       "21",
+       "Deploying"
+      ],
+      [
+       "22 and 23",
+       "Queued"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rumo • Agentes internos",
+   "title": "Rumo • Internal agents",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "The private pool can reach the data center. Agent capabilities are registered. The organization has one self-hosted parallel job slot. All agents are idle."
+    },
+    {
+     "label": "Factory pool",
+     "table": [
+      [
+       "Agent",
+       "Agent.OS",
+       "SDKCorp"
+      ],
+      [
+       "A1",
+       "Linux",
+       "8"
+      ],
+      [
+       "A2",
+       "Linux",
+       "9"
+      ],
+      [
+       "A3",
+       "Windows_NT",
+       "9"
+      ],
+      [
+       "A4",
+       "Linux",
+       "9"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Atlas • Identidade",
+   "title": "Atlas • Identity",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "The GitHub workflow runs in a public repository and targets prod. Microsoft Entra already trusts the issuer and subject for this environment. Avoid long-lived credentials. Two reviewers are configured."
+    },
+    {
+     "label": "deploy.yml",
+     "code": "permissions:\n  contents: read\njobs:\n  deploy:\n    environment: prod\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: azure/login@v2\n        with:\n          client-id: ${{ vars.CLIENT_ID }}\n          tenant-id: ${{ vars.TENANT_ID }}\n          subscription-id: ${{ vars.SUBSCRIPTION_ID }}"
+    }
+   ]
+  },
+  {
+   "name": "Cais • Operação",
+   "title": "Cais • Operations",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "Application Insights samples requests. The table shows selected AppRequests columns. ResultCode is also available. Deployment uses Azure Pipelines and a secret variable named ApiKey."
+    },
+    {
+     "label": "AppRequests",
+     "table": [
+      [
+       "Id",
+       "Success",
+       "ItemCount",
+       "DurationMs"
+      ],
+      [
+       "r1",
+       "true",
+       "80",
+       "120"
+      ],
+      [
+       "r2",
+       "false",
+       "10",
+       "900"
+      ],
+      [
+       "r3",
+       "true",
+       "10",
+       "320"
+      ],
+      [
+       "r4",
+       "false",
+       "1",
+       "4000"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Norte • Métricas de entrega",
+   "title": "Norte • Delivery metrics",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "There were 20 deployments of one service this week, including fixes. Each row is a distinct deployment requiring immediate intervention. No other deployments required intervention. Use DORA's definition of failed deployment recovery time."
+    },
+    {
+     "label": "Incidents",
+     "table": [
+      [
+       "Version",
+       "Failed",
+       "Restored",
+       "Action"
+      ],
+      [
+       "r17",
+       "09:00",
+       "09:20",
+       "Rollback"
+      ],
+      [
+       "r21",
+       "11:00",
+       "11:40",
+       "Hotfix"
+      ],
+      [
+       "r29",
+       "15:00",
+       "16:30",
+       "Rollback"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Íris • Repositório GitHub",
+   "title": "Íris • GitHub repository",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "The repository is public. All listed teams are visible and have write access. The target branch has .github/CODEOWNERS. One approval is required with code owner review enabled. A ready PR changes only /api/pay/charge.ts."
+    },
+    {
+     "label": "CODEOWNERS",
+     "code": "*                   @iris/core\n/api/               @iris/api\n/api/pay/           @iris/payments @iris/security\n\n# Default branch: main\n# Diagnostic tags: v5-good, v6-bad"
+    }
+   ]
+  },
+  {
+   "name": "Junco • Manutenção",
+   "title": "Junco • Maintenance",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "A local unpublished branch was deleted after a checkout in a monorepo. The commit still exists locally and HEAD's reflog is available. The Azure Pipelines repository resources have been authorized."
+    },
+    {
+     "label": "Sources",
+     "code": "resources:\n  repositories:\n  - repository: tools\n    type: git\n    name: Infra/Tools\n\nsteps:\n- checkout: tools\n  path: s/tools\n- bash: ./build.sh\n\n# build.sh exists only at the root of the primary repository"
+    }
+   ]
+  },
+  {
+   "name": "Lume • Workflows reutilizáveis",
+   "title": "Lume • Reusable workflows",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "The team uses GitHub Actions. A central library contains the deployment job. The caller must build, test and publish. The step with ID version computes the tag. Authentication is already configured."
+    },
+    {
+     "label": "build.yml",
+     "code": "jobs:\n  build:\n    runs-on: ubuntu-latest\n    outputs:\n      tag: ${{ steps.version.outputs.tag }}\n    steps:\n      - id: version\n        run: echo \"tag=v1.8.0\" >> \"$GITHUB_OUTPUT\"\n  test:\n    needs: build\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo tests\n  publish:\n    needs: test\n    # remaining steps omitted"
+    }
+   ]
+  },
+  {
+   "name": "Delta • Infraestrutura como código",
+   "title": "Delta • Infrastructure as code",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "Deploy the Bicep file to an existing test resource group in a single deployment. Neither resource exists yet. The storage account name and other fields have been validated."
+    },
+    {
+     "label": "main.bicep",
+     "code": "resource store 'Microsoft.Storage/storageAccounts@2023-05-01' = {\n  name: 'stdeltaassets42'\n  location: resourceGroup().location\n  sku: { name: 'Standard_LRS' }\n  kind: 'StorageV2'\n}\nresource blob 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' = {\n  parent: store\n  name: 'default'\n}\noutput storeId string = store.id"
+    }
+   ]
+  },
+  {
+   "name": "Maré • Orquestração YAML",
+   "title": "Maré • YAML orchestration",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "Each Azure Pipelines stage has one job. Capacity is sufficient and all jobs succeed unless otherwise specified. Durations are stable. Publish requires both Unit and Integration."
+    },
+    {
+     "label": "Stages",
+     "code": "stages:\n- stage: Compile      # 4 min\n  jobs: [{job: C, steps: [{script: echo C}]}]\n- stage: Unit         # 3 min\n  dependsOn: Compile\n  jobs: [{job: U, steps: [{script: echo U}]}]\n- stage: Integration  # 9 min\n  jobs: [{job: I, steps: [{script: echo I}]}]\n- stage: Publish      # 2 min\n  dependsOn: Integration\n  jobs: [{job: P, steps: [{script: echo P}]}]"
+    }
+   ]
+  },
+  {
+   "name": "Estaleiro • Dependências",
+   "title": "Estaleiro • Dependencies",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "Azure Pipelines runs npm ci against a tracked lockfile on fresh agents. npm_config_cache points to $(Pipeline.Workspace)/.npm. Public releases follow SemVer."
+    },
+    {
+     "label": "Cache",
+     "code": "- task: Cache@2\n  inputs:\n    key: '\"npm\" | \"$(Agent.OS)\" | package-lock.json'\n    restoreKeys: |\n      \"npm\" | \"$(Agent.OS)\"\n    path: $(Pipeline.Workspace)/.npm\n    cacheHitVar: NPM_HIT\n- script: npm ci\n\n# Published version: 4.8.3\n# Candidates: 4.8.4-rc.2 e 4.8.4-rc.10"
+    }
+   ]
+  },
+  {
+   "name": "Linha • Configuração de releases",
+   "title": "Linha • Release settings",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "The Azure DevOps pipeline uses templates. Prod requires runtime values. The nonsecret test variable cor is updated by script. Both tasks run in one job. Preserve the literal variable names and values in the excerpt."
+    },
+    {
+     "label": "Variables",
+     "code": "variables:\n  cor: azul\nsteps:\n- bash: echo \"##vso[task.setvariable variable=cor]verde\"\n- bash: |\n    echo \"${{ variables.cor }}\"\n    echo \"$(cor)\"\n\n# Key Vault variable group: Pagamentos\n# Mapped secrets: TokenBanco\n# New secret in vault: TokenPix"
+    }
+   ]
+  },
+  {
+   "name": "Foz • Segurança de código",
+   "title": "Foz • Code security",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "The private GitHub repositories have the necessary security licenses. Enable features as needed. Automation must survive employee departures and only needs selected repositories."
+    },
+    {
+     "label": "Controls",
+     "table": [
+      [
+       "Control",
+       "Initial state"
+      ],
+      [
+       "Dependabot alerts",
+       "Active"
+      ],
+      [
+       "Scheduled updates",
+       "Not configured"
+      ],
+      [
+       "Push protection",
+       "Off"
+      ],
+      [
+       "Bot credential",
+       "Employee PAT"
+      ],
+      [
+       "Production approval",
+       "Required"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mirante • Observabilidade",
+   "title": "Mirante • Observability",
+   "tabs": [
+    {
+     "label": "Scenario",
+     "text": "Log Analytics receives Application Insights data without sampling. Each row represents one event. Times are UTC. Scheduled maintenance must silence notifications without stopping collection."
+    },
+    {
+     "label": "Telemetry",
+     "table": [
+      [
+       "Table",
+       "OperationId",
+       "Name",
+       "Time"
+      ],
+      [
+       "AppRequests",
+       "a1",
+       "POST /pedidos",
+       "12:01"
+      ],
+      [
+       "AppDependencies",
+       "a2",
+       "SQL",
+       "12:01"
+      ],
+      [
+       "AppDependencies",
+       "a1",
+       "HTTP Estoque",
+       "12:02"
+      ],
+      [
+       "AppRequests",
+       "a3",
+       "GET /saldo",
+       "12:06"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "qs": {
+  "D21": {
+   "text": "PR 92 must appear under Development on item 481 without changing its state. Where and how should you link it?",
+   "clues": [
+    [
+     "text",
+     "without changing its state"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "PR description with Fixes #481",
+      "Review comment with #481",
+      "PR title with AB#481",
+      "PR description with AB#481"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "PR description with AB#481",
+   "meaning": "Use AB# in the description of a connected PR to link the Azure Boards item.",
+   "memo": "A plain #481 refers to GitHub. Avoid closing keywords for a link alone."
+  },
+  "D22": {
+   "text": "Calculate the averages for the three items in calendar days.",
+   "clues": [
+    [
+     "text",
+     "calendar days"
+    ]
+   ],
+   "rows": [
+    [
+     "Average cycle time (days)",
+     [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "Average lead time (days)",
+     [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Average cycle time (days) → 4\nAverage lead time (days) → 6",
+   "meaning": "Cycle times are 3, 6 and 3 days. Lead times are 7, 7 and 4 days.",
+   "memo": "Cycle time starts when work begins. Lead time starts at creation."
+  },
+  "D23": {
+   "text": "Work on item 481 starts two days earlier but finishes on the same date. How do the metrics change?",
+   "clues": [
+    [
+     "text",
+     "finishes on the same date"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Shorter lead time and unchanged cycle time",
+      "Unchanged lead time and longer cycle time",
+      "Both decrease by two days",
+      "Unchanged lead time and shorter cycle time"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "Unchanged lead time and longer cycle time",
+   "meaning": "Only the start of active work moves. The creation and completion dates stay fixed.",
+   "memo": "Starting earlier without finishing earlier increases time in progress."
+  },
+  "D24": {
+   "text": "A delay query is in My Queries. Everyone must run one shared definition and only leads may edit it. What should you configure?",
+   "clues": [
+    [
+     "text",
+     "only leads may edit it"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Send a copy to each member's My Queries",
+      "Keep it private and share its URL",
+      "Shared Queries with restricted Contribute",
+      "Grant everyone Contribute on Shared Queries"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "Shared Queries with restricted Contribute",
+   "meaning": "Shared Queries provides one definition with separate permissions for viewing and editing.",
+   "memo": "Limit Contribute on the shared query folder to its maintainers."
+  },
+  "D25": {
+   "text": "A manual is in /docs in Azure Repos. Updates use PRs to main. How can the wiki display it while keeping one editing location?",
+   "clues": [
+    [
+     "text",
+     "one editing location"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Provision a project wiki and copy the folder once",
+      "Attach the files to each work item",
+      "Publish the folder on main as a code wiki",
+      "Create a second unsynchronized branch"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "Publish the folder on main as a code wiki",
+   "meaning": "Publish the existing Git folder directly so the wiki follows changes to main.",
+   "memo": "A code wiki can reuse the branch and PR process of the source documentation."
+  },
+  "D26": {
+   "text": "An audit service accepts only HTTP notifications of completed PRs. What can select and send this event directly?",
+   "clues": [
+    [
+     "text",
+     "HTTP notifications"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Shared PR query",
+      "Pull requests widget",
+      "Web Hooks in Service Hooks",
+      "Mandatory comment policy"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "Web Hooks in Service Hooks",
+   "meaning": "An event subscription sends a request to the configured endpoint.",
+   "memo": "Use a webhook when the consumer cannot poll the project."
+  },
+  "D27": {
+   "text": "Ana opened the PR. Bruno and Caio approved. Caio made the latest push. Only Ana and Bruno approved afterward. How many more valid votes are needed?",
+   "clues": [
+    [
+     "text",
+     "latest push"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Three",
+      "None",
+      "Two",
+      "One"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "One",
+   "meaning": "The push resets prior approvals. Only Bruno's new vote counts toward the two required votes.",
+   "memo": "Recount votes after the last push, excluding the author and the latest pusher when required."
+  },
+  "D28": {
+   "text": "Which previous votes remain after a new push under the displayed policy?",
+   "clues": [
+    [
+     "text",
+     "previous votes"
+    ]
+   ],
+   "rows": [
+    [
+     "Reject",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "Approve",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "Wait for author",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Reject → Yes\nApprove → No\nWait for author → Yes",
+   "meaning": "The policy clears positive votes only.",
+   "memo": "Reset all code reviewer votes would also clear rejections and waiting votes."
+  },
+  "D29": {
+   "text": "The PR contains four unique commits. How many new commits will the allowed integration add to main?",
+   "clues": [
+    [
+     "text",
+     "four unique commits"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "A merge commit plus the four original commits",
+      "Four rewritten commits without a merge commit",
+      "One commit combining all four changes",
+      "Four commits followed by a merge commit"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "One commit combining all four changes",
+   "meaning": "Squash combines all changes into one new commit on main.",
+   "memo": "Count what reaches the target branch when squashing."
+  },
+  "D30": {
+   "text": "The team must track large new videos outside normal Git binary objects. What should it commit alongside the pointers?",
+   "clues": [
+    [
+     "text",
+     "alongside the pointers"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "The .gitattributes file generated by Git LFS",
+      "A .gitignore rule excluding all videos",
+      "One .gitmodules file per video",
+      "The local .git/lfs/objects directory"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "The .gitattributes file generated by Git LFS",
+   "meaning": "Git LFS records its tracking rules in .gitattributes.",
+   "memo": "Share pointer files and tracking rules. Binary objects live in LFS storage."
+  },
+  "D31": {
+   "text": "Restore only src/api.cs from v3.0.0 in the working tree before committing. The index must remain intact. Which command should you run?",
+   "clues": [
+    [
+     "text",
+     "index must remain intact"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "git restore --source=v3.0.0 --worktree src/api.cs",
+      "git restore --source=v3.0.0 --staged src/api.cs",
+      "git checkout v3.0.0 -- src/api.cs",
+      "git revert v3.0.0"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "git restore --source=v3.0.0 --worktree src/api.cs",
+   "meaning": "--source selects the release and --worktree limits the destination.",
+   "memo": "Use git restore --worktree to avoid replacing staged changes."
+  },
+  "D32": {
+   "text": "A release must point to HEAD and store the tagger, date and message in a separate object. Signing is optional. Which command should you use?",
+   "clues": [
+    [
+     "text",
+     "separate object"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "git tag -a v3.1.0 -m \"Release 3.1\"",
+      "git branch v3.1.0 HEAD",
+      "git tag --list v3.1.0",
+      "git tag v3.1.0 HEAD"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "git tag -a v3.1.0 -m \"Release 3.1\"",
+   "meaning": "An annotated tag carries metadata and a message.",
+   "memo": "Use -a for annotation and -s when signing is required."
+  },
+  "D33": {
+   "text": "A ready PR changes src/api.cs and targets main. Pre-merge validation never started. How can you require it without a second CI service?",
+   "clues": [
+    [
+     "text",
+     "Pre-merge validation"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Require a source branch filter in pr",
+      "Set trigger: none and keep pr",
+      "Automatic required build validation on main",
+      "Schedule main every minute"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "Automatic required build validation on main",
+   "meaning": "Azure Repos uses a target branch policy to run PR validation.",
+   "memo": "A YAML pr trigger alone does not enforce Azure Repos PR validation."
+  },
+  "D34": {
+   "text": "Which TWO authorized direct pushes trigger the displayed CI without skip directives?",
+   "clues": [
+    [
+     "text",
+     "direct pushes"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "feature with src/b.cs",
+      "main with src/api.cs",
+      "main with docs/a.md only",
+      "release with src/api.cs",
+      "main with docs/a.md and src/b.cs"
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   "result": "main with src/api.cs + main with docs/a.md and src/b.cs",
+   "meaning": "The branch must match and at least one changed file must pass the path filter.",
+   "memo": "An extra file outside src does not cancel a matching change."
+  },
+  "D35": {
+   "text": "After mandatory validation is enabled on main, the latest commit of a non-draft PR contains [skip ci]. What does the policy build test?",
+   "clues": [
+    [
+     "text",
+     "[skip ci]"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Nothing, the directive cancels the policy",
+      "Only the tip of main before the PR",
+      "Only the source commit without main",
+      "The merged source and target"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "The merged source and target",
+   "meaning": "The target branch policy validates the proposed merge despite the CI skip directive.",
+   "memo": "Distinguish push CI from a required PR policy build."
+  },
+  "D36": {
+   "text": "What should replace <EXPRESSÃO> to retrieve the version in Pack?",
+   "clues": [
+    [
+     "text",
+     "retrieve the version"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "$[ dependencies.Build.outputs['emit.ver'] ]",
+      "$[ stageDependencies.Build.emit.outputs['ver'] ]",
+      "$(Build.emit.ver)",
+      "$[ dependencies.emit.outputs['Build.ver'] ]"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "$[ dependencies.Build.outputs['emit.ver'] ]",
+   "meaning": "Read the output from the Build dependency using the producing step name emit and variable ver.",
+   "memo": "Within a stage, use dependencies.Job.outputs with the step and variable as the key."
+  },
+  "D37": {
+   "text": "Build failed on main, yet Pack attempted to run. Which condition enforces both constraints?",
+   "clues": [
+    [
+     "text",
+     "Build failed on main"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "succeededOrFailed()",
+      "and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))",
+      "and(always(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))",
+      "or(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))",
+   "meaning": "A custom condition replaces the default success check.",
+   "memo": "Combine succeeded() and the branch comparison with and()."
+  },
+  "D38": {
+   "text": "Build wrote a ZIP to its working directory. Pack needs that exact ZIP. Which TWO steps should you add?",
+   "clues": [
+    [
+     "text",
+     "that exact ZIP"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Use the same workingDirectory on both jobs",
+      "Publish the ZIP as a Pipeline Artifact in Build",
+      "Use checkout: self for transfer",
+      "Share just the absolute path in a variable",
+      "Download the current run's artifact in Pack"
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   "result": "Publish the ZIP as a Pipeline Artifact in Build + Download the current run's artifact in Pack",
+   "meaning": "Publish the bytes in the producing job and download them in the consuming job.",
+   "memo": "Paths alone cannot transfer files between hosted agents."
+  },
+  "D39": {
+   "text": "Audit depends only on Build. Pack and Audit take five and seven minutes, and Build takes three. With two parallel slots and idle agents, what is the minimum time without overhead?",
+   "clues": [
+    [
+     "text",
+     "two parallel slots"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "8 minutes",
+      "15 minutes",
+      "7 minutes",
+      "10 minutes"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "10 minutes",
+   "meaning": "Build takes three minutes and the longer of its two parallel successors takes seven.",
+   "memo": "Add the shared prerequisite to the longest parallel branch."
+  },
+  "D40": {
+   "text": "A template must choose which jobs to include during YAML expansion. What input is available then?",
+   "clues": [
+    [
+     "text",
+     "YAML expansion"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "A typed runtime parameter",
+      "The result of Build's final step",
+      "The emit.ver output",
+      "A file created by the first agent"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "A typed runtime parameter",
+   "meaning": "Typed parameters are supplied when the run is queued.",
+   "memo": "Job outputs are produced too late to shape the template plan."
+  },
+  "D41": {
+   "text": "Which TWO newly opened PRs trigger verify?",
+   "clues": [
+    [
+     "text",
+     "newly opened PRs"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "release to main changing api/x.ts and README.md",
+      "feature to release changing docs/api.md",
+      "main to release changing api/x.ts",
+      "fix to main changing only web/api/x.ts",
+      "fix to main changing api/order.ts"
+     ],
+     [
+      0,
+      4
+     ]
+    ]
+   ],
+   "result": "release to main changing api/x.ts and README.md + fix to main changing api/order.ts",
+   "meaning": "Both the target branch and the root-relative API path must match.",
+   "memo": "For pull_request, branches filters the destination."
+  },
+  "D42": {
+   "text": "Calculate matrix size before and after one exclusion for Windows with Node 20.",
+   "clues": [
+    [
+     "text",
+     "one exclusion"
+    ]
+   ],
+   "rows": [
+    [
+     "Original matrix",
+     [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     "Matrix with exclusion",
+     [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Original matrix → 6\nMatrix with exclusion → 5",
+   "meaning": "Two operating systems times three versions yields six jobs. One exclusion leaves five.",
+   "memo": "Matrix size counts combinations, independent of runner capacity."
+  },
+  "D43": {
+   "text": "The first combination fails. The others must finish and the run must still report failure. What should change?",
+   "clues": [
+    [
+     "text",
+     "still report failure"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Set continue-on-error: true on all jobs",
+      "Set strategy.fail-fast: false",
+      "Disable cancel-in-progress and retain fail-fast",
+      "Set max-parallel: 1 and retain fail-fast"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "Set strategy.fail-fast: false",
+   "meaning": "Disabling fail-fast lets siblings run while preserving the failed job's result.",
+   "memo": "continue-on-error changes failure handling. fail-fast controls sibling cancellation."
+  },
+  "D44": {
+   "text": "Cancel older verify runs for the same PR without affecting other workflows. Workflow names are unique. What value should group use?",
+   "clues": [
+    [
+     "text",
+     "without affecting other workflows"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Only github.run_id",
+      "github.repository and github.base_ref",
+      "github.workflow and github.ref",
+      "Only github.workflow"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "github.workflow and github.ref",
+   "meaning": "The workflow name isolates pipelines and the ref isolates PRs.",
+   "memo": "Using a run ID creates a different concurrency group every time."
+  },
+  "D45": {
+   "text": "A merge queue must run the required check on its provisional group. Which event should you add?",
+   "clues": [
+    [
+     "text",
+     "merge queue"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "pull_request_review",
+      "release",
+      "merge_group",
+      "workflow_dispatch"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "merge_group",
+   "meaning": "The queue raises merge_group for the combined candidate.",
+   "memo": "PR validation alone does not cover a queued merge group."
+  },
+  "D46": {
+   "text": "The identity restores saved versions. What is the least privileged role that can save new upstream packages too?",
+   "clues": [
+    [
+     "text",
+     "least privileged role"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Feed Owner",
+      "Feed Publisher (Contributor)",
+      "Feed Reader",
+      "Feed and Upstream Reader (Collaborator)"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Feed and Upstream Reader (Collaborator)",
+   "meaning": "Collaborator adds permission to save upstream versions.",
+   "memo": "Reader is sufficient when the package is already saved."
+  },
+  "D47": {
+   "text": "Fiscal adds a backward-compatible public operation. What is the next minimum stable version?",
+   "clues": [
+    [
+     "text",
+     "backward-compatible public operation"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "2.4.0+1",
+      "2.5.0",
+      "3.0.0",
+      "2.4.1"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "2.5.0",
+   "meaning": "A compatible feature increments the minor number and resets patch to zero.",
+   "memo": "Build metadata does not raise SemVer precedence."
+  },
+  "D48": {
+   "text": "The consumer reads only @Release. How can a tested internal version be released without changing bytes or identity?",
+   "clues": [
+    [
+     "text",
+     "without changing bytes or identity"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Rename @Local",
+      "Republish the same version to the same feed",
+      "Change the consumer to @Local",
+      "Promote the version to @Release"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Promote the version to @Release",
+   "meaning": "Promotion makes an existing version visible in a new view.",
+   "memo": "Use a feed view to expose an approved build without rebuilding it."
+  },
+  "D49": {
+   "text": "The XML reports three failed tests but the task succeeds. Which input should be true to fail the task?",
+   "clues": [
+    [
+     "text",
+     "failed tests"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "failTaskOnFailedTests",
+      "failTaskOnFailureToPublishResults",
+      "mergeTestResults",
+      "failTaskOnMissingResultsFile"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "failTaskOnFailedTests",
+   "meaning": "failTaskOnFailedTests ties task status to test outcomes.",
+   "memo": "Successful publication alone does not imply successful tests."
+  },
+  "D50": {
+   "text": "The runner stopped without creating XML. Publication will still run. Which setting detects the missing report?",
+   "clues": [
+    [
+     "text",
+     "missing report"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "mergeTestResults",
+      "failTaskOnFailedTests",
+      "failTaskOnMissingResultsFile",
+      "publishRunAttachments"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "failTaskOnMissingResultsFile",
+   "meaning": "failTaskOnMissingResultsFile detects an absent result file.",
+   "memo": "An absent report is different from a report containing failed tests."
+  },
+  "D51": {
+   "text": "Future runs must proceed one at a time and none may be discarded by the lock. Which change meets this requirement?",
+   "clues": [
+    [
+     "text",
+     "none may be discarded"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Enable retries on version 23",
+      "Keep runLatest and double the agents",
+      "Use lockBehavior: sequential in both pipelines",
+      "Remove the lock and use dependsOn within each pipeline"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "Use lockBehavior: sequential in both pipelines",
+   "meaning": "The exclusive lock protects the environment and sequential preserves queued runs.",
+   "memo": "runLatest can discard older requests waiting for the resource."
+  },
+  "D52": {
+   "text": "Where can you put a shared human approval that YAML authors cannot remove in a commit?",
+   "clues": [
+    [
+     "text",
+     "cannot remove in a commit"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Boolean parameter in the local template",
+      "Approvals and checks on the prod environment",
+      "A script step in the application",
+      "A required comment on the documentation PR"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "Approvals and checks on the prod environment",
+   "meaning": "Resource administrators manage environment checks outside the pipeline file.",
+   "memo": "Protect the shared destination to enforce approval across all consuming pipelines."
+  },
+  "D53": {
+   "text": "Production connections must require the structure of a corporate template. Which TWO measures work together?",
+   "clues": [
+    [
+     "text",
+     "structure of a corporate template"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Include an optional template step",
+      "Set Required template on the connection",
+      "Tag the build",
+      "Validate only the branch",
+      "Use extends with the required template"
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   "result": "Set Required template on the connection + Use extends with the required template",
+   "meaning": "The check enforces the template and extends makes the pipeline inherit it.",
+   "memo": "Including a step does not satisfy a required extends template."
+  },
+  "D54": {
+   "text": "Each slot must retain its own database after a swap. How should the connection be configured?",
+   "clues": [
+    [
+     "text",
+     "own database"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Mark the connection as a slot setting",
+      "Enable automatic swap only",
+      "Copy the staging connection to production before swapping",
+      "Store the connection in the release ZIP"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Mark the connection as a slot setting",
+   "meaning": "A slot-specific connection stays with its slot during a swap.",
+   "memo": "Mark environment-specific configuration as sticky."
+  },
+  "D55": {
+   "text": "Enable a feature for the Pilot group and turn it off without redeploying. The app reads Azure App Configuration dynamically. What should you use?",
+   "clues": [
+    [
+     "text",
+     "without redeploying"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Targeted feature flag",
+      "New binary without the feature",
+      "Post-swap approval",
+      "Random 10% traffic split between slots"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Targeted feature flag",
+   "meaning": "Targeting selects a named audience and a flag controls release.",
+   "memo": "Deployment and feature exposure can happen at different times."
+  },
+  "D56": {
+   "text": "A job requires Linux and SDKCorp exactly version 9. Evaluate each agent regardless of the queue.",
+   "clues": [
+    [
+     "text",
+     "Linux and SDKCorp"
+    ]
+   ],
+   "rows": [
+    [
+     "A1",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "A2",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "A3",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "A4",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "A1 → No\nA2 → Yes\nA3 → No\nA4 → Yes",
+   "meaning": "A2 and A4 meet both requirements. A1 has the wrong version and A3 the wrong OS.",
+   "memo": "An eligible agent satisfies every demand even if a slot is unavailable."
+  },
+  "D57": {
+   "text": "YAML currently demands SDKCorp by name only. Which expression requires exactly version 9 without changing the pool?",
+   "clues": [
+    [
+     "text",
+     "exactly version 9"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "SDKCorp >= 9",
+      "SDKCorp -equals 9",
+      "SDKCorp -exists 9",
+      "SDKCorp: true"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "SDKCorp -equals 9",
+   "meaning": "-equals compares the advertised capability value.",
+   "memo": "A demand containing just a name checks for existence."
+  },
+  "D58": {
+   "text": "Two independent jobs can run on A2 and A4. What lets them start simultaneously?",
+   "clues": [
+    [
+     "text",
+     "simultaneously"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Add another demand",
+      "Provide two self-hosted parallel slots",
+      "Create two sequential stages",
+      "Register a fifth agent in the same pool"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "Provide two self-hosted parallel slots",
+   "meaning": "The organization has just one parallel slot, despite having idle agents.",
+   "memo": "Adding agents cannot bypass the parallel job limit."
+  },
+  "D59": {
+   "text": "One step moves to Microsoft-hosted agents. Which assumption must be removed?",
+   "clues": [
+    [
+     "text",
+     "Microsoft-hosted agents"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "A job can check out a fresh repository",
+      "A job can download published artifacts",
+      "Steps in a job can use its working directory",
+      "Jobs share the local disk"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Jobs share the local disk",
+   "meaning": "A hosted agent is fresh for each job.",
+   "memo": "Transfer outputs between hosted jobs through artifacts."
+  },
+  "D60": {
+   "text": "A signing key file must be available only to individually authorized pipelines. Where should it be stored?",
+   "clues": [
+    [
+     "text",
+     "signing key file"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Artifact retained for one day",
+      "Branch-specific cache",
+      "Repository scripts directory",
+      "Secure files with restricted access"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Secure files with restricted access",
+   "meaning": "Secure files support explicit pipeline permissions.",
+   "memo": "Protect signing files individually in the Library."
+  },
+  "D61": {
+   "text": "Login fails while requesting the OIDC JWT. Which minimum permission should be added?",
+   "clues": [
+    [
+     "text",
+     "requesting the OIDC JWT"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "deployments: write",
+      "packages: write",
+      "id-token: write",
+      "contents: write"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "id-token: write",
+   "meaning": "id-token: write lets the workflow request a token.",
+   "memo": "Requesting an OIDC token is separate from receiving Azure permissions."
+  },
+  "D62": {
+   "text": "After receiving a valid token, the identity cannot deploy to another resource group. Where should you check Azure authorization at that scope?",
+   "clues": [
+    [
+     "text",
+     "valid token"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Azure RBAC for the identity",
+      "prod environment reviewers",
+      "Repository contents permission",
+      "Workflow id-token permission"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Azure RBAC for the identity",
+   "meaning": "Azure role assignments determine permitted resource operations.",
+   "memo": "Check RBAC scope after authentication succeeds."
+  },
+  "D63": {
+   "text": "An audit requires a verified immutable revision of each action. What should follow @?",
+   "clues": [
+    [
+     "text",
+     "verified immutable revision"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Maintenance branch",
+      "Major version tag v4",
+      "Author-maintained latest tag",
+      "Reviewed full commit SHA"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Reviewed full commit SHA",
+   "meaning": "A full SHA pins the reviewed revision.",
+   "memo": "Branches and tags can move. Verify the origin of a pinned action."
+  },
+  "D64": {
+   "text": "The deployment initiator is also a reviewer. How can you prevent self-approval?",
+   "clues": [
+    [
+     "text",
+     "self-approval"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Enable Prevent self-review",
+      "Wait timer over one hour",
+      "contents: read on the job",
+      "Two branch CI checks"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Enable Prevent self-review",
+   "meaning": "The environment can exclude the person who started the deployment.",
+   "memo": "Adding reviewers alone does not disqualify the initiator."
+  },
+  "D65": {
+   "text": "A pull_request workflow for a public fork expects a regular base repository secret. What happens by default?",
+   "clues": [
+    [
+     "text",
+     "public fork"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Checkout receives all secrets",
+      "Naming the environment grants secrets automatically",
+      "The runner does not receive the regular secret",
+      "contents: write grants all secrets"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "The runner does not receive the regular secret",
+   "meaning": "Fork PRs do not normally receive regular base repository secrets.",
+   "memo": "GITHUB_TOKEN follows separate rules."
+  },
+  "D66": {
+   "text": "Bash expects a secret in API_KEY but receives an empty value. Which change minimizes exposure?",
+   "clues": [
+    [
+     "text",
+     "secret in API_KEY"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Pass the literal key on the command line",
+      "Map API_KEY to $(ApiKey) in the task env",
+      "Clear the secret flag",
+      "Print the secret before running the script"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "Map API_KEY to $(ApiKey) in the task env",
+   "meaning": "Map the protected variable explicitly into the consuming task's environment.",
+   "memo": "Avoid exposing secrets in arguments or logs."
+  },
+  "D67": {
+   "text": "Estimate failure volume and rate weighted by represented requests.",
+   "clues": [
+    [
+     "text",
+     "represented requests"
+    ]
+   ],
+   "rows": [
+    [
+     "Failure count",
+     [
+      "2",
+      "10",
+      "11",
+      "50"
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     "Failure rate",
+     [
+      "2.0%",
+      "10.9%",
+      "11.0%",
+      "50.0%"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "Failure count → 11\nFailure rate → 10.9%",
+   "meaning": "Failed rows represent 11 of 101 requests, about 10.9%.",
+   "memo": "Use the sum of ItemCount for both the numerator and denominator."
+  },
+  "D68": {
+   "text": "Which KQL aggregation estimates volume by response code in the sampled table?",
+   "clues": [
+    [
+     "text",
+     "sampled table"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "summarize sum(ItemCount) by ResultCode",
+      "summarize count() by ResultCode",
+      "summarize dcount(Id) by Success",
+      "summarize avg(ItemCount) by Success"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "summarize sum(ItemCount) by ResultCode",
+   "meaning": "Sum ItemCount for each ResultCode.",
+   "memo": "count() counts stored rows, which can represent different volumes."
+  },
+  "D69": {
+   "text": "How can you probe multiple locations and verify TLS certificate expiry without customer traffic?",
+   "clues": [
+    [
+     "text",
+     "without customer traffic"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Plan CPU monitor",
+      "Alert on actual average DurationMs",
+      "Exception query by client region",
+      "Standard availability test with TLS verification"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Standard availability test with TLS verification",
+   "meaning": "An active availability test can validate certificates from multiple locations.",
+   "memo": "Synthetic requests work even when no customers are connected."
+  },
+  "D70": {
+   "text": "Several Azure Monitor rules notify the same team and call the same webhook. Where should the destinations be centralized?",
+   "clues": [
+    [
+     "text",
+     "same team"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "One processing rule per recipient",
+      "KQL query per rule",
+      "Shared action group",
+      "Shared workbook"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "Shared action group",
+   "meaning": "Multiple alert rules can reference the same action group.",
+   "memo": "Group reusable notification and automation targets together."
+  },
+  "D71": {
+   "text": "What percentage of this week's deployments required immediate intervention?",
+   "clues": [
+    [
+     "text",
+     "immediate intervention"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "17,6%",
+      "15%",
+      "5%",
+      "10%"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "15%",
+   "meaning": "Three of twenty deployments required intervention, or 15%.",
+   "memo": "Use the total deployment count as the denominator for change fail rate."
+  },
+  "D72": {
+   "text": "To reduce the impact of the longest incident, report the median failed deployment recovery time. What value should you use?",
+   "clues": [
+    [
+     "text",
+     "median"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "50 minutes",
+      "40 minutes",
+      "90 minutes",
+      "30 minutes"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "40 minutes",
+   "meaning": "The ordered intervals are 20, 40 and 90 minutes.",
+   "memo": "For an odd sample, the median is the middle duration."
+  },
+  "D73": {
+   "text": "Automation reduces time from failure to restoration. The number of interventions and deployments is unchanged. Which metric improves directly?",
+   "clues": [
+    [
+     "text",
+     "from failure to restoration"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Change lead time for original commits",
+      "Deployment frequency",
+      "Change fail rate",
+      "Failed deployment recovery time"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Failed deployment recovery time",
+   "meaning": "Only the recovery interval is shortened.",
+   "memo": "Recovery speed and the proportion of deployments that fail can change independently."
+  },
+  "D74": {
+   "text": "A Teams channel needs Azure Boards updates filtered to Bugs without hosting an endpoint. What should you use?",
+   "clues": [
+    [
+     "text",
+     "without hosting an endpoint"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Channel subscription via Azure Boards",
+      "Scheduled Git query on an agent",
+      "Burndown widget accessible to the channel",
+      "Azure Repos app with PR notifications"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Channel subscription via Azure Boards",
+   "meaning": "The Azure Boards app supports filtered work item subscriptions in a channel.",
+   "memo": "Subscribe to work item events for bugs and repository events for PRs."
+  },
+  "D75": {
+   "text": "Release notes need one summary per commit reachable from v2.5 excluding commits already in v2.4. Which command produces that set?",
+   "clues": [
+    [
+     "text",
+     "excluding commits already in v2.4"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "git log --oneline v2.5..v2.4",
+      "git log --oneline v2.4",
+      "git log --oneline v2.4..v2.5",
+      "git log --oneline --all"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "git log --oneline v2.4..v2.5",
+   "meaning": "The two-dot range excludes all commits reachable from its left operand.",
+   "memo": "git log A..B lists commits unique to B relative to A."
+  },
+  "D76": {
+   "text": "An Azure DevOps wiki must show message order over time between checkout, payment and database services. The diagram must be editable in Markdown. Which element should you use?",
+   "clues": [
+    [
+     "text",
+     "message order over time"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "JSON block listing messages",
+      "Mermaid block with sequenceDiagram",
+      "PNG attached to the work item",
+      "Shared bug query"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "Mermaid block with sequenceDiagram",
+   "meaning": "Mermaid sequence diagrams describe ordered messages between participants.",
+   "memo": "Use a text-based diagram to keep the documentation editable in the wiki."
+  },
+  "D77": {
+   "text": "Which teams will be automatically requested to review this PR?",
+   "clues": [
+    [
+     "text",
+     "automatically requested"
+    ]
+   ],
+   "rows": [
+    [
+     "@iris/core",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "@iris/payments",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "@iris/security",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "@iris/api",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "@iris/core → No\n@iris/payments → Yes\n@iris/security → Yes\n@iris/api → No",
+   "meaning": "The last matching pattern wins. Both teams on that line own the file.",
+   "memo": "Read matching CODEOWNERS rules from the bottom up."
+  },
+  "D78": {
+   "text": "Only one eligible member of payments approves the PR. All other checks pass. Is the standard ownership requirement met?",
+   "clues": [
+    [
+     "text",
+     "one eligible member"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Yes, any listed owner can approve",
+      "No, each team on that line must approve",
+      "No, core must always approve",
+      "No, only the last team on the line can approve"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Yes, any listed owner can approve",
+   "meaning": "One owner among the alternatives on the winning line is sufficient here.",
+   "memo": "Multiple owners on one pattern do not imply one mandatory review per team."
+  },
+  "D79": {
+   "text": "A new commit changes the diff after approval. Which rule automatically invalidates old approvals?",
+   "clues": [
+    [
+     "text",
+     "changes the diff"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Dismiss stale approvals after new commits",
+      "Require signed commits",
+      "Require conversation resolution",
+      "Require linear history"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Dismiss stale approvals after new commits",
+   "meaning": "Dismissing stale approvals requires another review of the changed diff.",
+   "memo": "A review should apply to the version of the change that was examined."
+  },
+  "D80": {
+   "text": "There are 700 linear commits between the tags and a deterministic regression test. Which local tool uses binary search to reduce the tests needed?",
+   "clues": [
+    [
+     "text",
+     "binary search"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "git blame on the bad release",
+      "git log --follow on one file",
+      "git reflog on the current branch",
+      "git bisect between the tags"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "git bisect between the tags",
+   "meaning": "Each good or bad result narrows the remaining search interval.",
+   "memo": "Start bisect with a known good revision and a known bad revision."
+  },
+  "D81": {
+   "text": "Which sequence restores the lost local tip without using a remote or overwriting the current branch?",
+   "clues": [
+    [
+     "text",
+     "lost local tip"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Run git restore . and switch to main",
+      "Run git log origin/main and tag its latest commit",
+      "Run git fetch --prune and check out origin/main",
+      "Read git reflog and create a branch at the recovered SHA"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Read git reflog and create a branch at the recovered SHA",
+   "meaning": "HEAD's reflog can reveal the commit before checkout.",
+   "memo": "Create a branch at the recovered commit to keep it reachable."
+  },
+  "D82": {
+   "text": "Small reviewed changes go to main using a short branch per change, without a permanent develop branch. Which workflow fits?",
+   "clues": [
+    [
+     "text",
+     "short branch per change"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "One integration branch per quarter",
+      "Long-lived personal branches merged monthly",
+      "GitHub Flow with short-lived PR branches",
+      "Gitflow with permanent develop and release branches"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "GitHub Flow with short-lived PR branches",
+   "meaning": "GitHub Flow uses a temporary branch and a PR back to the default branch.",
+   "memo": "A long-running integration branch is unnecessary in this model."
+  },
+  "D83": {
+   "text": "Why is the main repository script missing from the job even though it exists on main?",
+   "clues": [
+    [
+     "text",
+     "main repository script"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Only tools has an explicit checkout",
+      "The git type only fetches metadata by default",
+      "The tools alias renamed main",
+      "Bash ignores tracked files"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Only tools has an explicit checkout",
+   "meaning": "Explicitly checking out tools displaces the default checkout of self.",
+   "memo": "Include checkout: self when the pipeline needs its own source alongside other repositories."
+  },
+  "D84": {
+   "text": "Main sources should be in $(Pipeline.Workspace)/s/app and tools should stay where shown. What should be added before the script?",
+   "clues": [
+    [
+     "text",
+     "$(Pipeline.Workspace)/s/app"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "checkout: tools with path: s/app",
+      "checkout: self with path: s/tools",
+      "checkout: none with path: s/app",
+      "checkout: self with path: s/app"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "checkout: self with path: s/app",
+   "meaning": "Checkout paths are relative to the pipeline workspace.",
+   "memo": "Use separate checkout directories and set the script working directory to s/app."
+  },
+  "D85": {
+   "text": "Test three SDK versions on two systems without exclusions. Only two simultaneous copies of this job are allowed. What Azure Pipelines configuration should you use?",
+   "clues": [
+    [
+     "text",
+     "two simultaneous copies"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Six strategy.matrix entries with maxParallel: 2",
+      "One strategy.matrix entry with six demands",
+      "Six strategy.matrix entries with parallel: 2 in the same block",
+      "Two strategy.matrix entries with maxParallel: 6"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Six strategy.matrix entries with maxParallel: 2",
+   "meaning": "Six entries cover the Cartesian product. maxParallel limits concurrency.",
+   "memo": "Define all combinations first, then cap concurrent copies."
+  },
+  "D86": {
+   "text": "What event must the central file declare to become a reusable workflow?",
+   "clues": [
+    [
+     "text",
+     "reusable workflow"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "workflow_dispatch",
+      "repository_dispatch",
+      "workflow_run",
+      "workflow_call"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "workflow_call",
+   "meaning": "workflow_call exposes the interface used by the caller.",
+   "memo": "Manual dispatch and workflow completion events are separate triggers."
+  },
+  "D87": {
+   "text": "The central file defines multiple jobs and must be reused in full. Which field should reference it?",
+   "clues": [
+    [
+     "text",
+     "multiple jobs"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "jobs.publish.steps[0].uses",
+      "jobs.publish.uses",
+      "defaults.run.shell",
+      "on.workflow_call.inputs"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "jobs.publish.uses",
+   "meaning": "Call a reusable workflow using jobs.publish.uses.",
+   "memo": "A step-level uses field invokes an action."
+  },
+  "D88": {
+   "text": "Publish needs direct access to the build output and must wait for test to succeed. What dependency list should it declare?",
+   "clues": [
+    [
+     "text",
+     "direct access to the build output"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "needs: []",
+      "needs: [build]",
+      "needs: [build, test]",
+      "needs: [test]"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "needs: [build, test]",
+   "meaning": "Both build and test must be direct dependencies.",
+   "memo": "Transitive ordering alone does not expose the build output in needs."
+  },
+  "D89": {
+   "text": "With direct dependencies fixed, which expression in publish contains the computed tag?",
+   "clues": [
+    [
+     "text",
+     "computed tag"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "steps.version.outputs.tag",
+      "needs.build.outputs.tag",
+      "github.outputs.build.tag",
+      "needs.test.steps.version.tag"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "needs.build.outputs.tag",
+   "meaning": "The build job exposes tag as a job output.",
+   "memo": "Use needs for upstream jobs. The steps context is local to a job."
+  },
+  "D90": {
+   "text": "Build also produces a 90 MB package. The test job needs the same bytes in this run. Which TWO operations should you use?",
+   "clues": [
+    [
+     "text",
+     "same bytes"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Write to the first runner's temporary directory",
+      "Put the bytes in GITHUB_OUTPUT",
+      "Rely on a checkout of the same branch",
+      "Upload the package with upload-artifact",
+      "Retrieve it by name with download-artifact"
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   ],
+   "result": "Upload the package with upload-artifact + Retrieve it by name with download-artifact",
+   "meaning": "An artifact carries the original file across runners.",
+   "memo": "Use job outputs for small values and artifacts for files."
+  },
+  "D91": {
+   "text": "How does Azure know to create the blob service after the account?",
+   "clues": [
+    [
+     "text",
+     "after the account"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "parent: store creates an implicit dependency",
+      "Text order establishes dependencies",
+      "The name default creates a global dependency",
+      "The storeId output serializes all deployment"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "parent: store creates an implicit dependency",
+   "meaning": "The parent reference links the child to its storage account.",
+   "memo": "Resource order follows dependencies rather than line order."
+  },
+  "D92": {
+   "text": "Add an independent virtual network to Bicep with no references to other resources. Evaluate what Resource Manager can do.",
+   "clues": [
+    [
+     "text",
+     "no references"
+    ]
+   ],
+   "rows": [
+    [
+     "Start the network in parallel with the account.",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "Create blob before the account is ready.",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "Start the network without waiting for blob.",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Start the network in parallel with the account. → Yes\nCreate blob before the account is ready. → No\nStart the network without waiting for blob. → Yes",
+   "meaning": "The network is independent, whereas blob needs its parent account.",
+   "memo": "Artificial dependsOn relationships can lengthen the critical path."
+  },
+  "D93": {
+   "text": "Before approval, compare the proposal with existing resources in the group without applying it. Which command should you use?",
+   "clues": [
+    [
+     "text",
+     "without applying it"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "az bicep build",
+      "az deployment group create",
+      "az deployment group list",
+      "az deployment group what-if"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "az deployment group what-if",
+   "meaning": "The group-scoped what-if operation previews changes.",
+   "memo": "Choose the what-if scope that matches the planned deployment."
+  },
+  "D94": {
+   "text": "A Bicep style violation configured as an error must fail a PR even on an agent without subscription access. What should run?",
+   "clues": [
+    [
+     "text",
+     "without subscription access"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Read Activity Log after deployment",
+      "Query group deployments",
+      "Subscription-level what-if",
+      "Linter with bicepconfig.json"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Linter with bicepconfig.json",
+   "meaning": "The local Bicep linter evaluates the configured rules without Azure access.",
+   "memo": "Set the relevant lint rule severity to error to block the build."
+  },
+  "D95": {
+   "text": "A module needs the new account ID. How can it receive the ID and keep an implicit dependency on the account?",
+   "clues": [
+    [
+     "text",
+     "implicit dependency"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Reuse the same name in two strings",
+      "Copy the portal value into a parameters file",
+      "Pass store.id as a module parameter",
+      "Build the ID string from literals"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "Pass store.id as a module parameter",
+   "meaning": "The symbolic reference lets the compiler infer the dependency.",
+   "memo": "An identical string constructed from literals does not express the resource relationship."
+  },
+  "D96": {
+   "text": "Without changing the YAML, when do the indicated stages finish in minutes from the start of Compile? Ignore agent preparation.",
+   "clues": [
+    [
+     "text",
+     "Without changing the YAML"
+    ]
+   ],
+   "rows": [
+    [
+     "Integration",
+     [
+      "9",
+      "13",
+      "15",
+      "16",
+      "18"
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     "Publish",
+     [
+      "9",
+      "13",
+      "15",
+      "16",
+      "18"
+     ],
+     [
+      4
+     ]
+    ]
+   ],
+   "result": "Integration → 16\nPublish → 18",
+   "meaning": "Integration waits for Unit by default and ends at minute 16. Publish ends two minutes later.",
+   "memo": "Azure Pipelines stages run in sequence unless dependencies change that order."
+  },
+  "D97": {
+   "text": "Which TWO changes start both test stages together after Compile and preserve the two prerequisites for Publish?",
+   "clues": [
+    [
+     "text",
+     "two prerequisites"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Publish depends only on Compile",
+      "Publish depends on Unit and Integration",
+      "Unit depends on Integration",
+      "Integration uses empty dependsOn",
+      "Integration depends only on Compile"
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   "result": "Publish depends on Unit and Integration + Integration depends only on Compile",
+   "meaning": "Unit already depends on Compile. Make Integration a sibling and Publish their shared successor.",
+   "memo": "Name every required branch when joining parallel stages."
+  },
+  "D98": {
+   "text": "Unit and Integration now start together after Compile and Integration takes five minutes. How much time does the new pipeline save relative to the original YAML?",
+   "clues": [
+    [
+     "text",
+     "save"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "4 minutes",
+      "3 minutes",
+      "7 minutes",
+      "9 minutes"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "7 minutes",
+   "meaning": "The new path takes 4 + 5 + 2 = 11 minutes versus 18 originally.",
+   "memo": "Parallel test duration equals the longest test branch when capacity is sufficient."
+  },
+  "D99": {
+   "text": "A Cleanup stage must be attempted even after cancellation while the agent remains available. Which condition should it use?",
+   "clues": [
+    [
+     "text",
+     "after cancellation"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "failed()",
+      "always()",
+      "succeeded()",
+      "succeededOrFailed()"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "always()",
+   "meaning": "always() evaluates to true even after cancellation.",
+   "memo": "Cleanup still needs an available agent and enough cancellation time."
+  },
+  "D100": {
+   "text": "Publish only when tests succeed and a PR did not initiate the run. What expression should the dependent stage use?",
+   "clues": [
+    [
+     "text",
+     "tests succeed"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "ne(variables['Build.Reason'], 'PullRequest')",
+      "and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))",
+      "eq(variables['Build.Reason'], 'PullRequest')",
+      "or(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))",
+   "meaning": "Both success and a non-PR trigger are required.",
+   "memo": "Combine succeeded() with the Build.Reason exclusion."
+  },
+  "D101": {
+   "text": "package-lock.json changes and no new key exists. An older cache for the same OS exists. What might happen?",
+   "clues": [
+    [
+     "text",
+     "older cache for the same OS"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "The old cache overwrites the tracked lockfile",
+      "restoreKeys prevents any new cache writes",
+      "The primary key ignores the lockfile hash",
+      "Partial restore followed by installation from the new lockfile"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Partial restore followed by installation from the new lockfile",
+   "meaning": "The OS prefix can recover cached packages while npm ci follows the updated lockfile.",
+   "memo": "Cache the download directory while keeping the lockfile authoritative."
+  },
+  "D102": {
+   "text": "The cache was restored by restoreKeys without an exact match. What text should NPM_HIT contain?",
+   "clues": [
+    [
+     "text",
+     "without an exact match"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "false",
+      "partial-hit",
+      "true",
+      "inexact"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "inexact",
+   "meaning": "Cache@2 reports an inexact restore for a fallback prefix.",
+   "memo": "Distinguish true, inexact and false cache outcomes."
+  },
+  "D103": {
+   "text": "The exact cache contains bad data. Force a fresh generation without waiting for expiry or restoring the old data. What should change?",
+   "clues": [
+    [
+     "text",
+     "restoring the old data"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Change the prefix in key and restoreKeys",
+      "Change only the task display name",
+      "Overwrite the same cache at job completion",
+      "Remove cacheHitVar"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Change the prefix in key and restoreKeys",
+   "meaning": "Cache entries are immutable. A new prefix excludes old entries from lookup.",
+   "memo": "Version the fallback prefixes as well as the primary key."
+  },
+  "D104": {
+   "text": "Which sequence is in ascending SemVer precedence?",
+   "clues": [
+    [
+     "text",
+     "SemVer precedence"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "4.8.3 → 4.8.4-rc.2 → 4.8.4-rc.10 → 4.8.4",
+      "4.8.4-rc.2 → 4.8.3 → 4.8.4-rc.10 → 4.8.4",
+      "4.8.3 → 4.8.4 → 4.8.4-rc.2 → 4.8.4-rc.10",
+      "4.8.3 → 4.8.4-rc.10 → 4.8.4-rc.2 → 4.8.4"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "4.8.3 → 4.8.4-rc.2 → 4.8.4-rc.10 → 4.8.4",
+   "meaning": "Numeric identifiers compare numerically, so rc.2 precedes rc.10, which precedes the final release.",
+   "memo": "A prerelease precedes the stable release with the same major, minor and patch."
+  },
+  "D105": {
+   "text": "A future version removes a required public parameter without retaining the old signature. What is the minimum stable increment from 4.8.3?",
+   "clues": [
+    [
+     "text",
+     "without retaining the old signature"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "4.9.0",
+      "5.0.0",
+      "4.8.3+breaking",
+      "4.8.4"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "5.0.0",
+   "meaning": "This is a breaking API change, requiring a major increment.",
+   "memo": "Reset minor and patch to zero when bumping the major version."
+  },
+  "D106": {
+   "text": "What values do the two echo commands in the second step print?",
+   "clues": [
+    [
+     "text",
+     "second step"
+    ]
+   ],
+   "rows": [
+    [
+     "First echo",
+     [
+      "verde",
+      "azul",
+      "empty",
+      "cor"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "Second echo",
+     [
+      "verde",
+      "azul",
+      "empty",
+      "cor"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "First echo → azul\nSecond echo → verde",
+   "meaning": "The template still has azul. The task macro sees verde after the update.",
+   "memo": "Templates expand before execution and macros expand before each task."
+  },
+  "D107": {
+   "text": "The first step adds echo \"$(cor)\" immediately after the update in the same script. What does it print?",
+   "clues": [
+    [
+     "text",
+     "same script"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "The literal cor",
+      "An empty string",
+      "azul",
+      "verde"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "azul",
+   "meaning": "The macro expanded to azul before the first script began.",
+   "memo": "A logging command affects subsequent tasks, not macros already expanded in this script."
+  },
+  "D108": {
+   "text": "Include an optional stage only when boolean parameter publicar is true, omitting the stage from the plan otherwise. Which mechanism should you use?",
+   "clues": [
+    [
+     "text",
+     "omitting the stage from the plan"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "An approval that will be rejected",
+      "A condition using an output variable",
+      "${{ if eq(parameters.publicar, true) }}",
+      "A script that succeeds without deploying"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "${{ if eq(parameters.publicar, true) }}",
+   "meaning": "Conditional insertion changes which stages exist in the compiled plan.",
+   "memo": "Runtime conditions control whether existing stages execute."
+  },
+  "D109": {
+   "text": "A test fails and then passes on a rerun in the same job without any code change. What can automatically identify this pattern in Azure DevOps?",
+   "clues": [
+    [
+     "text",
+     "without any code change"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Repository push protection",
+      "Manual environment approval",
+      "Branch-based release retention",
+      "Flaky test detection through reruns"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "Flaky test detection through reruns",
+   "meaning": "A supported rerun can flag inconsistent test outcomes.",
+   "memo": "Look for a failed test followed by a passing rerun on the same code."
+  },
+  "D110": {
+   "text": "TokenBanco was rotated and TokenPix was added later. Evaluate the next build without editing the group.",
+   "clues": [
+    [
+     "text",
+     "without editing the group"
+    ]
+   ],
+   "rows": [
+    [
+     "The group retrieves the new TokenBanco value.",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "TokenPix is already available through the group.",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "The group must be recreated to update TokenBanco.",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "The group retrieves the new TokenBanco value. → Yes\nTokenPix is already available through the group. → No\nThe group must be recreated to update TokenBanco. → No",
+   "meaning": "Mapped secrets provide current values. Newly added names require mapping.",
+   "memo": "Rotation changes a value. Adding a secret changes the set of names."
+  },
+  "D111": {
+   "text": "Which identity replaces a personal PAT with granular repository access and short-lived tokens independent of an employee account?",
+   "clues": [
+    [
+     "text",
+     "independent of an employee account"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Shared personal SSH key",
+      "Another employee's classic PAT",
+      "Long-lived maintainer OAuth token",
+      "GitHub App with an installation token"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "result": "GitHub App with an installation token",
+   "meaning": "An installation can scope access to selected repositories and issue temporary tokens.",
+   "memo": "Use an installation identity for organization-owned automation."
+  },
+  "D112": {
+   "text": "A developer tries to push a supported token pattern. Which control stops the token during the push?",
+   "clues": [
+    [
+     "text",
+     "during the push"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Secret scanning push protection",
+      "Required owner review",
+      "Dependabot version updates",
+      "Test coverage analysis"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Secret scanning push protection",
+   "meaning": "Push protection checks for supported secret patterns before accepting the push.",
+   "memo": "A later detection cannot prevent the initial exposure."
+  },
+  "D113": {
+   "text": "The team wants weekly PRs for outdated packages without a security advisory. Which setup fits?",
+   "clues": [
+    [
+     "text",
+     "without a security advisory"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Weekly Dependabot version updates",
+      "Dependabot alerts alone",
+      "Security notification emails only",
+      "Push protection with a seven-day period"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "Weekly Dependabot version updates",
+   "meaning": "Scheduled version updates can propose upgrades for outdated dependencies.",
+   "memo": "Separate routine dependency maintenance from vulnerability alerts."
+  },
+  "D114": {
+   "text": "A vulnerable version already appears in the default branch's dependency graph. Which existing feature identifies the dependency and security advisory?",
+   "clues": [
+    [
+     "text",
+     "dependency graph"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Protected environments",
+      "Dependabot alerts",
+      "Artifact attestations",
+      "CODEOWNERS rules"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "Dependabot alerts",
+   "meaning": "Dependabot alerts match known vulnerabilities to repository dependencies.",
+   "memo": "The dependency graph supplies the package versions to compare against advisories."
+  },
+  "D115": {
+   "text": "The deployment secret must remain unavailable until environment approval. Which TWO settings are required?",
+   "clues": [
+    [
+     "text",
+     "until environment approval"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Export the secret from the build job",
+      "Put only a branch name in the job title",
+      "Declare the environment on the deployment job",
+      "Keep the secret only in the protected environment",
+      "Publish the secret as a workflow output"
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   "result": "Declare the environment on the deployment job + Keep the secret only in the protected environment",
+   "meaning": "The job must use the protected environment and wait for its checks to pass.",
+   "memo": "A repository-level copy could bypass the environment restriction."
+  },
+  "D116": {
+   "text": "Service connections currently allow open access. The prod connection must serve only the delivery pipeline. Which change restricts its use?",
+   "clues": [
+    [
+     "text",
+     "only the delivery pipeline"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Rename the deployment stage",
+      "Limit YAML editing to the delivery team",
+      "Restrict the connection to the delivery pipeline",
+      "Add a prod tag to the agent"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "Restrict the connection to the delivery pipeline",
+   "meaning": "Disable open access and authorize the specific pipeline on the connection.",
+   "memo": "Control access on the protected resource itself."
+  },
+  "D117": {
+   "text": "Which events belong to the same distributed operation as POST /pedidos?",
+   "clues": [
+    [
+     "text",
+     "same distributed operation"
+    ]
+   ],
+   "rows": [
+    [
+     "SQL dependency at 12:01",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "GET /saldo request at 12:06",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "HTTP Estoque dependency at 12:02",
+     [
+      "Yes",
+      "No"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "result": "SQL dependency at 12:01 → No\nGET /saldo request at 12:06 → No\nHTTP Estoque dependency at 12:02 → Yes",
+   "meaning": "Only the HTTP Estoque dependency shares a1 with the request.",
+   "memo": "Matching timestamps alone do not establish a trace relationship."
+  },
+  "D118": {
+   "text": "Which shared column should join AppRequests to AppDependencies to find dependencies of the same operation?",
+   "clues": [
+    [
+     "text",
+     "shared column"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Id",
+      "OperationId",
+      "Name",
+      "TimeGenerated"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "result": "OperationId",
+   "meaning": "OperationId identifies a distributed operation across telemetry types.",
+   "memo": "Id identifies an individual record within the operation."
+  },
+  "D119": {
+   "text": "Which KQL fragment counts unsampled AppRequests in fixed five-minute windows?",
+   "clues": [
+    [
+     "text",
+     "fixed five-minute windows"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "summarize count() by TimeGenerated",
+      "take 5",
+      "summarize count() by bin(TimeGenerated, 5m)",
+      "summarize avg(DurationMs) by bin(TimeGenerated, 5h)"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "summarize count() by bin(TimeGenerated, 5m)",
+   "meaning": "bin rounds timestamps down to the start of each five-minute interval.",
+   "memo": "Group by bin(TimeGenerated, 5m) to count requests per interval."
+  },
+  "D120": {
+   "text": "During maintenance, fired alerts must remain visible while paging actions are silenced. What has the least impact?",
+   "clues": [
+    [
+     "text",
+     "remain visible"
+    ]
+   ],
+   "rows": [
+    [
+     "",
+     [
+      "Delete the action group and recreate it later",
+      "Disable alert rules for the window",
+      "Schedule suppression with an alert processing rule",
+      "Suspend workspace ingestion"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "result": "Schedule suppression with an alert processing rule",
+   "meaning": "A processing rule can suppress actions during a scheduled interval without stopping detection.",
+   "memo": "Suppress actions when collection and alert history must continue."
+  }
+ }
+}

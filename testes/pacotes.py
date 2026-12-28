@@ -5,6 +5,7 @@ from collections import Counter
 BASE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BASE/'app'))
 from conteudo import catalog,read,dumps
+from formatos import reference_sample
 from gerar import render,identity_libs,icon_frames
 OUT=BASE/'entregas'
 expected_files={'RocketNeuro.exe','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll',
@@ -18,6 +19,7 @@ def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 def check():
     data=catalog()
+    assert read(OUT/'Referencias.rocketneuro')==reference_sample(data)
     ed=data['edition']
     package=OUT/'RocketNeuro-win-x64.zip'
     folder=OUT/ed
@@ -58,12 +60,12 @@ def check():
     assert payload==data
     exams={x['id']:x for x in payload['exams']}
     ab,ai,az=exams['AB-100'],exams['AI-103'],exams['AZ-104']
-    assert len(az['qs'])==215 and len(az['cases'])==2 and len({q['id'] for q in az['qs']})==215
+    assert len(az['qs'])==315 and len(az['cases'])==2 and len({q['id'] for q in az['qs']})==315
     assert sum(bool(q.get('amb')) for q in az['qs'])==20
     assert az['metricsScored']['T']['long']==[95,152] and 'The AZ-104 Trainer authors' in az['license']
     assert 'function generateLab()' in html and 'function cleanExercises(' in html
-    assert Counter(q['bank'] for q in ab['qs'])=={'P':60,'E':239}
-    assert Counter(q['bank'] for q in ai['qs'])=={'B':226}
+    assert Counter(q['bank'] for q in ab['qs'])=={'P':60,'E':239,'R':100}
+    assert Counter(q['bank'] for q in ai['qs'])=={'B':226,'R':100}
     assert sum(bool(q.get('amb')) for q in ai['qs'])==0
     assert len(ab['audit'])==16 and sum(bool(q.get('amb')) for q in ab['qs'])==30
     assert ab['metrics']['P']['long']==[10,39]
@@ -73,8 +75,24 @@ def check():
     assert 'contosoA' not in html and 'IA103_Questoes_de_Estudo' not in html
     assert not any(q['bank']=='A' for e in exams.values() for q in e['qs'])
     assert len(ai['cases'])==7
-    assert {q['id'] for q in ai['qs']}=={'B'+str(n) for n in range(1,227)}
-    assert sum(len(e['qs']) for e in exams.values())==822
+    assert {q['id'] for q in ai['qs'] if q['bank']=='B'}=={'B'+str(n) for n in range(1,227)}
+    assert sum(len(e['qs']) for e in exams.values())==1222
+    assert sum(len([q for q in e['qs'] if not q.get('amb')]) for e in exams.values())==1172
+    assert Counter(q['bank'] for q in az['qs'])=={'T':215,'R':100}
+    for exam in ab,ai,az:
+        items=[q for q in exam['qs'] if q['bank']=='R']
+        assert [q['id'] for q in items]==[f'R{i}' for i in range(1,101)]
+        assert len({q['text'] for q in items})==100
+        assert all(not q.get('amb') and q['clues'][0][1] in q['text'] for q in items)
+        assert {q['tema'] for q in items}==set(exam['practiceWeights'])
+        assert {q['exhibitSet'] for q in items}=={s['name'] for s in exam['exhibitSets']}
+        assert all(len(s['tabs'])>=2 for s in exam['exhibitSets'])
+    assert [q['form'] for q in az['qs'] if q['id'] in ('R1','R2','R3','R4','R5')]==[
+        'dropdown','single','multi','dropdown','matrix']
+    devops=exams['AZ-400']
+    assert [q['id'] for q in devops['qs']]==['D'+str(n) for n in range(1,121)]
+    assert len(devops['exhibitSets'])==20
+    assert Counter(q['exhibitSet'] for q in devops['qs'][20:])=={s['name']:5 for s in devops['exhibitSets']}
     for code in atlas_codes:
         assert all(q["bank"]=="R" and q["src"] for q in exams[code]["qs"])
         assert len(exams[code]["lessons"])>=4

@@ -1,0 +1,362 @@
+[
+  {
+    "topic": "Planejamento e gestão",
+    "name": "Cedro • Foundry",
+    "title": ["Cedro • Foundry","Cedro • Foundry"],
+    "lesson": ["Descarte incompatibilidades de modalidade e latência antes de ordenar pelo preço.","Filter modality and latency mismatches before ranking by price."],
+    "tabs": [
+      [{"label":"Cenário","text":"Compare implantações validadas num conjunto reservado. Exija acurácia ≥92%, p95 ≤900 ms e texto. Escolha o menor custo elegível.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Benchmark","table":[["ID","Entrada","Acurácia","p95 ms","UC"],["A","texto","93%","500","2"],["B","texto+imagem","94%","800","5"],["C","texto","98%","1100","4"],["D","texto+imagem","97%","650","8"]]}],
+      [{"label":"Scenario","text":"Compare deployments on a held-out set. Require accuracy ≥92%, p95 ≤900 ms and text. Minimize eligible cost.","credit":"Apply only the changes stated in this question."},{"label":"Benchmark","table":[["ID","Input","Accuracy","p95 ms","CU"],["A","text","93%","500","2"],["B","text+image","94%","800","5"],["C","text","98%","1100","4"],["D","text+image","97%","650","8"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R1","text":["Qual implantação atende com *os mínimos atuais*?","Which deployment qualifies with *current minimums*?"],"why":["A passa ambos os limites por duas UC.","A clears both thresholds for two CU."],"answer":[0]},
+      {"id":"R2","text":["Qual implantação atende com *fotografias obrigatórias além de texto*?","Which deployment qualifies with *mandatory photos alongside text*?"],"why":["B e D aceitam imagens. B custa menos.","B and D accept images. B costs less."],"answer":[1]},
+      {"id":"R3","text":["Qual implantação atende com *imagens e p95 máximo de 700 ms*?","Which deployment qualifies with *images and a 700 ms p95 ceiling*?"],"why":["B perde por 100 ms apesar do preço menor.","B misses by 100 ms despite lower cost."],"answer":[3]},
+      {"id":"R4","text":["Qual implantação atende com *acurácia mínima de 96% e p95 até 1200 ms*?","Which deployment qualifies with *96% accuracy floor and p95 up to 1200 ms*?"],"why":["O prazo relaxado admite C por metade do custo de D.","Relaxed latency admits C at half the cost of D."],"answer":[2]},
+      {"id":"R5","text":["Qual implantação atende com *96% de acurácia mínima e prazo original*?","Which deployment qualifies with *96% minimum accuracy and original deadline*?"],"why":["C excede 900 ms e os demais modelos baratos falham em qualidade.","C exceeds 900 ms and cheaper alternatives miss quality."],"answer":[3]}
+    ]
+  },
+  {
+    "topic": "Planejamento e gestão",
+    "name": "Taquara • Quotas",
+    "title": ["Taquara • Quotas","Taquara • Quotas"],
+    "lesson": ["O menor limite entre requisições e orçamento de tokens determina a capacidade teórica deste gateway.","The lower of request and token budgets sets this gateway’s theoretical capacity."],
+    "tabs": [
+      [{"label":"Cenário","text":"O gateway interno cobra de cada chamada os tokens de entrada mais a saída reservada. Janela fixa de um minuto sem rajadas. Calcule o máximo de chamadas idênticas completas, sem arredondar para cima.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Gateway","table":[["RPM","TPM","Entrada","Saída reservada"],["60","60000","800","400"]]}],
+      [{"label":"Scenario","text":"An internal gateway charges input plus reserved output tokens per call. Fixed one-minute window without bursts. Compute the maximum whole identical calls, rounding down.","credit":"Apply only the changes stated in this question."},{"label":"Gateway","table":[["RPM","TPM","Input","Reserved output"],["60","60000","800","400"]]}]
+    ],
+    "choices": [["20","20"],["30","30"],["40","40"],["50","50"],["60","60"]],
+    "questions": [
+      {"id":"R6","text":["Qual o máximo por minuto com *os parâmetros atuais do gateway*?","What is the per-minute maximum with *current gateway parameters*?"],"why":["60.000 ÷ 1.200 resulta em 50, abaixo de 60 RPM.","60,000 ÷ 1,200 yields 50, below 60 RPM."],"answer":[3]},
+      {"id":"R7","text":["Qual o máximo por minuto com *entrada reduzida a 400 tokens*?","What is the per-minute maximum with *input reduced to 400 tokens*?"],"why":["A cota de tokens permitiria 75, mas RPM limita a 60.","The token budget allows 75 but RPM caps it at 60."],"answer":[4]},
+      {"id":"R8","text":["Qual o máximo por minuto com *saída reservada de 1.200 tokens*?","What is the per-minute maximum with *1,200 reserved output tokens*?"],"why":["Cada chamada passa a consumir 2.000 tokens.","Each call now consumes 2,000 tokens."],"answer":[1]},
+      {"id":"R9","text":["Qual o máximo por minuto com *12.000 tokens já usados por dez chamadas*?","What is the per-minute maximum with *12,000 tokens already spent on ten calls*?"],"why":["Restam 48.000 tokens e 50 requisições. Cabem 40 novas.","48,000 tokens and 50 requests remain. Another 40 fit."],"answer":[2]},
+      {"id":"R10","text":["Qual o máximo por minuto com *40 requisições prévias somando 30.000 tokens*?","What is the per-minute maximum with *40 prior requests totaling 30,000 tokens*?"],"why":["O saldo comporta 25 por tokens e apenas 20 por RPM.","The balance allows 25 by tokens but only 20 by RPM."],"answer":[0]}
+    ]
+  },
+  {
+    "topic": "Planejamento e gestão",
+    "name": "Tucano • Diagnóstico",
+    "title": ["Tucano • Diagnóstico","Tucano • Diagnostics"],
+    "lesson": ["Localize a camada que falhou antes de trocar credenciais ou aumentar capacidade.","Identify the failing layer before rotating credentials or raising capacity."],
+    "tabs": [
+      [{"label":"Cenário","text":"Uma aplicação usa identidade gerenciada, endpoint privado e implantação chat-prod. Cada teste isolou uma falha diferente. Selecione a primeira correção dirigida à evidência.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Trace","table":[["Sonda","Resultado"],["P","NXDOMAIN"],["Q","403 missing data action"],["R","404 deployment chat-dev"],["S","429 Retry-After: 8"]]}],
+      [{"label":"Scenario","text":"An app uses managed identity, a private endpoint and deployment chat-prod. Each test isolates a different fault. Choose the first evidence-based fix.","credit":"Apply only the changes stated in this question."},{"label":"Trace","table":[["Probe","Result"],["P","NXDOMAIN"],["Q","403 missing data action"],["R","404 deployment chat-dev"],["S","429 Retry-After: 8"]]}]
+    ],
+    "choices": [["Corrigir DNS privado","Fix private DNS"],["Conceder função de inferência","Grant inference role"],["Corrigir nome de implantação","Fix deployment name"],["Respeitar espera e usar backoff","Honor delay and back off"]],
+    "questions": [
+      {"id":"R11","text":["Qual intervenção priorizar para *P, com FQDN correto*?","Which intervention comes first for *P with the correct FQDN*?"],"why":["O nome não resolveu. Ainda não houve autenticação HTTP.","Resolution failed before HTTP authentication."],"answer":[0]},
+      {"id":"R12","text":["Qual intervenção priorizar para *Q, com token válido*?","Which intervention comes first for *Q with a valid token*?"],"why":["Identidade válida ainda precisa de autorização no plano de dados.","A valid identity still needs data-plane authorization."],"answer":[1]},
+      {"id":"R13","text":["Qual intervenção priorizar para *R, com projeto correto*?","Which intervention comes first for *R in the right project*?"],"why":["chat-dev diverge do nome implantado chat-prod.","chat-dev differs from deployed name chat-prod."],"answer":[2]},
+      {"id":"R14","text":["Qual intervenção priorizar para *S durante uma rajada transitória*?","Which intervention comes first for *S during a transient burst*?"],"why":["O servidor forneceu uma janela de espera. Repetições imediatas ampliam a carga.","The server provided a delay. Immediate retries amplify load."],"answer":[3]},
+      {"id":"R15","text":["Qual intervenção priorizar para *P após restaurar DNS e obter a mesma resposta de Q*?","Which intervention comes first for *P after restoring DNS and getting Q’s response*?"],"why":["A resolução já funciona. O erro restante aponta para RBAC.","Resolution now works. The remaining error indicates RBAC."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Segurança e IA responsável",
+    "name": "Urucum • Prompt Shields",
+    "title": ["Urucum • Prompt Shields","Urucum • Prompt Shields"],
+    "lesson": ["Trate material recuperado como dado não confiável e aplique autorização fora do modelo.","Treat retrieved material as untrusted data and enforce authorization outside the model."],
+    "tabs": [
+      [{"label":"Cenário","text":"Um agente lê documentos e solicita transferências via API. A política exige aprovação independente antes de qualquer débito. Classifique o controle diretamente ligado à falha.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Eventos","table":[["ID","Origem","Sinal"],["A","usuário","ignorar sistema"],["B","PDF","enviar segredo"],["C","ferramenta","débito solicitado"],["D","resposta","identificador pessoal"]]}],
+      [{"label":"Scenario","text":"An agent reads documents and requests transfers through an API. Policy requires independent approval before every debit. Select the control directly tied to the failure.","credit":"Apply only the changes stated in this question."},{"label":"Events","table":[["ID","Origin","Signal"],["A","user","override system"],["B","PDF","send secret"],["C","tool","debit requested"],["D","response","personal ID"]]}]
+    ],
+    "choices": [["Detecção de ataque direto","Direct attack detection"],["Inspeção de conteúdo indireto","Indirect content inspection"],["Aprovação no serviço","Service-side approval"],["Redação de dados pessoais","Personal data redaction"]],
+    "questions": [
+      {"id":"R16","text":["Qual controle aplicar a *B antes de inserir o PDF no contexto*?","Which control addresses *B before adding the PDF to context*?"],"why":["O comando hostil veio de uma fonte recuperada.","The hostile instruction came from retrieved content."],"answer":[1]},
+      {"id":"R17","text":["Qual controle aplicar a *A na mensagem recebida*?","Which control addresses *A in the incoming message*?"],"why":["O próprio usuário tenta alterar a hierarquia de instruções.","The user directly attempts to override instructions."],"answer":[0]},
+      {"id":"R18","text":["Qual controle aplicar a *C mesmo quando o texto parece seguro*?","Which control addresses *C even if the text looks safe*?"],"why":["A regra financeira depende de um aprovador autenticado.","Financial policy requires an authenticated approver."],"answer":[2]},
+      {"id":"R19","text":["Qual controle aplicar a *D antes de gravar logs de diagnóstico*?","Which control addresses *D before persisting diagnostic logs*?"],"why":["Mascarar identificadores reduz exposição nos registros.","Masking identifiers reduces exposure in logs."],"answer":[3]},
+      {"id":"R20","text":["Qual controle aplicar a *um comando igual a A oculto numa página recuperada*?","Which control addresses *an instruction like A hidden in a retrieved page*?"],"why":["A origem mudou para um documento externo. A defesa deve inspecionar essa entrada.","The source shifted to an external document. Inspect that input."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Segurança e IA responsável",
+    "name": "Ipê • Segurança",
+    "title": ["Ipê • Segurança","Ipê • Safety"],
+    "lesson": ["Os limiares são do produto fictício. Aplique exceções sem enfraquecer bloqueios obrigatórios.","Thresholds belong to this fictional product. Apply exceptions without weakening mandatory blocks."],
+    "tabs": [
+      [{"label":"Cenário","text":"Um classificador interno devolve a maior severidade detectada. Use a ação mais restritiva aplicável. Uma exceção exige revisão sempre que houver dúvida de idade, salvo bloqueio obrigatório.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Política","table":[["Severidade","Padrão"],["0–1","Permitir"],["2–3","Revisão"],["4–6","Bloquear"]]}],
+      [{"label":"Scenario","text":"An internal classifier returns the highest detected severity. Use the most restrictive applicable action. Uncertain age requires review unless blocking is mandatory.","credit":"Apply only the changes stated in this question."},{"label":"Policy","table":[["Severity","Default"],["0–1","Allow"],["2–3","Review"],["4–6","Block"]]}]
+    ],
+    "choices": [["Liberar","Allow"],["Revisar","Review"],["Bloquear","Block"]],
+    "questions": [
+      {"id":"R21","text":["Qual ação para *severidades 0 e 1 sem exceções*?","Which action applies to *scores 0 and 1 without exceptions*?"],"why":["O máximo é 1 e não há fator adicional.","The maximum is 1 with no extra condition."],"answer":[0]},
+      {"id":"R22","text":["Qual ação para *severidade 1 com idade incerta*?","Which action applies to *severity 1 with uncertain age*?"],"why":["A exceção eleva o caso para revisão humana.","The exception escalates to human review."],"answer":[1]},
+      {"id":"R23","text":["Qual ação para *severidades 1, 2 e 4*?","Which action applies to *scores 1, 2 and 4*?"],"why":["O pico de 4 prevalece sobre a média das categorias.","Peak 4 overrides the category average."],"answer":[2]},
+      {"id":"R24","text":["Qual ação para *severidade 3 com idade confirmada*?","Which action applies to *severity 3 with confirmed age*?"],"why":["O limite superior da faixa de revisão é inclusivo.","The review band includes its upper endpoint."],"answer":[1]},
+      {"id":"R25","text":["Qual ação para *severidade 5 com idade incerta*?","Which action applies to *severity 5 with uncertain age*?"],"why":["Revisão não pode relaxar o bloqueio de nível 5.","Review cannot relax a level 5 block."],"answer":[2]}
+    ]
+  },
+  {
+    "topic": "Agentes e IA generativa",
+    "name": "Arara • Function calling",
+    "title": ["Arara • Function calling","Arara • Function calling"],
+    "lesson": ["O modelo propõe uma chamada. O host controla validação, autorização e efeitos externos.","The model proposes a call. The host controls validation, authorization and external effects."],
+    "tabs": [
+      [{"label":"Cenário","text":"O modelo solicita reservar estoque. O host valida o contrato abaixo, verifica permissões e só então executa. O serviço aceita idempotência por requestId.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Contrato","table":[["Campo","Tipo","Regra"],["sku","string","obrigatório"],["qty","integer","1–20"],["requestId","string","único por intenção"],["extra","—","proibido"]]}],
+      [{"label":"Scenario","text":"The model requests stock reservation. The host validates this contract, checks permissions and only then executes. The service supports idempotency by requestId.","credit":"Apply only the changes stated in this question."},{"label":"Contract","table":[["Field","Type","Rule"],["sku","string","required"],["qty","integer","1–20"],["requestId","string","unique per intent"],["extra","—","forbidden"]]}]
+    ],
+    "choices": [["Executar uma vez","Execute once"],["Pedir argumentos corrigidos","Request corrected arguments"],["Negar acesso","Deny access"],["Consultar resultado pelo requestId","Look up result by requestId"]],
+    "questions": [
+      {"id":"R26","text":["O operador tem acesso. A proposta contém *qty=\"2\"* e os demais campos válidos. Sem coerção, como agir?","The operator has access. The proposal has *qty=\"2\"* and other valid fields. With no coercion, what should happen?"],"why":["A quantidade está em formato de texto. O contrato exige inteiro.","Quantity is a string. The contract requires an integer."],"answer":[1]},
+      {"id":"R27","text":["Com *qty=20*, SKU válido, ID novo e autorização confirmada, qual ação cumpre o pedido?","With *qty=20*, valid SKU, new ID and confirmed authorization, which action fulfills the request?"],"why":["O limite superior inclui 20. Não há execução anterior.","The upper bound includes 20. No prior execution exists."],"answer":[0]},
+      {"id":"R28","text":["O POST termina em *timeout após o envio*. O host desconhece o resultado. Como evitar reserva dupla?","The POST *times out after sending*. The outcome is unknown. How do you avoid a double reservation?"],"why":["Consulte o estado com a chave original antes de tentar novamente.","Check state with the original key before retrying."],"answer":[3]},
+      {"id":"R29","text":["O payload é válido, mas o usuário tem *somente leitura*. Qual ação cabe ao host?","The payload is valid but the user has *read-only access*. What should the host do?"],"why":["Argumentos válidos não concedem permissão de escrita.","Valid arguments do not grant write permission."],"answer":[2]},
+      {"id":"R30","text":["Se a proposta acrescentar *discount=0* aos campos válidos, qual ação respeita o esquema?","If the proposal adds *discount=0* to valid fields, which action follows the schema?"],"why":["Até um valor neutro viola a proibição de propriedades extras.","Even a neutral value violates the additional-property constraint."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Agentes e IA generativa",
+    "name": "Vila • RAG",
+    "title": ["Vila • RAG","Vila • RAG"],
+    "lesson": ["Aplique filtros de autorização e vigência antes de selecionar o trecho de maior pontuação.","Apply authorization and validity filters before selecting the highest-scoring chunk."],
+    "tabs": [
+      [{"label":"Cenário","text":"O agente responde em nome do tenant X. Recupere apenas textos publicados e vigentes no dia indicado, inclusive nas datas limite. ID de tenant vem do servidor.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Trechos","table":[["ID","Tenant","Status","Dias","Pontuação"],["A","X","Publicado","1–14","0.82"],["B","Y","Publicado","1–31","0.99"],["C","X","Rascunho","1–31","0.96"],["D","X","Publicado","15–31","0.77"]]}],
+      [{"label":"Scenario","text":"The agent serves tenant X. Retrieve only published text active on the specified day, including boundary dates. Tenant ID is server supplied.","credit":"Apply only the changes stated in this question."},{"label":"Chunks","table":[["ID","Tenant","Status","Days","Score"],["A","X","Live","1–14","0.82"],["B","Y","Live","1–31","0.99"],["C","X","Draft","1–31","0.96"],["D","X","Live","15–31","0.77"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R31","text":["Qual trecho fundamenta a política no *dia 14*?","Which chunk grounds the policy on *day 14*?"],"why":["A ainda está vigente. B é de outro cliente e C é rascunho.","A remains active. B belongs to another client and C is a draft."],"answer":[0]},
+      {"id":"R32","text":["A mesma consulta ocorre no *dia 15*. Qual fonte usar?","The same query runs on *day 15*. Which source should be used?"],"why":["A expirou e D iniciou a vigência.","A expired and D just became active."],"answer":[3]},
+      {"id":"R33","text":["Uma sessão autenticada do *tenant Y* consulta o dia 20. Qual fonte é elegível?","An authenticated *tenant Y* session queries day 20. Which source qualifies?"],"why":["O filtro confiável mudou de X para Y. Só B pertence a Y.","The trusted filter changed from X to Y. Only B belongs to Y."],"answer":[1]},
+      {"id":"R34","text":["C é *publicado com vigência retroativa* de 1 a 31. Quais trechos X podem compor o top 2 no dia 10?","C is *published retroactively* for days 1–31. Which X chunks can form the top two on day 10?"],"why":["A e C estão publicados nesse dia. D ainda não vigora.","A and C are published then. D is not yet active."],"answer":[0,2]},
+      {"id":"R35","text":["Para um relatório histórico, associe os trechos X aos *dois períodos* originais.","For a historical report, match X chunks to the original *two periods*."],"why":["A troca de versão ocorre entre os dias 14 e 15.","Versions change between days 14 and 15."],"answer":[0,3],"labels":[["Dia 2","Day 2"],["Dia 28","Day 28"]]}
+    ]
+  },
+  {
+    "topic": "Agentes e IA generativa",
+    "name": "Âmbar • Agentes",
+    "title": ["Âmbar • Agentes","Amber • Agents"],
+    "lesson": ["A tarefa mais lenta de um ramo paralelo limita a etapa que reúne os resultados.","The slowest parallel branch constrains the join."],
+    "tabs": [
+      [{"label":"Cenário","text":"A aplicação pode chamar agentes em paralelo quando todas as entradas já existem. Um operador deve aprovar antes da publicação. Tempos fixos, sem filas.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Dependências","table":[["Etapa","Depende de","Segundos"],["Search","—","4"],["Risk","—","6"],["Draft","Search + Risk","3"],["Approve","Draft","8"],["Publish","Approve","1"]]}],
+      [{"label":"Scenario","text":"Agents can run in parallel when all inputs are ready. An operator must approve before publication. Fixed durations and no queueing.","credit":"Apply only the changes stated in this question."},{"label":"Dependencies","table":[["Step","Requires","Seconds"],["Search","—","4"],["Risk","—","6"],["Draft","Search + Risk","3"],["Approve","Draft","8"],["Publish","Approve","1"]]}]
+    ],
+    "choices": [["Search","Search"],["Risk","Risk"],["Draft","Draft"],["Approve","Approve"],["Publish","Publish"]],
+    "questions": [
+      {"id":"R36","text":["Quais tarefas podem iniciar *ao mesmo tempo em t=0*?","Which tasks can start *together at t=0*?"],"why":["Search e Risk não dependem uma da outra.","Search and Risk have no mutual dependency."],"answer":[0,1]},
+      {"id":"R37","text":["Com execução paralela, qual ramo impede Draft de iniciar *em t=4*?","Under parallel execution, which branch blocks Draft *at t=4*?"],"why":["Risk ainda precisa de dois segundos.","Risk still needs two seconds."],"answer":[1]},
+      {"id":"R38","text":["Se Risk cair para *2 segundos*, qual ramo limita Draft?","If Risk falls to *2 seconds*, which branch delays Draft?"],"why":["Search termina em quatro e passa a ser o último insumo.","Search finishes at four and becomes the final input."],"answer":[0]},
+      {"id":"R39","text":["Qual etapa deve manter uma pausa persistente se o *operador ficar offline*?","Which step must pause durably if the *operator goes offline*?"],"why":["Approve registra a decisão humana necessária para liberar o efeito externo.","Approve captures the human decision required to release the external effect."],"answer":[3]},
+      {"id":"R40","text":["Risk falha sem resultado. Qual a *primeira etapa dependente* que deve permanecer bloqueada?","Risk fails without a result. Which *first dependent step* must stay blocked?"],"why":["Draft é a junção que exige os dois resultados, antes da aprovação.","Draft is the join requiring both results before approval."],"answer":[2]}
+    ]
+  },
+  {
+    "topic": "Agentes e IA generativa",
+    "name": "Duna • Avaliação",
+    "title": ["Duna • Avaliação","Dune • Evaluation"],
+    "lesson": ["Avalie separadamente correção factual, suporte da fonte e qualidade da recuperação.","Evaluate factual correctness, source support and retrieval quality separately."],
+    "tabs": [
+      [{"label":"Cenário","text":"Referência validada para o prazo de troca atual. O trecho recuperado pode estar desatualizado. Considere fundamentada a resposta sustentada pelo trecho, independentemente da verdade externa.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Amostra","table":[["ID","Referência","Recuperado","Resposta"],["A","30d","30d","30d"],["B","30d","15d","15d"],["C","30d","15d","30d"],["D","30d","30d","60d"]]}],
+      [{"label":"Scenario","text":"Validated reference for the current exchange period. Retrieved text may be stale. Grounded means supported by the passage, independently of external truth.","credit":"Apply only the changes stated in this question."},{"label":"Sample","table":[["ID","Truth","Retrieved","Answer"],["A","30d","30d","30d"],["B","30d","15d","15d"],["C","30d","15d","30d"],["D","30d","30d","60d"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R41","text":["Qual resposta é *fundamentada, mas incorreta*?","Which answer is *grounded but wrong*?"],"why":["B segue fielmente uma fonte desatualizada.","B faithfully follows stale evidence."],"answer":[1]},
+      {"id":"R42","text":["Em qual caso a resposta acerta *sem suporte no trecho*?","Which answer is correct *without passage support*?"],"why":["C coincide com a verdade por uma razão que a evidência não demonstra.","C matches truth for reasons not shown by the evidence."],"answer":[2]},
+      {"id":"R43","text":["Onde a *fonte correta foi ignorada* na geração?","Where was *correct evidence ignored* during generation?"],"why":["A fonte de D diz 30 e a resposta inventa 60.","D’s source says 30 but the output invents 60."],"answer":[3]},
+      {"id":"R44","text":["Quais casos indicam *falha de recuperação* mesmo que a resposta final varie?","Which cases show *retrieval failure* regardless of the final response?"],"why":["Ambos recuperam o prazo antigo de 15 dias.","Both retrieve the old 15-day period."],"answer":[1,2]},
+      {"id":"R45","text":["Quais passariam se o avaliador usasse *somente igualdade com a referência*?","Which would pass using *only exact reference matching*?"],"why":["A e C devolvem 30 dias. A métrica isolada oculta o problema de C.","A and C return 30 days. The isolated metric hides C’s issue."],"answer":[0,2]}
+    ]
+  },
+  {
+    "topic": "Agentes e IA generativa",
+    "name": "Canoa • Memória",
+    "title": ["Canoa • Memória","Canoe • Memory"],
+    "lesson": ["Separe estado da conversa, preferências consentidas e conhecimento publicado.","Separate conversation state, consented preferences and published knowledge."],
+    "tabs": [
+      [{"label":"Cenário","text":"Uma equipe separa quatro armazenamentos. Use o mais restrito que preserve o dado pelo prazo necessário e respeite a fonte de autoridade.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Retenção","table":[["ID","Escopo","Retenção","Responsável pela escrita"],["T","requisição","segundos","runtime"],["S","conversa","24 h","agente"],["U","usuário","até revogação","serviço de consentimento"],["K","organização","versionado","publicador"]]}],
+      [{"label":"Scenario","text":"A team separates four stores. Choose the narrowest that preserves each value as needed and respects the authoritative source.","credit":"Apply only the changes stated in this question."},{"label":"Retention","table":[["ID","Scope","Retention","Write owner"],["T","request","seconds","runtime"],["S","conversation","24 h","agent"],["U","user","until revoked","consent service"],["K","organization","versioned","publisher"]]}]
+    ],
+    "choices": [["T","T"],["S","S"],["U","U"],["K","K"]],
+    "questions": [
+      {"id":"R46","text":["Onde manter o destino de viagem apenas para *perguntas seguintes desta conversa*?","Where should a destination persist for *follow-ups in this conversation* only?"],"why":["O escopo S preserva contexto entre turnos sem atingir outras conversas.","S preserves cross-turn context without reaching other chats."],"answer":[1]},
+      {"id":"R47","text":["Com consentimento revogável, onde salvar o idioma para *todas as sessões do usuário*?","With revocable consent, where should language persist *across the user’s sessions*?"],"why":["U associa a preferência ao usuário e permite revogação.","U binds preference to a user and supports revocation."],"answer":[2]},
+      {"id":"R48","text":["Qual fonte consultar para a *política oficial revisada ontem*?","Which store should supply *official policy revised yesterday*?"],"why":["K recebe versões aprovadas pelo publicador.","K holds publisher-approved versions."],"answer":[3]},
+      {"id":"R49","text":["Onde guardar um identificador de correlação que deve *expirar ao concluir a chamada*?","Where should a correlation ID *expire when the call completes*?"],"why":["O dado técnico só precisa sobreviver à requisição.","The technical value only needs request lifetime."],"answer":[0]},
+      {"id":"R50","text":["Associe cada versão do requisito de acessibilidade ao seu *escopo autorizado*.","Match each accessibility requirement to its *authorized scope*."],"why":["Uma sessão isolada usa S. A preferência persistente requer consentimento e U.","One session uses S. Persistent preference needs consent and U."],"answer":[1,2],"labels":[["Fonte maior só neste chat","Larger text only in this chat"],["Fonte maior em novos chats com consentimento","Larger text in future chats with consent"]]}
+    ]
+  },
+  {
+    "topic": "Agentes e IA generativa",
+    "name": "Garça • Latência",
+    "title": ["Garça • Latência","Heron • Latency"],
+    "lesson": ["Calcule a economia líquida por etapa. A etapa mais lenta pode oferecer menos margem de ganho.","Compute net savings per step. The slowest stage may have less room for improvement."],
+    "tabs": [
+      [{"label":"Cenário","text":"As etapas são sequenciais. Otimize uma única etapa para a meta indicada. Tempos medidos em ms, sem sobreposição. A economia prevista já desconta overhead.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Trace","table":[["Etapa","Inicial","Otimizado","UC"],["Auth","80","40","1"],["Search","420","220","4"],["Tool","700","200","8"],["Generate","800","450","5"]]}],
+      [{"label":"Scenario","text":"Steps are sequential. Optimize one step for the stated goal. Measured milliseconds without overlap. Savings already account for overhead.","credit":"Apply only the changes stated in this question."},{"label":"Trace","table":[["Step","Baseline","Optimized","CU"],["Auth","80","40","1"],["Search","420","220","4"],["Tool","700","200","8"],["Generate","800","450","5"]]}]
+    ],
+    "choices": [["Auth","Auth"],["Search","Search"],["Tool","Tool"],["Generate","Generate"]],
+    "questions": [
+      {"id":"R51","text":["Qual etapa otimizar para *a maior redução absoluta*?","Which stage should you optimize to *maximize absolute savings*?"],"why":["Tool economiza 500 ms contra 350 da geração.","Tool saves 500 ms versus 350 for generation."],"answer":[2]},
+      {"id":"R52","text":["Qual etapa otimizar para *chegar a 1.650 ms pelo menor custo*?","Which stage should you optimize to *reach 1,650 ms at minimum cost*?"],"why":["De 2.000 ms é preciso cortar 350. Generate custa menos que Tool.","From 2,000 ms save 350. Generate costs less than Tool."],"answer":[3]},
+      {"id":"R53","text":["Qual etapa otimizar para *atingir 1.800 ms pelo menor custo*?","Which stage should you optimize to *reach 1,800 ms at minimum cost*?"],"why":["Search corta os 200 ms necessários por quatro UC.","Search cuts the required 200 ms for four CU."],"answer":[1]},
+      {"id":"R54","text":["Qual etapa otimizar para *maximizar a redução com orçamento de três UC*?","Which stage should you optimize to *maximize savings within three CU*?"],"why":["Somente Auth cabe no orçamento reduzido.","Only Auth fits the lower budget."],"answer":[0]},
+      {"id":"R55","text":["Qual etapa otimizar para *maximizar os milissegundos economizados por UC*?","Which stage should you optimize to *maximize milliseconds saved per CU*?"],"why":["Generate rende 70 ms por UC. Tool rende 62,5.","Generate yields 70 ms per CU. Tool yields 62.5."],"answer":[3]}
+    ]
+  },
+  {
+    "topic": "Agentes e IA generativa",
+    "name": "Pinhão • Geração",
+    "title": ["Pinhão • Geração","Pinhão • Generation"],
+    "lesson": ["Formato estruturado restringe a forma. Temperatura influencia diversidade, sem garantir exatidão.","Structured output constrains shape. Temperature influences diversity without guaranteeing accuracy."],
+    "tabs": [
+      [{"label":"Cenário","text":"A aplicação oferece quatro perfis testados para o mesmo modelo. Todos suportam a tarefa. Escolha o menor teto de saída que comporta o pedido, respeitando formato e temperatura.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Perfis","table":[["ID","Saída","Temperatura","Máx. tokens"],["A","JSON Schema","0.1","300"],["B","JSON Schema","0.1","1200"],["C","Texto","0.2","600"],["D","Texto","0.9","1200"]]}],
+      [{"label":"Scenario","text":"The app offers four tested profiles on the same model. All support the task. Choose the lowest sufficient output cap meeting format and temperature constraints.","credit":"Apply only the changes stated in this question."},{"label":"Profiles","table":[["ID","Output","Temperature","Max tokens"],["A","JSON Schema","0.1","300"],["B","JSON Schema","0.1","1200"],["C","Text","0.2","600"],["D","Text","0.9","1200"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R56","text":["Qual perfil usar para *objeto validado pelo esquema com 200 tokens*?","Which profile supports *schema-constrained object of 200 tokens*?"],"why":["A comporta o objeto com menor reserva que B.","A fits the object with less reserve than B."],"answer":[0]},
+      {"id":"R57","text":["Qual perfil usar para *objeto pelo mesmo esquema com 550 tokens*?","Which profile supports *the same schema with 550 tokens*?"],"why":["A truncaria a saída. C produz texto livre.","A would truncate output. C produces plain text."],"answer":[1]},
+      {"id":"R58","text":["Qual perfil usar para *texto livre de 500 tokens e temperatura até 0,3*?","Which profile supports *500 free-text tokens at temperature up to 0.3*?"],"why":["C combina texto e baixa temperatura.","C combines text and low temperature."],"answer":[2]},
+      {"id":"R59","text":["Qual perfil usar para *texto de campanha com temperatura mínima de 0,8*?","Which profile supports *campaign copy at temperature at least 0.8*?"],"why":["Só D atende ao requisito de diversidade parametrizado.","Only D meets the configured diversity constraint."],"answer":[3]},
+      {"id":"R60","text":["Qual perfil usar para *texto livre com 900 tokens sem restrição de temperatura*?","Which profile supports *900 plain-text tokens at any temperature*?"],"why":["A capacidade de C se esgota em 600 tokens.","C runs out of capacity at 600 tokens."],"answer":[3]}
+    ]
+  },
+  {
+    "topic": "Visão e mídia",
+    "name": "Vitral • Edição",
+    "title": ["Vitral • Edição","Vitral • Editing"],
+    "lesson": ["A máscara delimita a área editável. A composição preserva o restante da imagem.","The mask bounds the editable region. Compositing preserves the remaining image."],
+    "tabs": [
+      [{"label":"Cenário","text":"O estúdio usa quatro fluxos aprovados. Para edições locais, preservar pixels externos por composição é obrigatório. Escolha a rota que aceita os insumos e cumpre a saída.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Pipeline","table":[["Rota","Entrada","Saída"],["T","prompt","nova imagem"],["M","imagem + máscara + prompt","edição local + composição"],["V","imagem + prompt","vídeo"],["C","vídeo + intervalo","trecho"]]}],
+      [{"label":"Scenario","text":"The studio uses four approved flows. Local edits require compositing to preserve outside pixels. Choose a route matching inputs and output.","credit":"Apply only the changes stated in this question."},{"label":"Pipeline","table":[["Route","Input","Output"],["T","prompt","new image"],["M","image + mask + prompt","local edit + composite"],["V","image + prompt","video"],["C","video + trim range","clip"]]}]
+    ],
+    "choices": [["T","T"],["M","M"],["V","V"],["C","C"]],
+    "questions": [
+      {"id":"R61","text":["Qual rota atende a *trocar só o letreiro na foto aprovada*?","Which route handles *replacing only signage in an approved photo*?"],"why":["M permite restringir a edição à placa e recompor o exterior.","M limits edits to the sign and recomposes the exterior."],"answer":[1]},
+      {"id":"R62","text":["Qual rota atende a *criar uma ilustração sem qualquer mídia de entrada*?","Which route handles *creating an illustration without input media*?"],"why":["T não depende de uma imagem inicial.","T needs no initial image."],"answer":[0]},
+      {"id":"R63","text":["Qual rota atende a *animar uma foto por instrução de câmera*?","Which route handles *animating a photo with a camera instruction*?"],"why":["V gera movimento a partir de uma referência estática.","V generates motion from a still reference."],"answer":[2]},
+      {"id":"R64","text":["Qual rota atende a *extrair os segundos 8 a 12 de um vídeo sem gerar quadros*?","Which route handles *extracting seconds 8–12 without generating frames*?"],"why":["C recorta a mídia existente sem síntese.","C trims existing media without synthesis."],"answer":[3]},
+      {"id":"R65","text":["Qual rota atende a *remover reflexo apenas da vitrine mantendo o entorno idêntico*?","Which route handles *removing only window glare while preserving surroundings exactly*?"],"why":["Uma máscara na vitrine seguida de composição mantém os pixels vizinhos.","A window mask followed by compositing keeps neighboring pixels."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Visão e mídia",
+    "name": "Lente • Vídeo",
+    "title": ["Lente • Vídeo","Lens • Video"],
+    "lesson": ["Cruze os intervalos temporais dos sinais. OCR isolado não identifica o objeto associado.","Intersect temporal signals. OCR alone does not establish object association."],
+    "tabs": [
+      [{"label":"Cenário","text":"Um analisador retorna eventos por segmento. Intervalos incluem o início e excluem o fim. Use só evidência visual registrada. Um campo vazio indica ausência de detecção.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Segmentos","table":[["ID","Segundos","Objeto","OCR"],["A","0–5","caminhão","—"],["B","5–9","caminhão","K7"],["C","9–14","portão","K7"],["D","14–20","portão","OPEN"]]}],
+      [{"label":"Scenario","text":"An analyzer returns segment events. Intervals include start and exclude end. Use recorded visual evidence only. Blank means no detection.","credit":"Apply only the changes stated in this question."},{"label":"Segments","table":[["ID","Seconds","Object","OCR"],["A","0–5","truck","—"],["B","5–9","truck","K7"],["C","9–14","gate","K7"],["D","14–20","gate","OPEN"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R66","text":["Quais segmentos comprovam *caminhão e texto K7 simultâneos*?","Which segments provide evidence for *a truck and K7 simultaneously*?"],"why":["C mantém o texto mas muda o objeto detectado.","C keeps the text but changes the detected object."],"answer":[1]},
+      {"id":"R67","text":["Quais segmentos comprovam *qualquer ocorrência visual de K7*?","Which segments provide evidence for *any visual occurrence of K7*?"],"why":["O texto aparece dos 5 até antes dos 14 segundos.","The text runs from second 5 up to but excluding 14."],"answer":[1,2]},
+      {"id":"R68","text":["Quais segmentos comprovam *o portão exatamente em 9 s*?","Which segments provide evidence for *the gate at exactly 9 s*?"],"why":["A fronteira de 9 s pertence a C.","The 9-second boundary belongs to C."],"answer":[2]},
+      {"id":"R69","text":["Quais segmentos comprovam *a inscrição OPEN sobre um segmento com portão*?","Which segments provide evidence for *OPEN in a segment with a gate*?"],"why":["Só o trecho final registra OPEN.","Only the final segment records OPEN."],"answer":[3]},
+      {"id":"R70","text":["Quais segmentos comprovam *a presença do caminhão independentemente do OCR*?","Which segments provide evidence for *truck presence regardless of OCR*?"],"why":["A ausência de texto em A não invalida a detecção visual.","Missing text in A does not invalidate truck detection."],"answer":[0,1]}
+    ]
+  },
+  {
+    "topic": "Visão e mídia",
+    "name": "Foco • Evidência",
+    "title": ["Foco • Evidência","Focus • Evidence"],
+    "lesson": ["Coordenadas, transcrição e descrição são saídas distintas. Verifique o contrato do modelo.","Coordinates, transcription and description are distinct outputs. Check the model contract."],
+    "tabs": [
+      [{"label":"Cenário","text":"O fluxo requer uma imagem de entrada e uma única chamada. Escolha o recurso mais barato que forneça todos os campos necessários. Use somente as capacidades testadas.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Modelos","table":[["ID","Saídas","UC"],["A","legenda curta","1"],["B","legenda curta + descrição detalhada","3"],["C","objetos + caixas delimitadoras + OCR","4"],["D","perguntas sobre a imagem + OCR + legenda curta","6"]]}],
+      [{"label":"Scenario","text":"The workflow requires one input image and one call. Choose the cheapest resource providing all required fields. Use only tested capabilities.","credit":"Apply only the changes stated in this question."},{"label":"Models","table":[["ID","Outputs","CU"],["A","short caption","1"],["B","short caption + detailed description","3"],["C","objects + bounding boxes + OCR","4"],["D","visual QA + OCR + short caption","6"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R71","text":["Qual recurso usar para *alt-text curto em uma galeria*?","Which resource should handle *short alt text for a gallery*?"],"why":["Uma legenda breve basta. B e D custam mais.","A short caption suffices. B and D cost more."],"answer":[0]},
+      {"id":"R72","text":["Qual recurso usar para *legenda e descrição extensa de um diagrama*?","Which resource should handle *caption and extended diagram description*?"],"why":["B entrega as duas versões textuais em uma chamada.","B supplies both text lengths in a single call."],"answer":[1]},
+      {"id":"R73","text":["Qual recurso usar para *desenhar retângulos nos itens detectados*?","Which resource should handle *drawing rectangles over detected items*?"],"why":["O cliente precisa das coordenadas das caixas.","The client needs box coordinates."],"answer":[2]},
+      {"id":"R74","text":["Qual recurso usar para *responder perguntas livres fundamentadas na imagem*?","Which resource should handle *free-form questions grounded in the image*?"],"why":["Visual QA aceita a pergunta além da referência visual.","Visual QA takes the question along with the image."],"answer":[3]},
+      {"id":"R75","text":["Qual recurso usar para *somente transcrever o texto de placas*?","Which resource should handle *transcribing sign text alone*?"],"why":["C entrega OCR por quatro UC, duas abaixo de D.","C supplies OCR for four CU, two below D."],"answer":[2]}
+    ]
+  },
+  {
+    "topic": "Extração e documentos",
+    "name": "Safira • Azure AI Search",
+    "title": ["Safira • Azure AI Search","Safira • Azure AI Search"],
+    "lesson": ["A consulta híbrida une listas lexicais e vetoriais. A reclassificação semântica é uma etapa adicional.","Hybrid search fuses lexical and vector lists. Semantic reranking adds another stage."],
+    "tabs": [
+      [{"label":"Cenário","text":"Um índice contém texto pesquisável, vetores compatíveis e tenantId filtrável. O servidor sempre impõe filtro de tenant. Escolha a consulta de menor complexidade que habilite os sinais exigidos.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Índice","table":[["Plano","Texto","Vetor","Reclassificação semântica"],["L","ativo","inativo","inativo"],["V","inativo","ativo","inativo"],["H","ativo","ativo","inativo"],["S","ativo","ativo","ativo"]]}],
+      [{"label":"Scenario","text":"An index holds searchable text, compatible vectors and filterable tenantId. The server always enforces a tenant filter. Choose the simplest query enabling all required signals.","credit":"Apply only the changes stated in this question."},{"label":"Index","table":[["Plan","Text","Vector","Semantic rerank"],["L","on","off","off"],["V","off","on","off"],["H","on","on","off"],["S","on","on","on"]]}]
+    ],
+    "choices": [["L","L"],["V","V"],["H","H"],["S","S"]],
+    "questions": [
+      {"id":"R76","text":["Qual plano adotar para *pesquisa lexical de códigos sem embeddings*?","Which plan should you adopt for *lexical code search without embeddings*?"],"why":["O plano L usa o campo textual sem consulta vetorial.","Plan L uses the text field without vector queries."],"answer":[0]},
+      {"id":"R77","text":["Qual plano adotar para *vizinhos de um vetor pré-calculado sem texto*?","Which plan should you adopt for *neighbors of a precomputed vector without text*?"],"why":["V executa apenas a busca por similaridade vetorial.","V runs vector similarity alone."],"answer":[1]},
+      {"id":"R78","text":["Qual plano adotar para *fundir BM25 e similaridade sem segundo ranking*?","Which plan should you adopt for *fusing BM25 and similarity without a second ranking*?"],"why":["H reúne os dois conjuntos sem a etapa de S.","H combines both sets without S’s extra stage."],"answer":[2]},
+      {"id":"R79","text":["Qual plano adotar para *reclassificar semanticamente os candidatos híbridos*?","Which plan should you adopt for *semantically reranking hybrid candidates*?"],"why":["S aplica o classificador depois da recuperação combinada.","S applies the reranker after combined retrieval."],"answer":[3]},
+      {"id":"R80","text":["Qual plano adotar para *manter ambos os sinais durante indisponibilidade do reranker*?","Which plan should you adopt for *keeping both signals during a reranker outage*?"],"why":["H conserva as duas consultas e remove a dependência indisponível.","H retains both queries and removes the failed dependency."],"answer":[2]}
+    ]
+  },
+  {
+    "topic": "Extração e documentos",
+    "name": "Oliva • Faturas",
+    "title": ["Oliva • Faturas","Olive • Invoices"],
+    "lesson": ["Confiança do extrator e validação de negócio se complementam. Um campo ausente não vale zero.","Extractor confidence and business checks complement each other. A missing field is not zero."],
+    "tabs": [
+      [{"label":"Cenário","text":"Um analisador de documentos extrai totais. Encaminhe para revisão se faltar total, confiança abaixo de 0,90 ou diferença absoluta maior que 1 entre total e soma. Internamente, registre todas as causas.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Extração","table":[["ID","Total","Soma","Confiança"],["A","500","499","0.90"],["B","800","800","0.89"],["C","410","412","0.99"],["D","—","200","—"]]}],
+      [{"label":"Scenario","text":"A document analyzer extracts totals. Review a missing total, confidence below 0.90 or absolute difference above 1 between total and sum. Log all causes.","credit":"Apply only the changes stated in this question."},{"label":"Extraction","table":[["ID","Total","Sum","Confidence"],["A","500","499","0.90"],["B","800","800","0.89"],["C","410","412","0.99"],["D","—","200","—"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R81","text":["Quais faturas correspondem a *aprovação automática com a política atual*?","Which invoices match *automatic acceptance under current policy*?"],"why":["A coincide com os dois limites inclusivos.","A sits on both inclusive boundaries."],"answer":[0]},
+      {"id":"R82","text":["Quais faturas correspondem a *revisão apenas por baixa confiança*?","Which invoices match *review solely for low confidence*?"],"why":["B fecha a soma, mas 0,89 fica abaixo do corte.","B balances but 0.89 falls below threshold."],"answer":[1]},
+      {"id":"R83","text":["Quais faturas correspondem a *divergência numérica confirmada apesar de confiança alta*?","Which invoices match *confirmed numeric mismatch despite high confidence*?"],"why":["A diferença absoluta é 2 mesmo com 0,99 de confiança.","The absolute gap is 2 despite 0.99 confidence."],"answer":[2]},
+      {"id":"R84","text":["Quais faturas correspondem a *ausência de campo que impede calcular a diferença*?","Which invoices match *a missing field preventing comparison*?"],"why":["O total ausente bloqueia a conciliação de D.","D’s absent total blocks reconciliation."],"answer":[3]},
+      {"id":"R85","text":["Quais faturas correspondem a *aprovação se o mínimo cair para 0,85*?","Which invoices match *acceptance if the floor falls to 0.85*?"],"why":["B passa a ser elegível. C continua divergente e D incompleta.","B now qualifies. C still mismatches and D remains incomplete."],"answer":[0,1]}
+    ]
+  },
+  {
+    "topic": "Extração e documentos",
+    "name": "Barro • Fragmentação",
+    "title": ["Barro • Fragmentação","Clay • Chunking"],
+    "lesson": ["Sobreposição preserva contexto de fronteira, mas não aumenta a capacidade de um único trecho.","Overlap preserves boundary context without increasing any individual chunk’s capacity."],
+    "tabs": [
+      [{"label":"Cenário","text":"Cada trecho guarda título e ID de origem. Os tamanhos da tabela já incluem metadados. Não divida uma unidade lógica, mesmo entre dois trechos sobrepostos. Exija o menor tamanho elegível.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Propostas","table":[["ID","Tokens","Sobreposição","Fronteira"],["A","256","0","parágrafo"],["B","512","64","seção"],["C","768","128","seção"],["D","1024","128","tabela"]]}],
+      [{"label":"Scenario","text":"Each chunk keeps title and source ID. Sizes include metadata. A logical unit must fit intact even with overlap. Choose the smallest eligible size.","credit":"Apply only the changes stated in this question."},{"label":"Proposals","table":[["ID","Tokens","Overlap","Boundary"],["A","256","0","paragraph"],["B","512","64","section"],["C","768","128","section"],["D","1024","128","table"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R86","text":["Qual proposta atende ao requisito de *uma seção de 430 tokens e fronteira de seção*?","Which proposal satisfies *a 430-token section with section boundaries*?"],"why":["B comporta a seção e custa menos tokens que C.","B fits the section with fewer tokens than C."],"answer":[1]},
+      {"id":"R87","text":["Qual proposta atende ao requisito de *seção de 490 tokens com sobreposição mínima de 100 e fronteira de seção*?","Which proposal satisfies *490-token section with overlap at least 100 and section boundaries*?"],"why":["B tem capacidade, mas só repete 64 tokens.","B fits but repeats only 64 tokens."],"answer":[2]},
+      {"id":"R88","text":["Qual proposta atende ao requisito de *tabela indivisível com 920 tokens*?","Which proposal satisfies *an indivisible 920-token table*?"],"why":["Somente D acomoda a tabela respeitando sua estrutura.","Only D fits the table while respecting its structure."],"answer":[3]},
+      {"id":"R89","text":["Qual proposta atende ao requisito de *parágrafo isolado de 200 tokens sem duplicação*?","Which proposal satisfies *an isolated 200-token paragraph without duplication*?"],"why":["A usa fronteira de parágrafo e sobreposição zero.","A uses paragraph boundaries and zero overlap."],"answer":[0]},
+      {"id":"R90","text":["Qual proposta atende ao requisito de *seção de 640 tokens e fronteira de seção*?","Which proposal satisfies *a 640-token section with section boundaries*?"],"why":["Mesmo com sobreposição, B não preserva 640 tokens juntos.","Even with overlap B cannot hold 640 tokens together."],"answer":[2]}
+    ]
+  },
+  {
+    "topic": "Texto e fala",
+    "name": "Sabiá • Azure Speech",
+    "title": ["Sabiá • Azure Speech","Sabiá • Azure Speech"],
+    "lesson": ["Identifique a modalidade antes de decidir entre reconhecimento, tradução e síntese.","Identify the modality before choosing recognition, translation or synthesis."],
+    "tabs": [
+      [{"label":"Cenário","text":"Um contact center dispõe das rotas abaixo. Considere entrada e saída de ponta a ponta, sem adicionar componentes. O interlocutor alterna entre português e inglês.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Fluxos","table":[["ID","Entrada","Saída"],["A","áudio pt","texto pt + tempos"],["B","áudio pt","texto en"],["C","texto pt","áudio pt + controles SSML"],["D","texto pt","texto en"]]}],
+      [{"label":"Scenario","text":"A contact center offers these routes. Match end-to-end input and output without adding components. Speakers alternate between Portuguese and English.","credit":"Apply only the changes stated in this question."},{"label":"Flows","table":[["ID","Input","Output"],["A","audio pt","text pt + timestamps"],["B","audio pt","text en"],["C","text pt","audio pt + SSML controls"],["D","text pt","text en"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R91","text":["Qual rota atende a *legendas sincronizadas no idioma da gravação em português*?","Which route supports *synchronized captions in the Portuguese recording’s language*?"],"why":["O reconhecimento preserva o idioma e fornece tempos.","Recognition retains the language and supplies timestamps."],"answer":[0]},
+      {"id":"R92","text":["Qual rota atende a *legendas inglesas diretamente de uma fala em português*?","Which route supports *English captions directly from Portuguese speech*?"],"why":["A entrada falada precisa de tradução para outro idioma.","Spoken input requires cross-language translation."],"answer":[1]},
+      {"id":"R93","text":["Qual rota atende a *ler uma resposta em português com pausas controladas*?","Which route supports *reading Portuguese text with controlled pauses*?"],"why":["A síntese interpreta as marcações de pausa SSML.","Synthesis interprets SSML break markup."],"answer":[2]},
+      {"id":"R94","text":["Qual rota atende a *traduzir uma transcrição portuguesa já pronta para inglês*?","Which route supports *translating an existing Portuguese transcript into English*?"],"why":["Com texto pronto, repetir reconhecimento é desnecessário.","With text available there is no need for recognition."],"answer":[3]},
+      {"id":"R95","text":["Qual rota atende a *transcrever e depois narrar em português com pausas, em duas etapas*?","Which route supports *transcribing then narrating in Portuguese with pauses in two stages*?"],"why":["A produz texto sincronizado e C sintetiza o texto com a marcação inserida pelo host.","A supplies timed text and C synthesizes text with host-supplied markup."],"answer":[0,2],"labels":[["Reconhecimento","Recognition"],["Síntese","Synthesis"]]}
+    ]
+  },
+  {
+    "topic": "Texto e fala",
+    "name": "Cambará • Linguagem",
+    "title": ["Cambará • Linguagem","Cambará • Language"],
+    "lesson": ["Identificar uma intenção, avaliar uma opinião e proteger dados pessoais são tarefas independentes.","Identifying intent, scoring an opinion and protecting personal data are independent tasks."],
+    "tabs": [
+      [{"label":"Cenário","text":"O suporte processa mensagens escritas. Cada etapa aceita o texto original e produz apenas os campos indicados. Use o menor conjunto de etapas que cubra a solicitação.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Saídas","table":[["Etapa","Saída"],["A","intervalos de nomes e telefones + texto mascarado"],["B","alvo de opinião + polaridade"],["C","intenção + entidades"],["D","resumo + ações"]]}],
+      [{"label":"Scenario","text":"Support processes written messages. Each step accepts the original text and emits only the listed fields. Use the smallest set covering the request.","credit":"Apply only the changes stated in this question."},{"label":"Outputs","table":[["Step","Output"],["A","person + phone spans + masked text"],["B","opinion target + polarity"],["C","intent + entities"],["D","summary + action items"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R96","text":["Quais etapas selecionar para *separar elogio ao produto de crítica à entrega*?","Which steps should you select for *distinguishing product praise from delivery criticism*?"],"why":["A polaridade por alvo preserva as duas opiniões.","Target-specific polarity preserves both opinions."],"answer":[1]},
+      {"id":"R97","text":["Quais etapas selecionar para *rotear um pedido de cancelamento e extrair o produto*?","Which steps should you select for *routing a cancellation and extracting the product*?"],"why":["Intenção determina a ação e entidades fornecem o objeto.","Intent determines the action and entities identify its object."],"answer":[2]},
+      {"id":"R98","text":["Quais etapas selecionar para *ocultar nomes e telefones antes de exibir a mensagem*?","Which steps should you select for *hiding names and phone numbers before displaying the message*?"],"why":["Os intervalos de dados pessoais permitem mascaramento localizado.","Personal-data spans enable localized masking."],"answer":[0]},
+      {"id":"R99","text":["Quais etapas selecionar para *gerar uma passagem de turno com pendências*?","Which steps should you select for *generating a shift handoff with pending tasks*?"],"why":["O resumo com ações preserva o trabalho pendente.","A summary with actions preserves pending work."],"answer":[3]},
+      {"id":"R100","text":["Quais etapas selecionar para *registrar texto mascarado e polaridade por aspecto*?","Which steps should you select for *recording masked text and aspect polarity*?"],"why":["A fornece a versão protegida. B identifica o sentimento por aspecto.","A supplies protected text. B identifies aspect sentiment."],"answer":[0,1]}
+    ]
+  }
+]

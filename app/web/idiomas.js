@@ -72,6 +72,7 @@ try{
 const ui=localizeUI(__LABELS__,()=>language('ui')==='en-US')
 const contentLanguages=__CONTENT__
 const sources=new WeakMap()
+const originalSets=new WeakMap()
 function localizeCatalog(){
  const en=language('questions')==='en-US',help=language('help')==='en-US'
  for(const bank of DATA.exams){
@@ -79,6 +80,10 @@ function localizeCatalog(){
   if(!alternate)continue
   if(!sources.has(bank))sources.set(bank,bank.cases)
   bank.cases=!en&&alternate.cases?alternate.cases:sources.get(bank)
+  if(alternate.exhibitSets){
+   if(!originalSets.has(bank))originalSets.set(bank,bank.exhibitSets)
+   bank.exhibitSets=en?alternate.exhibitSets:originalSets.get(bank)
+  }
   for(const q of bank.qs){
    const variant=alternate.qs[q.id]
    if(!variant)continue
@@ -86,7 +91,9 @@ function localizeCatalog(){
    const original=sources.get(q)
    for(const k of Object.keys(variant)){
     if(k==='resultPT'){q.result=help?original.result:variant.resultPT;continue}
-    const useAlt=['text','intro','rows','clues'].includes(k)?en!==alternate.english:help!==(alternate.englishHelp[k]??false)
+    const prompt=['text','intro','rows','clues'].includes(k)
+    const originalEnglish=q.bank==='R'?false:prompt?alternate.english:(alternate.englishHelp[k]??false)
+    const useAlt=(prompt?en:help)!==originalEnglish
     q[k]=useAlt?variant[k]:original[k]
    }
   }

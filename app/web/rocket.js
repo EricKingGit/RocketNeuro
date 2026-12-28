@@ -89,8 +89,8 @@ function home(){
  ${themeButton}
  <button class="rnRound" title="Sobre e licenças" aria-label="Sobre e licenças" data-click="about">${ic('CircleHelp')}</button></div></div>
  <section class="hero"><div>${meta()}<h2>${message}</h2><p>${description}</p>
- <div class="flex"><button class="primary bright" data-click="${s?'rocket.resume':!size?'catalog':n?'rocket.reviewNow':'quick'}">${s?'Continuar sessão':!size?'Ver questões':n?'Revisar agora':'Iniciar treino'} ${ic('ArrowRight')}</button><button class="plain" data-click="setup">Personalizar</button></div></div></section>
- <article class="rnMetrics">${metrics.map(([icon,label,v,caption],i)=>`<div style="--c:${colors[[0,2,3][i]]}"><i>${ic(icon,21)}</i><div><small>${label}</small><strong>${v}</strong> <small>${caption}</small></div></div>`).join('')}</article>
+ <div class="flex"><button class="primary bright" data-click="${s?'rocket.resume':!size?'catalog':n?'rocket.reviewNow':'quick'}">${s?'Continuar sessão':!size?'Ver questões':n?'Revisar agora':'Iniciar treino'} ${ic('ArrowRight')}</button>${simulado.homeButton()}<button class="plain" data-click="setup">Personalizar</button></div></div></section>
+ ${simulado.recent()}<article class="rnMetrics">${metrics.map(([icon,label,v,caption],i)=>`<div style="--c:${colors[[0,2,3][i]]}"><i>${ic(icon,21)}</i><div><small>${label}</small><strong>${v}</strong> <small>${caption}</small></div></div>`).join('')}</article>
  <div class="dashboard"><article><div class="spread"><h2>Desempenho por tema</h2><button class="plain" aria-label="Mapa de estudos" data-click="go atlas">${ic('ArrowUpRight')}</button></div>
  ${topics().map(({name,i,accuracy,hits,tries,done,scored})=>`<button class="rnArea" style="--c:${colors[i%5]}" data-click="rocket.atlas ${i}" title="${done} de ${scored.length} vistas · ${tries} tentativas"><i>${ic(symbol(i),17)}</i><span>${h(name)}</span>${bar(hits,tries)}<b>${accuracy}</b>${ic('ChevronRight',15)}</button>`).join('')}
  </article>${week()}</div>
@@ -113,7 +113,7 @@ function practice(){
 // Uma rodada por prova em memória. Voltar a uma resposta corrigida não a pontua outra vez.
 function snapshot(s){
  const {q,answers,order,done,ok,flag,options,earned}=s;
- s.pages[s.index]={q,answers,order,done,ok,flag,options,earned,caseOpen:document.querySelector('.case')?.open}
+ s.pages[s.index]={q,answers,order,done,ok,flag,options,earned}
 }
 function answered(page){return !!page?.done&&(page.q.amb||page.ok!==null)}
 function last(s){return s.items.every((q,i)=>answered(i===s.index?s:s.pages[i]))}
@@ -133,7 +133,7 @@ function questionTop(s){
  const q=s.q;
  return `<div class="pulsar"><div class="spread rnToolbar">${meta()}<div class="flex"><button class="plain" aria-pressed="${!!s.focused}" data-click="rocket.focus">${ic(s.focused?'Minimize':'Maximize',16)} ${s.focused?'Sair do foco':'Modo foco'}</button><button class="rnRound" aria-label="Pausar e voltar" title="Pausar e voltar" data-click="rocket.pause">${ic('X',18)}</button></div></div>
  <div class="rnGrid"><div class="quiz"><article>
- <div class="rnWave spread"><div><div class="cap">${s.challenge?'Desafio · ':''}Questão ${String(s.index+1).padStart(2,'0')} de ${s.items.length}</div><h1>${h(q.tema)}</h1></div><button class="tiny" id="flag" data-click="toggleMark"></button></div>
+ <div class="rnWave spread"><div>${s.mode==='mock'?simulado.caption(s):'<div class="cap">'+(s.challenge?'Desafio · ':'')+'Questão '+String(s.index+1).padStart(2,'0')+' de '+s.items.length+'</div>'}<h1>${h(q.tema)}</h1></div><button class="tiny" id="flag" data-click="${s.mode==='mock'?'sim mark':'toggleMark'}"></button></div>
  <div class="spread qhead">${tags(q)}</div>`
 }
 function rail(s){
@@ -150,7 +150,7 @@ function rail(s){
  <p class="fine">${s.mode==='flash'?'Avalie se você se lembrou da resposta. Os cartões ficam fora da taxa de acertos.':'Use “Chutei ou tive dúvida” para rever a questão mesmo se acertar.'}</p></div>`
 }
 function resume(){if(saved.has(cert)){session=saved.get(cert);paint()}}
-function pause(){snapshot(session);session.focused=false;
+function pause(){if(session.mode==='mock')return simulado.pause();snapshot(session);session.focused=false;
  if(session.challenge)return go('achievements')
  if(session.from==='atlas'){const i=session.origin;session=null;atlas(i)}else go('home')}
 function focus(){session.focused=!session.focused;paint();document.querySelector('.rnToolbar button').focus()}

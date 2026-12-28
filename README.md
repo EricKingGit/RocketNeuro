@@ -10,7 +10,17 @@ O RocketNeuro é um aplicativo gratuito e de código aberto para estudar para ce
 
 **Web** — Clique em **Estudar online** para começar no celular ou no computador, sem cadastro. O progresso fica salvo no navegador. Para estudar offline, [gere o HTML localmente](#usar-a-partir-do-código-fonte). Os conectores de IA e o OCR estão disponíveis apenas no Windows.
 
-Abra o **Atlas** e escolha uma galáxia, um objetivo e uma prova. No planeta, alterne entre **Questões** e **Laboratórios**. Para treinar uma competência, escolha **Um continente**. Para misturar os temas, selecione **Planeta inteiro**. Use a busca para ir direto à prova. A [galeria interativa](docs/design/index.html) demonstra a navegação.
+Abra o **Atlas** e escolha uma galáxia, um objetivo e uma prova. No planeta, alterne entre **Questões** e **Laboratórios**. Escolha **Uma competência** para estudar um continente ou **Todas as competências** para percorrer o planeta inteiro. Use a busca para ir direto à prova. A [galeria interativa](docs/design/index.html) demonstra a navegação.
+
+### Simulado
+
+Em **Questões → Todas as competências**, selecione **Simulado**. O atalho também está em **Visão geral**. Ele prioriza questões inéditas e seleciona até 50 itens com nota, sem repetir questões na mesma rodada. Se o banco tiver menos de 50, o botão mostra o tamanho disponível.
+
+Em **Personalizar treino → Modo → Simulado**, use os filtros habituais, escolha a quantidade e ative ou desative o cronômetro e os pesos por competência. O cronômetro mede o tempo decorrido, sem prazo para entrega. A distribuição usa os pesos de treino da prova ou, na falta deles, a proporção do banco. A opção fica indisponível para um único tema, menos de dez questões ou filtros que não comportam a distribuição.
+
+Você pode alterar respostas e usar a bandeira para voltar antes da entrega. Marque **Chutei ou tive dúvida** para incluir um acerto na revisão. Ao entregar, consulte a correção e o resultado por competência. Erros e dúvidas alimentam a revisão. As regras de domínio, estrelas e medalhas continuam valendo. O desafio de Conquistas permanece independente.
+
+O progresso das questões entregues fica salvo no perfil. A sessão pausada e o detalhamento do último simulado de cada prova ficam disponíveis até fechar ou recarregar o aplicativo.
 
 Em **Menu → Idiomas**, escolha separadamente a interface, os enunciados e alternativas e as ajudas. O padrão segue o idioma do navegador. Se ele não for inglês nem português, o aplicativo usa português do Brasil. Para praticar em inglês com dicas em português, mude apenas o idioma das questões. As traduções incluem texto gerado automaticamente e podem conter erros. Os dados pessoais permanecem no idioma de origem.
 
@@ -44,7 +54,7 @@ Prevalece o registro mais recente de cada questão, laboratório ou trilha. Tent
 
 ## Começar a prática da AZ-104
 
-Selecione **AZ-104**. Abra **Treinar** para o banco de 215 itens e **Laboratórios** para praticar. Dos 215, 195 pontuam e 20 são discussões. As [notas da auditoria](certificacoes/AZ-104/AVALIACAO.md) descrevem a procedência e as limitações.
+Selecione **AZ-104**. Abra **Treinar** para o banco de 315 itens e **Laboratórios** para praticar. Dos 315, 295 pontuam e 20 são discussões. As [notas da auditoria](certificacoes/AZ-104/AVALIACAO.md) descrevem a procedência e as limitações.
 
 A compilação completa gera também um recorte de 178 questões de escolha única e múltipla em `entregas/AZ-104.rocketneuro`. O banco completo já acompanha o aplicativo.
 
@@ -61,17 +71,63 @@ As tarefas ficam separadas do banco de perguntas e da contagem das provas. Os hi
 
 A versão 1.4 e as anteriores misturavam cartões e dúvidas. A migração usa somente evidências disponíveis e pode deixar chutes antigos sem classificação. O plano pessoal, os gabaritos gerados e o progresso acompanham **Meu backup**. Eles ficam fora dos pacotes `.rocketneuro`. A restauração prefere a trilha mais recente por prova, inclusive se ela foi apagada.
 
+## Laboratórios interativos
+
+No Atlas, abra o planeta da prova e selecione **Laboratórios**. Na Biblioteca, abra **Laboratórios** e escolha a prova. A primeira missão tem seis etapas. A orientação está em português e os controles simulados preservam termos que aparecem na ferramenta. Os exercícios anteriores continuam disponíveis abaixo.
+
+| Prova | O que você pratica |
+|---|---|
+| AZ-400 | Configurar políticas de branch, investigar uma falha no pipeline e integrar um PR |
+| AZ-104 | Conceder e testar acesso no escopo de um grupo de recursos |
+| AZ-305 | Ensaiar uma recuperação em rede isolada e conferir os prazos |
+| AZ-401 | Definir instruções para o Copilot, revisar a sugestão e testar o código |
+| AI-103 | Examinar um rastreamento e ajustar os filtros de uma busca híbrida |
+| AB-100 | Criar uma aprovação e impedir processamento duplicado |
+| GH-900 | Corrigir um problema em outra branch e fechar a issue pelo PR |
+| SFPC | Planejar uma Sprint, tratar um impedimento e inspecionar a entrega |
+
+**Guiado** indica onde clicar e explica as decisões. **Assistido** revela uma dica quando você pede. Alterne livremente entre os dois na mesma prática. **Desafio** usa outro caso, sem dicas, com progresso separado. Reiniciar apaga a tentativa do caso ativo e mantém as conquistas. O tempo de 15 minutos é uma estimativa. Os ambientes funcionam offline com dados fictícios e verificações locais. Somente os links de documentação abrem páginas externas.
+
+## Editor visual de laboratórios
+
+Em **Biblioteca → Laboratórios**, escolha a certificação e abra **Criar laboratório → Abrir editor visual**. O editor também funciona em provas pessoais.
+
+1. Use **Arquivo → Usar modelo AWS S3** para explorar um exemplo. Para começar em branco, escolha **Novo laboratório**. Uma captura opcional ocupa a área de 920 × 700. Use imagens sem dados pessoais.
+2. Arraste componentes. Em **Regras**, configure valores de prática e desafio. Em **Guia**, use `{valor}` para mostrar o valor de prática na dica. Na aba **Ação**, conecte telas com botões ou áreas clicáveis. A última tela precisa de uma ação **Concluir laboratório**.
+3. **Testar laboratório** abre uma tentativa temporária. Para estudar e registrar progresso, clique em **Salvar**, escolha a competência e abra o exercício na Biblioteca ou no planeta do Atlas. O editor recupera o último rascunho local ao reabrir. Rascunhos não salvos ficam fora do backup.
+4. Em **Arquivo → Exportar projeto**, baixe um `.rnlab.json` com as imagens, regras e respostas. **Importar projeto** aceita o arquivo da prévia, o formato atual e um laboratório visual de um pacote `.rocketneuro`. Salve na certificação de destino. Para compartilhar todos os laboratórios adicionados, exporte o pacote na lista de laboratórios. Instale os pacotes antes de importar o backup de progresso.
+
+### Criar a partir de prints
+
+Abra **Laboratórios → Criar laboratório → Criar a partir de prints**. O mesmo comando está no editor. Escolha um título, descreva o objetivo e os valores da prática e do desafio. Arraste, selecione ou cole até 16 capturas PNG, JPG ou WebP e ordene-as conforme o procedimento. Antes de importar, oculte dados reais, credenciais e identificadores. As imagens farão parte do rascunho e do projeto exportado.
+
+No Windows, inicie o Ollama com um modelo de visão local instalado. A opção padrão usa `qwen3-vl:8b-instruct`. Confirme a janela nativa. Cada chamada envia ao servidor local uma captura e o objetivo. No modo manual, disponível também na web, copie o pedido, anexe as imagens na mesma ordem à IA de sua escolha e cole o JSON de resposta.
+
+Revise os controles sobre cada imagem, desmarque detecções incorretas e ajuste os títulos. Se a IA não localizar a ação principal, o editor cria um botão de avanço. No editor, confira as posições, as opções de listas, as regras e os destinos. As caixas de seleção e os grupos de opções usam inicialmente o mesmo valor na prática e no desafio. O print é um fundo estático. Valores impressos em tabelas e avisos permanecem iguais em todas as tentativas. Teste o percurso antes de salvar.
+
+O teste `node testes/prints.cjs` usa dados fictícios e respostas simuladas. O modo opcional `--local` requer o servidor de visão, o executável compilado em `work` e a compilação de `testes/visao-local.cs` em `work/VisaoLocal.exe` com o compilador do .NET Framework. Esse modo envia quatro capturas do simulador S3 ao Ollama local pela rotina nativa. O modo `--replay` reaproveita as respostas gravadas pelo teste local.
+
+### Criar com IA
+
+Clique em **Criar com IA** e descreva a tarefa. Por exemplo, “Crie duas telas para registrar um incidente de e-mail e encaminhá-lo à equipe responsável”. No Windows, escolha o provedor, confira o modelo e autorize a chamada. Na web, copie o pedido completo para uma IA e cole o JSON na mesma janela.
+
+A IA propõe de duas a cinco telas com até quatro campos por tela. O RocketNeuro monta os formulários, a navegação, as dicas e os critérios de correção. O pedido leva as instruções de formato, o código da prova e a descrição digitada. A geração não lê imagens, questões ou histórico. Revise a precisão técnica e teste os dois casos antes de salvar. Para imitar o visual de um produto, use o modelo S3 ou adicione capturas manualmente.
+
 ## Criar laboratórios para qualquer prova
 
 Selecione a certificação e abra **Laboratórios → Criar laboratório**. Em uma importação de documento, tabela, JSON ou pacote de prova, marque **Criar laboratório após salvar as questões**. As questões ficam salvas primeiro. Há também um atalho na correção de questões independentes com nota. Ele avisa antes de sair da rodada.
 
-- **Preencher sem IA** funciona no HTML e no Windows. Informe o caso, duas tarefas, de dois a quatro campos por tarefa, os valores possíveis e a resposta de cada campo. Inclua uma pista, a explicação e um procedimento de conferência.
+- Para testar um caso fora do catálogo, importe [Central de serviços](app/web/pratica/Central-de-servicos.rocketneuro) em **Gerenciar provas** e abra a prova SD-101.
+- Em **Laboratório interativo**, escolha um modelo para personalizar o contexto e as orientações, mantendo a interface e as regras da simulação. Para outras áreas, escolha **Ambiente próprio**. Substitua o exemplo de atendimento pelo seu caso, informe seis tarefas e defina um valor esperado por tarefa em cada cenário. A correção ignora diferenças de caixa e espaços extras.
+- **Prática rápida sem IA** funciona no HTML e no Windows. Informe o caso, duas tarefas, de dois a quatro campos por tarefa, os valores possíveis e a resposta de cada campo. Inclua uma pista, a explicação e um procedimento de conferência.
 - **Gerar com IA** no executável usa um pedido por cenário. Selecione o tema e confira o texto das questões antes de autorizar. O RocketNeuro confere o formato e se as pistas constam no material. Revise a técnica antes de salvar. Cada nova atividade pode ser editada ou removida.
 - Provas próprias levam os laboratórios no mesmo `.rocketneuro`. Provas incluídas aceitam um suplemento `.rocketneuro` com os laboratórios adicionais. Ambos usam **Gerenciar provas → Importar .rocketneuro**. O progresso é pessoal. Para transferi-lo, instale os pacotes antes de restaurar o JSON.
 
 ## Compartilhar uma prova sem recompilar
 
-O app lê arquivos `.rocketneuro` v1 e v2. O editor exporta v1 para bancos convencionais e v2 quando há questões interativas. A partir daí, compartilhe um arquivo por prova ou atualização. O tema inicial é escuro. Os botões **Escuro** e **Claro** ficam no menu e lembram a preferência por perfil.
+Em **Nova questão** ou **Editar questão**, abra **Abas de referência** para incluir capturas, texto, tabelas e código. Você pode compartilhar o mesmo conjunto de abas entre questões da prova. No treino, consulte as abas sem perder a resposta. Experimente as questões T207 a T215 da AZ-104 ou importe `entregas/Referencias.rocketneuro`. Veja o [guia de formatos](docs/formatos.md#abas-de-referência).
+
+O app lê arquivos `.rocketneuro` de v1 a v5. O editor exporta v1 para bancos convencionais, v2 para questões interativas, v3 para abas de referência, v4 para provas com laboratórios interativos e v5 para laboratórios visuais. Suplementos com laboratórios interativos usam `RocketNeuro.Labs` v2 e passam a v3 quando incluem o editor visual. Quem receber um pacote v3 precisa de uma versão do aplicativo com suporte a abas. O tema inicial é escuro. Os botões **Escuro** e **Claro** ficam no menu e lembram a preferência por perfil.
 
 1. Em **Gerenciar provas → Nova prova**, defina um código único e o título. Você também pode registrar a fonte e as condições de uso. As provas incluídas no aplicativo são protegidas.
 2. Em **Nova questão**, marque a resposta ou as respostas corretas. Para destacar trechos depois da confirmação, copie palavras exatas do enunciado e separe os trechos com `|`. Complete o significado e a explicação. Em **Para lembrar**, associe a pista à decisão e, se ajudar, compare alternativas ou inclua um exemplo. A resposta resumida em branco usa o gabarito. Veja [os campos opcionais e exemplos de importação](docs/formatos.md#para-lembrar).
@@ -116,15 +172,19 @@ As provas locais ficam em IndexedDB, no perfil do aplicativo ou do navegador. **
 
 | Galáxia | Planeta | Questões | Com nota |
 |---|---|---:|---:|
-| Microsoft | AB-100 | 299 | 269 |
-| Microsoft | AI-103 | 226 | 226 |
-| Microsoft | AZ-104 | 215 | 195 |
+| Microsoft | AB-100 | 399 | 369 |
+| Microsoft | AI-103 | 326 | 326 |
+| Microsoft | AZ-104 | 315 | 295 |
 | Microsoft | AZ-305 | 16 | 16 |
-| Microsoft | AZ-400 | 20 | 20 |
+| Microsoft | AZ-400 | 120 | 120 |
 | Microsoft | AZ-401 | 20 | 20 |
 | CertiProf | SFPC | 12 | 12 |
 | GitHub | GH-900 | 14 | 14 |
-| **Total** | **8 provas** | **822** | **772** |
+| **Total** | **8 provas** | **1.222** | **1.172** |
+
+Na AB-100, AI-103 e AZ-104, selecione o banco **RocketNeuro · autoral** para estudar as 100 questões R1 a R100 de cada prova. Todas têm abas de referência e contam para a nota. Cada questão parte da configuração original, mesmo quando o cenário se repete. Na AZ-104, busque **Malha Sul** no Banco de questões para encontrar R1 a R5 e use **Treinar seleção**. Os dados e as tabelas são fictícios. O arquivo `variacoes.json` de cada prova guarda os textos em português e inglês com um gabarito compartilhado.
+
+A AZ-400 preserva as questões D1 a D20. D21 a D120 são 100 questões autorais em 20 cenários com abas de referência. Uma rodada ponderada de 50 usa 6 questões de fluxo, 6 de controle de versão, 27 de pipelines, 7 de segurança e 4 de instrumentação. Os pesos são escolhas de treino. A nota é a porcentagem de questões inteiramente corretas.
 
 No **Mapa de estudos**, abra **Galáxias** e escolha a instituição. Cada sistema reúne as provas de um objetivo. Escolha um planeta e toque em um continente para estudar aquela competência. Você pode girar o planeta, pausar o movimento ou escolher um tema na lista. O número dentro da estrela identifica a competência. O primeiro acerto com nota deixa a estrela branca. O anel, a cor e o percentual na lista mostram o domínio atual, que pode subir ou cair. Na trilha abaixo do sistema ou planeta, o anel ao redor de cada prova mostra o domínio da prova inteira. Selecione uma prova para abrir o planeta ou **Objetivo** para consultar os requisitos. A AZ-104 aparece em mais de um sistema e mantém um único histórico.
 
@@ -163,7 +223,7 @@ Erros e dúvidas retornam em dez minutos. O intervalo de acertos seguros aumenta
 | `app/web` | Interface, lógica de estudo e armazenamento local |
 | `app/windows` | Programa WinForms que abre o conteúdo local no WebView2 |
 | `app/conteudo.py` e `app/gerar.py` | Leitura dos bancos, cálculos, validação e empacotamento |
-| `certificacoes/AZ-104` | 215 questões, pistas em português, arquivos originais MIT, roteiro e simulador local |
+| `certificacoes/AZ-104` | 315 questões, pistas em português, arquivos originais MIT, roteiro e simulador local |
 | `certificacoes/AB-100` | Plano, fontes, 60 itens autorais P, 239 itens E, pistas e revisão |
 | `certificacoes/AI-103` | 226 questões do banco B e sete estudos de caso em `questoes.json`, pistas e licença MIT |
 | `testes` | Auditoria do conteúdo, verificação do pacote e testes de interface |
@@ -182,6 +242,7 @@ python -X utf8 app/conteudo.py
 python -X utf8 testes/qualidade.py
 python -X utf8 app/gerar.py
 python -X utf8 testes/pacotes.py
+node testes/simulado.cjs
 ```
 
 Para gerar somente o HTML, use `python -X utf8 app/gerar.py --html`. Esse modo grava apenas `entregas/web/index.html`. Na compilação para Windows, o gerador compacta a mesma página e a incorpora como recurso de `RocketNeuro.exe`. A compilação completa usa o compilador C# do .NET Framework de 64 bits e o Windows 10 SDK com UnionMetadata. O gerador procura o SDK WebView2 e as bibliotecas de autenticação do Microsoft Entra em cache, baixa do NuGet os pacotes necessários e confere o SHA-256. O PDF.js 5.6.205 vem em `app/vendor/pdfjs` junto com a licença Apache 2.0.
@@ -206,6 +267,8 @@ O código original do RocketNeuro usa a [licença MIT](LICENSE). Os bancos da co
 Execute `node testes/atlas.cjs` para verificar galáxias, planetas, pontuação e material de cada nova prova. Execute `node testes/hospedagem.cjs` com Playwright e Edge para conferir o HTML em uma origem HTTPS simulada. O teste verifica a exibição de texto importado e os bloqueios de scripts e conexões. As regras de servidor do `.htaccess` precisam ser verificadas em Apache.
 
 Use `node testes/dispositivos.cjs --windows` após a compilação completa no Windows para testar o ciclo web → executável → web. O teste usa dados fictícios e perfis temporários. Sem `--windows`, ele testa o HTML local e a página para hospedagem em dois perfis do navegador.
+
+Execute `node testes/editor-visual.cjs` para conferir o editor, o conector simulado e as transferências. Use `node testes/interativos.cjs` para verificar os oito ambientes, a prática e os desafios. Execute `node testes/interativos-editor.cjs` para verificar criação, edição, transferência e retomada entre perfis.
 
 Para testar a interface, use `node testes/treino.cjs` com o módulo Playwright disponível e o Edge instalado. Execute também `node testes/gerenciador.cjs` com JSZip disponível para o teste da planilha e da troca entre perfis. Use `node testes/trilha-revisao.cjs entregas [caminho-do-HTML-1.4]` para verificar a trilha pessoal, a interrupção de lotes, a restauração e, opcionalmente, a migração. O comando `node testes/trilhas.cjs` testa criação, compartilhamento e IA simulada. Para conferir a transferência manual de progresso entre o computador e um perfil móvel, use `node testes/dispositivos.cjs`. O teste `node testes/compatibilidade.cjs` verifica a separação entre uma prova importada e uma prova incluída com o mesmo código. O comando `node testes/laboratorios.cjs` verifica as 24 tarefas, o caso cronometrado e o backup no Edge em modo offline. O comando `node testes/documentos.cjs` usa também pdf-lib, simula o serviço de IA e verifica importação offline. Para testar a leitura em uma instalação anterior, acrescente `entregas <caminho-do-HTML-antigo>`. O teste `testes/contratos.cs` usa respostas HTTP simuladas. Os testes usam um perfil temporário. O parâmetro `--verificar` do executável abre uma janela invisível em perfil de teste, corrige uma questão, recarrega o progresso e muda a certificação. O retorno zero indica sucesso. Também confere tema, persistência de uma prova temporária e gravação de .rocketneuro, CSV e JSON. O diálogo interativo de salvar do Windows requer conferência manual.
 

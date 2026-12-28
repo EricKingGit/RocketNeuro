@@ -32,7 +32,10 @@ function activate(ev){
   case 'scope':case 'activity':case 'labpick':{
    const y=$('.labsList')?.scrollTop||0
    if(action==='scope')scope=arg
-   if(action==='activity')activity=arg
+   if(action==='activity'){
+    activity=arg
+    if(arg==='labs'&&workshops.find())scope='all'
+   }
    labIndex=action==='labpick'?j:0
    updatePanel()
    if(action==='labpick')$('.labsList').scrollTop=y
@@ -40,6 +43,8 @@ function activate(ev){
    return
   }
   case 'runQ':return runQuestions()
+  case 'planetMock':return simulado.launch(false,true)
+  case 'planetSetup':return simulado.configure(scope==='all'?null:t)
   case 'launchLab':return launchLab()
   case 'goals':return modal('<h2>Rotas de estudo</h2><div class="rnList">'+gs.slice(0,3).flatMap((group,k)=>group.paths.map((p,i)=>p[4]?'':'<button data-click="openRoute '+k+' '+i+'">'+esc(p[2])+' · '+esc(p[1].join(' / '))+'</button>')).join('')+'</div>')
   case 'all':case 'change':return suggestions(true)

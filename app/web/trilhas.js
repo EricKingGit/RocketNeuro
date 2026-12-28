@@ -1,7 +1,7 @@
 // Laboratórios de outras certificações e extensões declarativas. Sem HTML ou código recebido.
 const extraKey='rocketneuro.praticas.v1',baseCount=allLabs.length;
 let userTracks={},building=null;
-function cleanExercises(items){
+function cleanExercises(items,allowInteractive=true){
  requireBank(Array.isArray(items)&&items.length<=50,'Use até 50 laboratórios por prova.');
  const ids=new Set(),titles=new Set();
  const safe=(s,max=180)=>field(s,'o texto do laboratório',max);
@@ -11,6 +11,10 @@ function cleanExercises(items){
   const title=safe(x.title,105);
   requireBank(!titles.has(squashDoc(title)),'Já existe um laboratório com este título.');
   titles.add(squashDoc(title));
+  if(x.interactive===true){
+    requireBank(allowInteractive,'Esta trilha requer exercícios de configuração.')
+    return x.code==='VISUAL'?visualLabs.clean(x,title):workshops.clean(x,title)
+  }
   requireBank(Array.isArray(x.steps)&&x.steps.length===2,'O laboratório precisa de duas tarefas.');
   const steps=x.steps.map(t=>{
    requireBank(t&&Array.isArray(t.fields)&&t.fields.length>=2&&t.fields.length<=4,'Cada tarefa precisa de 2 a 4 campos.');
@@ -31,11 +35,12 @@ function cleanExercises(items){
 }
 // A chave dos exercícios do catálogo permanece estável mesmo com códigos pessoais repetidos.
 function trackKey(exam){return exam.lessons?'@'+(exam.catalogId||exam.id):exam.id}
-function initialTracks(){
+async function initialTracks(){
  try{
    const saved=JSON.parse(localStorage.getItem(extraKey)||'{}');
    for(const exam of DATA.exams){const id=trackKey(exam);if(saved[id])userTracks[id]=cleanExercises(saved[id])}
  }catch{warning()}
+ await visualLabs.init()
  try{reviewPaths=mergeReviewPaths(JSON.parse(localStorage.getItem(reviewPathKey)||'{}'))}catch{warning()}
  rebuildTracks();
  try{labWork=readLabs(JSON.parse(localStorage.getItem(labStore)||'{}'))}catch{warning()}
@@ -49,7 +54,10 @@ function rebuildTracks(){
    for(const lesson of [...staticLabs,...exercises(exam.id)]){
     const id=trackKey(exam)+'/'+lesson.id;
     const added={...lesson,id,exam:exam.id,domain:-1,extraId:lesson.id,custom:!staticLabs.includes(lesson)};
-    if(prior.has(id)&&JSON.stringify(prior.get(id).steps)!==JSON.stringify(added.steps))delete labWork[id];
+    if(prior.has(id)){
+     const old=prior.get(id)
+     if(added.code==='VISUAL'?old.revision!==added.revision:JSON.stringify(old)!==JSON.stringify(added))delete labWork[id]
+    }
     allLabs.push(added)
    }
  }
@@ -70,25 +78,26 @@ function trackChooser(){
  '<button class="primary" id="makeLab" data-click="labBuilder">'+ic('add')+' Criar laboratório</button></div>'+reviewTrailCard(true)
 }
 function classCard(){
- const count=localCourses().length+(isAZ()?az104.lessons.length:0);
- const done=localCourses().filter(labDone).length+(isAZ()?az104.lessons.filter(labDone).length:0);
+ const mission=workshops.find();
+ const count=Number(!!mission)+localCourses().length+(isAZ()?az104.lessons.length:0);
+ const done=Number(!!mission&&labDone(mission))+localCourses().filter(labDone).length+(isAZ()?az104.lessons.filter(labDone).length:0);
  return '<button class="labHome" id="homeLabs" data-click="go labs"><span class="labSymbol">'+ic('lab')+'</span><span>'+h(cert.id)+' · Laboratórios<small>'+(count?done+' de '+count+' concluídos · '+(isAZ()?'Prática guiada e desafio final':'Prática guiada e revisão'):'Crie um cenário manualmente ou com IA opcional')+'</small></span>'+ic('go')+'</button>'
 }
 function classroom(){
  const rows=localCourses();
  if(isAZ()&&!rows.length)return '';
- return '<article class="mt moreLabs"><div class="spread"><h2>'+(isAZ()?'Laboratórios adicionados':'Prática por cenário')+'</h2>'+chip(rows.length+' disponíveis','gray')+'</div>'+
+ return '<article class="mt moreLabs"><div class="spread"><h2>'+(isAZ()?'Laboratórios adicionados':workshops.find()?'Outros laboratórios':'Prática por cenário')+'</h2>'+chip(rows.length+' disponíveis','gray')+'</div>'+
  (rows.length?rows.map((l,i)=>{
   const n=allLabs.indexOf(l),done=labDone(l);
-  return '<div class="courseLine"><button class="lessonLink '+(done?'passed':'')+'" data-extra="'+n+'" data-click="openLab '+n+'"><span class="ordinal">'+(done?ic('check'):labNumber(i+1))+'</span><span>'+h(l.title)+'<small class="courseOrigin">'+h(l.origin)+'</small></span><small>'+labScore(l)+'/2 tarefas</small>'+ic('go')+'</button>'+
+  return '<div class="courseLine"><button class="lessonLink '+(done?'passed':'')+'" data-extra="'+n+'" data-click="openLab '+n+'"><span class="ordinal">'+(done?ic('check'):labNumber(i+1))+'</span><span>'+h(l.title)+'<small class="courseOrigin">'+h(l.origin)+'</small></span><small>'+labScore(l)+(l.code==='VISUAL'?'/'+l.project.pages.length+' telas':l.interactive?'/6 etapas':'/2 tarefas')+'</small>'+ic('go')+'</button>'+
    (l.custom?'<div class="flex"><button class="tiny" data-click="labBuilder '+n+'">Editar</button><button class="tiny" data-click="deleteExercise '+n+'">Remover</button></div>':'')+'</div>'
- }).join(''):'<p>Monte um cenário com duas tarefas de configuração. A pessoa escolhe os parâmetros, verifica o resultado e pode consultar uma dica em português.</p>')+
+ }).join(''):'<p>Crie um laboratório interativo com prática e desafio ou uma prática rápida com duas tarefas de configuração.</p>')+
  (exercises().length?'<div class="spread mt"><small>'+(cert.custom?'As questões e os laboratórios vão no mesmo .rocketneuro.':'Compartilhe os laboratórios adicionados para esta prova.')+'</small><button id="sendLabs" class="tiny" data-click="exportExercises">'+ic('download')+'Exportar .rocketneuro</button></div>':'')+'</article>'
 }
 function showClass(){
  const rows=localCourses(),first=rows.find(l=>!labDone(l))||rows[0];
- show('<div class="laboratory"><div class="cap">Trilha prática · '+h(cert.id)+'</div><h1>'+h(cert.titulo)+'</h1>'+trackChooser()+
- (first?'<section class="labHero"><div><div class="cap">Simulação local</div><h2>'+h(first.title)+'</h2><p>'+h(first.intro)+'</p><button class="primary bright" id="labContinue" data-click="openLab '+allLabs.indexOf(first)+'">'+(labWork[first.id]?'Retomar':'Começar')+ic('go')+'</button></div><span class="labSymbol">'+ic('lab')+'</span></section>':'')+
+ show('<div class="laboratory"><div class="cap">Trilha prática · '+h(cert.id)+'</div><h1>'+h(cert.titulo)+'</h1>'+trackChooser()+workshops.card()+
+ (first&&!workshops.find()?'<section class="labHero"><div><div class="cap">Simulação local</div><h2>'+h(first.title)+'</h2><p>'+h(first.intro)+'</p><button class="primary bright" id="labContinue" data-click="openLab '+allLabs.indexOf(first)+'">'+(labWork[first.id]?'Retomar':'Começar')+ic('go')+'</button></div><span class="labSymbol">'+ic('lab')+'</span></section>':'')+
  classroom()+'<p class="fine mt">Os exercícios são simulações locais. Você pode criar outros a partir do que errou ou de um tema que quer praticar. As pistas aparecem ao pedir ajuda ou após a correção.</p></div>','labs')
 }
 async function storeExercises(exam,rows){
@@ -99,7 +108,12 @@ async function storeExercises(exam,rows){
   await persistBank(b.id,{...b,labs,revision:b.revision+1},b)
  }else{
   const out={...userTracks,[trackKey(exam)]:labs};
-  localStorage.setItem(extraKey,JSON.stringify(out));userTracks=out;rebuildTracks()
+  const key=trackKey(exam)
+  if(!await visualLabs.storeCourse(key,labs)){
+   const saved=JSON.parse(localStorage.getItem(extraKey)||'{}')
+   localStorage.setItem(extraKey,JSON.stringify({...saved,[key]:labs}))
+  }
+  userTracks=out;rebuildTracks()
  }
 }
 function deleteExercise(n){
@@ -112,13 +126,14 @@ function deleteExercise(n){
 }
 function exportExercises(){
  if(cert.custom){exportBank(cert.id);return}
- saveDownload(cert.id+'-Laboratorios.rocketneuro',JSON.stringify({format:'RocketNeuro.Labs',version:1,examId:cert.id,labs:exercises()}))
+ saveDownload(cert.id+'-Laboratorios.rocketneuro',JSON.stringify({format:'RocketNeuro.Labs',version:exercises().some(l=>l.code==='VISUAL')?3:exercises().some(l=>l.interactive)?2:1,examId:cert.catalogId||cert.id,labs:exercises()}))
 }
 function previewExercises(data){
- const e=byCode.get(data.examId);
- requireBank(data.version===1&&e&&!e.custom,'O pacote de laboratórios requer uma prova incluída compatível.');
+ const e=exams.find(e=>!e.custom&&(e.catalogId||e.id)===data.examId);
+ requireBank([1,2,3].includes(data.version)&&e,'O pacote de laboratórios requer uma prova incluída compatível.');
  const add=cleanExercises(data.labs),old=exercises(e.id);
  requireBank(add.length,'Não há laboratórios no pacote.');
+ if(add.some(l=>l.code==='VISUAL'))requireBank(data.version===3,'Laboratórios visuais exigem suplemento v3.')
  const newIds=new Set(add.map(l=>l.id)),replaced=old.filter(l=>newIds.has(l.id)).length;
  const next=cleanExercises([...old.filter(l=>!newIds.has(l.id)),...add]);
  managerDialog('<h2>Laboratórios · '+h(e.id)+'</h2><p>'+add.length+' no pacote · '+replaced+' com o mesmo ID serão atualizados. As perguntas não mudam.</p><ol>'+add.map(l=>'<li>'+h(l.title)+'</li>').join('')+'</ol><button class="primary" id="acceptLabs">Importar laboratórios</button>');
@@ -143,14 +158,16 @@ function courseFromQuestion(){
 function uniqueLessonId(){return 'L'+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()}
 function labBuilder(index=-1,preferred=[]){
  const lesson=allLabs[index],existing=lesson&&exercises().find(x=>x.id===lesson.extraId);
+ if(existing?.code==='VISUAL')return visualLabs.editor(existing)
+ if(existing?.interactive)return workshops.editor(existing)
  const targets=cert.scored.filter(q=>!q.context&&q.text.length<3500);
  const set=new Set(preferred),pool=set.size?targets.filter(q=>set.has(q.id)):targets;
  const basis=pool.length?pool:targets;
  const names=[...new Set(basis.map(q=>q.tema))];
  show('<div class="content laboratory manager composer"><button class="plain" data-click="labs">← Laboratórios</button>'+
- '<div class="cap mt">'+h(cert.id)+' · '+(existing?'Editar':'Novo')+' laboratório</div><h1>Prática por cenário</h1>'+
- '<p class="muted">Duas tarefas de configuração com correção por campo. Você pode preencher tudo localmente ou pedir um rascunho à IA e revisá-lo.</p>'+
- (!existing?'<article><div class="spread"><h2>Como começar</h2>'+chip('IA opcional')+'</div><div class="flex mt"><button id="manualLab" class="primary" data-click="editDraft">Preencher sem IA</button><button id="aiLab" '+(docHost&&basis.length?'':'disabled')+' data-click="showLabAI">'+ic('idea')+' Gerar com IA</button></div>'+
+ '<div class="cap mt">'+h(cert.id)+' · '+(existing?'Editar':'Novo')+' laboratório</div><h1>Laboratórios</h1>'+
+ '<p class="muted">Crie uma missão interativa ou prepare uma prática rápida com duas tarefas de configuração.</p>'+
+ (!existing?'<article class="mt"><div class="spread"><h2>Editor visual</h2>'+chip('Telas e ações')+'</div><p>Monte uma simulação com telas, campos, capturas e regras. Comece do zero, importe um projeto pelo menu Arquivo ou use um pedido curto para criar com IA.</p><div class="flex"><button class="primary" data-click="studio">Abrir editor visual</button><button data-click="studio ai">Criar com IA</button><button data-click="studio prints">Criar a partir de prints</button></div></article><article class="mt"><div class="spread"><h2>Outros formatos</h2>'+chip('IA opcional')+'</div><div class="flex mt"><button data-click="newWorkshop">Laboratório interativo</button><button id="manualLab" data-click="editDraft">Prática rápida sem IA</button><button id="aiLab" '+(docHost&&basis.length?'':'disabled')+' data-click="showLabAI">'+ic('idea')+' Gerar com IA</button></div>'+
  (!docHost?'<p class="fine">Para acionar um provedor, abra o RocketNeuro.exe no Windows.</p>':!basis.length?'<p class="fine">A geração precisa de uma questão com nota independente de estudo de caso.</p>':'')+
  '<div id="labAIBox" class="mt" hidden><div class="two">'+
  '<label class="label">Tema<select id="labTopic" data-change="labBasis">'+opt(names.map((t,i)=>[i,t]),0)+'</select></label>'+
@@ -188,6 +205,8 @@ function labMaterial(){
  const rows=[];
  for(const q of chosen){
   const row={id:q.id,question:q.text,answers:q.rows.map(([label,o,idx])=>[label,idx.map(j=>o[j])]),explanation:(q.take||q.memo||'').slice(0,550)};
+  const scenario=studyScenario(q)
+  if(scenario){row.scenario=scenario;row.explanation=q.meaning}
   if(JSON.stringify([...rows,row]).length<=5500)rows.push(row);
   else if(!rows.length)break
  }
@@ -210,7 +229,7 @@ async function generateLab(){
   const raw=JSON.parse(response.trim().replace(/^\x60{3}(?:json)?\s*|\s*\x60{3}$/gi,''));
   const origin='IA · '+docProviders[p][0]+' · '+b.sources.map(q=>q.id).join(', ');
   // O tema é escolhido localmente. A resposta do provedor não define o destino.
-  const [l]=cleanExercises([{...raw,id:b.id,origin,tema:b.names[Number($('labTopic').value)]}]);
+  const [l]=cleanExercises([{...raw,id:b.id,origin,tema:b.names[Number($('labTopic').value)]}],false);
   for(const t of l.steps)requireBank(t.clue.length>=4&&b.sources.some(q=>q.question.includes(t.clue)),'A pista não foi localizada no material. Revise a fonte ou tente outra questão.');
   b.origin=origin;editDraft(l);
   labStatus('Rascunho da IA. Confira todos os campos, o gabarito e o procedimento. A correspondência da pista não garante correção técnica.')

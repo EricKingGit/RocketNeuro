@@ -381,5 +381,5 @@ function finish(s){
  <button class="cta" data-click="go achievements">Ver conquistas ${icon('right')}</button>
  <button data-click="achievement challenge">Refazer desafio</button></div></div>`,'achievements')
 }
-return {home,refresh,action,mastery,masteryValue,masteryTier,syncPeaks,entry,trophy,grade,readGrade,afterAnswer,finish,checkLabs,labAward,backup,merge,restore}
+return {afterMock:()=>unlock(stats()),home,refresh,action,mastery,masteryValue,masteryTier,syncPeaks,entry,trophy,grade,readGrade,afterAnswer,finish,checkLabs,labAward,backup,merge,restore}
 })()

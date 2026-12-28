@@ -38,7 +38,7 @@ print('AZ-104 · 215 tipos e gabaritos conferidos com as fontes. Cinco adaptaç�
 original = CERT / 'AI-103/originais/AI-103-Banco-226.json'
 if original.exists():
     questions = js(original)['questions']
-    assert len(questions) == len(exams['AI-103']) == 226
+    assert len(questions) == len([q for q in exams['AI-103'] if q['bank']=='B']) == 226
     for source, q in zip(questions, exams['AI-103']):
         assert q['id'] == 'B' + str(source['id'])
         assert q['form'] == source['type'], q['id']

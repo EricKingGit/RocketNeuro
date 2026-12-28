@@ -1,6 +1,7 @@
 {
+ "practiceWeights": {"Planejar a solução":40,"Desenhar a arquitetura":35,"Implantar e governar":25},
  "id":"AB-100","titulo":"Agentic AI Business Solutions Architect","grupos":[[24,"Planejar a solução","35–40%"],[45,"Desenhar a arquitetura","30–35%"],[60,"Implantar e governar","20–25%"]],
- "sobre":"60 questões autorais em inglês com correção em português. A distribuição segue as faixas do guia que a Microsoft publicou para 11/01/2027. A atualização foi anunciada para a prova em inglês. A data em português pode diferir. Conteúdo consultado em 19/12/2026.",
+ "sobre":"100 questões autorais com abas no banco R, 60 no banco P e 239 no banco E. A distribuição segue as faixas do guia que a Microsoft publicou para 11/01/2027. A atualização foi anunciada para a prova em inglês. A data em português pode diferir. Conteúdo consultado em 19/12/2026.",
  "meta":"A credencial Expert exige também uma certificação Associate elegível. A AI-103 está entre as opções aceitas pela Microsoft.",
  "links":[["Guia de estudo e alterações","https://learn.microsoft.com/pt-br/credentials/certifications/resources/study-guides/ab-100"],["Certificação e pré-requisitos","https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect/"],["Trilha oficial de arquitetura","https://learn.microsoft.com/en-us/training/paths/architect-agentic-ai-business-solutions/"],["Avaliação oficial · AI Skills Navigator (login)","https://aiskillsnavigator.microsoft.com/pt-br/credentials/cert-c8cd10e21263eb422163f34e3672bc61b015f187af7467ca6355b4c3f02cd88a?search=ab-100"]],
  "refs":{

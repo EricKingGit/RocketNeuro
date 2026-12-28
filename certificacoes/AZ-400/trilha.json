@@ -1,4 +1,5 @@
 {
+ "practiceWeights": {"Fluxo e colaboração":12,"Controle de versão":12,"Pipelines e implantação":54,"Segurança e conformidade":14,"Instrumentação":8},
   "id": "AZ-400",
   "titulo": "Engenharia de DevOps",
   "goal": "DevOps Engineer Expert",

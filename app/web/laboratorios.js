@@ -18,6 +18,7 @@ function readLabs(data,lessons=allLabs){
  if(!data||typeof data!=='object'||Array.isArray(data))throw Error();
  const out={};
  for(const lesson of lessons){
+  if(lesson.interactive)continue
   const r=data[lesson.id];if(!r)continue;
   if(lesson.custom&&r.layout!==labLayout(lesson))continue;
   const valid=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
@@ -35,6 +36,7 @@ function readLabs(data,lessons=allLabs){
   });
   out[lesson.id]={layout:r.layout,updated:r.updated,pos:r.pos,start:r.start,end:r.end,best:r.best,rows}
  }
+ workshops.read(data,out)
  return out
 }
 
@@ -65,8 +67,8 @@ function labPass(lesson,i){
  const r=labWork[lesson.id],row=r?.rows[i];
  return !!row&&(lesson===caseLab?!!r.end:row.checked)&&labChecks(lesson.steps[i],row).every(Boolean)
 }
-function labScore(lesson){return lesson.steps.filter((_,i)=>labPass(lesson,i)).length}
-function labDone(lesson){return labScore(lesson)===lesson.steps.length}
+function labScore(lesson){return lesson.interactive?labWork[lesson.id]?.step||0:lesson.steps.filter((_,i)=>labPass(lesson,i)).length}
+function labDone(lesson){return lesson.interactive?labWork[lesson.id]?.best===(lesson.project?.pages.length||6):labScore(lesson)===lesson.steps.length}
 function stopLabClock(){clearInterval(labClock);labClock=0;labPage=null}
 function finishCase(){
  const r=labWork[caseLab.id];if(!r||r.end)return;
@@ -109,7 +111,7 @@ function labs(){
  }).join('');
  const action=next?'<button class="primary bright" id="labContinue" data-click="openLab '+lessons.indexOf(next)+'">'+(labWork[next.id]?'Continuar':'Começar')+' laboratório '+labNumber(lessons.indexOf(next)+1)+ic('go')+'</button>':'<button class="primary bright" data-click="prepareCase">Abrir desafio '+ic('go')+'</button>';
  show('<div class="laboratory">'+
-  '<div class="spread top"><div><div class="cap">Laboratórios &nbsp; / &nbsp; AZ-104</div><h1>Azure Administrator</h1></div>'+chip('Simulação local','gray')+'</div>'+trackChooser()+classroom()+
+  '<div class="spread top"><div><div class="cap">Laboratórios &nbsp; / &nbsp; AZ-104</div><h1>Azure Administrator</h1></div>'+chip('Simulação local','gray')+'</div>'+trackChooser()+workshops.card()+classroom()+
   '<section class="labHero"><div><div class="cap">Trilha prática</div><h2>'+completed+' de '+lessons.length+' laboratórios concluídos</h2><p>Configure recursos, valide cada tarefa e depois tente o desafio sem dicas. Tudo acontece neste computador, sem assinatura do Azure.</p>'+action+'</div>'+
   '<div class="labGauge" style="--angle:'+Math.round(360*count/total)+'deg"><div><b>'+count+' / '+total+'</b><span>tarefas</span></div></div></section>'+
   '<div class="labColumns"><div class="labTrack"><div class="spread"><h2>Roteiro de estudo</h2><small>Peso no guia da prova</small></div>'+group+'</div>'+
@@ -172,6 +174,7 @@ function labRowText(lesson,row,i){
 }
 function openLab(n,pos){
  const lesson=allLabs[n],timed=lesson===caseLab;
+ if(lesson.interactive)return workshops.open(false,lesson)
  if(timed&&(expireCase()||labWork[lesson.id]?.end)){labReport();return}
  const r=labWork[lesson.id]??=newLab(lesson);
  const i=pos??r.pos,task=lesson.steps[i],row=r.rows[i];

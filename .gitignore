@@ -13,6 +13,7 @@ node_modules/
 *.certs
 *.rocketneuro
 !/testes/exemplos/EX-100.rocketneuro
+!/app/web/pratica/Central-de-servicos.rocketneuro
 *.zip
 *.exe
 *.dll

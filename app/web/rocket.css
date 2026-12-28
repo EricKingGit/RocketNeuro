@@ -197,6 +197,13 @@ body.focused #nav,.focused .rnRail{display:none}
  .rnMenu{font-size:13px}
 }
 @media print{body #nav{display:none!important}body main{width:100%;padding:0}}
+body[data-v]:has(#labWorkspace) #nav#nav{display:none}
+body:is([data-v="1"],[data-v="2"]):has(#labWorkspace) main{max-width:none;width:100%;padding:0;margin:0}
+body:has(#labWorkspace){display:block;padding:0;background:#090f1d}
+.rnWorkshop{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0;padding:24px;background:linear-gradient(115deg,#132447,#1b3970);color:#fff;border:1px solid #36558b}
+.rnWorkshop h2{margin:7px 0}.rnWorkshop p{max-width:68ch;color:#d7e6ff;margin:7px 0}.rnWorkshop .cap,.rnWorkshop small{color:#a7d6ff}
+.rnWorkshop button{flex:none}
+@media(max-width:780px){.rnWorkshop{align-items:flex-start;flex-direction:column;padding:17px}}
 
 
 #nav .switchMode{display:none}

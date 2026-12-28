@@ -99,8 +99,59 @@ def atlas_bank(path):
         t['qs'].append(dict(id=key,bank='R',tema=tema,text=before+clue+after,form='single',
             rows=[['',options,[pos]]],clues=[['text',clue]],meaning=why,
             result=answer,memo=memo.replace('\\n','\n'),take=lesson,src=t['links'][:2]))
+    if (path/'cenarios.json').exists():
+        extra=js(path/'cenarios.json')
+        t['exhibitSets']=extra['exhibitSets']
+        names={s['name'] for s in t['exhibitSets'] if s['tabs']}
+        assert len(names)==len(t['exhibitSets'])
+        lessons={name:lesson for name,lesson,_ in t['lessons']}
+        for q in extra['qs']:
+            clue=q.pop('clue')
+            assert clue in q['text'] and q['exhibitSet'] in names
+            answer='\n'.join((label+' → ' if label else '')+' + '.join(opts[k] for k in keys)
+                             for label,opts,keys in q['rows'])
+            q.update(bank='R',clues=[['text',clue]],meaning=q.pop('why'),result=answer,
+                     take=lessons[q['tema']],src=[['Documentação técnica',q.pop('src')]])
+            t['qs'].append(q)
     assert len({q['text'] for q in t['qs']})==len(t['qs'])
     return t
+
+def variations(path, language=0):
+    """Um só gabarito para as duas versões de cada cenário autoral."""
+    sets,questions=[],[]
+    guide='https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/'+path.name.lower()
+    for case in js(path/'variacoes.json'):
+        name=case['name']
+        tabs=case['tabs'][language]
+        assert len(tabs)>=2 and len({tab['label'] for tab in tabs})==len(tabs)
+        for tab in tabs:
+            if 'table' in tab:
+                assert len({len(row) for row in tab['table']})==1,name
+        title=case['title'][language]
+        sets.append(dict(name=name,title=title,tabs=tabs))
+        for item in case['questions']:
+            before,clue,after=item['text'][language].split('*')
+            options=[pair[language] for pair in (item.get('choices') or case['choices'])]
+            keys=item['answer']
+            assert clue.strip() and len(set(options))==len(options)>=2,item['id']
+            if 'labels' in item:
+                assert len(item['labels'])==len(keys)
+                rows=[[label[language],options,[key]] for label,key in zip(item['labels'],keys)]
+                form='matrix' if len(options)==2 else 'dropdown'
+            else:
+                rows=[['',options,keys]]
+                form='multi' if len(keys)>1 else 'single'
+            result='\n'.join((label+' → ' if label else '')+' + '.join(opts[k] for k in indices)
+                             for label,opts,indices in rows)
+            memo=item['memo'][language] if 'memo' in item else f'{title} · {clue} → {result}'
+            questions.append(dict(id=item['id'],tema=item.get('topic',case['topic']),bank='R',
+                form=form,exhibitSet=name,text=before+clue+after,rows=rows,clues=[['text',clue]],
+                meaning=item['why'][language],memo=memo,result=result,
+                take=(item.get('lesson') or case['lesson'])[language],
+                src=[['Microsoft Learn · '+path.name,url] for url in item.get('sources',[guide])]))
+    assert len(set(s['name'] for s in sets))==len(sets)
+    assert len({q['text'] for q in questions})==len(questions),path
+    return sets,questions
 
 def catalog():
     exams=[]
@@ -114,6 +165,13 @@ def catalog():
             t['qs']=js(path/'questoes.json')
             t.setdefault('cases',{});t.setdefault('dias',[]);t.setdefault('license','')
         adapt(t)
+        if (path/'variacoes.json').exists():
+            t['exhibitSets'],extra=variations(path)
+            t['qs'].extend(extra)
+        if 'practiceWeights' in t:
+            weights=t['practiceWeights']
+            assert sum(weights.values())==100 and min(weights.values())>0
+            assert set(weights)=={q['tema'] for q in t['qs'] if not q.get('amb')},t['id']
         keys=set()
         for q in t['qs']:
             assert re.fullmatch('[A-Z]+[0-9]+',q['id']) and q['id'] not in keys

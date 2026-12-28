@@ -1,4 +1,5 @@
 {
+ "practiceWeights": {"Planejamento com agentes":20,"Código e revisão":10,"Pipelines assistidos":35,"Identidades e governança":15,"Observabilidade e resposta":20},
   "id": "AZ-401",
   "titulo": "DevOps com agentes de IA",
   "goal": "Agentic DevOps Engineer Expert",

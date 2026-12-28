@@ -1,0 +1,108 @@
+{
+  "format": "RocketNeuro",
+  "version": 4,
+  "exam": {
+    "id": "SD-101",
+    "titulo": "Central de serviços",
+    "sobre": "Exemplo de laboratório independente de fornecedor. Os prazos e critérios pertencem à empresa fictícia.",
+    "license": "Exemplo de treinamento do RocketNeuro.",
+    "revision": 1,
+    "nextId": 3,
+    "qs": [
+      {
+        "id": "C1",
+        "tema": "Atendimento",
+        "text": "A central fictícia atribui P1 a uma falha coletiva e P2 a uma falha individual. O e-mail de todo o setor comercial parou. Qual dado determina a prioridade neste caso?",
+        "options": [
+          "O horário de abertura",
+          "O número do chamado",
+          "A abrangência da falha",
+          "O nome do solicitante"
+        ],
+        "correct": [
+          2
+        ],
+        "take": "O impacto atinge uma equipe inteira. A regra local classifica o incidente como P1."
+      },
+      {
+        "id": "C2",
+        "tema": "Atendimento",
+        "text": "A central encaminha impressão à fila Suporte e e-mail à Mensageria. O primeiro retorno para P2 deve ocorrer em até 60 minutos. Uma falha individual de impressão foi registrada às 14h10 como P2. Qual é a fila e o prazo máximo de retorno?",
+        "options": [
+          "Suporte até 15h10",
+          "Mensageria até 15h10",
+          "Suporte até 14h25",
+          "Mensageria até 14h25"
+        ],
+        "correct": [
+          0
+        ],
+        "take": "A classificação do serviço determina a fila e a prioridade determina o prazo. Some uma hora a 14h10."
+      }
+    ],
+    "labs": [
+      {
+        "id": "L1100AABBCCDD1234",
+        "interactive": true,
+        "code": "CUSTOM",
+        "title": "Triagem de incidentes",
+        "tema": "Atendimento",
+        "environment": "Central de serviços",
+        "intro": "INC-132 · Toda a equipe de vendas está sem e-mail. Registre e encaminhe o incidente.",
+        "challenge": "INC-207 · Uma pessoa está sem impressão. Registre o chamado com base nas regras da central.",
+        "tips": [
+          "Copie a referência INC-132 do relato.",
+          "Registre E-mail como o serviço indisponível.",
+          "Use Equipe quando todos do setor forem afetados.",
+          "Use P1 para a indisponibilidade coletiva.",
+          "Informe Mensageria para o serviço de e-mail.",
+          "Registre 15 para o primeiro contato do caso P1."
+        ],
+        "actions": [
+          {
+            "name": "Cadastro",
+            "goal": "Registre o código do chamado.",
+            "value": "INC-132",
+            "variant": "INC-207",
+            "reason": "O identificador vincula as tentativas e as evidências de atendimento."
+          },
+          {
+            "name": "Classificação",
+            "goal": "Defina a categoria do serviço afetado.",
+            "value": "E-mail",
+            "variant": "Impressão",
+            "reason": "A categoria determina a equipe adequada para análise."
+          },
+          {
+            "name": "Impacto",
+            "goal": "Registre a abrangência como equipe ou pessoa.",
+            "value": "Equipe",
+            "variant": "Pessoa",
+            "reason": "A abrangência distingue uma falha individual de um problema coletivo."
+          },
+          {
+            "name": "Prioridade",
+            "goal": "Atribua P1 a impacto coletivo e P2 a impacto individual.",
+            "value": "P1",
+            "variant": "P2",
+            "reason": "Essa é a matriz de prioridade acordada pela central fictícia."
+          },
+          {
+            "name": "Roteamento",
+            "goal": "Defina a fila. E-mail vai para Mensageria e impressão vai para Suporte.",
+            "value": "Mensageria",
+            "variant": "Suporte",
+            "reason": "A fila direciona o chamado ao especialista do serviço."
+          },
+          {
+            "name": "Acompanhamento",
+            "goal": "Programe o primeiro retorno em minutos. P1 exige 15 e P2 exige 60.",
+            "value": "15",
+            "variant": "60",
+            "reason": "O prazo de resposta está vinculado à prioridade acordada."
+          }
+        ]
+      }
+    ]
+  }
+}

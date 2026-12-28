@@ -34,7 +34,8 @@ function labList(){
   const domain=l.custom?cert.topics.indexOf(l.tema):standard[i++]
   return {...l,domain:domain??-1,original:l}
  })
- return isAZ()?[...az104.lessons,caseLab,...extra]:extra
+ const mission=workshops.find()
+ return [...(mission?[mission]:[]),...(isAZ()?[...az104.lessons,caseLab]:[]),...extra]
 }
 const visibleLabs=()=>labList().filter(l=>scope==='all'||l.domain===t)
 const labPassed=l=>labDone(l.original||l)
@@ -43,6 +44,7 @@ function launchLab(){
  if(!lab)return
  const target=lab.original||lab
  openedLab=target
+ if(target.interactive)return workshops.open(true,target)
  if(target===caseLab)return prepareCase()
  openLab(allLabs.indexOf(target))
 }
@@ -124,11 +126,11 @@ function studyPanel(){
  const groups=cert.topics
  const paused=saved.get(cert),canResume=paused?.atlasScope===scope&&(scope==='all'||paused.origin===t)
  const available=testPool().length
- const phase=()=>!available?'Abrir discussão':canResume?'Continuar sessão':scope==='all'?'Treinar o planeta inteiro':'Treinar competência'
+ const phase=()=>!available?'Abrir discussão':canResume?'Continuar sessão':scope==='all'?'Treinar todas as competências':'Treinar competência'
  const isLab=activity==='labs',all=scope==='all',ls=visibleLabs(),allLabs=labList(),examName=exam()[0]
  const toggle=(name,labels,values,sel,icons)=>`<nav class="toggle ${name}" aria-label="${name==='activity'?'Tipo de atividade':'Conteúdo do estudo'}">${labels.map((text,i)=>btn(name+':'+values[i],(icons?ic(icons[i],17):'')+text,'','',`aria-pressed="${sel===values[i]}"`)).join('')}</nav>`
  const head=toggle('activity',['Questões','Laboratórios'],['quiz','labs'],activity,['List','FlaskConical'])
- const filters=toggle('scope',['Um continente','Planeta inteiro'],['one','all'],scope)
+ const filters=toggle('scope',['<strong>Uma competência</strong><small aria-hidden="true">(um continente)</small>','<strong>Todas as competências</strong><small aria-hidden="true">(planeta inteiro)</small>'],['one','all'],scope)
  const title=all?'Todas as competências':groups[t]
  let body,cta=''
  if(isLab){
@@ -136,10 +138,10 @@ function studyPanel(){
   labIndex=Math.min(labIndex,Math.max(0,ls.length-1))
   body=`<div class="line labShelf"><strong>${all?'Todos os laboratórios':esc(groups[t])}</strong>${!all?btn('skills','Trocar','plain'):''}</div>`
   if(ls.length){
-   body+=`<div class="labcount">${doneCount} de ${ls.length} concluídos</div><div class="labsList">${ls.map((l,i)=>btn('labpick:'+i,`<span class="labNum">${labPassed(l)?ic('Check',17):String(i+1).padStart(2,'0')}</span><span class="grow"><strong>${esc(l.title)}</strong><small>${all?esc(groups[l.domain]||'Geral')+' · ':''}${l.steps.length} etapas${l.minutes?' · '+l.minutes+' min':''}</small></span>${i===labIndex?ic('Check',17):''}`,'labPick'+(i===labIndex?' chosen':''),'',`aria-pressed="${i===labIndex}"`)).join('')}</div>`
-   cta=btn('launchLab',ic('FlaskConical',17)+(labPassed(ls[labIndex])?'Refazer laboratório':'Iniciar laboratório')+ic('ArrowRight',18),'primary wide')
+   body+=`<div class="labcount">${doneCount} de ${ls.length} concluídos</div><div class="labsList">${ls.map((l,i)=>btn('labpick:'+i,`<span class="labNum">${labPassed(l)?ic('Check',17):String(i+1).padStart(2,'0')}</span><span class="grow"><strong>${esc(l.title)}</strong><small>${all?esc(groups[l.domain]||'Geral')+' · ':''}${l.code==='VISUAL'?'Visual · '+l.project.pages.length+' telas':(l.interactive?'Interativo · 6':l.steps.length)+' etapas'}${l.minutes?' · '+l.minutes+' min':''}</small></span>${i===labIndex?ic('Check',17):''}`,'labPick'+(i===labIndex?' chosen':''),'',`aria-pressed="${i===labIndex}"`)).join('')}</div>`
+   cta=btn('launchLab',ic('FlaskConical',17)+(ls[labIndex].interactive&&labWork[ls[labIndex].id]?(labWork[ls[labIndex].id].step===(ls[labIndex].project?.pages.length||6)?'Ver resultado':'Continuar laboratório'):labPassed(ls[labIndex])?'Refazer laboratório':'Iniciar laboratório')+ic('ArrowRight',18),'primary wide')
   }else{
-   body+=`<p class="emptyLab">${allLabs.length?'Este continente ainda não tem laboratório. Consulte os de outras competências.':'Esta prova pessoal ainda não tem laboratórios.'}</p>`
+   body+=`<p class="emptyLab">${allLabs.length?'Esta competência ainda não tem laboratório. Consulte os de outras competências.':'Esta prova pessoal ainda não tem laboratórios.'}</p>`
    cta=allLabs.length?btn('scope:all','Ver todos os laboratórios','primary wide'):btn('activity:quiz','Praticar com questões','primary wide')
   }
  }else{
@@ -147,16 +149,21 @@ function studyPanel(){
   cta=btn('runQ',ic('Play',17)+phase()+ic('ArrowRight',18),'primary wide')
  }
  return `<aside class="detail pane practice">${planetHeader()}<h2>${examName}</h2>
- ${head}<p class="helper">${isLab?'Resolva um cenário prático em etapas e valide suas configurações.':'Responda às questões e confira a explicação depois de cada resposta.'}</p>
+ ${head}<p class="helper">${isLab?'Resolva um cenário prático em etapas e valide suas configurações.':!cert.scored.length?'Escolha uma questão para discussão.':all?'Treine com correção imediata ou faça o simulado com correção no fim.':'Para fazer o simulado completo, selecione “Todas as competências”.'}</p>
  ${filters}${body}<div class="push"></div>${!isLab?`<div class="summary">${canResume?'Questão '+(paused.index+1)+' de '+paused.items.length:!available?'Discussão sem nota':(all?'Todas as competências':esc(title))+' · '+word(Math.min(available,all?Math.max(10,topics().filter(x=>x.scored.length).length):10),'questão','questões')+' por rodada'}</div>`:''}
- ${cta}<div class="line">${btn('credential',ic('Trophy',16)+' Requisitos','plain')}${btn('material',ic('BookMarked',16)+' Material','plain')}</div></aside>`
+ ${cta}
+ ${isLab?'':`<div class="atlasButtons">
+  ${all&&available?btn("planetMock",ic("Clock3",16)+simulado.label(),"mockBtn"):''}
+  ${btn("planetSetup","Personalizar treino","plain")}
+ </div>`}
+ <div class="line">${btn('credential',ic('Trophy',16)+' Requisitos','plain')}${btn('material',ic('BookMarked',16)+' Material','plain')}</div></aside>`
 }
 function syncScope(){
  const groups=cert.topics,all=scope==='all'
  const panel=app.querySelector('.practice')
  if(!panel)return
  const names=app.querySelector('.placetitle')
- names.innerHTML=all?`<small>PLANETA INTEIRO</small><strong>${groups.length} competências</strong>`:skillCaption()
+ names.innerHTML=all?'<strong>Todas as competências</strong><small>(planeta inteiro)</small>':skillCaption()
  app.querySelector('.surface').classList.toggle('fullPlanet',all)
  app.querySelectorAll('.pinpoint button').forEach((node,i)=>{
   node.classList.toggle('chosen',!all&&i+offset===t)

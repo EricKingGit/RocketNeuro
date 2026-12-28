@@ -206,3 +206,16 @@ strong{font-weight:790}small{font-size:12px;font-weight:630;color:var(--mid)}.ro
 .sky .planetFlag svg{fill:none;color:#bed1e8}
 .sky .planetCup svg{fill:none;color:#ffdc75;filter:drop-shadow(0 0 5px #ffae38)}
 .detail .line .earned{color:light-dark(#895000,#ffd687);filter:drop-shadow(0 0 6px #f1ae4c50)}
+.practice .toggle.scope{grid-template-columns: 1fr 1.15fr;align-items:stretch}
+.practice .toggle.scope button{display:grid;grid-template-rows:1fr auto;place-items:center;white-space:normal;text-align:center;min-height:58px;height:auto;gap:4px;padding:8px 4px;line-height:1.24}
+.practice .scope strong{font-size:13px;letter-spacing:-.25px;font-weight:760;text-wrap:balance}
+.practice .scope small{display:block;font-size:11.5px;font-weight:520;opacity:1;color:var(--dim)}
+.practice .scope button[aria-pressed=true] small{color:var(--dim)}
+.practice .atlasButtons{display:flex;align-items:center;justify-content:center;gap:6px;margin:7px 0;padding-bottom:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.practice .atlasButtons button{min-height:38px;font-size:13px;padding:4px 8px}
+.practice .atlasButtons .mockBtn{flex:1;background:var(--on);border:1px solid var(--rim);color:var(--blue)}
+.practice .atlasButtons .mockBtn:hover{background:var(--well)}
+.practice .atlasButtons .plain{color:var(--blue);flex:1}
+.practice .summary{margin-top:4px}
+.practice .push{min-height:0}
+@media(max-width:520px){.practice .atlasButtons button{padding:5px;line-height:1.25}}

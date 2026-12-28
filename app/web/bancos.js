@@ -1,4 +1,4 @@
-// Pacotes v1 e v2. O pacote só contém dados do banco, nunca o estado de estudo.
+// O pacote só contém dados do banco, nunca o estado de estudo.
 const builtInCodes=new Set(DATA.exams.map(e=>e.id)), library=new Map();
 const mainAZ=byCode.get('AZ-104');
 const maxBankBytes=8*1024*1024, maxQuestions=3000;
@@ -53,7 +53,7 @@ function cleanQuestion(raw){
  const fragments=clues.map(v=>field(v,'o trecho destacado',1000));
  requireBank(fragments.every(v=>text.includes(v)),'Copie o trecho exatamente como aparece no enunciado.');
  requireBank(new Set(fragments).size===fragments.length,'Remova os trechos repetidos.');
- return {id,tema:field(raw.tema||'Geral','o tema',120),text,...structure,clues:fragments,
+ return {id,tema:field(raw.tema||'Geral','o tema',120),text,...structure,...referenceFields(raw),clues:fragments,
    meaning:field(raw.meaning??'','o significado',1800,true),memo:field(raw.memo??'','a dica',1000,true),
    take:field(raw.take??'','a explicação',5000,true),result:field(raw.result??'','a resposta resumida',3000,true)}
 }
@@ -61,10 +61,15 @@ function cleanBank(raw,draft=false,recover=false){
  const info=bankInfo(raw,recover);
  requireBank(Number.isSafeInteger(raw.revision)&&raw.revision>0&&raw.revision<1000000000,'Revisão de prova inválida.');
  requireBank(Array.isArray(raw.qs)&&(draft||raw.qs.length)&&raw.qs.length<=maxQuestions,'Use de 1 a '+maxQuestions+' questões por prova.');
- const ids=new Set(),texts=new Set();
+ const ids=new Set(),texts=new Set(),sets=referenceSets(raw.exhibitSets);
  const qs=raw.qs.map((q,i)=>{
    try{
      let item=cleanQuestion(q),stem=((item.intro||'')+' '+item.text).trim().toLowerCase().replace(/\s+/g,' ');
+     if(item.exhibitSet&&item.exhibits){
+       requireBank(!sets.has(item.exhibitSet),'Defina cada conjunto de abas uma única vez.');
+       sets.set(item.exhibitSet,item.exhibits);delete item.exhibits
+     }
+     if(item.exhibitSet||item.exhibits)stem=JSON.stringify([stem,item.exhibitSet||item.exhibits])
      requireBank(!ids.has(item.id),'Código repetido. Use um ID distinto por questão.');
      requireBank(!texts.has(stem),'Enunciado repetido.');
      ids.add(item.id);texts.add(stem);return item
@@ -73,15 +78,25 @@ function cleanBank(raw,draft=false,recover=false){
  const sequence=qs.map(q=>/^C[0-9]{1,9}$/.test(q.id)?Number(q.id.slice(1))+1:1);
  const nextId=Math.max(1,...sequence,Number.isInteger(raw.nextId)&&raw.nextId<=1000000000?raw.nextId:1);
  const result={...info,revision:raw.revision,nextId,qs};
+ const used=new Set(qs.map(q=>q.exhibitSet).filter(Boolean));
+ if(used.size)result.exhibitSets=Array.from(used,name=>{
+   requireBank(sets.has(name),'Conjunto de abas ausente: '+name);
+   return {name,tabs:sets.get(name)}
+ })
  if(raw.labs!==undefined){const labs=cleanExercises(raw.labs);if(labs.length)result.labs=labs}
  requireBank(new Blob([packText(result)]).size<=maxBankBytes,'O banco excede 8 MB.');
  return result
 }
-function packText(bank){return JSON.stringify({format:'RocketNeuro',version:bank.qs.some(q=>q.form)?2:1,exam:bank})}
+function packText(bank){
+ const version=bank.labs?.some(l=>l.code==='VISUAL')?5:bank.labs?.some(l=>l.interactive)?4:bank.qs.some(q=>q.exhibits||q.exhibitSet)?3:bank.qs.some(q=>q.form)?2:1
+ return JSON.stringify({format:'RocketNeuro',version,exam:bank})
+}
 function readPack(text){
  let data;try{data=JSON.parse(text.replace(/^\uFEFF/,''))}catch{throw Error('O arquivo não contém um pacote RocketNeuro válido.')}
- requireBank(data?.format==='RocketNeuro'&&[1,2].includes(data.version),'Formato ou versão incompatível. Use um arquivo .rocketneuro v1 ou v2.');
- return cleanBank(data.exam,false,true)
+ requireBank(data?.format==='RocketNeuro'&&[1,2,3,4,5].includes(data.version),'Use um arquivo .rocketneuro compatível (v1 a v5).');
+ const exam=cleanBank(data.exam,false,true)
+ if(exam.labs?.some(l=>l.code==='VISUAL'))requireBank(data.version===5,'Laboratórios visuais exigem pacote v5.')
+ return exam
 }
 function bankMetrics(qs){
  const m={n:0,long:[0,0],short:[0,0],echo:[0,0]};
@@ -131,7 +146,7 @@ async function loadLibrary(){
      catch{libraryIssue='Uma prova local está incompatível. Confira seus pacotes de origem.'}
    }
  }catch{libraryIssue='O armazenamento de provas está indisponível. Abra o aplicativo em um perfil com armazenamento local habilitado.'}
- cert=byCode.get(previous)||exams[0];initialTracks();achievements.syncPeaks();rocket.start();
+ cert=byCode.get(previous)||exams[0];await initialTracks();achievements.syncPeaks();rocket.start();
  if(libraryIssue)$('error').textContent=libraryIssue;
  return true
 }
@@ -264,17 +279,21 @@ function importRows(rows){
    let structure={}
    if(get('estrutura')){
     try{structure=JSON.parse(get('estrutura'))}catch{throw Error('JSON inválido em Estrutura na linha '+(n+2))}
-    requireBank(structure?.form,'Informe form na coluna Estrutura.')
+    requireBank(structure?.form||structure?.exhibits||structure?.exhibitSet,'Informe form ou referências na coluna Estrutura.')
    }
    return {...structure,id:get('id'),tema:get('tema'),text:get('enunciado'),options:structure.options??(options.length?options:undefined),correct:structure.correct??correct,
     clues:get('trecho').split('|').map(x=>x.trim()).filter(Boolean),meaning:get('significado'),
     memo:importedMemo(get('dica')||get('para lembrar')||get('memo')||get('associacao'),get('comparacao'),get('exemplo')),take:get('explicacao')}
  })
 }
-function readRowsJSON(text){
+function readRowsJSON(text,sets=[]){
  const data=JSON.parse(text);
  const rows=Array.isArray(data)?data:data?.questoes??data?.qs;
  requireBank(Array.isArray(rows),'Use uma lista de questões em JSON. Arquivos .rocketneuro são importados em Gerenciar provas.');
+ if(data.exhibitSets!==undefined){
+   requireBank(Array.isArray(data.exhibitSets)&&data.exhibitSets.length<=maxQuestions,'Confira os conjuntos de abas.')
+   sets.push(...data.exhibitSets)
+ }
  return rows.map(item=>{
    requireBank(item&&typeof item==='object','Há um registro JSON vazio.');
 
@@ -288,14 +307,15 @@ async function readQuestionFile(file,bank){
  const ext=file.name.toLowerCase().split('.').at(-1);
  requireBank(['xlsx','csv','json','html','htm'].includes(ext),'Use XLSX, CSV, JSON ou tabela HTML.');
  let rows;
+ const exhibitSets=[...(bank.exhibitSets||[])]
  if(ext==='xlsx')rows=importRows(await excelTable(file));
  else{
    const text=(await file.text()).replace(/^\uFEFF/,'');
-   rows=ext==='json'?readRowsJSON(text):importRows(ext==='csv'?csvRows(text):htmlRows(text))
+   rows=ext==='json'?readRowsJSON(text,exhibitSets):importRows(ext==='csv'?csvRows(text):htmlRows(text))
  }
  requireBank(rows.length&&rows.length+bank.qs.length<=maxQuestions,'Confira a quantidade de questões. O limite é de 3.000 por prova.');
  const used=new Set([...bank.qs,...rows].map(q=>q.id?.toString().toUpperCase()).filter(Boolean));
  let next=bank.nextId||1;
  for(let q of rows)if(!q.id){while(used.has('C'+next)||db[bank.id+'/C'+next])next++;q.id='C'+next++}
- return cleanBank({...bank,revision:bank.revision+1,qs:[...bank.qs,...rows]})
+ return cleanBank({...bank,exhibitSets,revision:bank.revision+1,qs:[...bank.qs,...rows]})
 }

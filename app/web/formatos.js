@@ -17,7 +17,7 @@ function lockedPage(i){
   (s.pages[i]?.done||s.items[i].series&&s.items[prev]?.series===s.items[i].series&&!(prev===s.index?s:s.pages[prev])?.done)))
 }
 function seriesNotice(q){
- if(!isDecision(q))return ''
+ if(!isDecision(q)||session.mode==='mock')return ''
  const group=q.series?session.items.filter(x=>x.series===q.series):[q]
  return '<p class="fine">'+(group.length>1?chip((group.indexOf(q)+1)+' / '+group.length)+' ':'')+'Responda para avançar. Após sair, você não poderá voltar a esta afirmação nesta rodada.</p>'
 }
@@ -42,6 +42,7 @@ function fillBlank(i,value){
  if(session.done)return
  session.answers[i]=value==='-'?[]:[Number(value)]
  $('quantity').textContent=''
+ if(session.mode==='mock')simulado.changed()
 }
 function sequence(q){
  const s=session,actions=q.rows[0][1],picked=s.answers.map(r=>r[0])
@@ -66,6 +67,7 @@ function refreshSequence(){
  const y=window.scrollY
  $('sequence').innerHTML=sequence(session.q)
  $('quantity').textContent=''
+ if(session.mode==='mock')simulado.changed()
  window.scrollTo(0,y)
 }
 document.addEventListener('dragstart',event=>{
@@ -100,6 +102,7 @@ function areaPick(k){
  document.querySelectorAll('.rnTarget').forEach((el,i)=>el.setAttribute('aria-pressed',a.includes(i)))
  $('areaSelection').textContent=a.map(i=>opts[i]).join(' · ')
  $('quantity').textContent=''
+ if(session.mode==='mock')simulado.changed()
 }
 function interactiveOptions(q){
  if(q.form==='area')return areas(q)

@@ -5,6 +5,9 @@ function dispatchAction(event){
  if(!el||el.disabled)return;
  const [action,a,b]=el.dataset[key].split(' ');
  switch(action){
+  case 'workshop': workshops.open();break
+  case 'studio': visualLabs.editor(null,a==='prints'?'prints':a==='ai');break
+  case 'newWorkshop': workshops.editor();break
   case 'saveLanguages': saveLanguages();break
   case 'achievement': achievements.action(a,b);break
   case 'about': about();break
@@ -123,7 +126,8 @@ function dispatchAction(event){
   case 'runPending': run(pendingQuestions(),'quiz');break
   case 'atlasOpen': $('popup').close();session=null;cert=exams[+a];rocket.atlas();break
   case 'runQuestion': $('popup').close();run([cert.qs[+a]]);break
-  case 'runSelected': run(scoped(viewList,+$('size').value),$('mode').value);break
+  case 'sim': simulado.action(a,b,el);break
+  case 'runSelected': if($('mode').value==='mock')simulado.launch(true);else run(scoped(viewList,+$('size').value),$('mode').value);break
   case 'runTrail': run(trailQuestions(),'quiz');break
   case 'runSeries': run(cert.qs.filter(q=>q.series===viewList[+a].series),'quiz');break
   case 'runVisible': run([viewList[+a]]);break

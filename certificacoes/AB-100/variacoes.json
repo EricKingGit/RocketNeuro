@@ -1,0 +1,362 @@
+[
+  {
+    "topic": "Planejar a solução",
+    "name": "Aurora • Portfólio",
+    "title": ["Aurora • Portfólio","Aurora • Portfolio"],
+    "lesson": ["Aplique critérios eliminatórios antes de priorizar valor. Uma aprovação de dados não substitui a supervisão da decisão.","Apply gates before ranking value. Data approval cannot replace decision oversight."],
+    "tabs": [
+      [{"label":"Cenário","text":"O conselho exige patrocinador, dados aprovados e revisão humana para alto impacto. Todos os demais requisitos estão satisfeitos. Quando pedir um único vencedor, maximize o benefício líquido mensal em milhares de reais.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Pilotos","table":[["ID","Patrocínio","Dados","Impacto","Revisão","Líquido"],["A","sim","sim","baixo","não","22"],["B","sim","sim","alto","não","55"],["C","sim","não","baixo","sim","32"],["D","sim","sim","alto","sim","18"]]}],
+      [{"label":"Scenario","text":"The board requires sponsorship, approved data and human review for high impact. All other requirements are met. For a single winner maximize monthly net benefit in thousands of reais.","credit":"Apply only the changes stated in this question."},{"label":"Pilots","table":[["ID","Sponsor","Data","Impact","Review","Net"],["A","yes","yes","low","no","22"],["B","yes","yes","high","no","55"],["C","yes","no","low","yes","32"],["D","yes","yes","high","yes","18"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R1","text":["Quais pilotos selecionar para *toda a lista elegível atual*?","Which pilots should you select for *the full current shortlist*?"],"why":["A é de baixo impacto. D tem o controle exigido para alto impacto.","A is low impact. D has the control required for high impact."],"answer":[0,3]},
+      {"id":"R2","text":["Quais pilotos selecionar para *uma única vaga pelo critério atual*?","Which pilots should you select for *one slot under current criteria*?"],"why":["A supera D por quatro mil. B e C falham nos critérios.","A beats D by four thousand. B and C fail gates."],"answer":[0]},
+      {"id":"R3","text":["Quais pilotos selecionar para *uma vaga após viabilizar revisão em B por mais 12 mil mensais*?","Which pilots should you select for *one slot after enabling review for B at 12 thousand extra per month*?"],"why":["B passa a ser elegível com benefício de 43 mil.","B becomes eligible with 43 thousand net."],"answer":[1]},
+      {"id":"R4","text":["Quais pilotos selecionar para *uma vaga se apenas os dados de C forem aprovados adicionalmente*?","Which pilots should you select for *one slot if only C also receives data approval*?"],"why":["C passa pelo último critério e supera os 22 mil de A.","C clears the final gate and exceeds A’s 22 thousand."],"answer":[2]},
+      {"id":"R5","text":["Quais pilotos selecionar para *uma vaga se a supervisão passar a valer para qualquer impacto*?","Which pilots should you select for *one slot if oversight extends to all impact levels*?"],"why":["A perde elegibilidade. D mantém todos os controles.","A loses eligibility. D retains all controls."],"answer":[3]}
+    ]
+  },
+  {
+    "topic": "Planejar a solução",
+    "name": "Marfim • TCO",
+    "title": ["Marfim • TCO","Marfim • TCO"],
+    "lesson": ["Distribua o custo inicial pelo horizonte contratado e só compare propostas elegíveis.","Spread upfront costs across the contract horizon and compare eligible bids only."],
+    "tabs": [
+      [{"label":"Cenário","text":"Quatro alternativas validadas para um assistente de vendas. Compare TCO sem desconto, em milhares, somando implantação e mensalidade pelo prazo total. A coluna final indica se pode operar isoladamente.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Propostas","table":[["Plano","Implantação","Mensal","Isolamento"],["Buy","0","9","não"],["Extend","24","5","não"],["Build","96","2","sim"],["Partner","36","6","sim"]]}],
+      [{"label":"Scenario","text":"Four validated sales assistant alternatives. Compare undiscounted TCO in thousands by adding setup and monthly fees over the entire term. Last column indicates isolated operation.","credit":"Apply only the changes stated in this question."},{"label":"Bids","table":[["Plan","Setup","Monthly","Isolated"],["Buy","0","9","no"],["Extend","24","5","no"],["Build","96","2","yes"],["Partner","36","6","yes"]]}]
+    ],
+    "choices": [["Buy","Buy"],["Extend","Extend"],["Build","Build"],["Partner","Partner"]],
+    "questions": [
+      {"id":"R6","text":["Qual opção minimiza o TCO para *um piloto de três meses*?","Which option minimizes TCO for *a three-month pilot*?"],"why":["Comprar custa 27 contra 39 para estender.","Buying costs 27 versus 39 to extend."],"answer":[0]},
+      {"id":"R7","text":["Qual opção minimiza o TCO para *12 meses sem isolamento*?","Which option minimizes TCO for *12 months without isolation*?"],"why":["Estender custa 84. Comprar e contratar parceiro custam 108 cada.","Extension costs 84. Buying and partnering each cost 108."],"answer":[1]},
+      {"id":"R8","text":["Qual opção minimiza o TCO para *12 meses com isolamento obrigatório*?","Which option minimizes TCO for *12 months with mandatory isolation*?"],"why":["O parceiro custa 108 e o desenvolvimento próprio 120.","Partner costs 108 versus 120 in-house."],"answer":[3]},
+      {"id":"R9","text":["Qual opção minimiza o TCO para *36 meses sem restrição de isolamento*?","Which option minimizes TCO for *36 months without isolation constraints*?"],"why":["Construir custa 168 contra 204 para estender.","Building costs 168 versus 204 to extend."],"answer":[2]},
+      {"id":"R10","text":["Qual opção minimiza o TCO para *18 meses isolados*?","Which option minimizes TCO for *18 months isolated*?"],"why":["Construir chega a 132, abaixo de 144 do parceiro.","Building reaches 132, below the partner’s 144."],"answer":[2]}
+    ]
+  },
+  {
+    "topic": "Planejar a solução",
+    "name": "Neblina • ROI",
+    "title": ["Neblina • ROI","Neblina • ROI"],
+    "lesson": ["Calcule o custo variável sobre atendimentos adotados. Use o custo total como denominador.","Apply variable costs to adopted cases. Use total cost as denominator."],
+    "tabs": [
+      [{"label":"Cenário","text":"Benefício = volume × adoção × economia por atendimento adotado. ROI mensal = (benefício − custo total) ÷ custo total. Sem outros ganhos. As economias já descontam revisão humana.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Premissas","table":[["Volume","Adoção","Economia","Custo fixo","Variável por adoção"],["1000","60%","10","2400","2"]]}],
+      [{"label":"Scenario","text":"Benefit = volume × adoption × savings per adopted case. Monthly ROI = (benefit − total cost) ÷ total cost. No other gains. Savings already deduct human review.","credit":"Apply only the changes stated in this question."},{"label":"Assumptions","table":[["Volume","Adoption","Savings","Fixed cost","Variable per adopted"],["1000","60%","10","2400","2"]]}]
+    ],
+    "choices": [["−25%","−25%"],["0%","0%"],["25%","25%"],["50%","50%"],["66,7%","66.7%"],["100%","100%"]],
+    "questions": [
+      {"id":"R11","text":["Qual o ROI mensal aproximado com *a adoção prevista*?","What is approximate monthly ROI with *projected adoption*?"],"why":["Benefício 6.000 e custo 3.600 deixam 2.400 de retorno líquido.","Benefit 6,000 and cost 3,600 leave 2,400 net."],"answer":[4]},
+      {"id":"R12","text":["Qual o ROI mensal aproximado com *adoção reduzida a 30%*?","What is approximate monthly ROI with *adoption reduced to 30%*?"],"why":["300 casos produzem 3.000 de benefício e o mesmo custo.","300 cases generate 3,000 benefit at equal cost."],"answer":[1]},
+      {"id":"R13","text":["Qual o ROI mensal aproximado com *adoção de 40%*?","What is approximate monthly ROI with *40% adoption*?"],"why":["4.000 menos 3.200 gera 800 sobre 3.200.","4,000 less 3,200 yields 800 over 3,200."],"answer":[2]},
+      {"id":"R14","text":["Qual o ROI mensal aproximado com *custo fixo mensal de 2.800*?","What is approximate monthly ROI with *monthly fixed costs of 2,800*?"],"why":["O custo sobe a 4.000, deixando 2.000 líquidos.","Cost rises to 4,000, leaving 2,000 net."],"answer":[3]},
+      {"id":"R15","text":["Qual o ROI mensal aproximado com *custo variável reduzido para 1*?","What is approximate monthly ROI with *variable cost reduced to 1*?"],"why":["Com custo total de 3.000 o ganho líquido iguala o investimento.","With total cost 3,000 the net gain equals investment."],"answer":[5]}
+    ]
+  },
+  {
+    "topic": "Planejar a solução",
+    "name": "Horizonte • Grounding",
+    "title": ["Horizonte • Grounding","Horizonte • Grounding"],
+    "lesson": ["Atualidade, autoridade e controle de acesso são requisitos independentes da fonte.","Freshness, authority and access control are independent source requirements."],
+    "tabs": [
+      [{"label":"Cenário","text":"O agente responde sobre crédito. Fontes devem ser aprovadas, respeitar permissões por registro e ter idade máxima de 24 horas. Se várias forem elegíveis, prefira a mais recente, salvo pedido de lista.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Catálogo","table":[["ID","Aprovada","ACL por registro","Idade (h)"],["A","sim","sim","23"],["B","sim","não","1"],["C","sim","sim","30"],["D","não","sim","2"]]}],
+      [{"label":"Scenario","text":"The agent answers credit questions. Sources must be approved, respect record permissions and be at most 24 hours old. Prefer the freshest qualifying source unless asked for a list.","credit":"Apply only the changes stated in this question."},{"label":"Catalog","table":[["ID","Approved","Record ACL","Age h"],["A","yes","yes","23"],["B","yes","no","1"],["C","yes","yes","30"],["D","no","yes","2"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R16","text":["Qual fonte escolher com *a revisão atual de permissões*?","Which source should be used with *the current permission review*?"],"why":["Só A cumpre simultaneamente as três condições.","Only A meets all three requirements."],"answer":[0]},
+      {"id":"R17","text":["Qual fonte escolher com *filtragem por registro implantada e validada em B*?","Which source should be used with *record filtering implemented and validated on B*?"],"why":["B passa a ser elegível com apenas uma hora de idade.","B now qualifies at only one hour old."],"answer":[1]},
+      {"id":"R18","text":["Qual fonte escolher com *aprovação formal de D*?","Which source should be used with *formal approval for D*?"],"why":["Com aprovação D supera A em atualidade. B ainda expõe registros.","Once approved D is fresher than A. B still exposes records."],"answer":[3]},
+      {"id":"R19","text":["Qual fonte escolher com *prazo de 36 horas e pedido da lista completa*?","Which source should be used with *a 36-hour limit and a full list request*?"],"why":["C entra no prazo estendido. B e D falham por outros motivos.","C meets the longer window. B and D fail for other reasons."],"answer":[0,2]},
+      {"id":"R20","text":["Qual fonte escolher com *atualização de C há seis horas e limite de oito horas*?","Which source should be used with *C refreshed six hours ago and an eight-hour limit*?"],"why":["A ultrapassa a nova janela. C satisfaz acesso e aprovação.","A misses the new window. C satisfies access and approval."],"answer":[2]}
+    ]
+  },
+  {
+    "topic": "Planejar a solução",
+    "name": "Tâmara • Estratégia",
+    "title": ["Tâmara • Estratégia","Tâmara • Strategy"],
+    "lesson": ["Comece pela lacuna funcional e pelo canal de trabalho. Evite personalizações que não tragam valor ao requisito.","Start with the capability gap and working channel. Avoid customization that adds no required value."],
+    "tabs": [
+      [{"label":"Cenário","text":"A empresa mediu quatro caminhos para Dynamics 365. Cada caminho inclui apenas as capacidades homologadas na tabela. Minimize semanas até produção depois de atender aos requisitos.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Capacidades","table":[["ID","Canal","Capacidades","Semanas"],["A","Sales","resumo","1"],["B","Sales","resumo + ação personalizada","3"],["C","Teams","ação personalizada + aprovações","4"],["D","Web","modelo próprio + ações","9"]]}],
+      [{"label":"Scenario","text":"The company assessed four Dynamics 365 paths. Each includes only the capabilities approved in the table. Minimize weeks to production after meeting requirements.","credit":"Apply only the changes stated in this question."},{"label":"Capabilities","table":[["ID","Channel","Capabilities","Weeks"],["A","Sales","summary","1"],["B","Sales","summary + custom action","3"],["C","Teams","custom action + approvals","4"],["D","Web","custom model + actions","9"]]}]
+    ],
+    "choices": [["Configurar recurso nativo A","Configure native A"],["Estender Copilot B","Extend Copilot B"],["Agente Copilot Studio C","Copilot Studio agent C"],["Aplicação Foundry D","Foundry application D"]],
+    "questions": [
+      {"id":"R21","text":["Qual caminho recomendar para *resumir oportunidades no Sales sem ações*?","Which path should you recommend for *summarizing opportunities in Sales without actions*?"],"why":["A entrega o resumo duas semanas antes de B.","A supplies the summary two weeks before B."],"answer":[0]},
+      {"id":"R22","text":["Qual caminho recomendar para *resumir e abrir uma cotação externa no próprio Sales*?","Which path should you recommend for *summarizing and opening an external quote inside Sales*?"],"why":["A segunda função exige a ação personalizada de B.","The second function requires B’s custom action."],"answer":[1]},
+      {"id":"R23","text":["Qual caminho recomendar para *autorizar descontos com aprovação no Teams*?","Which path should you recommend for *authorizing discounts with approval in Teams*?"],"why":["C combina o canal de colaboração e aprovação homologada.","C combines collaboration channel and approved sign-off."],"answer":[2]},
+      {"id":"R24","text":["Qual caminho recomendar para *um portal web com modelo próprio validado*?","Which path should you recommend for *a web portal using a validated custom model*?"],"why":["Somente D atende simultaneamente ao portal e ao modelo próprio.","Only D supports both portal and custom model."],"answer":[3]},
+      {"id":"R25","text":["Qual caminho recomendar para *acionar o ERP no Sales em até quatro semanas*?","Which path should you recommend for *invoking ERP from Sales within four weeks*?"],"why":["B permanece no Sales e habilita integração em três semanas.","B stays in Sales and enables integration in three weeks."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Planejar a solução",
+    "name": "Araucária • Model router",
+    "title": ["Araucária • Model router","Araucária • Model router"],
+    "lesson": ["Avalie o modelo por tarefa e aplique políticas de dados antes da otimização financeira.","Evaluate models per task and enforce data policy before cost optimization."],
+    "tabs": [
+      [{"label":"Cenário","text":"O roteador deve escolher o modelo de menor custo que satisfaça os limites do fluxo. As porcentagens são resultados no conjunto reservado de cada tarefa, sem margem extra. Tráfego restrito exige execução local.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Avaliação","table":[["ID","Intenção","Resumo","Raciocínio","Local","UC"],["S","98%","86%","65%","sim","1"],["M","99%","95%","80%","não","3"],["L","99%","97%","94%","não","9"],["P","97%","96%","88%","sim","6"]]}],
+      [{"label":"Scenario","text":"Route to the cheapest model meeting flow constraints. Percentages are held-out results per task without extra margin. Restricted traffic requires local execution.","credit":"Apply only the changes stated in this question."},{"label":"Evaluation","table":[["ID","Route","Summary","Reasoning","Local","CU"],["S","98%","86%","65%","yes","1"],["M","99%","95%","80%","no","3"],["L","99%","97%","94%","no","9"],["P","97%","96%","88%","yes","6"]]}]
+    ],
+    "choices": [["S","S"],["M","M"],["L","L"],["P","P"]],
+    "questions": [
+      {"id":"R26","text":["Como encaminhar *classificação de intenção restrita com mínimo de 97%*?","How should you route *restricted intent routing with a 97% floor*?"],"why":["S alcança 98% localmente por uma UC.","S reaches 98% locally for one CU."],"answer":[0]},
+      {"id":"R27","text":["Como encaminhar *resumos comuns com mínimo de 95%*?","How should you route *ordinary summaries requiring 95%*?"],"why":["M atende exatamente ao nível e custa metade de P.","M meets the threshold at half P’s cost."],"answer":[1]},
+      {"id":"R28","text":["Como encaminhar *os mesmos resumos de 95% com dados restritos*?","How should you route *the same 95% summaries with restricted data*?"],"why":["M sai pelo local de processamento. S fica abaixo de 95%.","M fails locality. S falls below 95%."],"answer":[3]},
+      {"id":"R29","text":["Como encaminhar *raciocínio com mínimo de 90% e dados públicos*?","How should you route *reasoning requiring 90% on public data*?"],"why":["Apenas L ultrapassou 90% no teste de raciocínio.","Only L exceeded 90% on reasoning."],"answer":[2]},
+      {"id":"R30","text":["Como encaminhar *intenção e resumo de um chamado restrito com mínimos de 98% e 96%*?","How should you route *intent and summary for a restricted ticket at 98% and 96% floors*?"],"why":["S atende a classificação. P é necessário para o resumo local.","S handles classification. P is needed for local summary."],"answer":[0,3],"labels":[["Intenção","Intent"],["Resumo","Summary"]]}
+    ]
+  },
+  {
+    "topic": "Planejar a solução",
+    "name": "Eixo • Adoção",
+    "title": ["Eixo • Adoção","Eixo • Adoption"],
+    "lesson": ["Separe o dono do resultado de quem opera a plataforma e de quem aceita risco.","Distinguish outcome ownership from platform operations and risk acceptance."],
+    "tabs": [
+      [{"label":"Cenário","text":"O centro de excelência estabeleceu as responsabilidades abaixo. Escolha o responsável final por cada decisão, mesmo que outras equipes sejam consultadas.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Responsáveis","table":[["Função","Responsabilidade"],["CoE","padrões compartilhados e recursos reutilizáveis"],["Business","resultados do processo e aceite"],["Security","exceções de acesso e risco"],["Platform","capacidade e ambientes"]]}],
+      [{"label":"Scenario","text":"The center of excellence set the following responsibilities. Select the accountable owner even if others are consulted.","credit":"Apply only the changes stated in this question."},{"label":"Owners","table":[["Role","Mandate"],["CoE","cross-team standards and reusable assets"],["Business","process outcomes and acceptance"],["Security","access exceptions and risk"],["Platform","capacity and environments"]]}]
+    ],
+    "choices": [["CoE","CoE"],["Business","Business"],["Security","Security"],["Platform","Platform"]],
+    "questions": [
+      {"id":"R31","text":["Quem deve responder por *aceitar uma queda de conversão no piloto comercial*?","Who is accountable for *accepting a conversion drop in the sales pilot*?"],"why":["A taxa de conversão é resultado do processo comercial.","Conversion rate is a business process outcome."],"answer":[1]},
+      {"id":"R32","text":["Quem deve responder por *publicar uma taxonomia de prompts para todas as unidades*?","Who is accountable for *publishing a prompt taxonomy across units*?"],"why":["A taxonomia é um padrão reutilizável transversal.","Taxonomy is a reusable cross-team standard."],"answer":[0]},
+      {"id":"R33","text":["Quem deve responder por *autorizar temporariamente um escopo de leitura mais amplo*?","Who is accountable for *temporarily authorizing broader read access*?"],"why":["A ampliação excepcional precisa de avaliação de risco.","Exceptional expansion requires risk assessment."],"answer":[2]},
+      {"id":"R34","text":["Quem deve responder por *reservar capacidade para o ambiente de homologação*?","Who is accountable for *reserving test environment capacity*?"],"why":["A reserva altera a alocação técnica da plataforma.","Reservation changes technical platform allocation."],"answer":[3]},
+      {"id":"R35","text":["Quem deve responder por *homologar um padrão global e aceitar o ganho do processo local*?","Who is accountable for *certifying a global standard and accepting local process gains*?"],"why":["Governança compartilhada e resultado local têm responsáveis distintos.","Shared governance and local outcomes have different owners."],"answer":[0,1],"labels":[["Padrão","Standard"],["Resultado","Outcome"]]}
+    ]
+  },
+  {
+    "topic": "Planejar a solução",
+    "name": "Bambu • Biblioteca de prompts",
+    "title": ["Bambu • Biblioteca de prompts","Bambu • Prompt library"],
+    "lesson": ["Versão mais alta não compensa falha de contrato, privacidade ou regressão.","A later revision cannot compensate for contract, privacy or regression failures."],
+    "tabs": [
+      [{"label":"Cenário","text":"Para promover um prompt, exija proprietário, teste de regressão aprovado, ausência de exemplos pessoais reais e esquema compatível com o consumidor v2. Prefira a maior revisão elegível.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Versões","table":[["Revisão","Responsável","Teste","Dados pessoais reais","Esquema"],["1","Ana","passou","não","v2"],["2","Bia","passou","não","v3"],["3","Caio","falhou","não","v2"],["4","Davi","passou","sim","v2"]]}],
+      [{"label":"Scenario","text":"Promotion requires an owner, passing regression, no real personal examples and a schema matching consumer v2. Prefer the highest eligible revision.","credit":"Apply only the changes stated in this question."},{"label":"Versions","table":[["Revision","Owner","Test","Real PII","Schema"],["1","Ana","pass","no","v2"],["2","Bia","pass","no","v3"],["3","Caio","fail","no","v2"],["4","Davi","pass","yes","v2"]]}]
+    ],
+    "choices": [["1","1"],["2","2"],["3","3"],["4","4"]],
+    "questions": [
+      {"id":"R36","text":["Qual revisão promover após *auditar o estado original*?","Which revision should ship after *auditing the original state*?"],"why":["1 passa os testes e respeita v2 sem dados pessoais.","1 passes tests and supports v2 without personal data."],"answer":[0]},
+      {"id":"R37","text":["Qual revisão promover após *migrar o consumidor exclusivamente para v3*?","Which revision should ship after *moving the consumer exclusively to v3*?"],"why":["A revisão 2 é a única com o novo contrato.","Revision 2 alone has the new contract."],"answer":[1]},
+      {"id":"R38","text":["Qual revisão promover após *corrigir a revisão 3 e aprovar sua regressão*?","Which revision should ship after *fixing revision 3 and passing regression*?"],"why":["3 supera 1 e 4 continua com dados pessoais.","3 supersedes 1 while 4 still contains personal data."],"answer":[2]},
+      {"id":"R39","text":["Qual revisão promover após *substituir todos os exemplos de 4 por sintéticos e repetir os testes com sucesso*?","Which revision should ship after *replacing all examples in 4 with synthetic data and passing tests again*?"],"why":["A revisão 4 perde o único impedimento e mantém v2.","Revision 4 clears its only blocker and retains v2."],"answer":[3]},
+      {"id":"R40","text":["Qual revisão promover após *retirar 4 de circulação e aprovar testes de 2 novamente*?","Which revision should ship after *withdrawing 4 and passing tests on 2 again*?"],"why":["A revisão 2 continua incompatível com o consumidor v2.","Revision 2 remains incompatible with consumer v2."],"answer":[0]}
+    ]
+  },
+  {
+    "topic": "Desenhar a arquitetura",
+    "name": "Lótus • Copilot Studio",
+    "title": ["Lótus • Copilot Studio","Lótus • Copilot Studio"],
+    "lesson": ["Prefira contratos de integração estáveis. Mantenha supervisão e tratamento de erros quando só existir interface gráfica.","Prefer stable integration contracts. Keep supervision and error handling for UI-only systems."],
+    "tabs": [
+      [{"label":"Cenário","text":"O cliente prefere interfaces suportadas a automação de tela. Uma ferramenta já homologada deve ser reutilizada antes de desenvolver outra. Os acessos estão aprovados para as funções indicadas.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Registro de ferramentas","table":[["Sistema","Interface","Recurso homologado"],["CRM","Dataverse","conector"],["Stock","MCP","servidor"],["Legacy","interface desktop","automação assistida"],["Pricing","REST OpenAPI","—"]]}],
+      [{"label":"Scenario","text":"The customer prefers supported interfaces over screen automation. Reuse approved tools before developing new ones. Access is authorized for the listed functions.","credit":"Apply only the changes stated in this question."},{"label":"Tool registry","table":[["System","Surface","Approved asset"],["CRM","Dataverse","connector"],["Stock","MCP","server"],["Legacy","desktop UI","attended automation"],["Pricing","REST OpenAPI","—"]]}]
+    ],
+    "choices": [["Conector existente","Existing connector"],["Ferramentas do servidor MCP","MCP server tools"],["Automação assistida de interface","Attended UI automation"],["Conector personalizado","Custom connector"]],
+    "questions": [
+      {"id":"R41","text":["Como integrar o agente para *ler oportunidades no CRM*?","How should the agent integrate to *read CRM opportunities*?"],"why":["A ação já homologada cobre o acesso ao Dataverse.","The approved action covers Dataverse access."],"answer":[0]},
+      {"id":"R42","text":["Como integrar o agente para *consultar estoque com descoberta das ferramentas publicadas*?","How should the agent integrate to *query inventory through published tool discovery*?"],"why":["O servidor de estoque oferece o catálogo de ferramentas por MCP.","The stock server exposes a tool catalog over MCP."],"answer":[1]},
+      {"id":"R43","text":["Como integrar o agente para *preencher a tela Legacy sem API durante o atendimento*?","How should the agent integrate to *fill the API-less Legacy screen during service*?"],"why":["A interface assistida é o único caminho disponível para Legacy.","Attended interaction is the only available Legacy path."],"answer":[2]},
+      {"id":"R44","text":["Como integrar o agente para *encapsular a API de preços como ação reutilizável na Power Platform*?","How should the agent integrate to *wrap the pricing API as a reusable Power Platform action*?"],"why":["O contrato OpenAPI permite definir a operação do conector.","The OpenAPI contract can define a connector operation."],"answer":[3]},
+      {"id":"R45","text":["Como integrar o agente para *migrar Legacy para uma nova API OpenAPI sem conector disponível*?","How should the agent integrate to *migrate Legacy to a new OpenAPI API without an available connector*?"],"why":["A nova superfície estável ganha preferência sobre a automação de tela.","The new stable surface takes priority over screen automation."],"answer":[3]}
+    ]
+  },
+  {
+    "topic": "Desenhar a arquitetura",
+    "name": "Cedilha • Conversas",
+    "title": ["Cedilha • Conversas","Cedilha • Conversations"],
+    "lesson": ["Classifique intenção e estado da conversa antes de acionar um tópico ou ferramenta.","Classify intent and conversation state before invoking a topic or tool."],
+    "tabs": [
+      [{"label":"Cenário","text":"Copilot Studio atende solicitações. Ação financeira segue tópico determinístico com confirmação. Pedido informativo usa conhecimento. Na primeira ambiguidade peça detalhe. Na segunda transfira com contexto. Pedido de atendente tem prioridade.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Regras","table":[["Sessão","Turnos sem solução","Autenticação"],["A","0","sim"],["B","1","sim"],["C","0","não"]]}],
+      [{"label":"Scenario","text":"Copilot Studio handles requests. Financial actions use a deterministic topic with confirmation. Information uses knowledge. First ambiguity needs clarification, second needs handoff with context. A human request takes priority.","credit":"Apply only the changes stated in this question."},{"label":"Rules","table":[["Session","Unresolved turns","Authenticated"],["A","0","yes"],["B","1","yes"],["C","0","no"]]}]
+    ],
+    "choices": [["Tópico com confirmação","Topic with confirmation"],["Resposta fundamentada","Grounded answer"],["Pergunta de esclarecimento","Clarification question"],["Transferência com resumo","Handoff with summary"]],
+    "questions": [
+      {"id":"R46","text":["Qual próximo passo para *A perguntando o prazo público de estorno*?","What is the next step for *A asking for public refund times*?"],"why":["Consultar a regra não movimenta dinheiro.","Reading a policy does not move funds."],"answer":[1]},
+      {"id":"R47","text":["Qual próximo passo para *A pedindo estorno do último pedido*?","What is the next step for *A requesting a refund on the last order*?"],"why":["O pedido passou de consulta para transação financeira.","The request changed from information to a financial transaction."],"answer":[0]},
+      {"id":"R48","text":["Qual próximo passo para *C enviando a primeira mensagem ambígua sobre entrega*?","What is the next step for *C sending a first ambiguous delivery message*?"],"why":["Ainda há uma tentativa de esclarecimento sem pedir dados privados.","There is one clarification attempt before requesting private data."],"answer":[2]},
+      {"id":"R49","text":["Qual próximo passo para *B enviando outra mensagem incompreensível*?","What is the next step for *B sending another unintelligible message*?"],"why":["Com uma falha anterior, a nova ambiguidade atinge o limite.","With one prior failure the next ambiguity reaches the limit."],"answer":[3]},
+      {"id":"R50","text":["Qual próximo passo para *A pedindo uma pessoa para tratar do reembolso*?","What is the next step for *A asking for a person to handle the refund*?"],"why":["A preferência explícita por atendimento humano prevalece.","The explicit request for human service takes precedence."],"answer":[3]}
+    ]
+  },
+  {
+    "topic": "Desenhar a arquitetura",
+    "name": "Colina • Dynamics 365",
+    "title": ["Colina • Dynamics 365","Colina • Dynamics 365"],
+    "lesson": ["Vincule cada termo comercial ao processo e preserve a autorização do usuário que faz a pergunta.","Bind business terms to the process and preserve the caller’s authorization."],
+    "tabs": [
+      [{"label":"Cenário","text":"No atendimento, cliente ativo significa contrato vigente. Em vendas significa oportunidade nos últimos 90 dias. O assistente deve aplicar a definição da área e consultar apenas registros autorizados.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Fontes","table":[["ID","Contrato","Dias desde a oportunidade","Visível para"],["B1","vigente","120","Sales + Service"],["B2","expirado","20","Sales + Service"],["B3","vigente","15","Service"],["B4","expirado","100","Sales"]]}],
+      [{"label":"Scenario","text":"In service an active customer has a current contract. In sales it means an opportunity in the last 90 days. The assistant must use the department definition and authorized records only.","credit":"Apply only the changes stated in this question."},{"label":"Sources","table":[["ID","Contract","Opportunity age (days)","Visible to"],["B1","valid","120","Sales + Service"],["B2","expired","20","Sales + Service"],["B3","valid","15","Service"],["B4","expired","100","Sales"]]}]
+    ],
+    "choices": [["B1","B1"],["B2","B2"],["B3","B3"],["B4","B4"]],
+    "questions": [
+      {"id":"R51","text":["O vendedor pede os *clientes ativos da carteira visível*. Quais registros retornar?","A seller asks for *active customers in the visible portfolio*. Which records qualify?"],"why":["B2 tem oportunidade recente e é visível. B3 não pode ser exposto ao vendedor.","B2 has recent activity and is visible. B3 cannot be exposed to the seller."],"answer":[1]},
+      {"id":"R52","text":["A mesma frase chega pelo *Customer Service*. Quais clientes aparecem?","The same phrase arrives through *Customer Service*. Which customers appear?"],"why":["Contratos vigentes de B1 e B3 são visíveis no atendimento.","B1 and B3 have current contracts visible to service."],"answer":[0,2]},
+      {"id":"R53","text":["Se o vendedor receber *leitura autorizada de B3*, quem passa a compor a lista de vendas?","If the seller gets *authorized read access to B3*, who is in the sales list?"],"why":["A nova permissão inclui B3 sem retirar B2.","New permission adds B3 without removing B2."],"answer":[1,2]},
+      {"id":"R54","text":["Em vendas, o critério muda para *contrato vigente*. Sem novas permissões, qual cliente aparece?","Sales switches to *current contract*. Without new permissions, which customer appears?"],"why":["O contrato de B3 continua invisível para vendas.","B3’s contract remains hidden from sales."],"answer":[0]},
+      {"id":"R55","text":["Um atendente pede a *interseção dos dois critérios* nos registros que pode consultar. Qual é o resultado?","A service rep asks for the *intersection of both criteria* among readable records. What is the result?"],"why":["Só B3 tem contrato vigente e oportunidade recente.","Only B3 has a current contract and recent opportunity."],"answer":[2]}
+    ]
+  },
+  {
+    "topic": "Desenhar a arquitetura",
+    "name": "Areia • Power Apps",
+    "title": ["Areia • Power Apps","Areia • Power Apps"],
+    "lesson": ["Use IA para interpretação, código para regras reproduzíveis e aprovação explícita antes de efeitos sensíveis.","Use AI for interpretation, code for reproducible rules and explicit approval before sensitive effects."],
+    "tabs": [
+      [{"label":"Cenário","text":"No aplicativo canvas, o operador descreve uma ocorrência em texto livre. Uma IA sugere categoria. Regras validadas calculam prioridade. Um supervisor deve liberar P1 antes da gravação definitiva no Dataverse.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Pipeline","table":[["ID","Categoria","Prioridade","Aprovação"],["17","A","P1","pendente"],["18","B","P2","—"],["19","A","P1","aprovado"],["20","—","—","—"]]}],
+      [{"label":"Scenario","text":"In a canvas app the operator enters free text. AI suggests category. Validated rules compute priority. A supervisor must release P1 before final Dataverse persistence.","credit":"Apply only the changes stated in this question."},{"label":"Pipeline","table":[["ID","Category","Priority","Approval"],["17","A","P1","pending"],["18","B","P2","—"],["19","A","P1","approved"],["20","—","—","—"]]}]
+    ],
+    "choices": [["Ação de prompt","Prompt action"],["Regra determinística","Deterministic rule"],["Aguardar aprovação","Wait for approval"],["Gravar no Dataverse","Write to Dataverse"]],
+    "questions": [
+      {"id":"R56","text":["Qual etapa iniciar no chamado 20, ainda *sem categoria*?","Which step starts for ticket 20 with *no category*?"],"why":["O texto precisa ser interpretado antes do cálculo de prioridade.","Text must be interpreted before priority calculation."],"answer":[0]},
+      {"id":"R57","text":["No 20, a categoria acaba de ser confirmada. Quem deve *calcular a prioridade*?","For 20 the category was just confirmed. What should *compute priority*?"],"why":["O cálculo deve reproduzir regras auditáveis em cada execução.","The computation must reproduce auditable rules on every run."],"answer":[1]},
+      {"id":"R58","text":["O operador pede para concluir o 17 *sem resposta do supervisor*. Como prosseguir?","An operator wants to finish 17 *without a supervisor response*. What should happen?"],"why":["P1 pendente não pode ser gravado definitivamente.","Pending P1 cannot be finalized."],"answer":[2]},
+      {"id":"R59","text":["O chamado 19 permanece inalterado *após a liberação*. Qual a próxima etapa?","Ticket 19 is unchanged *after approval*. What comes next?"],"why":["A autorização já cobre a versão que será persistida.","Approval covers the exact version to be saved."],"answer":[3]},
+      {"id":"R60","text":["A política *passa a incluir P2* antes de gravar. Qual ação para cada chamado ainda aberto?","The policy *now includes P2* before saving. What should happen to each open ticket?"],"why":["19 já tem aprovação. O 18 precisa passar pelo novo controle.","19 already has approval. 18 needs the new control."],"answer":[3,2],"labels":[["19","19"],["18","18"]]}
+    ]
+  },
+  {
+    "topic": "Desenhar a arquitetura",
+    "name": "Candeia • Orquestração",
+    "title": ["Candeia • Orquestração","Candeia • Orchestration"],
+    "lesson": ["Delegue o mínimo necessário e valide pré-condições antes de unir resultados ou disparar ações.","Delegate the minimum needed and validate prerequisites before joining results or invoking actions."],
+    "tabs": [
+      [{"label":"Cenário","text":"O coordenador pode delegar tarefas, mas não herda permissões dos especialistas. A proposta de preço depende da disponibilidade e do limite. Uma oferta assinada exige os dois pareceres e aprovação humana.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Agentes","table":[["Agente","Lê","Grava"],["Sales","CRM","rascunho"],["Stock","Inventory","disponibilidade"],["Risk","Credit","limite"],["Dispatch","rascunho aprovado","oferta assinada"]]}],
+      [{"label":"Scenario","text":"The coordinator delegates without inheriting specialist permissions. A price proposal depends on availability and limit. A signed offer needs both opinions and human approval.","credit":"Apply only the changes stated in this question."},{"label":"Agents","table":[["Agent","Reads","Writes"],["Sales","CRM","draft"],["Stock","Inventory","availability"],["Risk","Credit","limit"],["Dispatch","approved draft","signed offer"]]}]
+    ],
+    "choices": [["Sales","Sales"],["Stock","Stock"],["Risk","Risk"],["Dispatch","Dispatch"]],
+    "questions": [
+      {"id":"R61","text":["Após identificar o cliente, quais agentes podem executar *verificações independentes em paralelo*?","After identifying the customer, which agents can run *independent checks in parallel*?"],"why":["Saldo de produtos e análise de crédito usam fontes independentes.","Inventory and credit checks use independent sources."],"answer":[1,2]},
+      {"id":"R62","text":["Uma falta de permissão impede ler *Credit*. Qual identidade investigar?","Permission to read *Credit* is missing. Which identity should you investigate?"],"why":["Só Risk precisa ler dados brutos de crédito.","Only Risk needs raw credit access."],"answer":[2]},
+      {"id":"R63","text":["Os dois pareceres chegaram. Quem cria *a proposta ainda sem assinatura*?","Both opinions arrived. Who creates the *unsigned proposal*?"],"why":["Sales pode gravar o rascunho sem autoridade de emissão.","Sales can write a draft without issuance authority."],"answer":[0]},
+      {"id":"R64","text":["Após a aprovação vinculada à proposta, qual agente pode *emitir a oferta*?","After approval tied to the proposal, which agent may *issue the offer*?"],"why":["Dispatch recebe o rascunho aprovado e detém a única permissão de emissão.","Dispatch receives the approved draft and alone can issue it."],"answer":[3]},
+      {"id":"R65","text":["Mudou somente a quantidade. É preciso refazer a disponibilidade e gerar nova proposta. Associe cada *etapa invalidada*.","Only quantity changed. Refresh availability and issue a new draft. Match each *invalidated step*."],"why":["Stock recalcula o saldo antes de Sales atualizar o rascunho. A nova versão precisará de aprovação.","Stock recalculates availability before Sales updates the draft. The new version needs approval."],"answer":[1,0],"labels":[["Disponibilidade","Availability"],["Rascunho","Draft"]]}
+    ]
+  },
+  {
+    "topic": "Desenhar a arquitetura",
+    "name": "Aroeira • Canais",
+    "title": ["Aroeira • Canais","Aroeira • Channels"],
+    "lesson": ["A troca de canal não deve reduzir a exigência de identidade nem ampliar os dados compartilhados.","Changing channels must not weaken identity checks or expand data sharing."],
+    "tabs": [
+      [{"label":"Cenário","text":"O Contact Center aceita FAQs públicas sem autenticação. Dados de pedido exigem identidade verificada. Contestação vai para humano com resumo sanitizado. No canal de voz, autenticação ocorre em link seguro.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Sessões","table":[["Sessão","Canal","Identidade verificada","Intenção"],["A","voz","não","horários"],["B","voz","não","pedido"],["C","chat","sim","pedido"],["D","chat","sim","contestação"]]}],
+      [{"label":"Scenario","text":"The Contact Center allows public FAQs without authentication. Order data needs verified identity. Disputes go to a human with a sanitized summary. Voice authentication uses a secure link.","credit":"Apply only the changes stated in this question."},{"label":"Sessions","table":[["Session","Channel","Verified","Intent"],["A","voice","no","hours"],["B","voice","no","order"],["C","chat","yes","order"],["D","chat","yes","dispute"]]}]
+    ],
+    "choices": [["Resposta pública","Public answer"],["Enviar link seguro","Send secure link"],["Consulta autorizada","Authorized lookup"],["Transferir com resumo","Transfer with summary"]],
+    "questions": [
+      {"id":"R66","text":["Qual ação resolve *A no canal atual* com menos atrito?","Which action resolves *A on its current channel* with least friction?"],"why":["Horário de atendimento é informação pública.","Opening hours are public information."],"answer":[0]},
+      {"id":"R67","text":["Em B o cliente informa o número do pedido. Qual passo vem *antes de ler o status*?","In B the caller gives an order number. What happens *before reading status*?"],"why":["O número localiza o pedido, mas não autentica o titular.","An order number locates a record but does not authenticate its owner."],"answer":[1]},
+      {"id":"R68","text":["Em C o cliente consultará *seu próprio pedido*. Qual ação libera o dado?","In C the customer checks *their own order*. Which action supplies the data?"],"why":["A identidade verificada permite consultar sob as permissões do titular.","Verified identity enables a lookup under the owner’s permissions."],"answer":[2]},
+      {"id":"R69","text":["Qual ação preserva contexto em D sem enviar a *transcrição integral*?","What preserves context for D without forwarding the *full transcript*?"],"why":["A contestação requer humano com contexto mínimo necessário.","Disputes require a human with minimal necessary context."],"answer":[3]},
+      {"id":"R70","text":["Em B o cliente conclui a autenticação. Associe a ação *antes e depois da validação*.","In B the customer completes verification. Match actions *before and after verification*."],"why":["O sucesso do desafio troca uma etapa de identificação por acesso autorizado.","A successful challenge changes identification into authorized access."],"answer":[1,2],"labels":[["Antes","Before"],["Depois","After"]]}
+    ]
+  },
+  {
+    "topic": "Desenhar a arquitetura",
+    "name": "Prisma • Resiliência",
+    "title": ["Prisma • Resiliência","Prism • Resilience"],
+    "lesson": ["Diferencie leitura tolerante a atraso de escrita com efeito incerto. Não repita efeitos sem reconciliação.","Distinguish latency-tolerant reads from uncertain writes. Reconcile effects before retrying."],
+    "tabs": [
+      [{"label":"Cenário","text":"O agente consulta catálogo público e cria pedidos por POST. A API permite consultar o estado por chave de idempotência. Cache de catálogo autorizado por até dez minutos. Não há fila de pedidos.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Telemetria","table":[["Trace","Operação","Resultado","Idade do cache"],["A","catálogo","503","6 min"],["B","catálogo","503","20 min"],["C","pedido","timeout","—"],["D","pedido","403","—"]]}],
+      [{"label":"Scenario","text":"An agent reads a public catalog and submits orders by POST. The API supports status lookup by idempotency key. Catalog caching is approved for ten minutes. There is no order queue.","credit":"Apply only the changes stated in this question."},{"label":"Telemetry","table":[["Trace","Operation","Result","Cache age"],["A","catalog","503","6 min"],["B","catalog","503","20 min"],["C","order","timeout","—"],["D","order","403","—"]]}]
+    ],
+    "choices": [["Usar cache autorizado","Use approved cache"],["Informar indisponibilidade","Report unavailability"],["Consultar estado pela chave","Query status by key"],["Negar e registrar acesso","Deny and log access"]],
+    "questions": [
+      {"id":"R71","text":["As tentativas limitadas terminaram em A. Como *preservar a consulta*?","Bounded retries ended for A. How can you *preserve the lookup*?"],"why":["A cópia de seis minutos ainda está dentro da validade.","The six-minute copy remains within validity."],"answer":[0]},
+      {"id":"R72","text":["Se as tentativas também acabarem em B, qual resposta evita *preços desatualizados*?","When retries end for B, which response avoids *stale prices*?"],"why":["A cópia excede o TTL autorizado e a origem está indisponível.","The copy exceeds the approved TTL and the source is unavailable."],"answer":[1]},
+      {"id":"R73","text":["O usuário de C pede *reenvio imediato*. Qual a primeira medida segura?","The user in C requests an *immediate resend*. What is the first safe action?"],"why":["O timeout pode ocorrer depois da criação. Reconcilie antes de repetir.","The timeout may follow creation. Reconcile before retrying."],"answer":[2]},
+      {"id":"R74","text":["A identidade de D é válida e o serviço confirmou *ausência de permissão*. Como agir?","D has a valid identity but the service confirms *missing permission*. What should happen?"],"why":["Repetir com credencial elevada contornaria a autorização do usuário.","Retrying with elevated credentials would bypass user authorization."],"answer":[3]},
+      {"id":"R75","text":["O TTL cai para *cinco minutos*. Após esgotar as tentativas em A, qual ação resta?","TTL drops to *five minutes*. After exhausting retries for A, what remains?"],"why":["O cache de seis minutos agora está vencido.","The six-minute cache is now expired."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Implantar e governar",
+    "name": "Figueira • ALM",
+    "title": ["Figueira • ALM","Figueira • ALM"],
+    "lesson": ["Separe artefatos versionados, parâmetros por ambiente, vínculos de conexão e valores secretos.","Separate versioned artifacts, environment parameters, connection bindings and secret values."],
+    "tabs": [
+      [{"label":"Cenário","text":"Um agente Copilot Studio, um fluxo e um conector personalizado seguem do desenvolvimento para produção por soluções. É proibido embutir endpoints de ambiente ou segredos no prompt. A organização usa soluções gerenciadas fora de desenvolvimento.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Release","table":[["Item","Dev","Prod"],["Host da API","dev.example","api.example"],["Conexão","maker","svc-prod"],["Componente","não gerenciado","gerenciado"],["Cofre","vault-dev","vault-prod"]]}],
+      [{"label":"Scenario","text":"A Copilot Studio agent, flow and custom connector move from development to production via solutions. Environment endpoints and secrets must stay out of prompts. The organization uses managed solutions downstream.","credit":"Apply only the changes stated in this question."},{"label":"Release","table":[["Key","Dev","Prod"],["API host","dev.example","api.example"],["Connection","maker","svc-prod"],["Component","unmanaged","managed"],["Secret store","vault-dev","vault-prod"]]}]
+    ],
+    "choices": [["Variável de ambiente","Environment variable"],["Referência de conexão","Connection reference"],["Solução gerenciada","Managed solution"],["Azure Key Vault","Azure Key Vault"]],
+    "questions": [
+      {"id":"R76","text":["Qual mecanismo escolher para *fornecer o host público da API ao fluxo sem editar o componente*?","Which mechanism should handle *providing the public API host to the flow without editing the component*?"],"why":["O host é configuração não confidencial específica do destino.","The host is nonsecret target-specific configuration."],"answer":[0]},
+      {"id":"R77","text":["Qual mecanismo escolher para *vincular o fluxo à conexão svc-prod na importação*?","Which mechanism should handle *binding the flow to the svc-prod connection on import*?"],"why":["O vínculo aponta para uma conexão já provisionada no destino.","The binding points to a provisioned connection in the target."],"answer":[1]},
+      {"id":"R78","text":["Qual mecanismo escolher para *distribuir os componentes no formato exigido para produção*?","Which mechanism should handle *distributing components in the required production format*?"],"why":["O pacote gerenciado atende à política de entrega e agrupa dependências incluídas.","The managed package meets release policy and groups included dependencies."],"answer":[2]},
+      {"id":"R79","text":["Qual mecanismo escolher para *armazenar o valor real da credencial com rotação central*?","Which mechanism should handle *storing the credential value with central rotation*?"],"why":["O cofre mantém o segredo fora da solução exportada.","The vault keeps the secret out of the exported solution."],"answer":[3]},
+      {"id":"R80","text":["Qual mecanismo escolher para *parametrizar o host e remapear a conexão após restauração*?","Which mechanism should handle *parameterizing the host and remapping the connection after restore*?"],"why":["O endereço e a identidade da conexão mudam de forma independente.","Address and connection identity change independently."],"answer":[0,1],"labels":[["Host","Host"],["Conexão","Connection"]]}
+    ]
+  },
+  {
+    "topic": "Implantar e governar",
+    "name": "Gávea • Validação",
+    "title": ["Gávea • Validação","Gávea • Validation"],
+    "lesson": ["Falhas de autorização são vetos. Aplique todos os limites antes de desempatar.","Authorization failures are vetoes. Apply all thresholds before breaking ties."],
+    "tabs": [
+      [{"label":"Cenário","text":"O comitê libera uma versão se sucesso ≥90%, violações de acesso = 0 e p95 ≤4 s. Entre qualificadas, maximize sucesso e depois minimize latência. Amostras equivalentes.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Resultados","table":[["Build","Sucesso","Violações","p95 s"],["A","94%","1","3.0"],["B","92%","0","3.9"],["C","93%","0","4.2"],["D","92%","0","3.6"]]}],
+      [{"label":"Scenario","text":"Release requires success ≥90%, zero access violations and p95 ≤4 s. Among eligible builds maximize success then minimize latency. Samples are comparable.","credit":"Apply only the changes stated in this question."},{"label":"Results","table":[["Build","Success","Violations","p95 s"],["A","94%","1","3.0"],["B","92%","0","3.9"],["C","93%","0","4.2"],["D","92%","0","3.6"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"],["Nenhuma","None"]],
+    "questions": [
+      {"id":"R81","text":["Qual versão liberar com *os critérios do comitê sem alterações*?","Which version should ship with *unchanged committee criteria*?"],"why":["B e D passam. D vence por menor latência.","B and D qualify. D wins on latency."],"answer":[3]},
+      {"id":"R82","text":["Qual versão liberar com *p95 máximo de 4,5 segundos*?","Which version should ship with *p95 ceiling of 4.5 seconds*?"],"why":["C passa no novo prazo e supera B e D em sucesso.","C meets the relaxed deadline and beats B and D on success."],"answer":[2]},
+      {"id":"R83","text":["Qual versão liberar com *nova execução de A com zero violações e mesmas demais métricas*?","Which version should ship with *a fresh run of A with zero violations and other metrics unchanged*?"],"why":["A elimina o veto e assume o maior sucesso.","A clears the veto and leads on success."],"answer":[0]},
+      {"id":"R84","text":["Qual versão liberar com *sucesso mínimo de 93% e prazo original*?","Which version should ship with *93% minimum success and original deadline*?"],"why":["A falha em acesso e C falha em latência. As demais ficam em 92%.","A fails access and C misses latency. The others score 92%."],"answer":[4]},
+      {"id":"R85","text":["Qual versão liberar com *regressão de D para 89% mantendo o prazo original*?","Which version should ship with *D regressing to 89% under the original deadline*?"],"why":["B continua acima do mínimo enquanto D deixa de passar.","B stays above threshold while D no longer passes."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Implantar e governar",
+    "name": "Mandacaru • Testes",
+    "title": ["Mandacaru • Testes","Mandacaru • Tests"],
+    "lesson": ["Use testes isolados para diagnóstico e testes ponta a ponta para validar efeitos entre aplicativos.","Use isolated tests for diagnosis and end-to-end tests for cross-app effects."],
+    "tabs": [
+      [{"label":"Cenário","text":"O fluxo vai do Dynamics 365 Sales à abertura de caso em Customer Service. Selecione o teste de menor duração que exercite a falha real, sem simular a dependência investigada.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Cobertura","table":[["Suíte","Cobertura real","Minutos"],["P","prompt + exemplos fixos","2"],["C","conector + contrato da API de teste","4"],["E","Sales + fluxo + Customer Service","15"],["R","dois perfis + registros negados","8"]]}],
+      [{"label":"Scenario","text":"The flow goes from Dynamics 365 Sales to case creation in Customer Service. Choose the shortest test exercising the real failure without mocking the dependency under investigation.","credit":"Apply only the changes stated in this question."},{"label":"Coverage","table":[["Suite","Real coverage","Minutes"],["P","prompt + fixed examples","2"],["C","connector + test API contract","4"],["E","Sales + flow + Customer Service","15"],["R","two roles + denied records","8"]]}]
+    ],
+    "choices": [["P","P"],["C","C"],["E","E"],["R","R"]],
+    "questions": [
+      {"id":"R86","text":["Qual suíte executa a verificação de *quebra de tipo no JSON retornado pela API do conector*?","Which suite verifies *a type change in JSON returned by the connector API*?"],"why":["O teste de contrato observa a resposta real da API de teste.","Contract testing sees the actual test API response."],"answer":[1]},
+      {"id":"R87","text":["Qual suíte executa a verificação de *perda de classificação depois de editar exemplos do prompt*?","Which suite verifies *classification drift after editing prompt examples*?"],"why":["A entrada fixa permite comparar as duas versões do prompt.","Fixed inputs allow prompt versions to be compared."],"answer":[0]},
+      {"id":"R88","text":["Qual suíte executa a verificação de *caso ausente no Customer Service após fechar oportunidade*?","Which suite verifies *a missing Customer Service case after closing an opportunity*?"],"why":["É necessário disparar o evento e consultar o destino real.","Trigger the event and inspect the real destination."],"answer":[2]},
+      {"id":"R89","text":["Qual suíte executa a verificação de *exposição de caso restrito ao trocar vendedor por supervisor*?","Which suite verifies *restricted case exposure when switching seller and supervisor roles*?"],"why":["A matriz de papéis testa leituras permitidas e negadas.","The role matrix covers allowed and denied reads."],"answer":[3]},
+      {"id":"R90","text":["Qual suíte executa a verificação de *mudança de contrato e confirmação do efeito final em outro aplicativo*?","Which suite verifies *contract change and final cross-app effect*?"],"why":["Valide o contrato isoladamente e depois o resultado do processo integrado.","Check the contract separately then verify the integrated outcome."],"answer":[1,2],"labels":[["Contrato da API","API contract"],["Criação do caso","Case creation"]]}
+    ]
+  },
+  {
+    "topic": "Implantar e governar",
+    "name": "Jade • Telemetria",
+    "title": ["Jade • Telemetria","Jade • Telemetry"],
+    "lesson": ["Normalize por volume e separe abandono de resolução. Um canal pequeno pode ter taxa alta e pouco impacto absoluto.","Normalize for volume and separate abandonment from resolution. A small channel may have a high rate but little absolute impact."],
+    "tabs": [
+      [{"label":"Cenário","text":"O gerente mede contenção confirmada como resoluções sem humano divididas por todas as sessões. Abandono não é resolução. A meta mínima é 70%. Uma sessão pertence a uma única coluna de resultado.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Coortes","table":[["Canal","Resolvidas pelo bot","Transferências","Abandonos"],["Web","72","18","10"],["Teams","36","4","10"],["Voice","56","16","8"],["App","60","20","20"]]}],
+      [{"label":"Scenario","text":"The manager measures confirmed containment as resolutions without a human divided by all sessions. Abandonment is not resolution. Minimum target is 70%. Each session belongs to one outcome column.","credit":"Apply only the changes stated in this question."},{"label":"Cohorts","table":[["Channel","Resolved by bot","Handoff","Abandoned"],["Web","72","18","10"],["Teams","36","4","10"],["Voice","56","16","8"],["App","60","20","20"]]}]
+    ],
+    "choices": [["Web","Web"],["Teams","Teams"],["Voice","Voice"],["App","App"]],
+    "questions": [
+      {"id":"R91","text":["Quais canais devem ser sinalizados por *ficar abaixo da meta de contenção*?","Which channels should be flagged for *falling below containment target*?"],"why":["App atinge 60%. Voz chega exatamente a 70%.","App reaches 60%. Voice hits exactly 70%."],"answer":[3]},
+      {"id":"R92","text":["Quais canais devem ser sinalizados por *superar estritamente a meta de contenção*?","Which channels should be flagged for *strictly exceeding containment target*?"],"why":["Web e Teams têm 72%, apesar dos volumes diferentes.","Web and Teams both achieve 72% despite different volumes."],"answer":[0,1]},
+      {"id":"R93","text":["Quais canais devem ser sinalizados por *atingir a maior taxa de abandono*?","Which channels should be flagged for *having the highest abandonment rate*?"],"why":["Teams tem 10 de 50 e App tem 20 de 100. Ambos chegam a 20%.","Teams has 10 of 50 and App 20 of 100. Both reach 20%."],"answer":[1,3]},
+      {"id":"R94","text":["Quais canais devem ser sinalizados por *registrar o maior número absoluto de transferências*?","Which channels should be flagged for *recording the most handoffs in absolute terms*?"],"why":["App soma 20 transferências contra 18 na Web.","App has 20 handoffs versus 18 on Web."],"answer":[3]},
+      {"id":"R95","text":["Quais canais devem ser sinalizados por *cumprir a meta exatamente sem margem*?","Which channels should be flagged for *meeting the target exactly with no margin*?"],"why":["56 dividido por 80 resulta em 70%.","56 divided by 80 equals 70%."],"answer":[2]}
+    ]
+  },
+  {
+    "topic": "Implantar e governar",
+    "name": "Jacarandá • Residência",
+    "title": ["Jacarandá • Residência","Jacarandá • Residency"],
+    "lesson": ["Inspecione armazenamento, processamento e telemetria separadamente. O contrato do cenário define quais dados podem atravessar fronteiras.","Inspect storage, processing and telemetry separately. The scenario contract dictates what may cross boundaries."],
+    "tabs": [
+      [{"label":"Cenário","text":"O contrato exige que dados identificáveis, inclusive logs, sejam armazenados e processados exclusivamente na UE. Logs anonimizados de forma irreversível podem sair. Prompts e base contêm dados identificáveis. Liste todas as rotas permitidas.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Fluxo de dados","table":[["ID","Armazenamento","Inferência","Logs","Conteúdo dos logs"],["A","UE","UE","UE","bruto"],["B","UE","EUA","UE","bruto"],["C","UE","UE","EUA","anônimo"],["D","EUA","UE","UE","bruto"]]}],
+      [{"label":"Scenario","text":"The contract requires EU-only storage and processing of identifiable data, including logs. Irreversibly anonymized logs may leave. Prompts and knowledge contain identifiable data. List all allowed routes.","credit":"Apply only the changes stated in this question."},{"label":"Data flows","table":[["ID","Storage","Inference","Logs","Log content"],["A","EU","EU","EU","raw"],["B","EU","US","EU","raw"],["C","EU","EU","US","anonymous"],["D","US","EU","EU","raw"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R96","text":["Quais rotas passam na auditoria se *o contrato for aplicado como escrito*?","Which routes pass the audit if *the contract is applied as written*?"],"why":["A mantém tudo na UE. C só exporta registros anônimos.","A keeps everything in the EU. C exports anonymous logs only."],"answer":[0,2]},
+      {"id":"R97","text":["Quais rotas passam na auditoria se *C passar a enviar logs apenas pseudonimizados e reversíveis*?","Which routes pass the audit if *C switches to reversible pseudonymization for logs*?"],"why":["A reversibilidade retira C da exceção contratual.","Reversibility removes C from the contractual exception."],"answer":[0]},
+      {"id":"R98","text":["Quais rotas passam na auditoria se *a exceção para logs for expressamente revogada*?","Which routes pass the audit if *the log exception is explicitly revoked*?"],"why":["Mesmo o log anônimo de C passa a exigir destino europeu.","Even C’s anonymous log now requires an EU destination."],"answer":[0]},
+      {"id":"R99","text":["Quais rotas passam na auditoria se *B migrar a inferência para a UE sem outra mudança*?","Which routes pass the audit if *B moves inference to the EU with no other changes*?"],"why":["B corrige o único fluxo incompatível e D ainda mantém a base nos EUA.","B fixes its only noncompliant flow and D still stores data in the US."],"answer":[0,1,2]},
+      {"id":"R100","text":["Quais rotas passam na auditoria se *apenas D mover o armazenamento para a UE*?","Which routes pass the audit if *only D moves storage to the EU*?"],"why":["D passa a manter todos os componentes na UE. B ainda processa fora.","D now keeps all components in the EU. B still processes outside."],"answer":[0,2,3]}
+    ]
+  }
+]

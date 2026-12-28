@@ -1,4 +1,5 @@
 {
+ "practiceWeights": {"Identidade e governança":25,"Armazenamento de dados":25,"Continuidade de negócios":18,"Infraestrutura":32},
   "id": "AZ-305",
   "titulo": "Arquitetura de soluções do Azure",
   "goal": "Azure Solutions Architect Expert",

@@ -1,0 +1,40 @@
+.simImage{display:block;max-width:100%;height:auto}
+@media(min-width:360px) and (max-width:600px){
+ body article:has(#mockSettings) .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ body article:has(#mockSettings) .filters label{min-width:0;font-size:13px}
+ body article:has(#mockSettings) select{max-width:100%;font-size:13px;text-overflow:ellipsis;padding-inline:6px}
+}
+.orbit .hero .simHero{color:white;border-color:#a8c8ff87;background:#153878b8;padding:13px 20px}
+.orbit .hero .simHero:hover{background:#29529b}
+#mockSettings{padding:18px 20px;margin:6px 0 20px;border-radius:13px;background:var(--rail);border:1px solid var(--border)}
+#mockSettings h3,#simRail h2,.simReport h2{margin:0}
+.simChecks,.mixLabels,.simActions,.simTop,.simTime,.simLegend{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.simChecks{margin:15px 0;gap:20px}
+.simChecks label,.simActions label{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;font-weight:650}
+.simChecks input,.simActions input{width:18px;height:18px;margin:0;accent-color:#5485f6}
+.simChecks label:has(:disabled){opacity:.6;cursor:default}
+.mixBar{display:flex;height:7px;border-radius:10px;overflow:hidden;gap:3px;margin:20px 0 12px}
+.mixLabels,.simLegend{font-size:13px;color:var(--muted);gap:10px 18px}
+.mixLabels i,.simLegend span:before{display:inline-block;content:"";height:8px;width:8px;border-radius:50%;margin-right:7px}
+.simLegend span:before{background:#79abff}.simLegend span+span:before{background:#fbb356}
+.mixLabels b{color:var(--fg);margin-left:4px}
+#mixInfo{margin:15px 0 0}
+.simActions,.simLegend{justify-content:space-between}
+.simActions{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+.simTop{gap:12px 20px}
+.simTime{gap:7px;color:white;font-variant-numeric:tabular-nums;font-size:14px}
+#simRail .simTiles{grid-template-columns:repeat(5,1fr);gap:6px;max-height:470px}
+#simRail .simTiles button{height:36px;position:relative}
+#simRail .filled{background:#2756a7;border-color:#477bd1;color:white}
+#simRail [aria-current]{outline:2px solid var(--sea);outline-offset:1px}
+#simRail .marked:after{position:absolute;content:"";top:1px;right:1px;background:#fbb356;width:8px;height:8px;border-radius:50%}
+.simCols{display:grid;gap:18px;grid-template-columns:1.25fr 1fr;margin:20px 0}
+.simCols article{margin:0}
+.simReport .hero .cap{color:#b3d5ff}
+.simReport .hero button.primary{background:#a5d4ff;color:#081b41}
+.simGroup h3{font-size:14px;color:var(--muted);margin:17px 0 10px}
+.simGroup button.tiny{min-width:40px;padding:8px}
+.simReport details{margin-top:20px}
+.domain{display:grid;grid-template-columns:1.6fr 1fr 60px;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:16px 0;font-size:14px}
+.domain b{text-align:right}.domain .bar{margin:0}.simKey{color:var(--yes)}
+@media(max-width:840px){.simCols{grid-template-columns:1fr}.simChecks{gap:12px}.domain{grid-template-columns:1.6fr .8fr 50px;font-size:13px}.simTop{gap:4px 10px}#mockSettings{padding:15px}.simActions .flex{margin-left:auto}.orbit .hero .simHero{padding:11px 14px}}

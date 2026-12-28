@@ -28,7 +28,7 @@ function links(a){
 function show(text,selectedNav=active,quiz=false){
  if(docFlow)stopDoc();
  stopLabClock();
- active=selectedNav;
+ simulado.onView(quiz);active=selectedNav;
  rocket.navigation(quiz);
  $('root').innerHTML=text;window.scrollTo(0,0)
 }
@@ -50,7 +50,7 @@ function filters(search=false){
  const a=cert.qs,bs=[...new Set(a.map(q=>q.bank))],forms=[...new Set(a.map(q=>q.form))];
  let status=[['scored','Todas com nota'],['new','Ainda não vistas'],['weak','Erros e dúvidas'],['due','Revisão vencida'],['pin','Marcadas'],['case','Estudos de caso'],['amb','Discussão sem nota'],['all','Todas, inclusive discussões']];
  if(search)status.unshift(status.pop());
- return (search?'<label class="label">Buscar enunciado ou código<input type="search" id="term" placeholder="Ex. '+(cert.id==='AB-100'?'E48, MCP, reembolso':'B40, 429, voz')+'" data-input="refresh"></label>':'')+'<div class="filters">'+[['status','Seleção',status],['source','Banco',[['','Todos os bancos'],...bs.map(k=>[k,banks[k]||k])]],['theme','Tema',[['','Todos os temas'],...cert.topics.map((t,i)=>[i,t])]],['format','Formato',[['','Todos os formatos'],...forms.map(k=>[k,labels[k]])]],...(!search?[['mode','Modo',[['recall','Pensar antes de ver as opções'],['quiz','Ver opções desde o início'],['flash','Cartões de memória']]],['size','Tamanho da rodada',[5,10,20,30,50,9999].map(i=>[i,i===9999?'Todas as disponíveis':'Até '+i+' questões'])]]:[])].map(([id,label,vals])=>'<label class="label">'+label+'<select id="'+id+'" data-change="refresh">'+opt(vals,filt[id]??(id==='size'?10:undefined))+'</select></label>').join('')+'</div>'
+ return (search?'<label class="label">Buscar enunciado ou código<input type="search" id="term" placeholder="Ex. '+(cert.id==='AB-100'?'E48, MCP, reembolso':'B40, 429, voz')+'" data-input="refresh"></label>':'')+'<div class="filters">'+[['status','Seleção',status],['source','Banco',[['','Todos os bancos'],...bs.map(k=>[k,banks[k]||k])]],['theme','Tema',[['','Todos os temas'],...cert.topics.map((t,i)=>[i,t])]],['format','Formato',[['','Todos os formatos'],...forms.map(k=>[k,labels[k]])]],...(!search?[['mode','Modo',[['recall','Pensar antes de ver as opções'],['quiz','Ver opções desde o início'],['flash','Cartões de memória'],['mock','Simulado']]],['size','Tamanho da rodada',[5,10,20,30,50,9999].map(i=>[i,i===9999?'Todas as disponíveis':'Até '+i+' questões'])]]:[])].map(([id,label,vals])=>'<label class="label">'+label+'<select id="'+id+'" data-change="refresh">'+opt(vals,filt[id]??(id==='size'?10:undefined))+'</select></label>').join('')+'</div>'
 }
 function comparisonSet(){
  // P e E recebem dez itens cada. O total por tema respeita as faixas do guia.
@@ -68,7 +68,7 @@ function compareRound(){
 function comparisonPanel(){
  if(cert.id!=='AB-100')return '';
  let fresh=comparisonSet().filter(q=>!seen(q)).length;
- return '<article><div class="cap">AB-100 · Rodada independente dos filtros</div><h2 class="mt">Compare os dois bancos</h2><p>10 autorais e 10 do Exam-Prep com as opções inicialmente ocultas. A rodada segue as faixas do guia com 8 de planejamento, 7 de desenho e 5 de implantação. No fim, confira os acertos de cada fonte.</p><div class="spread"><button id="compareRound" data-click="compareRound">Comparar em 20 questões '+ic('go')+'</button><small>'+fresh+' inéditas · '+(20-fresh)+' já vistas</small></div></article>'
+ return '<article><div class="cap">AB-100 · Rodada independente dos filtros</div><h2 class="mt">Compare os bancos P e E</h2><p>10 autorais e 10 do Exam-Prep com as opções inicialmente ocultas. A rodada segue as faixas do guia com 8 de planejamento, 7 de desenho e 5 de implantação. No fim, confira os acertos de cada fonte.</p><div class="spread"><button id="compareRound" data-click="compareRound">Comparar em 20 questões '+ic('go')+'</button><small>'+fresh+' inéditas · '+(20-fresh)+' já vistas</small></div></article>'
 }
 function comparisonScore(s){
  if(!s.comparison)return '';
@@ -77,20 +77,20 @@ function comparisonScore(s){
     return '<div class="line"><div class="spread"><b>'+h(banks[k])+'</b><span>'+a.filter(r=>r.ok).length+' de '+a.length+' corretas</span></div><small>'+(newItems.length?sure.length+' de '+newItems.length+' inéditas certas sem dúvida.':'Todas já tinham sido vistas.')+'</small></div>'
  }).join('')+'<p class="fine">São só dez questões por fonte. Confira quais requisitos mudaram a decisão nas que você errou ou acertou com dúvida.</p>'
 }
-function setup(){filt={};show(title('Configurar treino')+'<article><h2>Escolha a rodada</h2>'+filters()+'<div class="spread"><button id="start" class="primary" data-click="runSelected">Iniciar rodada '+ic('go')+'</button><span id="available" class="fine"></span></div></article>'+comparisonPanel()+'<article><h3>Como funciona a revisão</h3><p>Erros e dúvidas voltam em 10 minutos. Acertos seguros avançam para 1, 3, 7, 14 e 30 dias. O treino intercala questões novas e revisões. Os cartões têm autoavaliação separada da taxa de acertos.</p></article>','setup');refresh()}
+function setup(){filt={};show(title('Configurar treino')+'<article><h2>Escolha a rodada</h2>'+filters()+simulado.config()+'<div class="spread"><button id="start" class="primary" data-click="runSelected">Iniciar rodada '+ic('go')+'</button><span id="available" class="fine"></span></div></article>'+comparisonPanel()+'<article><h3>Como funciona a revisão</h3><p>Erros e dúvidas voltam em 10 minutos. Acertos seguros avançam para 1, 3, 7, 14 e 30 dias. O treino intercala questões novas e revisões. Os cartões têm autoavaliação separada da taxa de acertos.</p></article>','setup');refresh()}
 function catalog(){show(title('Banco de questões')+'<article>'+filters(true)+'<div class="spread"><b id="available"></b><button class="tiny" id="start" data-click="runList">Treinar seleção '+ic('go')+'</button></div></article><div class="mt" id="results"></div>','catalog');refresh()}
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function refresh(){
  let terms=norm($('term')?.value.trim()||''),st=$('status').value,theme=$('theme').value,b=$('source').value,f=$('format').value;
- viewList=cert.qs.filter(q=>(!b||q.bank===b)&&(theme===''||q.tema===cert.topics[theme])&&(!f||q.form===f)&&({scored:!q.amb,all:true,weak:weak(q),case:q.context&&!q.amb,new:!q.amb&&!seen(q),amb:q.amb,due:due(q),pin:pin(q)})[st]&&(!terms||(/^[a-z]+\d+$/i.test(terms)?[q.id,...q.alias||[]].some(id=>norm(id)===terms):norm([q.id,q.cue,q.text,q.meaning,q.memo,q.result].join(' ')).includes(terms))));
+ viewList=cert.qs.filter(q=>(!b||q.bank===b)&&(theme===''||q.tema===cert.topics[theme])&&(!f||q.form===f)&&({scored:!q.amb,all:true,weak:weak(q),case:(q.context||q.exhibitSet||q.exhibits)&&!q.amb,new:!q.amb&&!seen(q),amb:q.amb,due:due(q),pin:pin(q)})[st]&&(!terms||(/^[a-z]+\d+$/i.test(terms)?[q.id,...q.alias||[]].some(id=>norm(id)===terms):norm([q.id,q.cue,q.text,q.meaning,q.memo,q.result,q.exhibitSet,sharedReference(q)?.title].join(' ')).includes(terms))));
  $('available').textContent=viewList.length+' disponíveis';$('start').disabled=!viewList.length;
- if($('results'))renderList()
+ if($('results'))renderList();else simulado.update()
 }
-function tags(q){return '<div class="chips">'+chip(q.id)+chip(labels[q.form],'gray')+(q.amb?chip('Sem nota','flag'):'')+(q.fix?chip('Revisada'):'')+(weak(q)?chip('Rever','flag'):'')+(pin(q)?chip('Marcada'):'')+'</div>'}
-function renderList(){ $('results').innerHTML=viewList.map((q,i)=>'<article class="qcard"><div class="spread">'+tags(q)+(q.series?'<button class="tiny" data-click="runSeries '+i+'">Treinar série</button>':'')+'<button class="plain" data-click="runVisible '+i+'">Abrir '+ic('go')+'</button></div><p>'+h(q.text.slice(0,210))+(q.text.length>210?'…':'')+'</p></article>').join('')||'<p>Nenhuma questão corresponde a esses filtros.</p>'}
+function tags(q,inList=false){return '<div class="chips">'+chip(q.id)+chip(labels[q.form],'gray')+(inList&&q.exhibitSet?chip(sharedReference(q)?.title||q.exhibitSet,'gray'):'')+(q.amb?chip('Sem nota','flag'):'')+(q.fix?chip('Revisada'):'')+(weak(q)?chip('Rever','flag'):'')+(pin(q)?chip('Marcada'):'')+'</div>'}
+function renderList(){ $('results').innerHTML=viewList.map((q,i)=>'<article class="qcard"><div class="spread">'+tags(q,true)+(q.series?'<button class="tiny" data-click="runSeries '+i+'">Treinar série</button>':'')+'<button class="plain" data-click="runVisible '+i+'">Abrir '+ic('go')+'</button></div><p>'+h(q.text.slice(0,210))+(q.text.length>210?'…':'')+'</p></article>').join('')||'<p>Nenhuma questão corresponde a esses filtros.</p>'}
 function review(){
  let a=cert.scored,w=a.filter(weak),d=a.filter(due),p=cert.qs.filter(pin);viewList=[...new Set([...w,...d,...p])];
- show(title('Minha revisão')+stats()+'<article><h2>Voltar aos pontos de dúvida</h2><div class="flex mt"><button class="primary" data-click="runWeak" '+(!w.length?'disabled':'')+'>Erros e dúvidas · '+w.length+'</button><button data-click="runDue" '+(!d.length?'disabled':'')+'>Para hoje · '+d.length+'</button><button data-click="runFavorites" '+(!p.length?'disabled':'')+'>Marcadas · '+p.length+'</button></div></article>'+reviewTrailCard()+'<article><h2>Resultado por banco</h2>'+[...new Set(a.map(q=>q.bank))].map(k=>{let rows=a.filter(q=>q.bank===k),n=sum(rows,'attempts'),c=sum(rows,'hits'),first=rows.filter(q=>typeof state(q).first==='boolean'),sure=first.filter(q=>state(q).first).length;return '<div class="line"><div class="spread"><b>'+h(banks[k]||k)+'</b><span>'+c+' de '+n+' tentativas · '+pct(c,n)+'</span></div><div class="spread fine"><span>Acertos de primeira sem dúvida</span><b>'+sure+' de '+first.length+' · '+pct(sure,first.length)+'</b></div></div>'}).join('')+'<p class="fine">O segundo indicador conta a primeira resposta de cada questão inédita. Um acerto marcado como chute ou dúvida entra no total de tentativas e fica pendente para revisão. Questões vistas primeiro como cartão ficam fora desse indicador.</p><button class="plain" data-click="auditView">Avaliar os bancos '+ic('go')+'</button></article><div id="results" class="mt"></div>','review');
+ show(title('Minha revisão')+stats()+simulado.recent()+'<article><h2>Voltar aos pontos de dúvida</h2><div class="flex mt"><button class="primary" data-click="runWeak" '+(!w.length?'disabled':'')+'>Erros e dúvidas · '+w.length+'</button><button data-click="runDue" '+(!d.length?'disabled':'')+'>Para hoje · '+d.length+'</button><button data-click="runFavorites" '+(!p.length?'disabled':'')+'>Marcadas · '+p.length+'</button></div></article>'+reviewTrailCard()+'<article><h2>Resultado por banco</h2>'+[...new Set(a.map(q=>q.bank))].map(k=>{let rows=a.filter(q=>q.bank===k),n=sum(rows,'attempts'),c=sum(rows,'hits'),first=rows.filter(q=>typeof state(q).first==='boolean'),sure=first.filter(q=>state(q).first).length;return '<div class="line"><div class="spread"><b>'+h(banks[k]||k)+'</b><span>'+c+' de '+n+' tentativas · '+pct(c,n)+'</span></div><div class="spread fine"><span>Acertos de primeira sem dúvida</span><b>'+sure+' de '+first.length+' · '+pct(sure,first.length)+'</b></div></div>'}).join('')+'<p class="fine">O segundo indicador conta a primeira resposta de cada questão inédita. Um acerto marcado como chute ou dúvida entra no total de tentativas e fica pendente para revisão. Questões vistas primeiro como cartão ficam fora desse indicador.</p><button class="plain" data-click="auditView">Avaliar os bancos '+ic('go')+'</button></article><div id="results" class="mt"></div>','review');
  if(viewList.length)renderList()
 }
 
@@ -101,22 +101,21 @@ function leave(){let b=session.from,origin=session.origin;rocket.finish();sessio
 function startQuestion(){
  const s=session,q=s.items[s.index];
  if(s.pages[s.index]){Object.assign(s,s.pages[s.index]);paint();return}
- s.earned='';s.caseOpen=false;s.q=q;s.done=false;s.options=s.mode==='quiz'&&(!q.amb||q.form==='order');s.ok=null;s.flag=false;
- s.answers=q.rows.map(()=>[]);s.order=q.rows.map(([l,opts],i)=>{
+ s.earned='';s.q=q;s.done=false;s.options=s.mode==='quiz'&&(!q.amb||q.form==='order');s.ok=null;s.flag=false;
+ Object.assign(s,questionInputs(q));paint()
+}
+function questionInputs(q){
+ const answers=q.rows.map(()=>[]),order=q.rows.map(([l,opts])=>{
    let ids=opts.map((v,j)=>j);
    if(['decision','matrix'].includes(q.form)||['decision','yesno','matrix'].includes(q.kind))return ids;
    return shuffle(ids)
  });
- paint()
+ return {answers,order}
 }
-function highlighted(q,k,txt,open=session.done){
+function highlighted(q,k,txt,open=session?.done){
  if(!open)return h(txt);
  let spans=[];for(let [field,frag] of q.clues){if(field!==k)continue;let i=txt.indexOf(frag);if(i>=0)spans.push([i,i+frag.length])}
  let out='',n=0;for(let [a,b] of spans.sort((x,y)=>x[0]-y[0])){if(a<n)continue;out+=h(txt.slice(n,a))+'<mark>'+h(txt.slice(a,b))+'</mark>';n=b}return out+h(txt.slice(n))
-}
-function caseText(q){
- const doc=cert.cases[q.section];if(!doc)return '';
- return '<details class="case" '+(session.caseOpen&&!session.done?'open':'')+'><summary>Estudo de caso · '+h(doc.title)+'</summary>'+doc.tabs.map((t,i)=>'<h3>'+h(t.label)+'</h3>'+t.content.map((p,j)=>'<p translate="no" lang="'+language("questions")+'">'+highlighted(q,'cas'+i+'_'+j,p)+'</p>').join('')).join('')+'</details>'
 }
 function toggleMark(){
  let q=session.q;db[q.uid]={...state(q),pin:!pin(q),updated:Date.now()};save();updateMark()
@@ -128,6 +127,7 @@ function checkAnswer(i,k,checked){
  if(s.q.rows[i][2].length===1)s.answers[i]=[k];
  else if(checked&&!a.includes(k))a.push(k);else if(!checked)s.answers[i]=a.filter(x=>x!==k);
  if($('quantity'))$('quantity').textContent='';
+ if(s.mode==='mock')simulado.changed()
 }
 function options(q){
  let s=session;
@@ -154,13 +154,14 @@ function bridge(q){
 function paint(){
  let s=session,q=s.q,flash=s.mode==='flash',showOpts=s.options&&(!q.amb||q.form==='order')&&!flash;
  let top=rocket.questionTop(s);
- let prompt=seriesNotice(q)+caseText(q)+(q.intro?'<p translate="no" lang="'+language("questions")+'" class="tip">'+highlighted(q,'intro',q.intro)+'</p>':'')+'<p class="stem" translate="no" lang="'+language("questions")+'">'+highlighted(q,'text',q.text)+'</p>';
+ let prompt=seriesNotice(q)+(q.intro?'<p translate="no" lang="'+language("questions")+'" class="tip">'+highlighted(q,'intro',q.intro)+'</p>':'')+'<p class="stem" translate="no" lang="'+language("questions")+'">'+highlighted(q,'text',q.text)+'</p>';
  if(q.amb&&q.form!=='order'&&q.rows.length>1)prompt+='<ol class="prompts" translate="no" lang="'+language("questions")+'">'+q.rows.map(([label],i)=>'<li>'+highlighted(q,'row'+i,label)+'</li>').join('')+'</ol>';
  const source=sources.get(q)
  if(source&&source.text!==q.text){
   const choices=showOpts||s.done?source.rows.map(([name,options],i)=>'<p>'+h(name)+'</p><ol type="A">'+s.order[i].map(index=>'<li>'+h(options[index])+'</li>').join('')+'</ol>').join(''):''
-  prompt+='<details class="fine"><summary>Consultar enunciado original</summary><div translate="no" lang="'+(cert.lessons?'pt-BR':'en-US')+'">'+(source.intro?'<p>'+h(source.intro)+'</p>':'')+'<p>'+h(source.text)+'</p>'+choices+'</div></details>'
+  prompt+='<details class="fine"><summary>Consultar enunciado original</summary><div translate="no" lang="'+(cert.lessons||q.bank==='R'?'pt-BR':'en-US')+'">'+(source.intro?'<p>'+h(source.intro)+'</p>':'')+'<p>'+h(source.text)+'</p>'+choices+'</div></details>'
  }
+ if(s.mode==='mock')return simulado.draw(top,prompt);
  let code=q.code&&!showOpts?'<pre>'+highlighted(q,'code',q.code)+'</pre>':'';
  let body='';
  if(!s.done){
@@ -182,11 +183,12 @@ function paint(){
    else if(showOpts)body+='<div class="topline"><h3>Alternativas corrigidas</h3>'+options(q)+'</div><button class="plain mt" data-click="advance">Continuar '+ic('go')+'</button>';
    else if(q.amb)body+='<details><summary>Consultar alternativas</summary>'+q.rows.map(([l,o])=>'<p><b>'+h(l)+'</b></p><ul>'+o.map(x=>'<li>'+h(x)+'</li>').join('')+'</ul>').join('')+'</details>';
  }
- show(top+body+'</article><div class="fine">'+h(banks[q.bank]||q.bank)+'</div></div>'+rocket.rail(s)+'</div></div>','setup',true);updateMark();
+ show(top+referenceView(q,body)+'</article><div class="fine">'+h(banks[q.bank]||q.bank)+'</div></div>'+rocket.rail(s)+'</div></div>','setup',true);updateMark();
+ bindReferenceView()
  const tiles=document.querySelector('.rnTiles'),current=tiles.querySelector('[aria-current]');
  tiles.scrollTop=current.getBoundingClientRect().top-tiles.getBoundingClientRect().top-tiles.clientHeight/2+current.offsetHeight/2
 }
-function showOptions(){let s=session;s.caseOpen=document.querySelector('.case')?.open;
+function showOptions(){let s=session;
  if(s.q.amb&&s.q.form!=='order'||s.mode==='flash')s.done=true;else s.options=true;paint();
  if(s.options){let fs=document.querySelector('fieldset,.rnOrder,.rnBlanks,.rnSnippet,.rnCanvas');if(fs&&fs.getBoundingClientRect().top>innerHeight*.78)fs.scrollIntoView({block:'center'})}
 }
@@ -199,16 +201,20 @@ function record(ok,flag){
  let s=session,q=s.q;if(q.amb||s.ok!==null)return;
  const gained=s.mode!=='flash'&&ok&&!cert.scored.some(x=>x.tema===q.tema&&state(x).hits>0);
  s.ok=ok;s.done=true;s.flag=flag;s.total++;s.hits+=Number(ok);
- let r=state(q),now=Date.now(),w=!ok||flag,level=w?0:Math.min(5,Math.max(1,(r.level||0)+(r.last&&now-r.last<day&&r.level?0:1)));
+ const w=!ok||flag;
  s.results.push({bank:q.bank,ok,sure:ok&&!flag,fresh:!seen(q)});
  if(w)s.redo.push(q);
- if(s.mode!=='flash')achievements.grade(r,!w,now);
- rememberGrade(r,s.mode,ok,flag,now);
- if(s.mode!=='flash'){if(!r.tries)r.first=!!ok&&!flag;r.attempts=(r.attempts||0)+1;r.hits=(r.hits||0)+Number(ok)}
- Object.assign(r,{tries:(r.tries||0)+1,weak:w,updated:now,last:now,due:now+(w?600000:day*[0,1,3,7,14,30][level]),level});
- db[q.uid]=r;save();
+ applyGrade(q,s.mode,ok,flag);save();
  if(s.mode!=='flash')s.earned=achievements.afterAnswer(s);
  paint();if(gained)rocket.award(q)
+}
+function applyGrade(q,mode,ok,flag,now=Date.now()){
+ const r=state(q),w=!ok||flag,level=w?0:Math.min(5,Math.max(1,(r.level||0)+(r.last&&now-r.last<day&&r.level?0:1)));
+ if(mode!=='flash')achievements.grade(r,!w,now);
+ rememberGrade(r,mode,ok,flag,now);
+ if(mode!=='flash'){if(!r.tries)r.first=!!ok&&!flag;r.attempts=(r.attempts||0)+1;r.hits=(r.hits||0)+Number(ok)}
+ Object.assign(r,{tries:(r.tries||0)+1,weak:w,updated:now,last:now,due:now+(w?600000:day*[0,1,3,7,14,30][level]),level});
+ db[q.uid]=r;
 }
 function advance(){
  let s=session;if(!s.done)return;
@@ -223,7 +229,7 @@ function compareSources(){
  const sections=Object.entries(cert.metrics).map(([k,m])=>{
    let scored=cert.metricsScored[k];
    let content=[['Mais caracteres',m.long],['Menos caracteres',m.short],['Mais palavras em comum',m.echo]].map(([name,pair])=>'<div class="spread fine"><span>'+name+'</span><b>'+result(pair)+'</b></div>').join('');
-   let caveat=k==='R'?'Banco introdutório. Use a justificativa para conferir o raciocínio e consulte o guia para aprofundar os tópicos.':k==='T'?'A opção mais longa acerta com frequência. Explique qual requisito elimina as demais antes de mostrar as alternativas. Confira a ressalva das discussões sem nota.':k==='C'?(m.n<20?'Poucos itens para tirar conclusões. Compare os enunciados e revise os distratores.':'Confira se é possível adivinhar a resposta pelo tamanho ou pela repetição de termos.') : k==='E'?'A opção longa entrega a resposta em mais de quatro de cada cinco casos. Tente justificar a escolha antes de abrir as opções.':k==='P'?'A escolha pela extensão ficou perto dos 25% esperados ao acaso. A amostra é pequena.':k==='B'?'Tanto opções longas quanto curtas acertam acima de 25% neste recorte. Procure a condição técnica que elimina as outras.':'Aqui a repetição de palavras acerta menos da metade. Confira a função que o enunciado exige.';
+   let caveat=k==='R'?'Nos cenários com abas, identifique qual requisito muda a decisão. Confira o raciocínio na justificativa.':k==='T'?'A opção mais longa acerta com frequência. Explique qual requisito elimina as demais antes de mostrar as alternativas. Confira a ressalva das discussões sem nota.':k==='C'?(m.n<20?'Poucos itens para tirar conclusões. Compare os enunciados e revise os distratores.':'Confira se é possível adivinhar a resposta pelo tamanho ou pela repetição de termos.') : k==='E'?'A opção longa entrega a resposta em mais de quatro de cada cinco casos. Tente justificar a escolha antes de abrir as opções.':k==='P'?'A escolha pela extensão ficou perto dos 25% esperados ao acaso. A amostra é pequena.':k==='B'?'Tanto opções longas quanto curtas acertam acima de 25% neste recorte. Procure a condição técnica que elimina as outras.':'Aqui a repetição de palavras acerta menos da metade. Confira a função que o enunciado exige.';
    return '<div class="line"><h3>'+h(banks[k]||k)+'</h3><p class="fine">'+m.n+' questões de escolha única com quatro alternativas.</p>'+content+(scored&&scored.n!==m.n?'<p class="fine">Considerando só as '+scored.n+' com nota, escolher a mais longa rende '+result(scored.long)+'.</p>':'')+'<p>'+caveat+'</p></div>'
  }).join('');
  return '<article id="auditBlock" style="scroll-margin-top:20px"><h2>Avaliação dos bancos</h2><p>Quantas vezes um atalho acerta sem exigir conhecimento do tema? Com quatro alternativas, um palpite aleatório tem 25% de chance. Quanto mais um atalho supera esse valor, mais cuidado a nota exige.</p>'+sections+'<details><summary>Como ler a comparação</summary><p>Os números comparam cada regra com o gabarito registrado. Cada linha exclui seus próprios empates. A contagem de palavras em comum usa termos distintos, incluindo artigos e números. A análise inclui as discussões, sem atribuir nota a elas. O aplicativo embaralha as alternativas de escolha única.</p><p>Esses testes medem pistas de redação. Para testar o conteúdo, justifique a decisão e explique por que a segunda melhor opção falha. Compare em Revisão os acertos de primeira sem dúvida com o total das tentativas.</p></details></article>'

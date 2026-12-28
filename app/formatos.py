@@ -82,3 +82,28 @@ def sample(dataset):
               sobre='Exemplos adaptados do AZ-104 Trainer. Imagens do Microsoft Learn.',
               license=az['license'],qs=qs)
     return json.dumps(dict(format='RocketNeuro',version=2,exam=exam),ensure_ascii=False)
+
+def reference_sample(dataset):
+    """Duas questões autorais sobre o mesmo grupo de recursos, com capturas licenciadas."""
+    az=next(e for e in dataset['exams'] if e['id']=='AZ-104')
+    items={q['id']:q for q in az['qs']}
+    name='Portal do Azure · example-group'
+    tabs=[dict(label=label,image=items[key]['image'],alt=alt,credit=CREDIT)
+          for key,label,alt in [
+              ('T181','Visão geral','Grupo example-group com a conta storage001122 em East US.'),
+              ('T17','Controle de acesso','Painel IAM de example-group com as opções View my access e Check access.')]]
+    qs=[
+        dict(id='C1',tema='Recursos do Azure',exhibitSet=name,
+             text='A equipe precisa registrar a localização de storage001122 no inventário. Qual região consta no portal?',
+             options=['Central US','East US','West US','Brazil South'],correct=[1],
+             clues=['localização de storage001122'],memo='Na visão geral, localize o recurso pelo nome e leia a coluna Location.',
+             take='A linha de storage001122 mostra East US. A localização é a do recurso selecionado.'),
+        dict(id='C2',tema='Permissões do Azure',exhibitSet=name,form='decision',
+             text='Você precisa conferir as atribuições de função de uma colega em example-group. A opção View my access atende ao pedido?',
+             options=['Sim','Não'],correct=[1],clues=['de uma colega'],
+             memo='View my access mostra seu próprio acesso. Para outra pessoa, use Check access.',
+             take='Abra Controle de acesso e procure Check access para consultar as atribuições da colega no grupo.')]
+    exam=dict(id='DEMO-ABAS',titulo='Abas de referência · Azure',revision=1,
+              license='Questões autorais do RocketNeuro. Capturas originais de '+CREDIT+'\n'+SOURCE,
+              exhibitSets=[dict(name=name,tabs=tabs)],qs=qs)
+    return json.dumps(dict(format='RocketNeuro',version=3,exam=exam),ensure_ascii=False)

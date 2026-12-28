@@ -1,5 +1,9 @@
 RocketNeuro 1.2  |  Importar questões e converter documentos
 
+LABORATÓRIOS POR CAPTURAS
+
+Em Laboratórios > Criar laboratório > Criar a partir de prints, carregue imagens sem dados confidenciais. Abra o Ollama no Windows com um modelo visual local instalado. A opção padrão usa qwen3-vl:8b-instruct. O modelo qwen3:8b usado para texto é diferente. Confirme o número de capturas na janela do aplicativo. Cada pedido envia uma imagem e a descrição da tarefa para o Ollama em 127.0.0.1:11434. O RocketNeuro não instala nem baixa modelos e não encaminha essas imagens aos conectores de nuvem. O modo de copiar e colar deixa o envio das imagens a cargo do autor.
+
 SE JÁ TEM O JSON, COMECE AQUI
 
 Em Gerenciar provas, crie uma prova com código e título ou escolha Editar em uma prova sua. Clique em Importar dados prontos, selecione o arquivo, confira a prévia e confirme. JSON, CSV, XLSX e tabela HTML funcionam offline, sem IA. Para um pacote da equipe, use Importar .rocketneuro. Use Meu backup somente para o histórico de estudo.

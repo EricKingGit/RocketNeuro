@@ -41,11 +41,11 @@ internal sealed partial class RocketNeuro {
     CancellationTokenSource currentAI;
     string loginSecret,provider,modelName;
     int callsLeft;
-    bool busyAI;
+    bool busyAI,visionSession;
     void EndAI(){
         var c=currentAI;currentAI=null;
         if(c!=null){c.Cancel();c.Dispose();}
-        loginSecret=provider=modelName=null;callsLeft=0;
+        loginSecret=provider=modelName=null;callsLeft=0;visionSession=false;
     }
     internal static async Task<string> Recognize(string image){
         if(image.Length<32||image.Length>10000000)throw new Friendly("A imagem excede o limite do OCR.");
@@ -76,7 +76,8 @@ internal sealed partial class RocketNeuro {
           default: throw new Friendly("Escolha um provedor disponível.");
         }
     }
-    async Task StartConnection(string p,string model,int count,CancellationToken cancel){
+    async Task StartConnection(string p,string model,int count,CancellationToken cancel,bool vision){
+        if(vision&&(p!="ollama"||count>16))throw new Friendly("A análise de capturas requer o Ollama local e até 16 telas.");
         var title=LabelOf(p);
         bool microsoft=p=="m365",local=p=="ollama";
         if(count<1||count>250||(!microsoft&&(!Regex.IsMatch(model,@"^[a-zA-Z0-9_.:/-]{1,90}$")||
@@ -84,7 +85,7 @@ internal sealed partial class RocketNeuro {
         string value=null,tenant=null;
         using(var dlg=new Form()){
             dlg.Icon=this.Icon;
-            dlg.Text="RocketNeuro · Autorizar conversão";
+            dlg.Text=vision?"RocketNeuro · Autorizar capturas":"RocketNeuro · Autorizar conversão";
             dlg.Font=new Font("Segoe UI",10);dlg.AutoScaleMode=AutoScaleMode.Dpi;
             dlg.StartPosition=FormStartPosition.CenterParent;dlg.FormBorderStyle=FormBorderStyle.FixedDialog;
             dlg.MaximizeBox=dlg.MinimizeBox=dlg.ShowInTaskbar=false;
@@ -94,11 +95,12 @@ internal sealed partial class RocketNeuro {
             message.Text="Lotes de texto previstos · "+count+". "+(microsoft?
                 "O texto será enviado ao Microsoft Graph beta. É preciso ter licença Microsoft 365 Copilot e um aplicativo público autorizado pela organização. A API exige acesso delegado a sites, e-mail, pessoas, transcrições, chats, canais e itens externos. Confira o consentimento no navegador. Use apenas para avaliação.":local?
                 "O texto vai para o servidor Ollama neste computador. Use um modelo instalado localmente. O RocketNeuro não baixa modelos.":"O texto será enviado à API de "+title+" e pode gerar cobrança. Informe sua própria chave de API. Ela será usada apenas nesta conversão e não será salva no aplicativo.");
+            if(vision)message.Text="O RocketNeuro enviará "+count+" captura(s) e o objetivo ao Ollama em 127.0.0.1, uma tela por vez. Confirme que as imagens não contêm senhas ou informações privadas e que o modelo é local.";
             var keyLabel=new Label{Left=22,Top=microsoft?218:163,Width=515,Height=24,Text=microsoft?"ID do aplicativo no Microsoft Entra (cliente)":local?"Modelo local":"Chave de API · "+model};
             var input=new TextBox{Left=22,Top=keyLabel.Top+27,Width=515,MaxLength=512,UseSystemPasswordChar=!microsoft&&!local,ReadOnly=local,Text=local?model:""};
             var directory=new TextBox{Left=22,Top=327,Width=515,MaxLength=36};
             if(microsoft)dlg.Controls.AddRange(new Control[]{new Label{Left=22,Top=300,Width=515,Text="ID do diretório da organização (locatário)"},directory});
-            var ok=new Button{Text=microsoft?"Entrar e converter":"Converter",Width=180,Height=38,Left=357,Top=dlg.ClientSize.Height-60,BackColor=Color.FromArgb(165,212,255),ForeColor=Color.FromArgb(8,27,65),FlatStyle=FlatStyle.Flat};
+            var ok=new Button{Text=vision?"Analisar capturas":microsoft?"Entrar e converter":"Converter",Width=180,Height=38,Left=357,Top=dlg.ClientSize.Height-60,BackColor=Color.FromArgb(165,212,255),ForeColor=Color.FromArgb(8,27,65),FlatStyle=FlatStyle.Flat};
             var back=new Button{Text="Cancelar",Width=110,Height=38,Left=227,Top=ok.Top,DialogResult=DialogResult.Cancel,FlatStyle=FlatStyle.Flat};
             ok.Click+=(s,e)=>{
                 Guid g;value=input.Text.Trim();tenant=directory.Text.Trim();
@@ -118,9 +120,22 @@ internal sealed partial class RocketNeuro {
             var auth=await client.AcquireTokenInteractive(Permissions).WithUseEmbeddedWebView(false).ExecuteAsync(cancel);
             value=auth.AccessToken;
         }
-        cancel.ThrowIfCancellationRequested();provider=p;loginSecret=local?"":value;modelName=model;callsLeft=count;
+        cancel.ThrowIfCancellationRequested();provider=p;loginSecret=local?"":value;modelName=model;callsLeft=count;visionSession=vision;
     }
-    internal static async Task<string> Ask(HttpClient http,string p,string model,string secret,string instructions,string source,string tz,CancellationToken token){
+    internal static async Task<string> AnalyzeScreen(string model,string instructions,string source,string image,CancellationToken token){
+        if(!Regex.IsMatch(model,@"^[a-zA-Z0-9_.:/-]{1,90}$")||model.ToLowerInvariant().Contains("cloud"))
+            throw new Friendly("Escolha um modelo de visão local.");
+        if(source.Length==0||source.Length>6000||instructions.Length>4800||image.Length<32||image.Length>2400000)
+            throw new Friendly("Revise o tamanho do objetivo e da captura.");
+        if(!image.StartsWith("iVBORw0KGgo")&&!image.StartsWith("/9j/"))throw new Friendly("Captura incompatível.");
+        var body=new {model=model,system=instructions,prompt=source,images=new[]{image},stream=false,format="json",options=new {num_ctx=8192,temperature=0,num_predict=2200}};
+        var answer=await Post(Local,"http://127.0.0.1:11434/api/generate",body,"ollama","",token);
+        var result=Str(answer,"response");
+        if(result.Length==0||result.Length>80000||Str(answer,"done_reason")=="length")
+            throw new Friendly("Análise incompleta. Recorte a tela ou simplifique o objetivo.");
+        return result;
+    }
+    internal static async Task<string> Ask(HttpClient http,string p,string model,string secret,string instructions,string source,string tz,CancellationToken token,bool visual){
         if(source.Length==0||source.Length>30000||instructions.Length>4800)throw new Friendly("O lote excede o limite de texto.");
         const string graph="https://graph.microsoft.com/beta/copilot/conversations";
         string endpoint;object body;
@@ -132,7 +147,10 @@ internal sealed partial class RocketNeuro {
             body=new {model=model,system=instructions,max_tokens=11000,messages=new[]{new {role="user",content=source}}};
         }else if(p=="ollama"){
             endpoint="http://127.0.0.1:11434/api/generate";
-            body=new {model=model,system=instructions,prompt=source,stream=false,format="json",options=new {num_ctx=16384}};
+            if(visual&&model.StartsWith("qwen3",StringComparison.OrdinalIgnoreCase))
+                body=new {model=model,system=instructions,prompt=source,stream=false,format="json",think=false,options=new {num_ctx=16384,temperature=0.2}};
+            else
+                body=new {model=model,system=instructions,prompt=source,stream=false,format="json",options=new {num_ctx=16384}};
         }else if(p=="m365"){
             Map convo=await Post(http,graph,new {},p,secret,token);
             string id=Str(convo,"id");
@@ -197,11 +215,15 @@ internal sealed partial class RocketNeuro {
                 // Sai do evento do WebView antes de abrir a janela nativa.
                 await Task.Yield();
                 if(currentAI==null)return;
-                await StartConnection(Str(msg,"provider"),Str(msg,"model"),count,currentAI.Token);
+                await StartConnection(Str(msg,"provider"),Str(msg,"model"),count,currentAI.Token,Str(msg,"purpose")=="screenshots");
                 value="ok";
-            }else if(action=="ask"&&!testing&&currentAI!=null&&provider!=null&&callsLeft>0){
+            }else if(action=="vision"&&visionSession&&!testing&&currentAI!=null&&provider=="ollama"&&callsLeft>0){
                 callsLeft--;
-                value=await Ask(provider=="ollama"?Local:Cloud,provider,modelName,loginSecret,Str(msg,"instructions"),Str(msg,"source"),Str(msg,"zone"),currentAI.Token);
+                value=await AnalyzeScreen(modelName,Str(msg,"instructions"),Str(msg,"source"),Str(msg,"image"),currentAI.Token);
+                if(callsLeft==0)EndAI();
+            }else if(action=="ask"&&!visionSession&&!testing&&currentAI!=null&&provider!=null&&callsLeft>0){
+                callsLeft--;
+                value=await Ask(provider=="ollama"?Local:Cloud,provider,modelName,loginSecret,Str(msg,"instructions"),Str(msg,"source"),Str(msg,"zone"),currentAI.Token,Str(msg,"purpose")=="visual");
                 if(callsLeft==0)EndAI();
             }else throw new Friendly("Ative o conector para esta conversão.");
         }catch(Friendly ex){error=ex.Message;}

@@ -35,7 +35,7 @@ const { pathToFileURL } = require('node:url')
    localizeCatalog()
    return counts
   })
-  assert.deepEqual(counts,[822,822])
+  assert.deepEqual(counts,[1222,1222])
   for(const [id,term] of [['D11','needs: [build, test]'],['D17','Key Vault'],['B40','<break time="500ms"/>'],['T48','user.department']]){
    await p.evaluate(id=>{
     cert=exams.find(e=>e.qs.some(q=>q.id===id))
@@ -78,6 +78,6 @@ const { pathToFileURL } = require('node:url')
   assert.deepEqual(report.computed,['aprova → Gestor','`itens | where valor`','Abrir → Salvar','Acesso de leitura.\nPode gravar? → Não','A → Azul\nB → Verde','O céu é azul.','Quem aprova? → Gestor'])
   assert.ok(report.escaped&&report.rejected&&report.prompts)
   assert.deepEqual(errors,[])
-  console.log('OK · 822 lembretes em dois idiomas, flashcards no celular, campos opcionais, importação local, instruções de IA e conteúdo seguro')
+  console.log('OK · 1222 lembretes, flashcards no celular, campos opcionais, importação local, instruções de IA e conteúdo seguro')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

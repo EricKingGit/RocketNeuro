@@ -1,0 +1,371 @@
+[
+  {
+    "name": "Malha Sul • Planejamento",
+    "topic": "Armazenamento",
+    "title": ["Malha Sul • Planejamento","Malha Sul • Planning"],
+    "tabs": [
+      [{"label":"Contas","text":"Assinatura LOG-PRD • Grupo rg-log • East US\nAs seis contas Standard StorageV2 aceitam blobs de blocos e usam os endpoints públicos padrão. As configurações são fixas. A rede e as permissões já foram validadas.","table":[["Conta","Redundância","Custo (UC)"],["stmalha01","RA-GRS","148"],["stmalha02","ZRS","115"],["stmalha03","RA-GZRS","190"],["stmalha04","GRS","129"],["stmalha05","GZRS","168"],["stmalha06","LRS","100"]],"credit":"UC = unidades de custo mensais fictícias por carga, para o mesmo volume. Some os valores das cargas. Não use preços externos."},{"label":"Continuidade","text":"A transportadora opera dois serviços. As exigências abaixo são mínimas. O aplicativo já sabe consultar um endpoint secundário quando disponível. A empresa aceita defasagem na cópia regional.","table":[["Requisito","Eventos","Canhotos"],["Manter leitura e gravação durante a perda de uma zona da região primária","Obrigatório","Opcional"],["Manter cópia em outra região","Obrigatório","Obrigatório"],["Ler os blobs online na região secundária antes de um failover","Opcional","Obrigatório"]],"credit":"O failover de conta exige autorização. Durante a perda da região primária, as gravações podem aguardar o failover."},{"label":"Retenção","text":"Os arquivos são blobs de blocos imutáveis no sentido de que o aplicativo só os grava uma vez. A política abaixo é obrigatória. A idade é contada a partir da gravação.","table":[["Carga","Idade","Camada exigida"],["Eventos","0 a 29 dias","Hot"],["Eventos","A partir de 30 dias","Cold"],["Canhotos","0 a 29 dias","Hot"],["Canhotos","30 a 179 dias","Cool"],["Canhotos","A partir de 180 dias","Archive"]],"credit":"A consulta de um canhoto em Archive pode aguardar reidratação. A solução base usa uma única conta por carga, sem duplicar arquivos."}],
+      [{"label":"Accounts","text":"Subscription LOG-PRD • Resource group rg-log • East US. All six Standard StorageV2 accounts support block blobs and use default public endpoints. Settings are fixed. Networking and permissions are verified.","table":[["Account","Redundancy","Cost (CU)"],["stmalha01","RA-GRS","148"],["stmalha02","ZRS","115"],["stmalha03","RA-GZRS","190"],["stmalha04","GRS","129"],["stmalha05","GZRS","168"],["stmalha06","LRS","100"]],"credit":"CU denotes fictional monthly cost units per workload at equal volume. Add the costs. Ignore external pricing."},{"label":"Continuity","text":"The carrier runs two services with the following minimum requirements. The application supports secondary endpoints and tolerates regional replication lag.","table":[["Requirement","Events","Receipts"],["Read and write during a primary zone outage","Required","Optional"],["Maintain a copy in another region","Required","Required"],["Read online blobs in the secondary before failover","Optional","Required"]],"credit":"Account failover requires approval. Writes can wait for failover during regional outages."},{"label":"Retention","text":"The application writes each block blob once. Age starts at creation. The tier schedule is mandatory.","table":[["Workload","Age","Tier"],["Events","0–29 days","Hot"],["Events","30 days onward","Cold"],["Receipts","0–29 days","Hot"],["Receipts","30–179 days","Cool"],["Receipts","180 days onward","Archive"]],"credit":"Archived receipts can wait for rehydration. The baseline uses one account per workload without duplication."}]
+    ],
+    "questions": [
+      {"id":"R1","text":["A Malha Sul vai migrar os serviços Eventos e Canhotos para o Azure. Você deve escolher uma conta existente para cada serviço. Atenda aos requisitos de continuidade e retenção com o *menor custo mensal possível*. Quais contas devem ser usadas?","Which existing account should Malha Sul use for each workload to meet continuity and retention requirements at the *lowest monthly cost*?"],"why":["Cruze a continuidade exigida com as camadas de acesso antes de comparar os custos.","Compare continuity and tier constraints before pricing."],"memo":["Filtre as contas por requisitos obrigatórios antes de somar as UC.","Filter for mandatory features before adding cost units."],"lesson":["Eventos precisa de zonas e de uma cópia regional. GZRS atende por 168 UC. ZRS não sai da região e RA-GZRS acrescenta uma leitura opcional por 22 UC. Canhotos exige leitura da cópia secundária antes do failover e suporte a Archive. RA-GRS custa 148 UC e permite ambos. RA-GZRS não aceita Archive. Total de 316 UC.","Events needs zones and a regional copy. GZRS costs 168 CU. For Receipts, RA-GRS provides secondary reads and Archive for 148 CU. RA-GZRS lacks Archive. Total cost is 316 CU."],"sources":["https://learn.microsoft.com/pt-br/azure/storage/common/storage-redundancy","https://learn.microsoft.com/pt-br/azure/storage/blobs/access-tiers-overview"],"choices":[["stmalha01","stmalha01"],["stmalha02","stmalha02"],["stmalha03","stmalha03"],["stmalha04","stmalha04"],["stmalha05","stmalha05"],["stmalha06","stmalha06"]],"labels":[["Eventos","Events"],["Canhotos","Receipts"]],"answer":[4,0]},
+      {"id":"R2","text":["Eventos passa a exigir leitura dos blobs na região secundária durante uma indisponibilidade regional, *sem aguardar a autorização de failover*. Os demais requisitos continuam válidos. Qual par de conta e endpoint de leitura você deve configurar?","Events must now read from the secondary during a regional outage *without waiting for failover approval*. All other requirements stand. Which account and endpoint should you use?"],"why":["A conta precisa satisfazer o SLA de zona. O nome DNS também precisa apontar para a réplica certa.","Check zone support and the replica targeted by DNS."],"memo":["RA habilita a leitura. O endereço seleciona a réplica.","RA enables reads. The endpoint selects the replica."],"lesson":["Só stmalha03 combina continuidade zonal, réplica regional e leitura antes do failover. O sufixo -secondary deve vir imediatamente após o nome da conta. Sem ele o destino é o primário. O sufixo sozinho não habilita leitura em GZRS, e RA-GRS não garante continuidade zonal no primário.","Only stmalha03 combines zones, regional replication and pre-failover reads. Append -secondary directly to the account name. The suffix alone cannot enable reads on GZRS."],"sources":["https://learn.microsoft.com/pt-br/azure/storage/common/storage-redundancy"],"choices":[["stmalha01-secondary.blob.core.windows.net","stmalha01-secondary.blob.core.windows.net"],["stmalha05-secondary.blob.core.windows.net","stmalha05-secondary.blob.core.windows.net"],["stmalha03.blob.core.windows.net","stmalha03.blob.core.windows.net"],["stmalha03-secondary.blob.core.windows.net","stmalha03-secondary.blob.core.windows.net"],["stmalha02.blob.core.windows.net","stmalha02.blob.core.windows.net"]],"answer":[3]},
+      {"id":"R3","text":["Para Canhotos, o jurídico permite que toda leitura na região secundária aguarde o failover. Os demais requisitos permanecem válidos. A equipe quer listar *todas as contas compatíveis* antes de negociar o preço. Quais DUAS contas entram na lista?","Receipts can now wait for failover for every secondary read. Keep all other requirements. Which two accounts constitute the *full set of eligible accounts* before price negotiation?"],"why":["Um recurso que deixou de ser obrigatório ainda pode estar presente. Verifique a retenção de longo prazo.","An optional capability is still allowed. Check long-term retention."],"memo":["Opcional não significa proibido.","Optional features are permitted."],"lesson":["GRS e RA-GRS mantêm uma cópia em outra região e aceitam Archive. A leitura antecipada de RA-GRS continua permitida. LRS aceita Archive, mas não fornece cópia regional. ZRS, GZRS e RA-GZRS não aceitam Archive. A pergunta pede todas as contas compatíveis, sem desempate por preço.","GRS and RA-GRS both support Archive and regional replication. LRS lacks a regional copy and all three zone-redundant options lack Archive."],"sources":["https://learn.microsoft.com/pt-br/azure/storage/common/storage-redundancy","https://learn.microsoft.com/pt-br/azure/storage/blobs/access-tiers-overview"],"choices":[["stmalha01","stmalha01"],["stmalha02","stmalha02"],["stmalha03","stmalha03"],["stmalha04","stmalha04"],["stmalha05","stmalha05"],["stmalha06","stmalha06"]],"answer":[0,3]},
+      {"id":"R4","text":["Canhotos passa a exigir continuidade de leitura e gravação na perda de uma zona *para arquivos com menos de 180 dias*. A equipe autoriza separar a carga em duas contas e transferir os arquivos ao completar 180 dias. Preserve os demais requisitos. Escolha a conta de menor custo para cada grupo, sem duplicar dados.","Receipts must now remain readable and writable during a zone outage *for files under 180 days old*. You may move files between two accounts at day 180. Keep other requirements. Choose the cheapest account for each age group without duplication."],"why":["A exigência de leitura antes do failover vale apenas para blobs online. Avalie cada faixa de idade separadamente.","Only online blobs require pre-failover reads. Evaluate each age band separately."],"memo":["A mudança de camada pode mudar a escolha da conta.","A tier change can change the account choice."],"lesson":["Os canhotos recentes estão em Hot ou Cool e precisam de zonas, cópia regional e leitura da secundária antes do failover. Só RA-GZRS atende. Os históricos ficam em Archive e podem aguardar reidratação. Para eles, GRS atende por 129 UC, abaixo dos 148 UC de RA-GRS. Uma conta RA-GZRS única não comportaria Archive.","Recent receipts need zones, a regional copy and secondary reads. Only RA-GZRS qualifies. Older receipts can wait for rehydration. GRS costs 129 CU and supports Archive."],"sources":["https://learn.microsoft.com/pt-br/azure/storage/common/storage-redundancy","https://learn.microsoft.com/pt-br/azure/storage/blobs/access-tiers-overview"],"choices":[["stmalha01","stmalha01"],["stmalha02","stmalha02"],["stmalha03","stmalha03"],["stmalha04","stmalha04"],["stmalha05","stmalha05"],["stmalha06","stmalha06"]],"labels":[["Menos de 180 dias","Under 180 days"],["A partir de 180 dias","180 days onward"]],"answer":[2,3]}
+    ]
+  },
+  {
+    "name": "Malha Sul • Teste de contingência",
+    "topic": "Armazenamento",
+    "title": ["Malha Sul • Teste de contingência","Malha Sul • Disaster drill"],
+    "tabs": [
+      [{"label":"Conta","text":"O exercício usa uma conta de teste independente. As permissões, o DNS e a rede já foram validados. A leitura é feita diretamente pela API de blobs, sem cache.","table":[["Propriedade","Valor"],["Conta","stmalhateste"],["Tipo","Standard StorageV2"],["Replicação","RA-GRS"],["Endpoint consultado","stmalhateste-secondary.blob.core.windows.net"],["Failover iniciado","Não"]]},{"label":"Monitor","text":"Às 14:08 UTC, o endpoint primário ficou inacessível. O secundário está íntegro. A última consulta de replicação antes da falha retornou estes dados.","code":"{\n  \"geoReplicationStats\": {\n    \"status\": \"Live\",\n    \"lastSyncTime\": \"2026-06-04T14:03:00Z\"\n  }\n}","credit":"Todos os horários são de 4 de junho de 2026, em UTC. Não há nova telemetria disponível."},{"label":"Blobs","text":"O inventário mostra a última operação confirmada no primário. A transição de camada de C terminou antes do horário indicado no monitor. Não houve reidratação.","table":[["Blob","Última operação UTC","Camada"],["A.json","13:58 • criação","Cold"],["B.json","14:06 • criação","Hot"],["C.pdf","12:40 • arquivamento","Archive"]],"credit":"Os três objetos mantêm nomes exclusivos. Não houve exclusões nem novas versões."}],
+      [{"label":"Account","text":"This independent test uses the Blob API without caching. Permissions, DNS and networking are verified.","table":[["Property","Value"],["Account","stmalhateste"],["Type","Standard StorageV2"],["Replication","RA-GRS"],["Endpoint","stmalhateste-secondary.blob.core.windows.net"],["Failover initiated","No"]]},{"label":"Monitor","text":"The primary endpoint became unavailable at 14:08 UTC. The secondary is healthy. This is the final replication query before the outage.","code":"{\n  \"geoReplicationStats\": {\n    \"status\": \"Live\",\n    \"lastSyncTime\": \"2026-06-04T14:03:00Z\"\n  }\n}","credit":"All times are on June 4, 2026, UTC. No later telemetry is available."},{"label":"Blobs","text":"Last confirmed primary operations. The tier transition for C finished before the sync timestamp. No rehydration occurred.","table":[["Blob","Last operation UTC","Tier"],["A.json","13:58 • created","Cold"],["B.json","14:06 • created","Hot"],["C.pdf","12:40 • archived","Archive"]],"credit":"Names are unique. There were no deletions or new versions."}]
+    ],
+    "questions": [
+      {"id":"R5","text":["Durante um teste independente, a região primária fica inacessível. Considere a situação *às 14:08 UTC*. Para cada afirmação, indique se ela é verdadeira com base nas evidências disponíveis.","During an independent drill, the primary region is unavailable. Assess each statement using the evidence *at 14:08 UTC*."],"why":["Compare o horário da gravação com Last Sync Time. Depois, verifique se a camada permite ler o conteúdo.","Compare the write with Last Sync Time, then check the tier."],"memo":["Replicado e disponível para leitura são condições diferentes.","Replication and immediate readability are separate conditions."],"lesson":["A foi gravado antes das 14:03 e Cold é uma camada online. A gravação de B foi confirmada às 14:06, depois do limite garantido. B pode já ter chegado ou ainda estar pendente. Um 404 na réplica não invalida a gravação. C foi replicado, mas Archive exige reidratação antes de baixar o conteúdo.","A predates 14:03 and Cold is online. B was acknowledged after the watermark, so a secondary 404 cannot disprove the write. C was replicated but requires rehydration."],"sources":["https://learn.microsoft.com/pt-br/azure/storage/common/storage-redundancy","https://learn.microsoft.com/pt-br/azure/storage/blobs/access-tiers-overview","https://learn.microsoft.com/pt-br/azure/storage/common/last-sync-time-get"],"choices":[["Sim","Yes"],["Não","No"]],"labels":[["O conteúdo de A.json já foi replicado e pode ser lido no endpoint consultado.","A.json has replicated and can be read at the queried endpoint."],["Uma resposta 404 para B.json no secundário provaria que a gravação no primário falhou.","A secondary 404 for B.json would prove that the primary write failed."],["É possível baixar o conteúdo de C.pdf imediatamente pelo endpoint consultado.","C.pdf can be downloaded immediately from the queried endpoint."]],"answer":[0,1,1]}
+    ]
+  },
+  {
+    "topic": "Identidades e governança",
+    "name": "Porto • RBAC",
+    "title": ["Porto • RBAC","Porto • RBAC"],
+    "lesson": ["Diferencie plano de controle e plano de dados.","Separate management and data planes."],
+    "tabs": [
+      [{"label":"Cenário","text":"Em rg-mar só há as atribuições abaixo. Use tokens próprios via API, sem chaves. A conta stmar pertence ao grupo.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"IAM","table":[["ID","Função","Escopo"],["Ana","Reader","rg-mar"],["Bia","Storage Blob Data Reader","stmar"],["Caio","Storage Blob Data Contributor","stmar/raw"],["Davi","Contributor","rg-mar"]]}],
+      [{"label":"Scenario","text":"Only these roles apply in rg-mar. Use personal API tokens without keys. The group contains stmar.","credit":"Apply only the changes stated in this question."},{"label":"IAM","table":[["ID","Role","Scope"],["Ana","Reader","rg-mar"],["Bia","Storage Blob Data Reader","stmar"],["Caio","Storage Blob Data Contributor","stmar/raw"],["Davi","Contributor","rg-mar"]]}]
+    ],
+    "choices": [["Ana","Ana"],["Bia","Bia"],["Caio","Caio"],["Davi","Davi"]],
+    "questions": [
+      {"id":"R6","text":["Quem pode *baixar raw/1.csv*?","Who can *download raw/1.csv*?"],"why":["Bia herda leitura e Caio tem acesso direto.","Bia inherits read access and Caio has direct access."],"answer":[1,2]},
+      {"id":"R7","text":["Se movido para *outro contêiner* da mesma conta, quem pode lê-lo?","Who can read it in *another container* of this account?"],"why":["O escopo raw não cobre contêineres irmãos.","The raw scope excludes sibling containers."],"answer":[1]},
+      {"id":"R8","text":["Quem pode *sobrescrever* um blob de raw?","Who can *overwrite* a raw blob?"],"why":["Contributor no grupo não concede a ação de dados.","Group Contributor lacks the data action."],"answer":[2]},
+      {"id":"R9","text":["Quem consulta a configuração de *todas as VMs* do grupo?","Who can inspect *all VMs* in the group?"],"why":["Reader e Contributor incluem leitura no grupo.","Reader and Contributor both include group reads."],"answer":[0,3]},
+      {"id":"R10","text":["Quem pode executar cada *alteração* indicada?","Who can perform each *change*?"],"why":["Gerenciar VMs exige controle. Excluir blobs exige acesso aos dados.","VM management needs control access. Deleting blobs needs data access."],"answer":[3,2],"labels":[["Redimensionar VM","Resize VM"],["Excluir raw/1.csv","Delete raw/1.csv"]]}
+    ]
+  },
+  {
+    "topic": "Identidades e governança",
+    "name": "Lume • Escopo",
+    "title": ["Lume • Escopo","Lume • Scope"],
+    "lesson": ["As atribuições no pai alcançam filhos atuais e futuros.","Parent assignments reach current and future children."],
+    "tabs": [
+      [{"label":"Cenário","text":"Dois grupos de gerenciamento sob Root. Escolha sempre o menor escopo único que inclui todos os alvos, sem exclusões.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Hierarquia","table":[["Grupo","Assinatura","Grupos de recursos"],["Corp","S1","web, api"],["Corp","S2","bi"],["Labs","S3","demo"]]}],
+      [{"label":"Scenario","text":"Two management groups under Root. Choose the narrowest single scope covering all targets without exclusions.","credit":"Apply only the changes stated in this question."},{"label":"Hierarchy","table":[["Group","Subscription","Resource groups"],["Corp","S1","web, api"],["Corp","S2","bi"],["Labs","S3","demo"]]}]
+    ],
+    "choices": [["Root","Root"],["Corp","Corp"],["S1","S1"],["web","web"],["Labs","Labs"]],
+    "questions": [
+      {"id":"R11","text":["Onde restringir regiões para *S1 e S2*?","Where should regions be restricted for *S1 and S2*?"],"why":["Corp abrange ambas e exclui Labs.","Corp covers both and excludes Labs."],"answer":[1]},
+      {"id":"R12","text":["Agora a política vale só para *web e api* e futuros grupos de S1. Onde atribuir?","Where should a policy covering *web and api* and future S1 groups apply?"],"why":["A assinatura reúne os grupos irmãos.","The subscription covers sibling groups."],"answer":[2]},
+      {"id":"R13","text":["Onde delegar administração das VMs *apenas de web*?","Where should VM management be delegated for *web only*?"],"why":["Em S1, a delegação alcançaria api.","S1 would extend delegation to api."],"answer":[3]},
+      {"id":"R14","text":["Onde auditar *bi e demo* e seus pares?","Where should you audit *bi and demo* and their peers?"],"why":["Os alvos estão em ramos diferentes da raiz.","The targets lie on different root branches."],"answer":[0]},
+      {"id":"R15","text":["S2 migra para Labs. Identifique o *pai imediato* de cada assinatura após a mudança.","S2 moves to Labs. Identify each subscription’s *immediate parent* after the move."],"why":["S2 herda de Labs após a propagação. S1 continua em Corp.","S2 inherits from Labs after propagation. S1 stays in Corp."],"answer":[4,1],"labels":[["S2","S2"],["S1","S1"]]}
+    ]
+  },
+  {
+    "topic": "Identidades e governança",
+    "name": "Cobre • Locks",
+    "title": ["Cobre • Locks","Cobre • Locks"],
+    "lesson": ["Prevalece o lock mais restritivo no plano de controle.","The most restrictive lock wins on the control plane."],
+    "tabs": [
+      [{"label":"Cenário","text":"Um Owner opera via ARM. Sem outros bloqueios. As operações são válidas na ausência de locks.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"ARM","table":[["Escopo","Bloqueio"],["rg-a","CanNotDelete"],["rg-a/sta","ReadOnly"],["rg-a/stb","—"]]}],
+      [{"label":"Scenario","text":"An Owner operates through ARM. No other locks exist. Operations are otherwise valid.","credit":"Apply only the changes stated in this question."},{"label":"ARM","table":[["Scope","Lock"],["rg-a","CanNotDelete"],["rg-a/sta","ReadOnly"],["rg-a/stb","—"]]}]
+    ],
+    "choices": [["Permitida","Allowed"],["Bloqueada","Blocked"]],
+    "questions": [
+      {"id":"R16","text":["Avalie a *alteração de tags* das contas.","Assess *tag updates* on each account."],"why":["ReadOnly bloqueia escrita. CanNotDelete permite atualizar.","ReadOnly blocks writes. CanNotDelete allows updates."],"answer":[1,0],"labels":[["sta","sta"],["stb","stb"]]},
+      {"id":"R17","text":["Avalie a *exclusão individual* das contas.","Assess *individual account deletion*."],"why":["O bloqueio do grupo também se aplica ao Owner.","The group lock also applies to the Owner."],"answer":[1,1],"labels":[["sta","sta"],["stb","stb"]]},
+      {"id":"R18","text":["Retire somente o *lock de sta*. Avalie as operações em sta.","Remove only the *lock on sta*. Assess operations on sta."],"why":["Permanece a proteção herdada contra exclusão.","Inherited deletion protection remains."],"answer":[0,1],"labels":[["PUT tags","PUT tags"],["DELETE account","DELETE account"]]},
+      {"id":"R19","text":["Retire apenas o lock do grupo. Avalie *listKeys via POST*.","Remove only the group lock. Assess *listKeys via POST*."],"why":["Apesar de retornar dados, listKeys usa POST e esbarra em ReadOnly.","Although it returns data, listKeys uses POST and hits ReadOnly."],"answer":[1,0],"labels":[["sta","sta"],["stb","stb"]]},
+      {"id":"R20","text":["Com Storage Blob Data Contributor, avalie excluir blobs pelo *endpoint de dados*.","With Storage Blob Data Contributor, assess deletes via the *data endpoint*."],"why":["Os locks do ARM não regem as operações de dados.","ARM locks do not govern data operations."],"answer":[0,0],"labels":[["sta/blob","sta/blob"],["stb/blob","stb/blob"]]}
+    ]
+  },
+  {
+    "topic": "Identidades e governança",
+    "name": "Rio • Azure Policy",
+    "title": ["Rio • Azure Policy","Rio • Azure Policy"],
+    "lesson": ["Separe alterações na solicitação da implantação de recursos relacionados.","Separate request changes from related resource deployment."],
+    "tabs": [
+      [{"label":"Cenário","text":"Os aliases são compatíveis. Há identidade com permissões para correção. O grupo tem a tag CostCenter.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Auditoria","table":[["VM","CostCenter","Configuração de diagnóstico"],["east","42","—"],["west","—","logs"],["test","—","—"]]}],
+      [{"label":"Scenario","text":"Aliases are compatible. An identity has remediation permissions. The group has a CostCenter tag.","credit":"Apply only the changes stated in this question."},{"label":"Audit","table":[["VM","CostCenter","Diagnostic setting"],["east","42","—"],["west","—","logs"],["test","—","—"]]}]
+    ],
+    "choices": [["Audit","Audit"],["Deny","Deny"],["Modify","Modify"],["DeployIfNotExists","DeployIfNotExists"]],
+    "questions": [
+      {"id":"R21","text":["Qual efeito registra a ausência de CostCenter *sem interferir* na criação?","Which effect records missing CostCenter *without affecting* creation?"],"why":["Audit sinaliza desvios e aceita a operação.","Audit flags drift and allows the operation."],"answer":[0]},
+      {"id":"R22","text":["Agora é obrigatório *rejeitar* novas VMs sem a tag. Qual efeito?","Now *reject* new VMs missing the tag. Which effect?"],"why":["Deny impede o provisionamento incompatível.","Deny prevents noncompliant provisioning."],"answer":[1]},
+      {"id":"R23","text":["Qual efeito consegue *copiar a tag* do grupo se ausente na criação?","Which effect can *copy the tag* from the group if missing at creation?"],"why":["Modify ajusta a própria solicitação.","Modify changes the request itself."],"answer":[2]},
+      {"id":"R24","text":["Qual efeito cria a *configuração de diagnóstico* ausente após criar a VM?","Which effect creates a missing *diagnostic setting* after VM provisioning?"],"why":["Uma implantação condicional cria o recurso filho.","Conditional deployment creates the child resource."],"answer":[3]},
+      {"id":"R25","text":["Para test, escolha os efeitos das *tarefas de correção*.","For test, choose effects for *remediation tasks*."],"why":["A tag é propriedade da VM. O diagnóstico requer outro recurso.","The tag is a VM property. Diagnostics require a separate resource."],"answer":[2,3],"labels":[["CostCenter","CostCenter"],["Diagnostic setting","Diagnostic setting"]]}
+    ]
+  },
+  {
+    "topic": "Identidades e governança",
+    "name": "Pampa • Microsoft Entra ID",
+    "title": ["Pampa • Microsoft Entra ID","Pampa • Microsoft Entra ID"],
+    "lesson": ["Reavalie cada condição com os atributos atuais do diretório.","Reevaluate every condition against current directory attributes."],
+    "tabs": [
+      [{"label":"Cenário","text":"Grupo dinâmico de usuários. Regra inicial department = Ops AND accountEnabled = true. Avaliação concluída.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Diretório","table":[["Usuário","department","accountEnabled","userType"],["Ivo","Ops","true","Member"],["Lia","Ops","true","Guest"],["Eva","Ops","false","Member"],["Rui","IT","true","Member"]]}],
+      [{"label":"Scenario","text":"Dynamic user group. Initial rule department = Ops AND accountEnabled = true. Evaluation complete.","credit":"Apply only the changes stated in this question."},{"label":"Directory","table":[["User","department","accountEnabled","userType"],["Ivo","Ops","true","Member"],["Lia","Ops","true","Guest"],["Eva","Ops","false","Member"],["Rui","IT","true","Member"]]}]
+    ],
+    "choices": [["Ivo","Ivo"],["Lia","Lia"],["Eva","Eva"],["Rui","Rui"]],
+    "questions": [
+      {"id":"R26","text":["Quem entra pela *regra inicial*?","Who joins under the *initial rule*?"],"why":["Lia também atende. O tipo de usuário é irrelevante aqui.","Lia also qualifies. User type is irrelevant here."],"answer":[0,1]},
+      {"id":"R27","text":["Acrescente *AND userType = Member*. Quem permanece?","Append *AND userType = Member*. Who remains?"],"why":["Lia é convidada e Eva está desabilitada.","Lia is a guest and Eva is disabled."],"answer":[0]},
+      {"id":"R28","text":["Quem entraria por simples *reativação da conta*?","Who would join upon *account reactivation* alone?"],"why":["Eva já satisfaz o filtro de departamento.","Eva already matches the department filter."],"answer":[2]},
+      {"id":"R29","text":["Exija conta habilitada e departamento *diferente de Ops*. Quem entra?","Require an enabled account *outside Ops*. Who joins?"],"why":["Rui combina IT e conta ativa.","Rui combines IT and an active account."],"answer":[3]},
+      {"id":"R30","text":["Troque accountEnabled por *userType = Member*, mantendo Ops. Quem entra?","Replace accountEnabled with *userType = Member*, keeping Ops. Who joins?"],"why":["Eva entra no grupo sem que a conta seja reativada.","Eva joins without being enabled."],"answer":[0,2]}
+    ]
+  },
+  {
+    "topic": "Armazenamento",
+    "name": "Cais • SAS",
+    "title": ["Cais • SAS","Cais • SAS"],
+    "lesson": ["Cruze validade, protocolo e conjunto completo de permissões.","Check validity, protocol and the full permission set."],
+    "tabs": [
+      [{"label":"Cenário","text":"SAS de serviço válidas para o mesmo contêiner. Cada requisição só pode usar uma SAS. Exija privilégio mínimo e considere o horário UTC.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Tokens","table":[["Token","sp","UTC","spr"],["S1","r","08–12","https"],["S2","rl","08–16","https"],["S3","rw","10–14","https"],["S4","rd","09–15","https"]]}],
+      [{"label":"Scenario","text":"Valid service SAS tokens for the same container. Use one SAS per request. Require least privilege and use UTC.","credit":"Apply only the changes stated in this question."},{"label":"Tokens","table":[["Token","sp","UTC","spr"],["S1","r","08–12","https"],["S2","rl","08–16","https"],["S3","rw","10–14","https"],["S4","rd","09–15","https"]]}]
+    ],
+    "choices": [["S1","S1"],["S2","S2"],["S3","S3"],["S4","S4"]],
+    "questions": [
+      {"id":"R31","text":["Qual SAS atende a *ler um blob conhecido às 09h*?","Which SAS supports *reading a known blob at 09:00*?"],"why":["S1 fornece apenas leitura e já está válida.","S1 grants read alone and is already valid."],"answer":[0]},
+      {"id":"R32","text":["Qual SAS atende a *descobrir nomes e baixar às 11h*?","Which SAS supports *discovering names and downloading at 11:00*?"],"why":["A listagem exige l além de r.","Listing needs l in addition to r."],"answer":[1]},
+      {"id":"R33","text":["Qual SAS atende a *ler e substituir um blob existente às 13h*?","Which SAS supports *reading and replacing an existing blob at 13:00*?"],"why":["A substituição exige w durante a janela ativa.","Replacement requires w during the active window."],"answer":[2]},
+      {"id":"R34","text":["Qual SAS atende a *ler e remover um blob às 14h30*?","Which SAS supports *reading and removing a blob at 14:30*?"],"why":["A exclusão exige d. S4 ainda está válida.","Deletion requires d. S4 remains valid."],"answer":[3]},
+      {"id":"R35","text":["Qual SAS atende a *baixar por HTTPS às 15h30*?","Which SAS supports *downloading over HTTPS at 15:30*?"],"why":["Só S2 ainda está válida, mesmo concedendo listagem adicional.","Only S2 is still valid despite also allowing listing."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Armazenamento",
+    "name": "Pico • Recuperação de blobs",
+    "title": ["Pico • Recuperação de blobs","Pico • Blob recovery"],
+    "lesson": ["Identifique a unidade protegida e se a meta é impedir a operação ou recuperar o conteúdo.","Identify the protected unit and whether to prevent the operation or restore content."],
+    "tabs": [
+      [{"label":"Cenário","text":"Contas independentes sem namespace hierárquico. Cada uma só usa a proteção indicada. Janela de retenção de 14 dias. Sem backups externos.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Proteções","table":[["ID","Recurso"],["P","Blob versioning"],["Q","Container soft delete"],["R","Blob soft delete"],["S","CanNotDelete (ARM)"]]}],
+      [{"label":"Scenario","text":"Independent flat namespace accounts. Each uses only the listed protection. Retention is 14 days. No external backups.","credit":"Apply only the changes stated in this question."},{"label":"Protections","table":[["ID","Feature"],["P","Blob versioning"],["Q","Container soft delete"],["R","Blob soft delete"],["S","CanNotDelete (ARM)"]]}]
+    ],
+    "choices": [["P","P"],["Q","Q"],["R","R"],["S","S"]],
+    "questions": [
+      {"id":"R36","text":["Qual proteção escolher para *restaurar um contêiner excluído ontem com todos os blobs*?","Which protection should you use to *restore a container deleted yesterday with all blobs*?"],"why":["A proteção só de blobs não restaura o contêiner pai.","Blob protection alone cannot restore the parent container."],"answer":[1]},
+      {"id":"R37","text":["Qual proteção escolher para *endereçar uma revisão anterior por versionId*?","Which protection should you use to *address an earlier revision by versionId*?"],"why":["O versionamento atribui identificadores às revisões.","Versioning assigns identifiers to revisions."],"answer":[0]},
+      {"id":"R38","text":["Qual proteção escolher para *impedir a exclusão da conta inteira pelo ARM*?","Which protection should you use to *prevent account deletion through ARM*?"],"why":["O lock protege o recurso de gerenciamento.","The lock protects the management resource."],"answer":[3]},
+      {"id":"R39","text":["Qual proteção escolher para *usar Undelete Blob após apagar um objeto sem versionamento*?","Which protection should you use to *use Undelete Blob after deleting an unversioned object*?"],"why":["A exclusão reversível mantém o objeto recuperável no prazo.","Soft delete keeps the object recoverable within retention."],"answer":[2]},
+      {"id":"R40","text":["Qual proteção escolher para *manter várias revisões simultaneamente legíveis sem restaurá-las*?","Which protection should you use to *keep several revisions readable concurrently without restoring them*?"],"why":["Versões anteriores podem ser consultadas diretamente enquanto existirem.","Previous versions are directly readable while retained."],"answer":[0]}
+    ]
+  },
+  {
+    "topic": "Armazenamento",
+    "name": "Nave • Camadas",
+    "title": ["Nave • Camadas","Nave • Tiers"],
+    "lesson": ["Some retenção mínima e recuperação antes de comparar preços.","Include minimum retention and retrieval before comparing prices."],
+    "tabs": [
+      [{"label":"Cenário","text":"Blobs novos em conta GPv2 LRS. Modelo fictício por lote, sem transações ou egressos. Cobre-se o maior prazo entre permanência e mínimo, mais o valor por leitura. Archive exige reidratação.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Custos","table":[["Camada","UC/dia","Dias mínimos","UC/leitura"],["Hot","8","0","0"],["Cool","4","30","20"],["Cold","2","90","60"],["Archive","1","180","200"]]}],
+      [{"label":"Scenario","text":"New blobs in GPv2 LRS. Fictional batch model ignoring transactions and egress. Charge for the longer of actual and minimum duration plus each read. Archive requires rehydration.","credit":"Apply only the changes stated in this question."},{"label":"Costs","table":[["Tier","CU/day","Min days","CU/read"],["Hot","8","0","0"],["Cool","4","30","20"],["Cold","2","90","60"],["Archive","1","180","200"]]}]
+    ],
+    "choices": [["Hot","Hot"],["Cool","Cool"],["Cold","Cold"],["Archive","Archive"]],
+    "questions": [
+      {"id":"R41","text":["Qual camada única minimiza o custo com *10 dias e nenhuma leitura*?","Which single tier minimizes cost with *10 days and no reads*?"],"why":["Hot custa 80 UC. O mínimo de Cool custa 120.","Hot costs 80 CU. Cool starts at 120."],"answer":[0]},
+      {"id":"R42","text":["Qual camada única minimiza o custo com *40 dias e nenhuma leitura*?","Which single tier minimizes cost with *40 days and no reads*?"],"why":["Cool custa 160 UC contra 180 nas duas camadas mais frias.","Cool costs 160 CU versus 180 for either colder tier."],"answer":[1]},
+      {"id":"R43","text":["Qual camada única minimiza o custo com *120 dias e uma leitura imediata*?","Which single tier minimizes cost with *120 days and one immediate read*?"],"why":["Cold custa 240 + 60. Archive falha no prazo.","Cold costs 240 + 60. Archive fails the deadline."],"answer":[2]},
+      {"id":"R44","text":["Qual camada única minimiza o custo com *365 dias e uma leitura que pode esperar dias*?","Which single tier minimizes cost with *365 days and one read that can wait days*?"],"why":["Archive soma 565 UC, abaixo das 790 de Cold.","Archive totals 565 CU, below Cold at 790."],"answer":[3]},
+      {"id":"R45","text":["Qual camada única minimiza o custo com *100 dias e seis leituras imediatas*?","Which single tier minimizes cost with *100 days and six immediate reads*?"],"why":["Cool soma 520 UC. Cold chega a 560 e Hot a 800.","Cool totals 520 CU. Cold reaches 560 and Hot 800."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Computação",
+    "name": "Vento • Bicep",
+    "title": ["Vento • Bicep","Vento • Bicep"],
+    "lesson": ["O segundo argumento de range é a quantidade. Parâmetros explícitos substituem os padrões.","The second range argument is a count. Explicit parameters override defaults."],
+    "tabs": [
+      [{"label":"Cenário","text":"O parâmetro count controla um loop com range(0,count). O nome é a concatenação do prefixo e do índice decimal. Só há um módulo por índice. Um módulo extra audit é condicional.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"main.bicep","table":[["Parâmetro","Padrão","CLI"],["count","3","2"],["prefix","vm","az"],["audit","false","true"]]}],
+      [{"label":"Scenario","text":"Parameter count drives a range(0,count) loop. Each module name joins the prefix and decimal index. There is one module per index. An additional audit module is conditional.","credit":"Apply only the changes stated in this question."},{"label":"main.bicep","table":[["Parameter","Default","CLI"],["count","3","2"],["prefix","vm","az"],["audit","false","true"]]}]
+    ],
+    "choices": [["0","0"],["1","1"],["2","2"],["3","3"],["4","4"]],
+    "questions": [
+      {"id":"R46","text":["Qual é *o total de módulos com os valores da CLI*?","What is *the total module count with CLI values*?"],"why":["az0 e az1 são gerados, além de audit.","az0 and az1 are generated alongside audit."],"answer":[3]},
+      {"id":"R47","text":["Qual é *o maior índice gerado só com os padrões*?","What is *the highest index with defaults alone*?"],"why":["Três iterações começam em zero e terminam em dois.","Three iterations start at zero and end at two."],"answer":[2]},
+      {"id":"R48","text":["Qual é *o total com count=0 e demais valores da CLI*?","What is *the total with count=0 and remaining CLI values*?"],"why":["O loop fica vazio e a condição de audit permanece verdadeira.","The loop is empty and audit stays enabled."],"answer":[1]},
+      {"id":"R49","text":["Qual é *o total se apenas audit for informado como true*?","What is *the total when only audit=true is supplied*?"],"why":["O valor padrão cria três módulos e a condição acrescenta um.","The default creates three modules and the condition adds one."],"answer":[4]},
+      {"id":"R50","text":["Qual é *o número de módulos chamados vm0 com os parâmetros da CLI*?","What is *the number of modules named vm0 with CLI parameters*?"],"why":["O prefixo explícito az substitui vm.","Explicit prefix az replaces vm."],"answer":[0]}
+    ]
+  },
+  {
+    "topic": "Computação",
+    "name": "Brisa • Dimensionamento",
+    "title": ["Brisa • Dimensionamento","Brisa • Sizing"],
+    "lesson": ["Filtre todas as dimensões antes de otimizar custo.","Filter on every dimension before optimizing cost."],
+    "tabs": [
+      [{"label":"Cenário","text":"Para uma VM, use o SKU elegível de menor custo no catálogo fictício. Todos suportam os mesmos discos e a região. Valores são limites inclusivos.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"SKUs","table":[["SKU","vCPU","GiB","Discos de dados","UC"],["A","2","8","4","10"],["B","4","8","8","14"],["C","2","16","8","16"],["D","4","16","16","24"]]}],
+      [{"label":"Scenario","text":"For one VM choose the cheapest eligible SKU in this fictional catalog. Disk types and region match. Limits are inclusive.","credit":"Apply only the changes stated in this question."},{"label":"SKUs","table":[["SKU","vCPU","GiB","Data disks","CU"],["A","2","8","4","10"],["B","4","8","8","14"],["C","2","16","8","16"],["D","4","16","16","24"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"],["D","D"]],
+    "questions": [
+      {"id":"R51","text":["Qual SKU atende a *3 vCPU, 8 GiB e 4 discos de dados*?","Which SKU supports *3 vCPU, 8 GiB and 4 data disks*?"],"why":["C tem memória extra mas apenas duas vCPU.","C has spare memory but only two vCPUs."],"answer":[1]},
+      {"id":"R52","text":["Qual SKU atende a *2 vCPU, 12 GiB e 6 discos*?","Which SKU supports *2 vCPU, 12 GiB and 6 disks*?"],"why":["B não atinge 12 GiB e D custa mais.","B falls short of 12 GiB and D costs more."],"answer":[2]},
+      {"id":"R53","text":["Qual SKU atende a *2 vCPU, 8 GiB e 9 discos*?","Which SKU supports *2 vCPU, 8 GiB and 9 disks*?"],"why":["O nono disco elimina as duas opções intermediárias.","A ninth disk eliminates both midrange options."],"answer":[3]},
+      {"id":"R54","text":["Qual SKU atende a *2 vCPU, 8 GiB e 4 discos*?","Which SKU supports *2 vCPU, 8 GiB and 4 disks*?"],"why":["A satisfaz os três limites exatamente.","A meets all three limits exactly."],"answer":[0]},
+      {"id":"R55","text":["Qual SKU atende a *2 vCPU, 8 GiB e 8 discos*?","Which SKU supports *2 vCPU, 8 GiB and 8 disks*?"],"why":["B e C aceitam oito discos. B economiza duas UC.","B and C handle eight disks. B saves two CU."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Computação",
+    "name": "Farol • VMSS",
+    "title": ["Farol • VMSS","Farol • VMSS"],
+    "lesson": ["Respeite operadores estritos e limites de capacidade. Cada questão reinicia o estado.","Respect strict operators and capacity bounds. Each question resets state."],
+    "tabs": [
+      [{"label":"Cenário","text":"VMSS com quatro instâncias, mínimo 2 e máximo 6. A média já cobre toda a janela. Avalie um ciclo isolado com cooldown encerrado e sem outras regras.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Autoscale","table":[["Regra","CPU média","Alteração"],["out","> 75%","+2"],["in","< 25%","−1"]]}],
+      [{"label":"Scenario","text":"VMSS with four instances, minimum 2 and maximum 6. The average covers the entire window. Evaluate one isolated cycle after cooldown with no other rules.","credit":"Apply only the changes stated in this question."},{"label":"Autoscale","table":[["Rule","Average CPU","Change"],["out","> 75%","+2"],["in","< 25%","−1"]]}]
+    ],
+    "choices": [["2","2"],["3","3"],["4","4"],["5","5"],["6","6"]],
+    "questions": [
+      {"id":"R56","text":["Quantas instâncias a regra solicita após aplicar os limites com *CPU a 80%*?","How many instances are targeted after enforcing bounds with *80% CPU*?"],"why":["Somar duas a quatro alcança o teto.","Adding two to four reaches the ceiling."],"answer":[4]},
+      {"id":"R57","text":["Quantas instâncias a regra solicita após aplicar os limites com *CPU exatamente em 75%*?","How many instances are targeted after enforcing bounds with *CPU exactly at 75%*?"],"why":["Igualdade não satisfaz o operador maior que.","Equality fails a strict greater-than test."],"answer":[2]},
+      {"id":"R58","text":["Quantas instâncias a regra solicita após aplicar os limites com *CPU a 20%*?","How many instances are targeted after enforcing bounds with *20% CPU*?"],"why":["A redução é de uma instância por ciclo.","Scale-in removes one instance per cycle."],"answer":[1]},
+      {"id":"R59","text":["Quantas instâncias a regra solicita após aplicar os limites com *duas instâncias iniciais e CPU a 15%*?","How many instances are targeted after enforcing bounds with *two initial instances and 15% CPU*?"],"why":["O mínimo impede reduzir para uma.","The minimum prevents dropping to one."],"answer":[0]},
+      {"id":"R60","text":["Quantas instâncias a regra solicita após aplicar os limites com *três instâncias iniciais e CPU a 85%*?","How many instances are targeted after enforcing bounds with *three initial instances and 85% CPU*?"],"why":["Três mais duas ainda fica abaixo do máximo.","Three plus two is still below the maximum."],"answer":[3]}
+    ]
+  },
+  {
+    "topic": "Computação",
+    "name": "Caju • App Service",
+    "title": ["Caju • App Service","Caju • App Service"],
+    "lesson": ["Conteúdo e configurações comuns trocam de lugar. Configurações fixas acompanham o slot.","Content and ordinary settings swap. Sticky settings stay with the slot."],
+    "tabs": [
+      [{"label":"Cenário","text":"App Service Standard. O swap completo entre staging e production termina com sucesso. Só DB está marcado como configuração de slot. Sem substituições externas.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Slots","table":[["Slot","Build","DB","COLOR"],["production","v1","main","blue"],["staging","v2","test","green"]]}],
+      [{"label":"Scenario","text":"Standard App Service. A full swap between staging and production succeeds. Only DB is a slot setting. No external overrides.","credit":"Apply only the changes stated in this question."},{"label":"Slots","table":[["Slot","Build","DB","COLOR"],["production","v1","main","blue"],["staging","v2","test","green"]]}]
+    ],
+    "choices": [["v1","v1"],["v2","v2"],["main","main"],["test","test"],["blue","blue"],["green","green"]],
+    "questions": [
+      {"id":"R61","text":["Após o swap, qual o valor de *Build em produção*?","After the swap what is the value of *Build in production*?"],"why":["A versão preparada v2 passa a atender o tráfego principal.","Staged build v2 serves production."],"answer":[1]},
+      {"id":"R62","text":["Após o swap, qual o valor de *DB em produção*?","After the swap what is the value of *DB in production*?"],"why":["O vínculo ao slot preserva main.","The slot binding preserves main."],"answer":[2]},
+      {"id":"R63","text":["Após o swap, qual o valor de *COLOR em staging*?","After the swap what is the value of *COLOR in staging*?"],"why":["A configuração comum blue acompanha v1.","Ordinary setting blue follows v1."],"answer":[4]},
+      {"id":"R64","text":["Após o swap, qual o valor de *COLOR em staging se também for marcado como fixo*?","After the swap what is the value of *COLOR in staging if also marked sticky*?"],"why":["Com a nova marcação green fica em staging.","The additional sticky setting keeps green in staging."],"answer":[5]},
+      {"id":"R65","text":["Após o swap, qual o valor de *DB em produção se remover a marcação antes da troca*?","After the swap what is the value of *DB in production if unmarked before swapping*?"],"why":["Sem fixação, test acompanha o código de staging.","Without stickiness, test follows the staged code."],"answer":[3]}
+    ]
+  },
+  {
+    "topic": "Computação",
+    "name": "Delta • Container Apps",
+    "title": ["Delta • Container Apps","Delta • Container Apps"],
+    "lesson": ["Pesos governam o endereço do aplicativo. Um endereço de rótulo aponta diretamente para uma revisão.","Weights govern the app URL. A label URL targets a revision directly."],
+    "tabs": [
+      [{"label":"Cenário","text":"Modo de revisões múltiplas. Pesos por nome fixo, sem afinidade. Use a distribuição esperada de 2.000 solicitações ao endereço do aplicativo. Todas as revisões estão prontas.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Revisões","table":[["Revisão","Peso","Rótulo"],["r1","70%","stable"],["r2","30%","pilot"],["r3","0%","demo"]]}],
+      [{"label":"Scenario","text":"Multiple revision mode. Fixed named weights, no affinity. Use the expected distribution of 2,000 requests to the app URL. All revisions are ready.","credit":"Apply only the changes stated in this question."},{"label":"Revisions","table":[["Revision","Weight","Label"],["r1","70%","stable"],["r2","30%","pilot"],["r3","0%","demo"]]}]
+    ],
+    "choices": [["0","0"],["200","200"],["600","600"],["1000","1000"],["1400","1400"],["2000","2000"]],
+    "questions": [
+      {"id":"R66","text":["Quantas requisições se esperam em *r2 com o tráfego atual*?","How many requests should reach *r2 at current weights*?"],"why":["Trinta por cento de 2.000 são 600.","Thirty percent of 2,000 is 600."],"answer":[2]},
+      {"id":"R67","text":["Quantas requisições se esperam em *r3 pelo endereço comum*?","How many requests should reach *r3 through the shared URL*?"],"why":["O peso zero exclui r3 do balanceamento comum.","Zero weight excludes r3 from common balancing."],"answer":[0]},
+      {"id":"R68","text":["Quantas requisições se esperam em *r3 se todas usarem a URL do rótulo demo*?","How many requests should reach *r3 if all use the demo label URL*?"],"why":["O rótulo direciona o lote inteiro para r3.","The label directs the whole batch to r3."],"answer":[5]},
+      {"id":"R69","text":["Quantas requisições se esperam em *r2 com pesos 60/10/30*?","How many requests should reach *r2 with weights 60/10/30*?"],"why":["A segunda revisão recebe um décimo do total.","The second revision receives a tenth."],"answer":[1]},
+      {"id":"R70","text":["Quantas requisições se esperam em *r1 se transferir 20 pontos de r1 para r3*?","How many requests should reach *r1 after moving 20 points from r1 to r3*?"],"why":["A fatia de r1 cai de 70% para 50%.","The r1 share drops from 70% to 50%."],"answer":[3]}
+    ]
+  },
+  {
+    "topic": "Redes virtuais",
+    "name": "Serra • Rotas",
+    "title": ["Serra • Rotas","Serra • Routes"],
+    "lesson": ["Compare primeiro o tamanho do prefixo. A preferência entre origens desempata prefixos idênticos.","Compare prefix length first. Source preference breaks equal-prefix ties."],
+    "tabs": [
+      [{"label":"Cenário","text":"Uma NIC tem as rotas ativas indicadas. Sem service endpoints e sem outras rotas aplicáveis. Selecione o próximo salto lógico.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Rotas efetivas","table":[["Prefixo","Origem","Próximo salto"],["0.0.0.0/0","UDR","FW"],["10.8.0.0/16","BGP","VPN"],["10.8.4.0/24","UDR","NVA"],["10.8.4.128/25","UDR","None"]]}],
+      [{"label":"Scenario","text":"A NIC has the active routes shown. No service endpoints or other applicable routes. Select the logical next hop.","credit":"Apply only the changes stated in this question."},{"label":"Effective routes","table":[["Prefix","Source","Next hop"],["0.0.0.0/0","UDR","FW"],["10.8.0.0/16","BGP","VPN"],["10.8.4.0/24","UDR","NVA"],["10.8.4.128/25","UDR","None"]]}]
+    ],
+    "choices": [["FW","FW"],["VPN","VPN"],["NVA","NVA"],["None","None"]],
+    "questions": [
+      {"id":"R71","text":["Qual o próximo salto para *10.8.4.200*?","Which next hop is used for *10.8.4.200*?"],"why":["O /25 descarta a metade superior do /24.","The /25 drops the upper half of the /24."],"answer":[3]},
+      {"id":"R72","text":["Qual o próximo salto para *10.8.4.127*?","Which next hop is used for *10.8.4.127*?"],"why":["127 ainda está fora do intervalo de descarte.","127 is outside the drop range."],"answer":[2]},
+      {"id":"R73","text":["Qual o próximo salto para *10.8.5.20*?","Which next hop is used for *10.8.5.20*?"],"why":["O /16 aprendido é mais específico que a rota padrão.","The learned /16 is more specific than the default."],"answer":[1]},
+      {"id":"R74","text":["Qual o próximo salto para *8.8.8.8*?","Which next hop is used for *8.8.8.8*?"],"why":["Só a rota padrão corresponde ao destino externo.","Only the default matches this external address."],"answer":[0]},
+      {"id":"R75","text":["Qual o próximo salto para *10.8.4.80 após remover a UDR /24*?","Which next hop is used for *10.8.4.80 after removing the /24 UDR*?"],"why":["Sem o /24, o /25 não cobre .80 e resta o /16.","Without the /24, .80 misses the /25 and falls to the /16."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Redes virtuais",
+    "name": "Maré • NSG",
+    "title": ["Maré • NSG","Maré • NSG"],
+    "lesson": ["Na entrada, a sub-rede é avaliada antes da NIC. A primeira correspondência encerra a avaliação de cada NSG.","Inbound subnet rules run before NIC rules. The first match ends each NSG evaluation."],
+    "tabs": [
+      [{"label":"Cenário","text":"Conexões novas entre VMs da mesma VNet. Sem outras regras personalizadas. O destino tem NSG na sub-rede S e na NIC N. Saída liberada.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Inbound TCP","table":[["NSG","Prioridade","Porta","Ação"],["S","100","443","Allow"],["S","200","*","Deny"],["N","110","443","Deny"],["N","200","*","Allow"]]}],
+      [{"label":"Scenario","text":"New connections between VMs in the same VNet. No other custom rules. Destination has subnet NSG S and NIC NSG N. Outbound allowed.","credit":"Apply only the changes stated in this question."},{"label":"Inbound TCP","table":[["NSG","Priority","Port","Action"],["S","100","443","Allow"],["S","200","*","Deny"],["N","110","443","Deny"],["N","200","*","Allow"]]}]
+    ],
+    "choices": [["Permitido","Allowed"],["Negado em S","Denied at S"],["Negado em N","Denied at N"]],
+    "questions": [
+      {"id":"R76","text":["Qual resultado para *TCP 443*?","What happens for *TCP 443*?"],"why":["S aceita 443, mas N bloqueia em 110.","S accepts 443 but N blocks at 110."],"answer":[2]},
+      {"id":"R77","text":["Qual resultado para *TCP 80*?","What happens for *TCP 80*?"],"why":["S bloqueia em 200 antes da NIC.","S blocks at 200 before the NIC."],"answer":[1]},
+      {"id":"R78","text":["Qual resultado para *TCP 443 após excluir N/110*?","What happens for *TCP 443 after deleting N/110*?"],"why":["N passa a alcançar a permissão em 200.","N now reaches its allow at 200."],"answer":[0]},
+      {"id":"R79","text":["Qual resultado para *TCP 443 ao mudar S/100 para 300*?","What happens for *TCP 443 after moving S/100 to 300*?"],"why":["A negação em 200 ganha precedência sobre 300.","Deny at 200 takes precedence over 300."],"answer":[1]},
+      {"id":"R80","text":["Qual resultado para *TCP 22 ao adicionar Allow 22 em S/150*?","What happens for *TCP 22 after adding Allow 22 at S/150*?"],"why":["A nova regra antecede a negação e N aceita 22.","The new rule precedes deny and N accepts 22."],"answer":[0]}
+    ]
+  },
+  {
+    "topic": "Redes virtuais",
+    "name": "Ponte • Endereçamento",
+    "title": ["Ponte • Endereçamento","Ponte • Addressing"],
+    "lesson": ["O Azure reserva cinco endereços por sub-rede IPv4. Conte endereços, não apenas VMs.","Azure reserves five addresses per IPv4 subnet. Count addresses, not just VMs."],
+    "tabs": [
+      [{"label":"Cenário","text":"VNet 10.20.0.0/22 vazia. São propostas alternativas alinhadas no início da rede. Selecione sempre a menor sub-rede IPv4 de uso geral suficiente. Conte IPs privados de NIC adicionais.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Subnets","table":[["Plano","Prefixo"],["A","/28"],["B","/27"],["C","/26"],["D","/25"],["E","/24"]]}],
+      [{"label":"Scenario","text":"Empty 10.20.0.0/22 VNet. Alternative proposals start at the network boundary. Choose the smallest sufficient general-purpose IPv4 subnet. Count additional private NIC IPs.","credit":"Apply only the changes stated in this question."},{"label":"Subnets","table":[["Plan","Prefix"],["A","/28"],["B","/27"],["C","/26"],["D","/25"],["E","/24"]]}]
+    ],
+    "choices": [["/28","/28"],["/27","/27"],["/26","/26"],["/25","/25"],["/24","/24"]],
+    "questions": [
+      {"id":"R81","text":["Qual prefixo comporta *11 IPs privados*?","Which prefix accommodates *11 private IPs*?"],"why":["De 16 endereços restam exatamente 11.","Sixteen addresses leave exactly eleven."],"answer":[0]},
+      {"id":"R82","text":["Qual prefixo comporta *12 IPs privados*?","Which prefix accommodates *12 private IPs*?"],"why":["O décimo segundo IP excede o /28. O /27 oferece 27.","The twelfth IP exceeds /28. A /27 offers 27."],"answer":[1]},
+      {"id":"R83","text":["Qual prefixo comporta *14 VMs com dois IPs cada*?","Which prefix accommodates *14 VMs with two IPs each*?"],"why":["28 ultrapassa 27 por um endereço.","28 exceeds 27 by one address."],"answer":[2]},
+      {"id":"R84","text":["Qual prefixo comporta *60 VMs com um IP cada*?","Which prefix accommodates *60 VMs with one IP each*?"],"why":["Um /26 deixa apenas 59 utilizáveis.","A /26 leaves only 59 usable."],"answer":[3]},
+      {"id":"R85","text":["Qual prefixo comporta *62 VMs com dois IPs cada*?","Which prefix accommodates *62 VMs with two IPs each*?"],"why":["São 124 IPs. Um /25 fornece 123.","124 IPs are needed. A /25 provides 123."],"answer":[4]}
+    ]
+  },
+  {
+    "topic": "Redes virtuais",
+    "name": "Orla • DNS privado",
+    "title": ["Orla • DNS privado","Orla • Private DNS"],
+    "lesson": ["Resolução via link e registro automático são capacidades separadas. O peering não propaga o vínculo DNS.","Link-based resolution and autoregistration are separate. Peering does not propagate DNS links."],
+    "tabs": [
+      [{"label":"Cenário","text":"Três VNets usam o DNS do Azure sem encaminhadores. Há peering A–B e B–C. A zona privada orla.internal contém api. Não há DNS público para esse nome.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Links","table":[["VNet","Vínculo de zona","Registro automático"],["A","sim","sim"],["B","sim","não"],["C","não","—"]]}],
+      [{"label":"Scenario","text":"Three VNets use Azure DNS without forwarders. A–B and B–C are peered. Private zone orla.internal contains api. There is no public record.","credit":"Apply only the changes stated in this question."},{"label":"Links","table":[["VNet","Zone link","Auto registration"],["A","yes","yes"],["B","yes","no"],["C","no","—"]]}]
+    ],
+    "choices": [["A","A"],["B","B"],["C","C"]],
+    "questions": [
+      {"id":"R86","text":["Quais redes atendem ao requisito de *resolver api.orla.internal agora*?","Which networks satisfy the requirement to *resolve api.orla.internal now*?"],"why":["Os dois links permitem consulta mesmo sem registro automático em B.","Both links support queries despite autoregistration being off in B."],"answer":[0,1]},
+      {"id":"R87","text":["Quais redes atendem ao requisito de *registrar automaticamente novas VMs agora*?","Which networks satisfy the requirement to *automatically register new VMs now*?"],"why":["Só A tem registro automático ativo.","Only A has autoregistration enabled."],"answer":[0]},
+      {"id":"R88","text":["Quais redes atendem ao requisito de *receber um link ainda inexistente para resolver api*?","Which networks satisfy the requirement to *receive a missing link to resolve api*?"],"why":["C precisa de vínculo próprio ou de um encaminhador.","C needs a direct link or a forwarder."],"answer":[2]},
+      {"id":"R89","text":["Quais redes atendem ao requisito de *resolver api após excluir somente o link A*?","Which networks satisfy the requirement to *resolve api after removing only link A*?"],"why":["A perde o vínculo e o peering não substitui o link.","A loses its link and peering cannot replace it."],"answer":[1]},
+      {"id":"R90","text":["Quais redes atendem ao requisito de *registrar VMs após criar link de C com registro ativo*?","Which networks satisfy the requirement to *register VMs after linking C with registration enabled*?"],"why":["O novo link habilita C e preserva a configuração de A.","The new link enables C while retaining A’s configuration."],"answer":[0,2]}
+    ]
+  },
+  {
+    "topic": "Monitoramento e recuperação",
+    "name": "Rumo • Azure Monitor",
+    "title": ["Rumo • Azure Monitor","Rumo • Azure Monitor"],
+    "lesson": ["Use a janela e a agregação configuradas antes de avaliar o limiar.","Apply the configured window and aggregation before checking the threshold."],
+    "tabs": [
+      [{"label":"Cenário","text":"Regra de alerta avaliada uma vez às 12h05 sobre as cinco amostras de CPU da VM, uma por minuto. Condição inicial Average > 70. Sem lacunas.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Métricas","table":[["UTC","CPU"],["12:00","40%"],["12:01","60%"],["12:02","80%"],["12:03","90%"],["12:04","80%"]]}],
+      [{"label":"Scenario","text":"Alert rule evaluated once at 12:05 over the five VM CPU samples, one per minute. Initial condition Average > 70. No gaps.","credit":"Apply only the changes stated in this question."},{"label":"Metrics","table":[["UTC","CPU"],["12:00","40%"],["12:01","60%"],["12:02","80%"],["12:03","90%"],["12:04","80%"]]}]
+    ],
+    "choices": [["40%","40%"],["60%","60%"],["70%","70%"],["80%","80%"],["90%","90%"]],
+    "questions": [
+      {"id":"R91","text":["Qual valor será comparado ao limite com *a regra original*?","Which value is compared to the threshold with *the original rule*?"],"why":["350 dividido por cinco dá 70. A condição estrita não dispara.","350 divided by five equals 70. The strict condition stays false."],"answer":[2]},
+      {"id":"R92","text":["Qual valor será comparado ao limite com *Maximum em cinco minutos*?","Which value is compared to the threshold with *Maximum over five minutes*?"],"why":["O pico das 12h03 determina o máximo.","The 12:03 peak determines the maximum."],"answer":[4]},
+      {"id":"R93","text":["Qual valor será comparado ao limite com *Minimum em cinco minutos*?","Which value is compared to the threshold with *Minimum over five minutes*?"],"why":["A primeira amostra é o piso da janela.","The first sample is the window minimum."],"answer":[0]},
+      {"id":"R94","text":["Qual valor será comparado ao limite com *Minimum apenas nos três minutos finais*?","Which value is compared to the threshold with *Minimum over only the last three minutes*?"],"why":["80, 90 e 80 têm mínimo de 80.","80, 90 and 80 have a minimum of 80."],"answer":[3]},
+      {"id":"R95","text":["Qual valor será comparado ao limite com *Average apenas nos três primeiros minutos*?","Which value is compared to the threshold with *Average over only the first three minutes*?"],"why":["O início da série soma 180 em três pontos.","The first three points total 180."],"answer":[1]}
+    ]
+  },
+  {
+    "topic": "Monitoramento e recuperação",
+    "name": "Jatobá • Azure Backup",
+    "title": ["Jatobá • Azure Backup","Jatobá • Azure Backup"],
+    "lesson": ["Use o início do incidente como corte. Consistência do aplicativo é uma restrição adicional.","Use incident onset as the cutoff. Application consistency is an additional constraint."],
+    "tabs": [
+      [{"label":"Cenário","text":"Às 11h foi detectada corrupção na VM. Escolha o ponto íntegro mais recente anterior ao início da corrupção que satisfaça a consistência pedida. Todos os horários são UTC do mesmo dia.","credit":"Considere apenas as mudanças descritas nesta questão."},{"label":"Recovery points","table":[["ID","UTC","Consistência"],["P1","06:00","Application"],["P2","08:00","Crash"],["P3","09:00","Application"],["P4","10:00","Crash"]]}],
+      [{"label":"Scenario","text":"At 11:00 corruption was detected on a VM. Pick the latest intact point strictly before corruption started meeting the consistency requirement. Times are UTC on the same day.","credit":"Apply only the changes stated in this question."},{"label":"Recovery points","table":[["ID","UTC","Consistency"],["P1","06:00","Application"],["P2","08:00","Crash"],["P3","09:00","Application"],["P4","10:00","Crash"]]}]
+    ],
+    "choices": [["P1","P1"],["P2","P2"],["P3","P3"],["P4","P4"],["Nenhum","None"]],
+    "questions": [
+      {"id":"R96","text":["Qual ponto restaurar com *início 10h20 e qualquer consistência*?","Which point should you restore with *onset at 10:20 and either consistency*?"],"why":["P4 antecede o incidente em 20 minutos.","P4 predates the incident by 20 minutes."],"answer":[3]},
+      {"id":"R97","text":["Qual ponto restaurar com *início 10h20 e consistência de aplicativo obrigatória*?","Which point should you restore with *onset at 10:20 and application consistency required*?"],"why":["P4 é mais novo, mas só P3 atende entre os dois últimos.","P4 is newer but only P3 of the last two qualifies."],"answer":[2]},
+      {"id":"R98","text":["Qual ponto restaurar com *início 09h00 e qualquer consistência*?","Which point should you restore with *onset at 09:00 and either consistency*?"],"why":["P3 coincide com o corte. P2 é estritamente anterior.","P3 hits the cutoff. P2 is strictly earlier."],"answer":[1]},
+      {"id":"R99","text":["Qual ponto restaurar com *início 08h50 e consistência de aplicativo obrigatória*?","Which point should you restore with *onset at 08:50 and application consistency required*?"],"why":["P2 só garante consistência de falha. Resta P1.","P2 provides crash consistency only. P1 remains."],"answer":[0]},
+      {"id":"R100","text":["Qual ponto restaurar com *início 05h40, sem restrição de consistência*?","Which point should you restore with *onset at 05:40 with no consistency constraint*?"],"why":["Todos os pontos listados são posteriores à corrupção.","All available points postdate corruption."],"answer":[4]}
+    ]
+  }
+]

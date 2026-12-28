@@ -1,0 +1,58 @@
+{
+  "AZ-104": [
+    "Delegue acesso sem ampliar o escopo",
+    0,
+    "Microsoft Azure",
+    "A equipe de auditoria precisa consultar um grupo de recursos. Configure o acesso e teste o que ela pode fazer.",
+    "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal"
+  ],
+  "AZ-305": [
+    "Ensaie a recuperação de uma aplicação",
+    2,
+    "Azure Site Recovery",
+    "Simule uma indisponibilidade, recupere a aplicação em uma rede isolada e comprove os prazos de recuperação.",
+    "https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-tutorial-dr-drill"
+  ],
+  "AZ-400": [
+    "Proteja a branch main",
+    1,
+    "Azure DevOps",
+    "Um erro no frete chegou à produção. Configure as políticas da main, investigue o pipeline e entregue a correção.",
+    "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies?view=azure-devops"
+  ],
+  "AI-103": [
+    "Corrija a busca de um agente",
+    1,
+    "Microsoft Foundry",
+    "O agente está citando uma política antiga. Ajuste a busca híbrida, isole os dados de cada cliente e avalie as respostas.",
+    "https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview"
+  ],
+  "AB-100": [
+    "Automatize a aprovação de reembolsos",
+    1,
+    "Power Automate",
+    "Monte o fluxo com aprovação humana e teste se uma tentativa repetida pode duplicar o pagamento.",
+    "https://learn.microsoft.com/en-us/power-automate/modern-approvals"
+  ],
+  "AZ-401": [
+    "Oriente e revise o GitHub Copilot",
+    0,
+    "GitHub Copilot",
+    "Prepare instruções do repositório, revise uma sugestão de código e valide a alteração antes do merge.",
+    "https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot"
+  ],
+  "GH-900": [
+    "Da issue ao Pull Request",
+    2,
+    "GitHub",
+    "Registre um bug, faça a correção em outra branch e feche a issue pelo Pull Request.",
+    "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
+  ],
+  "SFPC": [
+    "Conduza uma Sprint de produto",
+    2,
+    "Quadro Scrum",
+    "Organize o trabalho com a equipe, responda a um impedimento e inspecione o incremento na Sprint Review.",
+    "https://scrumguides.org/scrum-guide.html"
+  ]
+}

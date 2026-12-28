@@ -41,6 +41,25 @@ def icon_frames():
         frames[width or 256]=ico[offset:offset+length]
     return frames
 
+def visual_studio(web,logo):
+    folder=web/'visual'
+    shell='<style>'+read(folder/'editor.css')+'</style>'+read(folder/'shell.html')
+    parts=['const visualLabs=(()=>{','const shell='+dumps(shell)]
+    parts.extend(read(folder/name) for name in ('projeto.js','integracao.js','ia.js'))
+    parts.extend(['function mount(document,bridge){',read(folder/'editor.js').replace('__VISUAL_LOGO__',logo),
+                  read(folder/'prints.js'),read(folder/'comandos.js'),'}','return {init,storeCourse,editor,open,clean,progress}','})()'])
+    return '\n'.join(parts)
+
+def workshops(web,logo):
+    folder=web/'pratica'
+    shell='<style>'+read(folder/'estilo.css')+'</style>'+read(folder/'shell.html').replace('__SINAPSE__',logo)
+    engine=read(folder/'motor.js').replace('__SCENARIOS__','\n'.join(read(p) for p in sorted((folder/'missoes').glob('*.js'))))
+    return (read(folder/'base.js').replace('__WORKSHOP_CATALOG__',dumps(js(folder/'catalogo.json')))
+            .replace('__WORKSHOP_SHELL__',dumps(shell))
+            .replace('__EDITOR__',read(folder/'editor.js'))
+            .replace('__WORKSHOP_SAMPLE__',dumps(js(folder/'Central-de-servicos.rocketneuro')['exam']['labs'][0]))
+            .replace('__AZ400__',read(folder/'devops.js')).replace('__ENGINE__',engine))
+
 def render(dataset):
     web=APP/'web'
     # Os dois módulos só são carregados na leitura de PDF. Mantemos o HTML portátil.
@@ -48,7 +67,7 @@ def render(dataset):
     assets=web/'rocket'
     def uri(name,mime):
         return 'data:'+mime+';base64,'+base64.b64encode((assets/name).read_bytes()).decode('ascii')
-    styles='\n'.join(read(web/x) for x in ['style.css','temas.css','documentos.css','laboratorios.css','rocket.css','formatos.css','conquistas.css'])
+    styles='\n'.join(read(web/x) for x in ['style.css','temas.css','documentos.css','laboratorios.css','rocket.css','formatos.css','referencias.css','simulado.css','conquistas.css'])
     images=''.join(f'--{p.stem}:url({uri(p.name,"image/webp")});' for p in sorted(assets.glob('*.webp')))
     source=source.replace('__CSS__',styles.replace('__FONT__',uri('manrope.ttf','font/ttf'))+'\n:root{'+images+'}')
     notices=[ROOT/'LICENSE',assets/'Manrope-OFL.txt',assets/'Lucide-LICENSE.txt',APP/'vendor/pdfjs/LICENSE']
@@ -67,11 +86,38 @@ def render(dataset):
     for size in (16,32,256):
         image=base64.b64encode(frames[size]).decode('ascii')
         source=source.replace(f'__ICON_{size}__','data:image/png;base64,'+image)
-    source=source.replace('__MANAGER__','\n'.join(read(web/x) for x in ['bancos.js','importar-formatos.js','editor-formatos.js','gerenciar.js','documentos.js']))
-    languages=read(web/'idiomas.js').replace('__LABELS__',dumps(js(web/'en-US.json'))).replace('__CONTENT__',dumps(js(web/'conteudo-idiomas.json')))
+    source=source.replace('__MANAGER__','\n'.join(read(web/x) for x in ['bancos.js','importar-formatos.js','referencias.js','editor-formatos.js','gerenciar.js','documentos.js']))
+    content=js(web/'conteudo-idiomas.json')
+    for exam in dataset['exams']:
+        folder=CERT/exam['id']
+        if (folder/'variacoes.json').exists():
+            target=content[exam['id']]
+            target['exhibitSets'],translated=variations(folder,1)
+            for q in translated:
+                assert q['id'] not in target['qs']
+                target['qs'][q['id']]={k:q[k] for k in ('text','rows','clues','meaning','result','memo','take')}
+        extra=CERT/exam['id']/'cenarios.en-US.json'
+        if not extra.exists():continue
+        additions=js(extra)
+        target=content[exam['id']]
+        originals={q['id']:q for q in exam['qs'] if q.get('exhibitSet')}
+        assert originals.keys()==additions['qs'].keys()
+        assert {s['name'] for s in exam['exhibitSets']}=={s['name'] for s in additions['exhibitSets']}
+        lessons={q['tema']:target['qs'][q['id']]['take'] for q in exam['qs'] if q['id'] in target['qs']}
+        for key,variant in additions['qs'].items():
+            original=originals[key]
+            assert [(len(o),k) for _,o,k in original['rows']]==[(len(o),k) for _,o,k in variant['rows']],key
+            assert all(v in variant['text'] for _,v in variant['clues'])
+            variant['take']=lessons[original['tema']]
+        target['qs'].update(additions['qs'])
+        target['exhibitSets']=additions['exhibitSets']
+    languages=read(web/'idiomas.js').replace('__LABELS__',dumps(js(web/'en-US.json'))).replace('__CONTENT__',dumps(content))
     medals=read(web/'medalhas.js').replace('__MEDAL_SKIN__',uri('p0.webp','image/webp'))
-    source=source.replace('__JS__','\n'.join([languages,read(web/'estudo.js'),read(web/'formatos.js'),medals,read(web/'conquistas.js')]))
-    source=source.replace('__LABS__',read(CERT/'AZ-104/laboratorios.js')+'\n'+read(web/'laboratorios.js')+'\n'+read(web/'cenarios.js')+'\n'+read(web/'atlas-labs.js')+'\n'+read(web/'trilhas.js')+'\n'+read(web/'revisao.js'))
+    source=source.replace('__JS__','\n'.join([languages,read(web/'estudo.js'),read(web/'formatos.js'),read(web/'simulado.js'),medals,read(web/'conquistas.js')]))
+    source=source.replace('__LABS__','\n'.join([read(CERT/'AZ-104/laboratorios.js'),
+        visual_studio(web,uri('sinapse.svg','image/svg+xml'))+';',
+        workshops(web,uri('sinapse.svg','image/svg+xml')),
+        *(read(web/p) for p in ['laboratorios.js','cenarios.js','atlas-labs.js','trilhas.js','revisao.js'])]))
     for token,file in [('__PDFMAIN__','pdf.min.mjs'),('__PDFWORKER__','pdf.worker.min.mjs')]:
         source=source.replace(token,base64.b64encode((APP/'vendor/pdfjs'/file).read_bytes()).decode())
     source=source.replace('__ACTIONS__',read(web/'acoes.js')).replace('__DATA__',dumps(dataset))
@@ -140,8 +186,10 @@ def create(html_only=False,make_zip=False,web_zip=False):
     if web_zip:return hostgator(html)
     if html_only:return
     from az104 import portable
-    from formatos import sample
-    banks={'Formatos.rocketneuro':sample(dataset).encode(),'AZ-104.rocketneuro':portable().encode()}
+    from formatos import sample,reference_sample
+    banks={'Formatos.rocketneuro':sample(dataset).encode(),'AZ-104.rocketneuro':portable().encode(),
+           'Referencias.rocketneuro':reference_sample(dataset).encode(),
+           'Central-de-servicos.rocketneuro':(APP/'web/pratica/Central-de-servicos.rocketneuro').read_bytes()}
     check_files(banks)
     for name,content in banks.items():(OUT/name).write_bytes(content)
     win=native(html)
@@ -156,7 +204,7 @@ def create(html_only=False,make_zip=False,web_zip=False):
     notice='Cada pessoa deve usar o próprio perfil do Windows.'
     files['ROTEIRO-AZ-104.md']=read(CERT/'AZ-104/ROTEIRO.md').replace('\n','\r\n').encode('utf-8-sig')
     files['CONECTORES.txt']=read(ROOT/'CONECTORES.txt').replace('\n','\r\n').encode('utf-8-sig')
-    files['LEIA-ME.txt']=('RocketNeuro 1.12.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
+    files['LEIA-ME.txt']=('RocketNeuro 1.13.0 | '+edition+'\n'+notice+'\n\n'+read(APP/'leia-me.txt')+'\n\n'+'\n'.join(contents)).replace('\n','\r\n').encode('utf-8-sig')
     check_files(files)
     ordered=sorted(files.items(),key=lambda pair:pair[0]!='RocketNeuro.exe')
     for path,b in ordered:

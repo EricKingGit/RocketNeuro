@@ -1,0 +1,3185 @@
+{
+ "exhibitSets": [
+  {
+   "name": "Oficina • Fluxo de trabalho",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "Azure Boards está conectado ao repositório GitHub oficina/api. As datas são de março, sempre às 09h. Conte dias corridos e desconsidere fins de semana apenas se solicitado. Os itens não foram reabertos."
+    },
+    {
+     "label": "Histórico",
+     "table": [
+      [
+       "Item",
+       "Criado",
+       "Ativo",
+       "Concluído"
+      ],
+      [
+       "481",
+       "01/03",
+       "05/03",
+       "08/03"
+      ],
+      [
+       "482",
+       "02/03",
+       "03/03",
+       "09/03"
+      ],
+      [
+       "483",
+       "03/03",
+       "04/03",
+       "07/03"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Boreal • Governança de PRs",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "Azure Repos Git. A equipe não tem permissões de bypass. A validação automática obrigatória está na branch de destino. Não existem outros gatilhos de push. Um serviço HTTPS externo precisa receber eventos sem consultar o projeto periodicamente."
+    },
+    {
+     "label": "Políticas",
+     "table": [
+      [
+       "Propriedade",
+       "main"
+      ],
+      [
+       "Revisores mínimos",
+       "2"
+      ],
+      [
+       "Autor pode contar",
+       "Não"
+      ],
+      [
+       "Último pusher pode contar",
+       "Não"
+      ],
+      [
+       "Após novo push",
+       "Reset all approval votes"
+      ],
+      [
+       "Merge permitido",
+       "Squash"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Farol • Validação contínua",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "O repositório usa Azure Repos Git. A linha main recebe mudanças por PR. As tags locais não foram enviadas ao servidor. O trecho abaixo é a única definição de CI, sem overrides na interface nem políticas de validação."
+    },
+    {
+     "label": "azure-pipelines.yml",
+     "code": "trigger:\n  branches:\n    include: [main]\n  paths:\n    include: [src/**]\npr:\n  branches:\n    include: [main]\n\n# HEAD está em main\n# Versão estável anterior: v3.0.0"
+    }
+   ]
+  },
+  {
+   "name": "Ponte • Azure Pipelines",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "Os jobs estão no mesmo estágio. O agente é hospedado pela Microsoft. O job Pack precisa ler a saída de Build e só pode publicar a partir de main se Build tiver sucesso. Considere as mudanças propostas em cada questão isoladamente."
+    },
+    {
+     "label": "Jobs",
+     "code": "jobs:\n- job: Build\n  steps:\n  - bash: |\n      echo \"##vso[task.setvariable variable=ver;isOutput=true]2.7.4\"\n    name: emit\n- job: Pack\n  dependsOn: Build\n  variables:\n    release: <EXPRESSÃO>\n  condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')\n  steps:\n  - bash: echo \"$(release)\""
+    }
+   ]
+  },
+  {
+   "name": "Órbita • GitHub Actions",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "Repositório público. O arquivo usa apenas o gatilho mostrado. Em cada PR, a lista de arquivos está completa e não há instruções de skip. Outros workflows no mesmo repositório também usam github.ref como grupos de concorrência."
+    },
+    {
+     "label": "ci.yml",
+     "code": "name: verify\non:\n  pull_request:\n    branches: [main]\n    paths: ['api/**']\nconcurrency:\n  group: ${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  test:\n    strategy:\n      matrix:\n        os: [ubuntu-latest, windows-latest]\n        node: [20, 22, 24]\n      fail-fast: true\n    runs-on: ${{ matrix.os }}\n    steps:\n      - run: echo test"
+    }
+   ]
+  },
+  {
+   "name": "Oficina • Pacotes e testes",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "Azure Artifacts usa um upstream autorizado. A identidade de build é Feed Reader. A biblioteca pública Fiscal 2.4.0 segue SemVer. O executor de testes retorna zero mesmo quando o relatório JUnit registra falhas."
+    },
+    {
+     "label": "Qualidade",
+     "code": "- task: PublishTestResults@2\n  inputs:\n    testResultsFormat: JUnit\n    testResultsFiles: '**/junit.xml'\n    failTaskOnFailedTests: false\n    failTaskOnMissingResultsFile: false\n\n# Feed: oficina\n# Views: @Local, @Prerelease, @Release"
+    }
+   ]
+  },
+  {
+   "name": "Horizonte • Produção",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "Dois pipelines YAML consomem o mesmo ambiente prod. O administrador do ambiente controla as verificações. Toda versão executa uma migração obrigatória, em sequência. O App Service possui os slots staging e production."
+    },
+    {
+     "label": "Entrega",
+     "table": [
+      [
+       "Parâmetro",
+       "Valor"
+      ],
+      [
+       "Exclusive lock",
+       "Ativado em prod"
+      ],
+      [
+       "lockBehavior",
+       "runLatest"
+      ],
+      [
+       "21",
+       "Implantando"
+      ],
+      [
+       "22 e 23",
+       "Na fila"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rumo • Agentes internos",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "O pool privado tem acesso à rede do datacenter. As capacidades dos agentes estão cadastradas. A organização tem uma única vaga de paralelismo para agentes próprios e todos estão livres."
+    },
+    {
+     "label": "Pool Fábrica",
+     "table": [
+      [
+       "Agente",
+       "Agent.OS",
+       "SDKCorp"
+      ],
+      [
+       "A1",
+       "Linux",
+       "8"
+      ],
+      [
+       "A2",
+       "Linux",
+       "9"
+      ],
+      [
+       "A3",
+       "Windows_NT",
+       "9"
+      ],
+      [
+       "A4",
+       "Linux",
+       "9"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Atlas • Identidade",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "O workflow GitHub de um repositório público usa o ambiente prod. O Microsoft Entra já confia no emissor e no assunto desse ambiente. O objetivo é autenticar sem credenciais duradouras. O ambiente possui dois revisores."
+    },
+    {
+     "label": "deploy.yml",
+     "code": "permissions:\n  contents: read\njobs:\n  deploy:\n    environment: prod\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: azure/login@v2\n        with:\n          client-id: ${{ vars.CLIENT_ID }}\n          tenant-id: ${{ vars.TENANT_ID }}\n          subscription-id: ${{ vars.SUBSCRIPTION_ID }}"
+    }
+   ]
+  },
+  {
+   "name": "Cais • Operação",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "A API usa Application Insights com amostragem. O recorte para esta análise mostra apenas algumas colunas de AppRequests, que também possui ResultCode. O deploy usa Azure Pipelines e a variável secreta ApiKey."
+    },
+    {
+     "label": "AppRequests",
+     "table": [
+      [
+       "Id",
+       "Success",
+       "ItemCount",
+       "DurationMs"
+      ],
+      [
+       "r1",
+       "true",
+       "80",
+       "120"
+      ],
+      [
+       "r2",
+       "false",
+       "10",
+       "900"
+      ],
+      [
+       "r3",
+       "true",
+       "10",
+       "320"
+      ],
+      [
+       "r4",
+       "false",
+       "1",
+       "4000"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Norte • Métricas de entrega",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "Uma equipe trabalha em um único serviço. Houve 20 implantações na semana, incluindo correções. A tabela lista as únicas ocorrências que exigiram intervenção imediata após uma implantação. Cada linha representa uma implantação distinta. Use a definição DORA de recuperação de implantação com falha."
+    },
+    {
+     "label": "Incidentes",
+     "table": [
+      [
+       "Versão",
+       "Falha",
+       "Restaurada",
+       "Ação"
+      ],
+      [
+       "r17",
+       "09:00",
+       "09:20",
+       "Rollback"
+      ],
+      [
+       "r21",
+       "11:00",
+       "11:40",
+       "Hotfix"
+      ],
+      [
+       "r29",
+       "15:00",
+       "16:30",
+       "Rollback"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Íris • Repositório GitHub",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "Repositório público. As equipes indicadas são visíveis e têm permissão de escrita. O arquivo CODEOWNERS existe em .github na branch de destino. Há uma única aprovação obrigatória e a aprovação de proprietário está habilitada. O PR pronto para revisão altera somente /api/pay/charge.ts."
+    },
+    {
+     "label": "CODEOWNERS",
+     "code": "*                   @iris/core\n/api/               @iris/api\n/api/pay/           @iris/payments @iris/security\n\n# Branch padrão: main\n# Tags de diagnóstico: v5-good, v6-bad"
+    }
+   ]
+  },
+  {
+   "name": "Junco • Manutenção",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "Uma equipe mantém um monorepo. Uma branch local não publicada foi apagada depois de um checkout. O commit ainda existe nos objetos locais e o reflog de HEAD está disponível. O pipeline usa Azure Pipelines com recursos de repositório já autorizados."
+    },
+    {
+     "label": "Fontes",
+     "code": "resources:\n  repositories:\n  - repository: tools\n    type: git\n    name: Infra/Tools\n\nsteps:\n- checkout: tools\n  path: s/tools\n- bash: ./build.sh\n\n# build.sh está apenas na raiz do repositório principal"
+    }
+   ]
+  },
+  {
+   "name": "Lume • Workflows reutilizáveis",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "O time usa GitHub Actions. Uma biblioteca central já contém o job de implantação. O workflow chamador deve executar build, teste e publicação. A versão é calculada pelo passo com id version. Considere a autenticação resolvida."
+    },
+    {
+     "label": "build.yml",
+     "code": "jobs:\n  build:\n    runs-on: ubuntu-latest\n    outputs:\n      tag: ${{ steps.version.outputs.tag }}\n    steps:\n      - id: version\n        run: echo \"tag=v1.8.0\" >> \"$GITHUB_OUTPUT\"\n  test:\n    needs: build\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo tests\n  publish:\n    needs: test\n    # restante omitido"
+    }
+   ]
+  },
+  {
+   "name": "Delta • Infraestrutura como código",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "A assinatura contém um grupo de recursos de teste. O trecho Bicep é implantado como uma única operação nesse grupo. Os dois recursos não são preexistentes. O nome da conta já foi validado e os demais campos estão corretos."
+    },
+    {
+     "label": "main.bicep",
+     "code": "resource store 'Microsoft.Storage/storageAccounts@2023-05-01' = {\n  name: 'stdeltaassets42'\n  location: resourceGroup().location\n  sku: { name: 'Standard_LRS' }\n  kind: 'StorageV2'\n}\nresource blob 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' = {\n  parent: store\n  name: 'default'\n}\noutput storeId string = store.id"
+    }
+   ]
+  },
+  {
+   "name": "Maré • Orquestração YAML",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "Em Azure Pipelines, cada estágio possui um job. Há paralelismo suficiente e todas as execuções têm sucesso, salvo indicação em contrário. As durações são estáveis. A publicação exige tanto Unit quanto Integration."
+    },
+    {
+     "label": "Estágios",
+     "code": "stages:\n- stage: Compile      # 4 min\n  jobs: [{job: C, steps: [{script: echo C}]}]\n- stage: Unit         # 3 min\n  dependsOn: Compile\n  jobs: [{job: U, steps: [{script: echo U}]}]\n- stage: Integration  # 9 min\n  jobs: [{job: I, steps: [{script: echo I}]}]\n- stage: Publish      # 2 min\n  dependsOn: Integration\n  jobs: [{job: P, steps: [{script: echo P}]}]"
+    }
+   ]
+  },
+  {
+   "name": "Estaleiro • Dependências",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "O pipeline Azure Pipelines usa npm ci a partir de um lockfile versionado. O diretório .npm é o cache de pacotes do npm. O agente é novo a cada execução. Os releases públicos seguem SemVer. A configuração npm_config_cache aponta para $(Pipeline.Workspace)/.npm."
+    },
+    {
+     "label": "Cache",
+     "code": "- task: Cache@2\n  inputs:\n    key: '\"npm\" | \"$(Agent.OS)\" | package-lock.json'\n    restoreKeys: |\n      \"npm\" | \"$(Agent.OS)\"\n    path: $(Pipeline.Workspace)/.npm\n    cacheHitVar: NPM_HIT\n- script: npm ci\n\n# Versão publicada: 4.8.3\n# Candidatas: 4.8.4-rc.2 e 4.8.4-rc.10"
+    }
+   ]
+  },
+  {
+   "name": "Linha • Configuração de releases",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "O pipeline usa templates no Azure DevOps. O estágio Prod precisa preservar valores obtidos durante a execução. Para testes, uma variável não secreta chamada cor é alterada por script. As duas etapas rodam no mesmo job."
+    },
+    {
+     "label": "Variáveis",
+     "code": "variables:\n  cor: azul\nsteps:\n- bash: echo \"##vso[task.setvariable variable=cor]verde\"\n- bash: |\n    echo \"${{ variables.cor }}\"\n    echo \"$(cor)\"\n\n# Grupo ligado ao Key Vault: Pagamentos\n# Secrets selecionados: TokenBanco\n# Novo secret no cofre: TokenPix"
+    }
+   ]
+  },
+  {
+   "name": "Foz • Segurança de código",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "Uma equipe administra repositórios privados do GitHub com os recursos de segurança necessários licenciados e ativados quando solicitado. A automação deve continuar funcionando quando um funcionário sair e só precisa dos repositórios selecionados."
+    },
+    {
+     "label": "Controles",
+     "table": [
+      [
+       "Controle",
+       "Estado inicial"
+      ],
+      [
+       "Dependabot alerts",
+       "Ativo"
+      ],
+      [
+       "Atualizações periódicas",
+       "Não configuradas"
+      ],
+      [
+       "Push protection",
+       "Inativo"
+      ],
+      [
+       "Credencial do robô",
+       "PAT de um funcionário"
+      ],
+      [
+       "Aprovação de produção",
+       "Obrigatória"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mirante • Observabilidade",
+   "tabs": [
+    {
+     "label": "Cenário",
+     "text": "O Log Analytics recebe dados do Application Insights. Cada linha corresponde a um evento sem amostragem. Os horários estão em UTC. A manutenção programada deve silenciar notificações sem interromper a coleta."
+    },
+    {
+     "label": "Telemetria",
+     "table": [
+      [
+       "Tabela",
+       "OperationId",
+       "Nome",
+       "Hora"
+      ],
+      [
+       "AppRequests",
+       "a1",
+       "POST /pedidos",
+       "12:01"
+      ],
+      [
+       "AppDependencies",
+       "a2",
+       "SQL",
+       "12:01"
+      ],
+      [
+       "AppDependencies",
+       "a1",
+       "HTTP Estoque",
+       "12:02"
+      ],
+      [
+       "AppRequests",
+       "a3",
+       "GET /saldo",
+       "12:06"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "qs": [
+  {
+   "id": "D21",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Oficina • Fluxo de trabalho",
+   "text": "O PR 92 precisa aparecer em Development no item 481, sem alterar o estado do item. Onde registrar a referência e com qual sintaxe?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Descrição do PR com Fixes #481",
+      "Comentário de revisão com #481",
+      "Título do PR com AB#481",
+      "Descrição do PR com AB#481"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "sem alterar o estado",
+   "why": "O vínculo em Development usa a menção AB# no corpo do PR conectado. #481 sozinho referencia um item do GitHub.",
+   "memo": "Use AB# no corpo do PR. Palavras como Fixes podem alterar o estado do item.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/boards/github/link-to-from-github?view=azure-devops"
+  },
+  {
+   "id": "D22",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Oficina • Fluxo de trabalho",
+   "text": "Calcule as médias dos três itens do histórico. Use dias corridos.",
+   "form": "dropdown",
+   "rows": [
+    [
+     "Tempo médio de ciclo (dias)",
+     [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "Lead time médio (dias)",
+     [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "dias corridos",
+   "why": "Os tempos de ciclo são 3, 6 e 3 dias. A média é 12 dividido por 3. O tempo anterior a Ativo pertence ao lead time. Os lead times são 7, 7 e 4 dias, com média de 6.",
+   "memo": "Lead time começa na criação. Cycle time começa quando o trabalho entra em andamento.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cycle-time-and-lead-time?view=azure-devops"
+  },
+  {
+   "id": "D23",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Oficina • Fluxo de trabalho",
+   "text": "A equipe quer reduzir a espera anterior ao desenvolvimento. Se o item 481 começar dois dias antes e terminar na mesma data, como mudam as métricas dele?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Lead time menor e cycle time constante",
+      "Lead time constante e cycle time maior",
+      "Ambos diminuem dois dias",
+      "Lead time constante e cycle time menor"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "terminar na mesma data",
+   "why": "Criação e conclusão fixam o lead time em sete dias. Antecipar o início sem antecipar a conclusão aumenta o ciclo de três para cinco dias.",
+   "memo": "Se a criação e o fim não mudam, antecipar o início só amplia o ciclo ativo.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cycle-time-and-lead-time?view=azure-devops"
+  },
+  {
+   "id": "D24",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Oficina • Fluxo de trabalho",
+   "text": "Um analista salvou a consulta de atrasos em My Queries. Todos os membros devem executar uma única definição, mas apenas líderes podem alterá-la. Qual configuração atende?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Enviar uma cópia para My Queries de cada membro",
+      "Manter a consulta pessoal e distribuir a URL",
+      "Shared Queries com Contribute restrito",
+      "Dar Contribute a todos em Shared Queries"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "apenas líderes podem alterá-la",
+   "why": "Uma consulta compartilhada tem uma definição comum. Separe permissão de leitura da permissão para alterar a pasta ou a consulta.",
+   "memo": "Shared Queries dá visibilidade. A permissão Contribute controla quem altera a definição.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/boards/queries/using-queries?view=azure-devops"
+  },
+  {
+   "id": "D25",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Oficina • Fluxo de trabalho",
+   "text": "O manual está em /docs no Azure Repos. Mudanças passam por PR em main. Como exibir a versão atual como wiki, preservando um único local de edição?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Provisionar wiki de projeto e copiar a pasta na primeira publicação",
+      "Anexar os arquivos a cada item de trabalho",
+      "Publicar a pasta da branch main como wiki de código",
+      "Criar uma segunda branch sem sincronização"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "único local de edição",
+   "why": "Uma wiki publicada a partir do código usa o repositório, a branch e a pasta selecionados. Uma cópia isolada fica desatualizada.",
+   "memo": "Publique o diretório da branch como wiki de código para manter o fluxo de PRs.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/project/wiki/publish-repo-to-wiki?view=azure-devops"
+  },
+  {
+   "id": "D26",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Boreal • Governança de PRs",
+   "text": "O serviço de auditoria só aceita notificações HTTP com o evento da conclusão de PRs. Qual recurso permite selecionar o evento e encaminhá-lo diretamente?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Consulta compartilhada de PRs",
+      "Widget de pull requests",
+      "Web Hooks em Service Hooks",
+      "Política de comentário obrigatório"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "notificações HTTP",
+   "why": "Uma assinatura de evento envia uma requisição ao endpoint cadastrado sem polling. Uma política controla a integração do código.",
+   "memo": "Um webhook entrega eventos ao destino cadastrado sem exigir consultas periódicas.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/service-hooks/services/webhooks?view=azure-devops"
+  },
+  {
+   "id": "D27",
+   "tema": "Controle de versão",
+   "exhibitSet": "Boreal • Governança de PRs",
+   "text": "Ana abriu o PR. Bruno e Caio aprovaram. Caio fez o push mais recente. Depois disso apenas Ana e Bruno aprovaram. Quantos votos válidos ainda faltam?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Três",
+      "Nenhum",
+      "Dois",
+      "Um"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "push mais recente",
+   "why": "O push remove aprovações anteriores. Ana é autora e Caio é o último pusher. Só o novo voto de Bruno conta para o mínimo de dois.",
+   "memo": "Reconte os votos depois do último push e aplique as exclusões de autor e de quem enviou a mudança.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies?view=azure-devops"
+  },
+  {
+   "id": "D28",
+   "tema": "Controle de versão",
+   "exhibitSet": "Boreal • Governança de PRs",
+   "text": "Após um novo push, quais votos anteriores permanecem registrados pela política exibida?",
+   "form": "matrix",
+   "rows": [
+    [
+     "Rejeitar",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "Aprovar",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "Aguardar o autor",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "votos anteriores",
+   "why": "A política atual já remove apenas os votos positivos. A redefinição de todos os votos também apaga rejeições e esperas.",
+   "memo": "Reset all approval votes limpa só aprovações. Reset all code reviewer votes também limpa os demais votos.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies?view=azure-devops"
+  },
+  {
+   "id": "D29",
+   "tema": "Controle de versão",
+   "exhibitSet": "Boreal • Governança de PRs",
+   "text": "O PR tem quatro commits exclusivos. Após a integração permitida, quantos commits novos serão acrescentados ao histórico de main por essa operação?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Um merge commit mais os quatro originais",
+      "Quatro commits regravados sem merge commit",
+      "Um commit com as quatro mudanças reunidas",
+      "Quatro commits seguidos de um merge commit"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "quatro commits exclusivos",
+   "why": "Squash produz um novo commit com o efeito combinado. Rebase preservaria commits individuais com outros identificadores.",
+   "memo": "Squash reúne as mudanças do PR em um commit na branch de destino.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/repos/git/complete-pull-requests?view=azure-devops"
+  },
+  {
+   "id": "D30",
+   "tema": "Controle de versão",
+   "exhibitSet": "Boreal • Governança de PRs",
+   "text": "O time precisa versionar vídeos grandes novos sem colocar seu conteúdo binário diretamente nos objetos Git normais. O que deve entrar no commit junto com os ponteiros?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "O arquivo .gitattributes produzido pelo Git LFS",
+      "Uma regra .gitignore para excluir todos os vídeos",
+      "Um arquivo .gitmodules por vídeo",
+      "A pasta local .git/lfs/objects"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "junto com os ponteiros",
+   "why": "Git LFS registra os padrões em .gitattributes e armazena ponteiros no Git. Ignorar os vídeos impediria o versionamento.",
+   "memo": "Git LFS mantém ponteiros no Git. Versione também as regras de rastreamento em .gitattributes.",
+   "src": "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage"
+  },
+  {
+   "id": "D31",
+   "tema": "Controle de versão",
+   "exhibitSet": "Farol • Validação contínua",
+   "text": "Antes de fazer commit, um desenvolvedor quer restaurar apenas src/api.cs de v3.0.0 na árvore de trabalho. O índice precisa ficar intacto. Qual comando usar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "git restore --source=v3.0.0 --worktree src/api.cs",
+      "git restore --source=v3.0.0 --staged src/api.cs",
+      "git checkout v3.0.0 -- src/api.cs",
+      "git revert v3.0.0"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "índice precisa ficar intacto",
+   "why": "A opção --worktree limita a restauração à cópia de trabalho. Checkout de arquivo a partir de outra árvore também atualiza o índice.",
+   "memo": "Use --worktree para restaurar o arquivo sem alterar o que está preparado no índice.",
+   "src": "https://git-scm.com/docs/git-restore"
+  },
+  {
+   "id": "D32",
+   "tema": "Controle de versão",
+   "exhibitSet": "Farol • Validação contínua",
+   "text": "Um release deve apontar para HEAD e guardar autor da tag, data e mensagem em um objeto próprio, sem assinatura obrigatória. Qual comando usar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "git tag -a v3.1.0 -m \"Release 3.1\"",
+      "git branch v3.1.0 HEAD",
+      "git tag --list v3.1.0",
+      "git tag v3.1.0 HEAD"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "objeto próprio",
+   "why": "Uma tag anotada cria um objeto de tag com metadados. Uma tag leve é apenas uma referência ao objeto alvo.",
+   "memo": "Uma tag anotada guarda metadados. A opção -a não obriga assinatura.",
+   "src": "https://git-scm.com/docs/git-tag"
+  },
+  {
+   "id": "D33",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Farol • Validação contínua",
+   "text": "Um PR pronto para revisão altera src/api.cs e aponta para main. A validação pré-merge não começou. Como torná-la obrigatória sem executar um segundo serviço de CI?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Definir a branch de origem como filtro obrigatório no bloco pr",
+      "Trocar trigger por trigger: none e manter pr",
+      "Build validation obrigatória e automática em main",
+      "Criar uma agenda em main a cada minuto"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "validação pré-merge",
+   "why": "Em Azure Repos Git, a validação de PR nasce de uma política da branch de destino. O bloco pr do YAML não ativa essa validação.",
+   "memo": "Em Azure Repos, procure a política Build validation na branch que recebe o PR.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/azure-repos-git?view=azure-devops"
+  },
+  {
+   "id": "D34",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Farol • Validação contínua",
+   "text": "Quais DOIS pushes diretos, feitos por uma identidade autorizada e sem instruções de skip, iniciam a CI mostrada?",
+   "form": "multi",
+   "rows": [
+    [
+     "",
+     [
+      "feature com src/b.cs",
+      "main com src/api.cs",
+      "main com apenas docs/a.md",
+      "release com src/api.cs",
+      "main com docs/a.md e src/b.cs"
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   "clue": "pushes diretos",
+   "why": "O push deve satisfazer o filtro de branch e incluir ao menos um caminho aceito. Um arquivo adicional fora de src não anula o arquivo aceito.",
+   "memo": "Cruze a branch com os caminhos. Um único arquivo incluído basta quando a branch corresponde.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/azure-repos-git?view=azure-devops"
+  },
+  {
+   "id": "D35",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Farol • Validação contínua",
+   "text": "Depois de ativar a validação obrigatória em main, o último commit do PR contém [skip ci]. O PR não é rascunho. Que conteúdo a validação da política testa?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Nenhum conteúdo, pois a instrução cancela a política",
+      "Apenas a ponta de main antes do PR",
+      "Apenas o commit de origem sem integrar main",
+      "O resultado do merge entre origem e destino"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "[skip ci]",
+   "why": "A validação da política usa o merge proposto mesmo com instrução de skip no commit. A CI de push tem regras diferentes.",
+   "memo": "Distinga a CI de push da validação exigida pela política de PR em Azure Repos.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/azure-repos-git?view=azure-devops"
+  },
+  {
+   "id": "D36",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Ponte • Azure Pipelines",
+   "text": "Que valor deve substituir <EXPRESSÃO> para recuperar a versão no job Pack?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "$[ dependencies.Build.outputs['emit.ver'] ]",
+      "$[ stageDependencies.Build.emit.outputs['ver'] ]",
+      "$(Build.emit.ver)",
+      "$[ dependencies.emit.outputs['Build.ver'] ]"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "recuperar a versão",
+   "why": "A saída pertence ao job Build. Dentro de outputs, o nome da etapa emit precede o nome da variável ver.",
+   "memo": "Entre jobs, combine dependencies, nome do job, nome do passo e variável de saída.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/set-variables-scripts?view=azure-devops"
+  },
+  {
+   "id": "D37",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Ponte • Azure Pipelines",
+   "text": "Build falhou em main, mas Pack tentou executar. Qual condição substitui a atual para atender às duas restrições?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "succeededOrFailed()",
+      "and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))",
+      "and(always(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))",
+      "or(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "Build falhou em main",
+   "why": "Uma condição personalizada substitui a condição padrão. Combine a verificação de sucesso com a comparação da referência completa da branch.",
+   "memo": "Uma condição personalizada substitui a verificação padrão de sucesso. Inclua succeeded() quando necessária.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/conditions?view=azure-devops"
+  },
+  {
+   "id": "D38",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Ponte • Azure Pipelines",
+   "text": "O job Build gravou um ZIP em seu diretório de trabalho. Pack deve receber exatamente esse ZIP. Quais DUAS etapas devem ser adicionadas?",
+   "form": "multi",
+   "rows": [
+    [
+     "",
+     [
+      "Definir workingDirectory igual nos dois jobs",
+      "Publicar o ZIP como Pipeline Artifact em Build",
+      "Usar checkout: self como meio de transporte",
+      "Compartilhar apenas o caminho absoluto por variável",
+      "Baixar o artefato da execução atual em Pack"
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   "clue": "exatamente esse ZIP",
+   "why": "Cada job hospedado recebe um agente novo. Publicar e baixar o artefato transfere o conteúdo binário, enquanto a variável só transfere texto.",
+   "memo": "Publique no job produtor e baixe o artefato desta execução no consumidor.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/artifacts/pipeline-artifacts?view=azure-devops"
+  },
+  {
+   "id": "D39",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Ponte • Azure Pipelines",
+   "text": "Um terceiro job, Audit, depende apenas de Build. Pack e Audit duram cinco e sete minutos e Build dura três. Há duas vagas paralelas e agentes livres. Qual o tempo mínimo total sem filas nem overhead?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "8 minutos",
+      "15 minutos",
+      "7 minutos",
+      "10 minutos"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "duas vagas paralelas",
+   "why": "O caminho crítico é Build seguido de Audit. Pack pode executar ao mesmo tempo que Audit porque não há dependência entre ambos.",
+   "memo": "Some o tempo comum ao do ramo mais lento, desde que não haja fila.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/phases?view=azure-devops"
+  },
+  {
+   "id": "D40",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Ponte • Azure Pipelines",
+   "text": "Um template precisa decidir, durante a expansão do YAML, quais jobs incluir. Qual entrada de dados pode usar nessa fase?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Um parâmetro de execução tipado",
+      "O resultado do último step de Build",
+      "A saída emit.ver",
+      "Um arquivo criado pelo primeiro agente"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "expansão do YAML",
+   "why": "A expansão ocorre antes de os agentes executarem os passos. Parâmetros estão disponíveis nessa fase. Saídas de execução chegam tarde demais.",
+   "memo": "Parâmetros existem na montagem do plano. Saídas de jobs só aparecem na execução.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/expressions?view=azure-devops"
+  },
+  {
+   "id": "D41",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Órbita • GitHub Actions",
+   "text": "Quais DOIS PRs abertos disparam verify?",
+   "form": "multi",
+   "rows": [
+    [
+     "",
+     [
+      "release para main alterando api/x.ts e README.md",
+      "feature para release alterando docs/api.md",
+      "main para release alterando api/x.ts",
+      "fix para main alterando apenas web/api/x.ts",
+      "fix para main alterando api/order.ts"
+     ],
+     [
+      0,
+      4
+     ]
+    ]
+   ],
+   "clue": "PRs abertos",
+   "why": "O filtro de pull_request avalia a branch de destino. A lista de caminhos exige uma alteração sob api na raiz.",
+   "memo": "No evento pull_request, branches filtra o destino e paths filtra os arquivos alterados.",
+   "src": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+  },
+  {
+   "id": "D42",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Órbita • GitHub Actions",
+   "text": "Calcule o tamanho da matriz sem exclusões e depois com uma única exclusão explícita da combinação Windows e Node 20.",
+   "form": "dropdown",
+   "rows": [
+    [
+     "Matriz original",
+     [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     "Matriz com a exclusão",
+     [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "uma única exclusão",
+   "why": "A matriz calcula o produto cartesiano de dois sistemas por três versões. O número de agentes simultâneos não muda o total gerado. A exclusão remove exatamente uma das seis combinações.",
+   "memo": "Multiplique os eixos da matriz e subtraia as combinações excluídas.",
+   "src": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations"
+  },
+  {
+   "id": "D43",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Órbita • GitHub Actions",
+   "text": "A primeira combinação falha e as outras devem rodar até o fim. A execução geral ainda deve sinalizar falha. O que mudar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Usar continue-on-error: true em todos os jobs",
+      "Definir strategy.fail-fast: false",
+      "Desligar cancel-in-progress e manter fail-fast",
+      "Definir max-parallel: 1 mantendo fail-fast"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "ainda deve sinalizar falha",
+   "why": "Fail-fast controla a interrupção das combinações irmãs. Tolerar uma falha por continue-on-error pode ocultá-la do resultado global.",
+   "memo": "fail-fast controla cancelamentos. continue-on-error altera como uma falha afeta o resultado.",
+   "src": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations"
+  },
+  {
+   "id": "D44",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Órbita • GitHub Actions",
+   "text": "A equipe quer cancelar apenas execuções antigas de verify do mesmo PR, sem afetar outros workflows. Os nomes de workflow são únicos. Que valor usar em group?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Somente github.run_id",
+      "A combinação de github.repository e github.base_ref",
+      "A combinação de github.workflow e github.ref",
+      "Somente github.workflow"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "sem afetar outros workflows",
+   "why": "O nome isola o workflow e a referência identifica o PR. run_id criaria um grupo novo por execução. base_ref reuniria vários PRs.",
+   "memo": "Inclua workflow e ref na chave de concorrência para isolar as execuções de cada PR.",
+   "src": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency"
+  },
+  {
+   "id": "D45",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Órbita • GitHub Actions",
+   "text": "A equipe adiciona uma fila de merge. O check exigido deve executar também sobre o grupo provisório criado pela fila. Qual evento acrescentar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "pull_request_review",
+      "release",
+      "merge_group",
+      "workflow_dispatch"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "fila de merge",
+   "why": "A fila cria uma referência com as mudanças agrupadas. merge_group permite gerar o check para esse grupo de merge.",
+   "memo": "Uma fila precisa que os checks obrigatórios também respondam ao evento merge_group.",
+   "src": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+  },
+  {
+   "id": "D46",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Oficina • Pacotes e testes",
+   "text": "A identidade atual restaura versões já salvas. Qual o menor papel para também salvar pacotes inéditos de upstream?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Feed Owner",
+      "Feed Publisher (Contributor)",
+      "Feed Reader",
+      "Feed and Upstream Reader (Collaborator)"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "menor papel",
+   "why": "Collaborator pode salvar pacotes upstream. Publisher acrescentaria publicação de pacotes próprios sem necessidade.",
+   "memo": "Reader lê pacotes salvos. Collaborator também salva pacotes das origens upstream.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/artifacts/feeds/feed-permissions?view=azure-devops"
+  },
+  {
+   "id": "D47",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Oficina • Pacotes e testes",
+   "text": "Fiscal ganhou uma operação pública compatível com os clientes atuais. Qual a próxima versão estável mínima?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "2.4.0+1",
+      "2.5.0",
+      "3.0.0",
+      "2.4.1"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "operação pública compatível",
+   "why": "Uma funcionalidade compatível incrementa minor e zera patch. O sufixo de build não altera precedência.",
+   "memo": "Em SemVer, uma funcionalidade compatível avança minor e reinicia patch.",
+   "src": "https://semver.org/"
+  },
+  {
+   "id": "D48",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Oficina • Pacotes e testes",
+   "text": "O consumidor usa somente @Release. Como liberar uma versão interna já homologada, mantendo bytes e identidade?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Renomear @Local",
+      "Republicar a mesma versão no mesmo feed",
+      "Alterar o consumidor para @Local",
+      "Promover a versão para @Release"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "mantendo bytes e identidade",
+   "why": "Promover a versão muda sua visibilidade na exibição sem gerar outro pacote.",
+   "memo": "Promover uma versão entre views altera a visibilidade sem recompilar o pacote.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/artifacts/feeds/views?view=azure-devops"
+  },
+  {
+   "id": "D49",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Oficina • Pacotes e testes",
+   "text": "O XML contém três testes com falha, mas a tarefa termina verde. Qual entrada deve mudar para true para reprovar a tarefa nesse caso?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "failTaskOnFailedTests",
+      "failTaskOnFailureToPublishResults",
+      "mergeTestResults",
+      "failTaskOnMissingResultsFile"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "testes com falha",
+   "why": "A publicação terminou corretamente. Falhas dos testes precisam de uma regra própria para reprovar a tarefa.",
+   "memo": "Publicar resultados pode ter sucesso mesmo com testes falhos. Configure failTaskOnFailedTests.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-test-results-v2?view=azure-pipelines"
+  },
+  {
+   "id": "D50",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Oficina • Pacotes e testes",
+   "text": "O executor foi interrompido sem produzir XML. A tarefa de publicação ainda será executada. Que propriedade sinaliza especificamente a ausência do relatório?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "mergeTestResults",
+      "failTaskOnFailedTests",
+      "failTaskOnMissingResultsFile",
+      "publishRunAttachments"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "ausência do relatório",
+   "why": "Sem arquivo não há resultados para avaliar. A opção para ausência de arquivos trata exatamente essa situação.",
+   "memo": "Um relatório ausente e um relatório com falhas exigem controles distintos.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-test-results-v2?view=azure-pipelines"
+  },
+  {
+   "id": "D51",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Horizonte • Produção",
+   "text": "As execuções futuras devem passar uma por vez e nenhuma pode ser descartada pelo lock. Que alteração atende?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Ativar retries na versão 23",
+      "Manter runLatest e duplicar os agentes",
+      "Usar lockBehavior: sequential em ambos",
+      "Remover o lock e usar dependsOn em cada pipeline"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "nenhuma pode ser descartada",
+   "why": "Sequential permite atender as execuções em sequência. runLatest pode descartar versões antigas que estão esperando.",
+   "memo": "Exclusive lock serializa o acesso. sequential preserva as execuções na fila.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals?view=azure-devops"
+  },
+  {
+   "id": "D52",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Horizonte • Produção",
+   "text": "Onde colocar uma autorização humana comum que os autores dos arquivos YAML não possam retirar com um commit?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Um parâmetro booleano no template local",
+      "Approvals and checks do ambiente prod",
+      "Uma etapa de script na aplicação",
+      "Um comentário obrigatório no PR do manual"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "não possam retirar com um commit",
+   "why": "Quem administra o ambiente controla a aprovação fora do YAML. O estágio que usa o ambiente aguarda a verificação.",
+   "memo": "Verificações definidas no recurso ficam sob controle do administrador do recurso.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals?view=azure-devops"
+  },
+  {
+   "id": "D53",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Horizonte • Produção",
+   "text": "A conexão de produção só deve ser utilizada por pipelines que sigam a estrutura de um template corporativo. Quais DUAS medidas trabalham juntas?",
+   "form": "multi",
+   "rows": [
+    [
+     "",
+     [
+      "Incluir um step opcional do template",
+      "Configurar Required template na conexão",
+      "Adicionar uma tag ao build",
+      "Validar apenas a branch",
+      "Usar extends com o template exigido"
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   "clue": "estrutura de um template",
+   "why": "Required template verifica se o pipeline estende o template exigido. Um include avulso não impõe a estrutura do consumidor.",
+   "memo": "Required template verifica se o pipeline estende o modelo exigido com extends.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals?view=azure-devops"
+  },
+  {
+   "id": "D54",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Horizonte • Produção",
+   "text": "Ao trocar os slots, cada ambiente deve continuar apontando para o próprio banco. Como configurar as conexões?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Marcar a conexão como configuração de slot",
+      "Habilitar o swap automático sem outra configuração",
+      "Copiar a conexão de staging para produção antes do swap",
+      "Gravar a conexão no ZIP da versão"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "próprio banco",
+   "why": "Uma configuração fixa de slot permanece no ambiente de origem durante a troca de código.",
+   "memo": "Uma configuração marcada como slot setting fica no slot durante o swap.",
+   "src": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots"
+  },
+  {
+   "id": "D55",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Horizonte • Produção",
+   "text": "A equipe quer liberar uma funcionalidade somente ao grupo Piloto e desativá-la sem novo deploy. O app consulta Azure App Configuration dinamicamente. O que usar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Feature flag com targeting",
+      "Novo binário sem a funcionalidade",
+      "Aprovação posterior ao swap",
+      "Tráfego aleatório de 10% entre slots"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "sem novo deploy",
+   "why": "O direcionamento seleciona usuários ou grupos. Uma fração arbitrária de tráfego não delimita o grupo Piloto.",
+   "memo": "Separe a implantação da liberação com uma feature flag e selecione o grupo por targeting.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/concept-feature-management"
+  },
+  {
+   "id": "D56",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Rumo • Agentes internos",
+   "text": "Um job exige Linux e SDKCorp exatamente na versão 9. Avalie a elegibilidade de cada agente, sem considerar a fila.",
+   "form": "matrix",
+   "rows": [
+    [
+     "A1",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "A2",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "A3",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "A4",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "Linux e SDKCorp",
+   "why": "As duas demandas são cumulativas. A1 falha na versão e A3 no sistema operacional.",
+   "memo": "Um agente elegível satisfaz todas as demandas, mesmo que tenha de esperar uma vaga.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/agents?view=azure-devops"
+  },
+  {
+   "id": "D57",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Rumo • Agentes internos",
+   "text": "O YAML tem apenas a demanda SDKCorp. Qual expressão exige exatamente a versão 9 sem mudar o pool?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "SDKCorp >= 9",
+      "SDKCorp -equals 9",
+      "SDKCorp -exists 9",
+      "SDKCorp: true"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "exatamente a versão 9",
+   "why": "Apenas o nome testa existência. A operação -equals compara o valor da capacidade anunciada.",
+   "memo": "Uma demanda só com o nome verifica existência. Use -equals para comparar o valor.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/pool-demands?view=azure-pipelines"
+  },
+  {
+   "id": "D58",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Rumo • Agentes internos",
+   "text": "Dois jobs independentes podem executar em A2 e A4. O que permite iniciar ambos no mesmo instante?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Adicionar uma segunda demanda",
+      "Duas vagas paralelas self-hosted",
+      "Criar dois estágios sequenciais",
+      "Registrar um quinto agente no mesmo pool"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "mesmo instante",
+   "why": "A quantidade de agentes disponíveis não compensa o limite organizacional de jobs simultâneos.",
+   "memo": "Capacidade física e limite de paralelismo são restrições independentes.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/licensing/concurrent-jobs?view=azure-devops"
+  },
+  {
+   "id": "D59",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Rumo • Agentes internos",
+   "text": "Uma etapa migra para agentes hospedados pela Microsoft. Qual suposição precisa ser removida do desenho?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "O job pode obter uma nova cópia do repositório",
+      "O job pode baixar artefatos publicados",
+      "Steps de um job podem usar seu diretório de trabalho",
+      "Os jobs compartilham o disco local"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "agentes hospedados",
+   "why": "Cada job hospedado recebe um agente novo. Para transferir arquivos entre jobs use artefatos explícitos.",
+   "memo": "Um job hospedado pela Microsoft recebe um agente novo. Transfira arquivos por artefatos.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/phases?view=azure-devops"
+  },
+  {
+   "id": "D60",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Rumo • Agentes internos",
+   "text": "Uma chave de assinatura em arquivo só pode ser fornecida a pipelines autorizados individualmente. Onde registrá-la?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Artefato com retenção de um dia",
+      "Cache com chave por branch",
+      "Pasta de scripts no repositório",
+      "Secure files com acesso restrito"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "chave de assinatura em arquivo",
+   "why": "Secure files trata o arquivo como recurso protegido. Uma política de retenção curta não limita os consumidores autorizados.",
+   "memo": "Restrinja cada arquivo em Secure files aos pipelines que precisam usá-lo.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/secure-files?view=azure-devops"
+  },
+  {
+   "id": "D61",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Atlas • Identidade",
+   "text": "O login falha ao solicitar o JWT do provedor OIDC. Qual concessão mínima adicionar ao bloco existente?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "deployments: write",
+      "packages: write",
+      "id-token: write",
+      "contents: write"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "solicitar o JWT",
+   "why": "id-token: write permite solicitar o token OIDC. O direito de alterar recursos continua definido no Azure.",
+   "memo": "id-token: write habilita a solicitação de token OIDC, sem conceder permissões de implantação.",
+   "src": "https://docs.github.com/en/actions/reference/security/oidc"
+  },
+  {
+   "id": "D62",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Atlas • Identidade",
+   "text": "Após obter um token válido, a identidade não pode implantar em outro grupo de recursos. Onde verificar a autorização para criar recursos Azure naquele escopo?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Azure RBAC da identidade",
+      "Revisores do ambiente prod",
+      "Permissão contents do repositório",
+      "Permissão id-token do workflow"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "token válido",
+   "why": "O token comprova identidade. A autorização sobre os recursos depende dos papéis no escopo de destino ou em seus ancestrais.",
+   "memo": "Autenticação bem-sucedida ainda exige a função Azure RBAC apropriada no escopo do recurso.",
+   "src": "https://docs.github.com/en/actions/reference/security/oidc"
+  },
+  {
+   "id": "D63",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Atlas • Identidade",
+   "text": "Uma auditoria exige referenciar uma revisão verificada e imutável de cada action. O que usar depois de @?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Branch de manutenção",
+      "Tag principal v4",
+      "Tag latest mantida pelo autor",
+      "SHA completo revisado"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "revisão verificada e imutável",
+   "why": "Uma tag pode mudar de destino. Um SHA completo vincula a execução ao commit verificado.",
+   "memo": "Uma tag pode mudar de destino. Fixe a action no SHA completo após revisar a origem.",
+   "src": "https://docs.github.com/en/actions/reference/security/secure-use"
+  },
+  {
+   "id": "D64",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Atlas • Identidade",
+   "text": "O iniciador da implantação também é um dos revisores cadastrados. Como impedir a autoaprovação dessa implantação?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Ativar Prevent self-review",
+      "Wait timer maior que uma hora",
+      "contents: read no job",
+      "Dois checks de CI na branch"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "autoaprovação",
+   "why": "A proteção de autoaprovação avalia a identidade do iniciador. O tempo de espera não muda quem pode aprovar.",
+   "memo": "Prevent self-review impede que o iniciador aprove a própria implantação.",
+   "src": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+  },
+  {
+   "id": "D65",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Atlas • Identidade",
+   "text": "Outro workflow usa pull_request de um fork público e espera receber um secret comum da base. Qual é o comportamento padrão?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "O checkout recebe todos os secrets",
+      "O nome do ambiente concede os secrets automaticamente",
+      "O secret comum não é enviado ao runner",
+      "contents: write permite ler qualquer secret"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "fork público",
+   "why": "Por padrão os secrets comuns não são enviados a workflows de PRs originados em forks. GITHUB_TOKEN tem tratamento próprio.",
+   "memo": "Um PR de fork público não recebe os segredos comuns da base por padrão.",
+   "src": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+  },
+  {
+   "id": "D66",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Cais • Operação",
+   "text": "Um script Bash espera o segredo em API_KEY, mas o recebe vazio. Qual é a correção de menor exposição?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Passar a chave literalmente na linha de comando",
+      "Mapear API_KEY para $(ApiKey) no env da tarefa",
+      "Desmarcar o atributo secreto",
+      "Imprimir o segredo antes do script"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "segredo em API_KEY",
+   "why": "Variáveis secretas não são exportadas automaticamente para scripts. Faça o mapeamento somente no passo que precisa do segredo.",
+   "memo": "Mapeie o segredo no ambiente da tarefa que o consome, evitando argumentos e logs.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/set-secret-variables?view=azure-devops"
+  },
+  {
+   "id": "D67",
+   "tema": "Instrumentação",
+   "exhibitSet": "Cais • Operação",
+   "text": "Determine o volume de falhas e a taxa de falha estimados. Pondere pelo número de requisições representadas.",
+   "form": "dropdown",
+   "rows": [
+    [
+     "Quantidade de falhas",
+     [
+      "2",
+      "10",
+      "11",
+      "50"
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     "Taxa de falha",
+     [
+      "2,0%",
+      "10,9%",
+      "11,0%",
+      "50,0%"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "requisições representadas",
+   "why": "As falhas representam 10 + 1 requisições em um total de 101. Dividir duas linhas por quatro ignora a amostragem.",
+   "memo": "Some ItemCount nas falhas e divida pela soma de ItemCount em todas as linhas.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/apprequests"
+  },
+  {
+   "id": "D68",
+   "tema": "Instrumentação",
+   "exhibitSet": "Cais • Operação",
+   "text": "Qual agregação KQL fornece o volume estimado por código de resposta na tabela amostrada?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "summarize sum(ItemCount) by ResultCode",
+      "summarize count() by ResultCode",
+      "summarize dcount(Id) by Success",
+      "summarize avg(ItemCount) by Success"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "tabela amostrada",
+   "why": "ItemCount informa quantos itens a amostra representa. Some o campo e agrupe pela dimensão solicitada.",
+   "memo": "Em telemetria amostrada, count() conta linhas e sum(ItemCount) estima eventos.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/apprequests"
+  },
+  {
+   "id": "D69",
+   "tema": "Instrumentação",
+   "exhibitSet": "Cais • Operação",
+   "text": "Como testar o endpoint público de vários locais e verificar a expiração do certificado TLS, inclusive sem tráfego de clientes?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Monitor de CPU do plano",
+      "Alerta sobre a média de DurationMs real",
+      "Consulta de exceções por região do cliente",
+      "Teste Standard com verificação de TLS"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "sem tráfego de clientes",
+   "why": "Um teste Standard envia requisições sintéticas e pode validar o certificado. Métricas passivas dependem de usuários ativos.",
+   "memo": "Uma sondagem sintética pode validar disponibilidade e certificado mesmo sem usuários.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/availability-standard-tests"
+  },
+  {
+   "id": "D70",
+   "tema": "Instrumentação",
+   "exhibitSet": "Cais • Operação",
+   "text": "Várias regras do Azure Monitor devem notificar a mesma equipe e invocar o mesmo webhook. Onde centralizar os destinatários?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Regra de processamento por destinatário",
+      "Consulta KQL por regra",
+      "Grupo de ações compartilhado",
+      "Workbook compartilhado"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "mesma equipe",
+   "why": "O grupo de ações reúne destinatários e ações. Várias regras podem apontar para o mesmo grupo.",
+   "memo": "Compartilhe um grupo de ações entre regras que acionam os mesmos destinos.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups"
+  },
+  {
+   "id": "D71",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Norte • Métricas de entrega",
+   "text": "Que percentual de implantações exigiu intervenção imediata na semana?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "17,6%",
+      "15%",
+      "5%",
+      "10%"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "intervenção imediata",
+   "why": "A taxa usa as três implantações problemáticas divididas pelas 20 totais. Um hotfix também é intervenção e não pode ser excluído.",
+   "memo": "A taxa de falhas divide as implantações que exigiram intervenção pelo total de implantações.",
+   "src": "https://dora.dev/guides/dora-metrics-four-keys/"
+  },
+  {
+   "id": "D72",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Norte • Métricas de entrega",
+   "text": "Para reduzir o efeito do incidente mais longo, o relatório pede a mediana do tempo para recuperar uma implantação com falha. Que valor registrar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "50 minutos",
+      "40 minutos",
+      "90 minutos",
+      "30 minutos"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "mediana",
+   "why": "Os intervalos foram 20, 40 e 90 minutos. O valor central é 40. A média aritmética seria 50.",
+   "memo": "Ordene as durações e localize o valor central para reduzir o efeito de um incidente longo.",
+   "src": "https://dora.dev/guides/dora-metrics-four-keys/"
+  },
+  {
+   "id": "D73",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Norte • Métricas de entrega",
+   "text": "Uma nova automação reduz o tempo entre o início da falha e a restauração, mantendo o número de intervenções e o volume de deploys. Qual indicador melhora diretamente?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Change lead time dos commits originais",
+      "Deployment frequency",
+      "Change fail rate",
+      "Failed deployment recovery time"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "início da falha e a restauração",
+   "why": "A recuperação mede quanto tempo uma implantação com falha leva para voltar ao funcionamento. Frequência e proporção de falhas podem continuar idênticas.",
+   "memo": "Recuperar mais rápido melhora o tempo de recuperação, ainda que a frequência de falhas não mude.",
+   "src": "https://dora.dev/guides/dora-metrics-four-keys/"
+  },
+  {
+   "id": "D74",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Norte • Métricas de entrega",
+   "text": "A equipe usa Teams e quer assinar alterações de itens do Azure Boards diretamente em um canal, filtrando o tipo Bug e sem manter um endpoint próprio. Qual solução escolher?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Assinatura no canal via Azure Boards",
+      "Agendamento de uma consulta Git no agente",
+      "Widget de burndown com acesso do canal",
+      "Aplicativo Azure Repos com notificações de PR"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "sem manter um endpoint próprio",
+   "why": "A integração Azure Boards no Teams aceita assinaturas de eventos de itens de trabalho e filtros. Notificações de PR têm outro objeto.",
+   "memo": "Use assinaturas do Azure Boards no canal do Teams para filtrar eventos por tipo de item.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/boards/integrations/boards-teams?view=azure-devops"
+  },
+  {
+   "id": "D75",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Norte • Métricas de entrega",
+   "text": "As notas do release devem listar um resumo por commit alcançável por v2.5, excluindo os que já estavam em v2.4. Qual comando gera essa seleção?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "git log --oneline v2.5..v2.4",
+      "git log --oneline v2.4",
+      "git log --oneline v2.4..v2.5",
+      "git log --oneline --all"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "excluindo os que já estavam",
+   "why": "A notação de dois pontos exclui os commits alcançáveis pela revisão à esquerda. Inverter os limites muda o conjunto.",
+   "memo": "Em git log A..B, inclua o que B alcança e exclua o que A já alcançava.",
+   "src": "https://git-scm.com/docs/git-log"
+  },
+  {
+   "id": "D76",
+   "tema": "Fluxo e colaboração",
+   "exhibitSet": "Íris • Repositório GitHub",
+   "text": "A documentação da wiki do Azure DevOps precisa mostrar a ordem temporal de mensagens entre checkout, pagamento e banco. O diagrama deve permanecer editável em Markdown. Qual elemento usar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Bloco JSON com lista de mensagens",
+      "Bloco Mermaid com sequenceDiagram",
+      "Imagem PNG anexada ao item",
+      "Consulta compartilhada de bugs"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "ordem temporal de mensagens",
+   "why": "Um diagrama de sequência expressa chamadas entre participantes e pode ser mantido como texto no bloco Mermaid da wiki.",
+   "memo": "Em Mermaid, sequenceDiagram descreve interações ordenadas entre participantes.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/project/wiki/markdown-guidance?view=azure-devops"
+  },
+  {
+   "id": "D77",
+   "tema": "Controle de versão",
+   "exhibitSet": "Íris • Repositório GitHub",
+   "text": "Quais equipes serão solicitadas automaticamente para revisar o PR descrito?",
+   "form": "matrix",
+   "rows": [
+    [
+     "@iris/core",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "@iris/payments",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "@iris/security",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "@iris/api",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "automaticamente para revisar",
+   "why": "A última regra que corresponde ao caminho prevalece. As duas equipes na mesma linha são proprietárias do arquivo.",
+   "memo": "No CODEOWNERS, a última linha compatível vence. Uma linha pode nomear várias equipes.",
+   "src": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+  },
+  {
+   "id": "D78",
+   "tema": "Controle de versão",
+   "exhibitSet": "Íris • Repositório GitHub",
+   "text": "Somente um membro elegível de payments aprova o PR. Não há outros bloqueios. O requisito padrão de proprietário é satisfeito?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Sim, basta um dos proprietários indicados",
+      "Não, é preciso um de cada equipe da mesma linha",
+      "Não, falta sempre a revisão de core",
+      "Não, apenas a última equipe da linha pode aprovar"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "um membro elegível",
+   "why": "Quando há vários proprietários para o mesmo padrão, a aprovação de um deles satisfaz a exigência padrão de revisão de proprietário.",
+   "memo": "Pela regra padrão, uma aprovação elegível entre os proprietários da mesma linha basta.",
+   "src": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+  },
+  {
+   "id": "D79",
+   "tema": "Controle de versão",
+   "exhibitSet": "Íris • Repositório GitHub",
+   "text": "Um novo commit muda o diff após a aprovação. A equipe quer que as aprovações antigas deixem de valer automaticamente. Qual regra selecionar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Dispensar aprovações obsoletas após novos commits",
+      "Require signed commits",
+      "Require conversation resolution",
+      "Require linear history"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "muda o diff",
+   "why": "O descarte de aprovações antigas invalida votos sobre um diff anterior. Resolver conversas ou exigir assinatura não obriga uma nova aprovação.",
+   "memo": "Descarte aprovações obsoletas quando a alteração revisada mudar.",
+   "src": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+  },
+  {
+   "id": "D80",
+   "tema": "Controle de versão",
+   "exhibitSet": "Íris • Repositório GitHub",
+   "text": "Há 700 commits lineares entre as duas tags e um teste determinístico identifica a regressão. Qual recurso local reduz o número de revisões testadas por busca binária?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "git blame na versão ruim",
+      "git log --follow em um arquivo",
+      "git reflog da branch atual",
+      "git bisect entre as tags"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "busca binária",
+   "why": "Bisect divide o intervalo entre a revisão boa e a ruim e pode executar um script de teste para identificar o primeiro commit defeituoso.",
+   "memo": "Entre uma versão boa e uma ruim, git bisect reduz o intervalo a cada teste.",
+   "src": "https://git-scm.com/docs/git-bisect"
+  },
+  {
+   "id": "D81",
+   "tema": "Controle de versão",
+   "exhibitSet": "Junco • Manutenção",
+   "text": "Qual sequência recupera a ponta local perdida sem depender de um remoto nem sobrescrever a branch atual?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Executar git restore . e trocar para main",
+      "Executar git log origin/main e criar tag no último commit",
+      "Executar git fetch --prune e checkout origin/main",
+      "Consultar git reflog e criar uma branch no SHA encontrado"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "ponta local perdida",
+   "why": "O reflog de HEAD registra movimentos locais, inclusive checkouts. Criar uma referência no SHA recuperado mantém a branch atual intacta.",
+   "memo": "O reflog de HEAD pode revelar o SHA anterior. Crie uma branch nele para manter o commit acessível.",
+   "src": "https://git-scm.com/docs/git-reflog"
+  },
+  {
+   "id": "D82",
+   "tema": "Controle de versão",
+   "exhibitSet": "Junco • Manutenção",
+   "text": "A equipe quer integrar pequenas alterações diretamente em main após revisão, sem branch develop permanente, com uma branch curta por mudança. Qual fluxo se encaixa?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Uma branch de integração por trimestre",
+      "Branches pessoais de longa duração com merge mensal",
+      "GitHub Flow com PRs de branches curtas",
+      "Gitflow com develop e release permanentes"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "branch curta por mudança",
+   "why": "GitHub Flow parte da branch padrão, usa uma branch curta para o PR e retorna à principal após a revisão.",
+   "memo": "GitHub Flow usa branches curtas, revisão por PR e integração na branch padrão.",
+   "src": "https://docs.github.com/en/get-started/using-github/github-flow"
+  },
+  {
+   "id": "D83",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Junco • Manutenção",
+   "text": "Por que o script do repositório principal não aparece no job, mesmo existindo em main?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Só tools tem checkout explícito",
+      "O tipo git baixa apenas metadados por padrão",
+      "O alias tools renomeou a branch main",
+      "O comando bash ignora arquivos versionados"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "script do repositório principal",
+   "why": "Sem passo checkout o padrão é self. Depois de especificar somente tools, é preciso incluir outro checkout para trazer o principal.",
+   "memo": "Ao declarar checkout de outro repositório, inclua checkout: self quando o código principal também for necessário.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/multi-repo-checkout?view=azure-devops"
+  },
+  {
+   "id": "D84",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Junco • Manutenção",
+   "text": "A equipe quer os fontes principais em $(Pipeline.Workspace)/s/app e os auxiliares na localização mostrada. O que adicionar antes do script?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "checkout: tools com path: s/app",
+      "checkout: self com path: s/tools",
+      "checkout: none com path: s/app",
+      "checkout: self com path: s/app"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "$(Pipeline.Workspace)/s/app",
+   "why": "O path é relativo ao diretório de build do agente. Use pastas distintas e ajuste o workingDirectory do script para s/app.",
+   "memo": "O caminho explícito do checkout parte da área de trabalho do pipeline. Confira também o workingDirectory.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/multi-repo-checkout?view=azure-devops"
+  },
+  {
+   "id": "D85",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Junco • Manutenção",
+   "text": "Com checkout corrigido, o job deve testar três versões de SDK em dois sistemas, sem filtro. Só pode haver duas cópias simultâneas desse job. Qual configuração nativa do Azure Pipelines usar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Seis entradas em strategy.matrix e maxParallel: 2",
+      "Uma entrada em strategy.matrix e seis demands",
+      "Seis entradas em strategy.matrix e parallel: 2 no mesmo bloco",
+      "Duas entradas em strategy.matrix e maxParallel: 6"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "duas cópias simultâneas",
+   "why": "Cada entrada da matriz Azure gera uma cópia. maxParallel limita quantas delas rodam simultaneamente, sem eliminar combinações.",
+   "memo": "A matriz define quantas combinações existem. maxParallel limita quantas executam juntas.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/jobs-job-strategy?view=azure-pipelines"
+  },
+  {
+   "id": "D86",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Lume • Workflows reutilizáveis",
+   "text": "Qual evento precisa ser declarado no arquivo central para que seja chamado como um workflow reutilizável?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "workflow_dispatch",
+      "repository_dispatch",
+      "workflow_run",
+      "workflow_call"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "workflow reutilizável",
+   "why": "workflow_call define a interface de chamada entre workflows. O disparo manual ou por término de outro fluxo não substitui essa interface.",
+   "memo": "O workflow chamado expõe a interface com on.workflow_call.",
+   "src": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+  },
+  {
+   "id": "D87",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Lume • Workflows reutilizáveis",
+   "text": "O arquivo central define vários jobs e deve ser reutilizado integralmente. Em qual campo do chamador referenciá-lo?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "jobs.publish.steps[0].uses",
+      "jobs.publish.uses",
+      "defaults.run.shell",
+      "on.workflow_call.inputs"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "vários jobs",
+   "why": "Um workflow reutilizável é chamado no nível de job. O uses de um step invoca uma action.",
+   "memo": "Um workflow reutilizável é chamado no nível do job. Uma action é usada no nível de step.",
+   "src": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+  },
+  {
+   "id": "D88",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Lume • Workflows reutilizáveis",
+   "text": "O job publish precisa ler diretamente a saída de build e continuar bloqueado até o êxito de test. Qual lista de dependências adotar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "needs: []",
+      "needs: [build]",
+      "needs: [build, test]",
+      "needs: [test]"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "ler diretamente a saída",
+   "why": "O contexto needs expõe saídas dos predecessores diretos. Inclua build para ler a saída e test para manter a barreira de qualidade.",
+   "memo": "Uma dependência transitiva não expõe o output em needs. Declare o produtor diretamente.",
+   "src": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs"
+  },
+  {
+   "id": "D89",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Lume • Workflows reutilizáveis",
+   "text": "Com as dependências diretas ajustadas, qual expressão em publish contém a tag calculada?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "steps.version.outputs.tag",
+      "needs.build.outputs.tag",
+      "github.outputs.build.tag",
+      "needs.test.steps.version.tag"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "tag calculada",
+   "why": "O job build expõe uma saída chamada tag. O contexto steps pertence ao próprio job e não atravessa esse limite.",
+   "memo": "Use steps dentro do job e needs para saídas publicadas por jobs anteriores.",
+   "src": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs"
+  },
+  {
+   "id": "D90",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Lume • Workflows reutilizáveis",
+   "text": "Build também produz um pacote de 90 MB. O job test precisa testar os mesmos bytes nesta execução. Quais DUAS operações usar?",
+   "form": "multi",
+   "rows": [
+    [
+     "",
+     [
+      "Gravar no diretório temporário do primeiro runner",
+      "Inserir os bytes em GITHUB_OUTPUT",
+      "Confiar no checkout da mesma branch",
+      "Enviar o pacote com upload-artifact",
+      "Recuperar o artefato por nome com download-artifact"
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   ],
+   "clue": "mesmos bytes",
+   "why": "Artefatos transportam arquivos entre jobs. As saídas do job podem informar nomes ou versões, mas não são o canal apropriado para o pacote binário.",
+   "memo": "Passe arquivos entre runners como artefatos. Reserve outputs para valores pequenos.",
+   "src": "https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow"
+  },
+  {
+   "id": "D91",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Delta • Infraestrutura como código",
+   "text": "Como o Azure determina que o serviço blob precisa ser criado depois da conta?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "parent: store cria dependência implícita",
+      "A ordem textual do arquivo estabelece dependência",
+      "O nome default cria uma dependência global",
+      "A saída storeId serializa toda a implantação"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "depois da conta",
+   "why": "O vínculo simbólico com o pai modela a relação. Repeti-la em dependsOn é redundante.",
+   "memo": "A referência parent associa o recurso filho ao pai e orienta a ordem da implantação.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/resource-dependencies"
+  },
+  {
+   "id": "D92",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Delta • Infraestrutura como código",
+   "text": "Uma rede virtual independente será acrescentada ao Bicep, sem referências a outros recursos. Avalie o que o Resource Manager pode fazer.",
+   "form": "matrix",
+   "rows": [
+    [
+     "Iniciar a rede em paralelo com a conta.",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "Criar blob antes de a conta estar pronta.",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "Iniciar a rede sem aguardar a criação de blob.",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "sem referências",
+   "why": "Sem dependência real, o Resource Manager pode implantar recursos em paralelo. Dependências artificiais alongam o caminho crítico. O serviço blob depende de store pela referência parent.",
+   "memo": "Recursos independentes podem ser criados em paralelo. Evite dependsOn sem uma necessidade real.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/resource-dependencies"
+  },
+  {
+   "id": "D93",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Delta • Infraestrutura como código",
+   "text": "Antes de aprovar a implantação, o revisor precisa comparar a mudança proposta com os recursos atuais do grupo sem aplicá-la. Qual comando usar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "az bicep build",
+      "az deployment group create",
+      "az deployment group list",
+      "az deployment group what-if"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "sem aplicá-la",
+   "why": "What-if calcula as mudanças previstas no escopo. Compilar o arquivo não compara com os recursos implantados.",
+   "memo": "what-if compara o estado proposto com o atual no escopo escolhido.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if"
+  },
+  {
+   "id": "D94",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Delta • Infraestrutura como código",
+   "text": "O PR deve reprovar uma regra de estilo Bicep configurada como erro, mesmo em um agente sem acesso à assinatura. O que executar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Leitura de Activity Log após o deploy",
+      "Consulta de deployments no grupo",
+      "What-if no escopo da assinatura",
+      "Linter com bicepconfig.json"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "sem acesso à assinatura",
+   "why": "O linter analisa o arquivo localmente. Regras com severidade de erro podem impedir a continuação do pipeline sem consultar o Azure.",
+   "memo": "O linter do Bicep avalia regras locais e pode tratar violações como erros.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/linter"
+  },
+  {
+   "id": "D95",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Delta • Infraestrutura como código",
+   "text": "Um módulo precisa do identificador da conta criada. Como enviar o ID e preservar uma dependência implícita do módulo em relação à conta?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Usar apenas o mesmo nome em duas strings",
+      "Copiar o valor do portal para o arquivo de parâmetros",
+      "Passar store.id como parâmetro do módulo",
+      "Montar a string do ID a partir de literais"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "dependência implícita",
+   "why": "A referência simbólica cria uma aresta no grafo de implantação. Construir uma string idêntica por convenção não estabelece essa relação.",
+   "memo": "Passe uma propriedade simbólica do recurso ao módulo para expressar a dependência.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/resource-dependencies"
+  },
+  {
+   "id": "D96",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Maré • Orquestração YAML",
+   "text": "Sem modificar o YAML, em que minuto terminam os dois estágios indicados, contado a partir do início de Compile? Ignore a preparação dos agentes.",
+   "form": "dropdown",
+   "rows": [
+    [
+     "Integration",
+     [
+      "9",
+      "13",
+      "15",
+      "16",
+      "18"
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     "Publish",
+     [
+      "9",
+      "13",
+      "15",
+      "16",
+      "18"
+     ],
+     [
+      4
+     ]
+    ]
+   ],
+   "clue": "Sem modificar o YAML",
+   "why": "Estágios são sequenciais por padrão. Integration, sem dependsOn explícito, aguarda Unit. Some 4, 3, 9 e 2. Integration termina no minuto 16.",
+   "memo": "Por padrão, estágios consecutivos do Azure Pipelines aguardam o estágio anterior.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/stages?view=azure-devops"
+  },
+  {
+   "id": "D97",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Maré • Orquestração YAML",
+   "text": "Quais DUAS alterações iniciam os testes juntos após Compile e preservam a barreira dupla de Publish?",
+   "form": "multi",
+   "rows": [
+    [
+     "",
+     [
+      "Publish depende apenas de Compile",
+      "Publish depende de Unit e Integration",
+      "Unit depende de Integration",
+      "Integration usa dependsOn vazio",
+      "Integration depende apenas de Compile"
+     ],
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   "clue": "barreira dupla",
+   "why": "Faça a bifurcação a partir de Compile e reúna os dois ramos em Publish. Uma lista vazia permitiria começar antes da compilação.",
+   "memo": "Para abrir dois ramos, dê a eles o mesmo predecessor. Para reuni-los, faça a saída depender dos dois.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/stages?view=azure-devops"
+  },
+  {
+   "id": "D98",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Maré • Orquestração YAML",
+   "text": "Em uma versão paralela, Unit e Integration começam logo após Compile. Integration passa a durar cinco minutos. Quanto tempo a rodada inteira economiza em relação ao YAML original?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "4 minutos",
+      "3 minutos",
+      "7 minutos",
+      "9 minutos"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "economiza",
+   "why": "O novo caminho crítico é 4 + 5 + 2 = 11 minutos. O original dura 18, o que implica economia de sete.",
+   "memo": "Compare o caminho crítico anterior com o novo. Ramos paralelos não somam suas durações.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/stages?view=azure-devops"
+  },
+  {
+   "id": "D99",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Maré • Orquestração YAML",
+   "text": "Um estágio Cleanup precisa ser tentado mesmo após cancelamento do estágio anterior, enquanto o agente ainda estiver disponível. Qual condição é apropriada?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "failed()",
+      "always()",
+      "succeeded()",
+      "succeededOrFailed()"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "após cancelamento",
+   "why": "always avalia como verdadeira inclusive no cancelamento. O agente e a janela de cancelamento precisam permitir a execução.",
+   "memo": "always() inclui cancelamento, sujeito à disponibilidade do agente e ao tempo de limpeza.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/conditions?view=azure-devops"
+  },
+  {
+   "id": "D100",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Maré • Orquestração YAML",
+   "text": "A publicação só pode ocorrer se os testes passarem e a execução não tiver sido iniciada por PR. Qual expressão aplicar no estágio dependente dos testes?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "ne(variables['Build.Reason'], 'PullRequest')",
+      "and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))",
+      "eq(variables['Build.Reason'], 'PullRequest')",
+      "or(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "testes passarem",
+   "why": "Ao sobrescrever a condição, inclua explicitamente o sucesso dos predecessores. O operador ne exclui as execuções de PR.",
+   "memo": "Combine succeeded() com a exclusão de Build.Reason igual a PullRequest.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/conditions?view=azure-devops"
+  },
+  {
+   "id": "D101",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Estaleiro • Dependências",
+   "text": "O conteúdo de package-lock.json muda e a nova chave ainda não existe. Há um cache antigo do mesmo sistema. O que pode acontecer?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "O cache antigo sobrescreve o lockfile versionado",
+      "A existência de restoreKeys impede nova gravação",
+      "O hash do lockfile é ignorado na chave principal",
+      "Restauração parcial e instalação pelo novo lockfile"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "cache antigo do mesmo sistema",
+   "why": "Arquivos usados na chave têm seu conteúdo resumido por hash. Uma correspondência por prefixo pode aproveitar pacotes sem alterar a definição de versões.",
+   "memo": "O prefixo em restoreKeys permite recuperar pacotes anteriores sem substituir o novo lockfile.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching?view=azure-devops"
+  },
+  {
+   "id": "D102",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Estaleiro • Dependências",
+   "text": "O cache foi restaurado por restoreKeys sem correspondência exata. Qual texto se espera em NPM_HIT?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "false",
+      "partial-hit",
+      "true",
+      "inexact"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "sem correspondência exata",
+   "why": "A variável pode ter os valores true, inexact ou false. Uma correspondência parcial resulta em inexact.",
+   "memo": "Cache@2 diferencia um acerto exato, uma restauração por prefixo e uma ausência de cache.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching?view=azure-devops"
+  },
+  {
+   "id": "D103",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Estaleiro • Dependências",
+   "text": "O cache exato existente tem conteúdo inadequado. A equipe quer forçar uma nova geração sem esperar a expiração nem restaurar o conjunto antigo. Qual alteração usar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Trocar o prefixo em key e restoreKeys",
+      "Alterar apenas o nome visual da tarefa",
+      "Regravar o mesmo cache no final do job",
+      "Remover a variável cacheHitVar"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "nem restaurar o conjunto antigo",
+   "why": "Os caches são imutáveis. Um novo prefixo em ambas as listas evita recuperar a geração antiga até por fallback.",
+   "memo": "Mude a geração na chave principal e nos prefixos de restauração para excluir caches antigos.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching?view=azure-devops"
+  },
+  {
+   "id": "D104",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Estaleiro • Dependências",
+   "text": "Qual sequência está em ordem crescente de precedência SemVer?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "4.8.3 → 4.8.4-rc.2 → 4.8.4-rc.10 → 4.8.4",
+      "4.8.4-rc.2 → 4.8.3 → 4.8.4-rc.10 → 4.8.4",
+      "4.8.3 → 4.8.4 → 4.8.4-rc.2 → 4.8.4-rc.10",
+      "4.8.3 → 4.8.4-rc.10 → 4.8.4-rc.2 → 4.8.4"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "precedência SemVer",
+   "why": "Identificadores numéricos de pré-release são comparados como números. A versão estável correspondente vem depois das candidatas.",
+   "memo": "Compare identificadores numéricos de pré-release como números. A versão final vem depois das candidatas.",
+   "src": "https://semver.org/"
+  },
+  {
+   "id": "D105",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Estaleiro • Dependências",
+   "text": "Uma versão futura removerá um parâmetro público obrigatório para clientes antigos, sem manter a assinatura anterior. Qual é o menor incremento estável sobre 4.8.3?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "4.9.0",
+      "5.0.0",
+      "4.8.3+breaking",
+      "4.8.4"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "sem manter a assinatura anterior",
+   "why": "Uma ruptura da API pública após a versão 1 exige incremento major. O sufixo de build não comunica a incompatibilidade.",
+   "memo": "Uma mudança incompatível na API pública exige novo major em versões estáveis.",
+   "src": "https://semver.org/"
+  },
+  {
+   "id": "D106",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Linha • Configuração de releases",
+   "text": "Que valores aparecem nos dois comandos echo da segunda etapa?",
+   "form": "dropdown",
+   "rows": [
+    [
+     "Primeiro echo",
+     [
+      "verde",
+      "azul",
+      "vazio",
+      "cor"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "Segundo echo",
+     [
+      "verde",
+      "azul",
+      "vazio",
+      "cor"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "segunda etapa",
+   "why": "A expressão de template foi expandida antes do job. A macro é avaliada novamente antes da segunda tarefa e vê a mudança.",
+   "memo": "O template é resolvido antes do job. A macro lê o valor disponível no início da tarefa.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops"
+  },
+  {
+   "id": "D107",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Linha • Configuração de releases",
+   "text": "A primeira etapa adiciona echo \"$(cor)\" logo após o comando de atualização, dentro do mesmo script. Que valor essa linha imprime?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "O literal cor",
+      "Uma cadeia vazia",
+      "azul",
+      "verde"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "mesmo script",
+   "why": "As macros da tarefa são expandidas antes que seu script seja executado. O novo valor estará disponível na tarefa seguinte.",
+   "memo": "A macro já foi expandida quando o script altera a variável. Confira a próxima etapa.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops"
+  },
+  {
+   "id": "D108",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Linha • Configuração de releases",
+   "text": "O pipeline precisa incluir um estágio opcional somente quando o parâmetro booleano publicar for verdadeiro, sem sequer criar esse estágio no plano caso contrário. Qual mecanismo usar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Uma aprovação que será recusada",
+      "condition com uma variável de saída",
+      "${{ if eq(parameters.publicar, true) }}",
+      "Um script que retorna sucesso sem fazer deploy"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "sem sequer criar",
+   "why": "Inserção condicional de template altera a estrutura compilada. Uma condição de execução pode deixar o estágio existente como ignorado.",
+   "memo": "Inserção condicional com if muda o plano. condition decide a execução de uma etapa já criada.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/expressions?view=azure-devops"
+  },
+  {
+   "id": "D109",
+   "tema": "Pipelines e implantação",
+   "exhibitSet": "Linha • Configuração de releases",
+   "text": "Um teste falho se torna verde ao ser reexecutado no mesmo job sem nenhuma mudança de código. A equipe quer identificar esse padrão automaticamente no Azure DevOps. Qual recurso avaliar?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Proteção de push no repositório",
+      "Aprovação manual do ambiente",
+      "Retenção de releases por branch",
+      "Detecção de testes instáveis por rerun"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "sem nenhuma mudança de código",
+   "why": "O sinal de instabilidade é falhar e depois passar na repetição nas mesmas condições. Azure Pipelines oferece detecção por reexecução para integrações compatíveis.",
+   "memo": "Uma falha seguida de sucesso no rerun é um sinal de instabilidade do teste.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/test/flaky-test-management?view=azure-devops"
+  },
+  {
+   "id": "D110",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Linha • Configuração de releases",
+   "text": "TokenBanco foi rotacionado e TokenPix foi criado depois da configuração inicial. Avalie o comportamento do grupo no próximo build, sem editar o grupo.",
+   "form": "matrix",
+   "rows": [
+    [
+     "O grupo busca o novo valor de TokenBanco.",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      0
+     ]
+    ],
+    [
+     "TokenPix já fica disponível pelo grupo.",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "É obrigatório recriar o grupo para atualizar TokenBanco.",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "sem editar o grupo",
+   "why": "O grupo mapeia nomes e busca valores atuais. Rotação de um segredo mapeado é refletida no uso. Um nome novo precisa ser incluído.",
+   "memo": "O grupo vinculado acompanha o valor de um nome mapeado. Novos nomes exigem inclusão.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/link-variable-groups-to-key-vaults?view=azure-devops"
+  },
+  {
+   "id": "D111",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Foz • Segurança de código",
+   "text": "Que identidade substitui o PAT do funcionário com acesso granular aos repositórios selecionados e tokens de curta duração, sem depender da conta de uma pessoa?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Chave SSH pessoal compartilhada",
+      "PAT clássico de outro funcionário",
+      "Token OAuth duradouro do mantenedor",
+      "GitHub App com token de instalação"
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "clue": "sem depender da conta",
+   "why": "Uma instalação de GitHub App pode ter acesso a repositórios selecionados e emitir tokens curtos independentemente da sessão do funcionário.",
+   "memo": "Uma instalação de GitHub App pode limitar repositórios e emitir tokens de curta duração.",
+   "src": "https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/deciding-when-to-build-a-github-app"
+  },
+  {
+   "id": "D112",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Foz • Segurança de código",
+   "text": "Um desenvolvedor tenta enviar um token de padrão suportado. O requisito é impedir que ele chegue ao repositório durante o push. Que controle falta?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Push protection do secret scanning",
+      "Revisão obrigatória do proprietário",
+      "Dependabot version updates",
+      "Análise de cobertura dos testes"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "durante o push",
+   "why": "Push protection verifica o conteúdo enviado antes de aceitá-lo. Uma revisão de PR ocorre depois que os commits chegam ao servidor.",
+   "memo": "Push protection atua no envio. A detecção posterior permite tratar exposições já ocorridas.",
+   "src": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection"
+  },
+  {
+   "id": "D113",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Foz • Segurança de código",
+   "text": "A equipe quer PRs semanais para atualizar pacotes desatualizados, mesmo sem aviso de vulnerabilidade. Qual configuração atende?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Dependabot version updates semanais",
+      "Apenas Dependabot alerts",
+      "Apenas notificações por e-mail de segurança",
+      "Proteção de push com prazo de sete dias"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "mesmo sem aviso",
+   "why": "Atualizações de versão seguem o calendário do dependabot.yml. Alertas reportam dependências vulneráveis e não substituem a agenda.",
+   "memo": "Atualizações de versão do Dependabot seguem agenda mesmo sem vulnerabilidade conhecida.",
+   "src": "https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates"
+  },
+  {
+   "id": "D114",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Foz • Segurança de código",
+   "text": "Uma versão vulnerável já consta no grafo de dependências da branch padrão. Qual recurso existente informa a dependência afetada e o aviso de segurança correspondente?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Ambientes protegidos",
+      "Dependabot alerts",
+      "Atestação de artefatos",
+      "Regras de CODEOWNERS"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "grafo de dependências",
+   "why": "Dependabot alerts cruza dependências conhecidas com avisos de vulnerabilidade. A revisão de proprietários não faz essa correlação.",
+   "memo": "Os alertas do Dependabot cruzam o grafo de dependências com avisos de segurança.",
+   "src": "https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts"
+  },
+  {
+   "id": "D115",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Foz • Segurança de código",
+   "text": "O segredo de implantação deve permanecer inacessível ao job até a aprovação do ambiente. Quais DUAS configurações usar?",
+   "form": "multi",
+   "rows": [
+    [
+     "",
+     [
+      "Exportar o segredo no job de build",
+      "Configurar apenas um nome de branch no título do job",
+      "Declarar esse ambiente no job de implantação",
+      "Guardar o segredo no ambiente protegido, sem cópia no repositório",
+      "Salvar o segredo como output do workflow"
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   "clue": "até a aprovação",
+   "why": "O job que referencia o ambiente precisa passar pelas regras de proteção antes de acessar os secrets daquele ambiente.",
+   "memo": "Vincule o job ao ambiente e mantenha o segredo somente nesse ambiente protegido.",
+   "src": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+  },
+  {
+   "id": "D116",
+   "tema": "Segurança e conformidade",
+   "exhibitSet": "Mirante • Observabilidade",
+   "text": "O pipeline atual tem acesso a todas as conexões do projeto porque o administrador habilitou uso aberto nelas. A conexão prod deve servir apenas ao pipeline de entrega. Qual medida restringe o consumo desse recurso?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Renomear o estágio de implantação",
+      "Restringir a edição do YAML à equipe de entrega",
+      "Restringir a conexão ao pipeline de entrega",
+      "Atribuir uma tag prod ao agente"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "apenas ao pipeline de entrega",
+   "why": "A autorização do recurso delimita quais pipelines podem usar a conexão. Convenções de nome não são controles de acesso.",
+   "memo": "Remova o acesso aberto e conceda permissão de uso na própria conexão.",
+   "src": "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/service-endpoints?view=azure-devops"
+  },
+  {
+   "id": "D117",
+   "tema": "Instrumentação",
+   "exhibitSet": "Mirante • Observabilidade",
+   "text": "Quais eventos pertencem à mesma operação distribuída de POST /pedidos?",
+   "form": "matrix",
+   "rows": [
+    [
+     "Dependência SQL às 12:01",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "Requisição GET /saldo às 12:06",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      1
+     ]
+    ],
+    [
+     "Dependência HTTP Estoque às 12:02",
+     [
+      "Sim",
+      "Não"
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   "clue": "mesma operação distribuída",
+   "why": "A chave de correlação é OperationId. Coincidência de horário não une operações diferentes.",
+   "memo": "Compare OperationId antes de usar a proximidade de horário para inferir uma relação.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/appdependencies"
+  },
+  {
+   "id": "D118",
+   "tema": "Instrumentação",
+   "exhibitSet": "Mirante • Observabilidade",
+   "text": "Para cruzar AppRequests com AppDependencies e encontrar todas as dependências da mesma operação, qual coluna comum deve orientar a junção?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Id",
+      "OperationId",
+      "Name",
+      "TimeGenerated"
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   "clue": "coluna comum",
+   "why": "OperationId identifica a operação lógica. Id identifica um evento individual e o instante pode diferir entre serviços.",
+   "memo": "O Id identifica um registro específico. OperationId agrupa eventos da mesma operação.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/appdependencies"
+  },
+  {
+   "id": "D119",
+   "tema": "Instrumentação",
+   "exhibitSet": "Mirante • Observabilidade",
+   "text": "Qual fragmento KQL conta requisições em janelas fixas de cinco minutos, partindo de AppRequests sem amostragem?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "summarize count() by TimeGenerated",
+      "take 5",
+      "summarize count() by bin(TimeGenerated, 5m)",
+      "summarize avg(DurationMs) by bin(TimeGenerated, 5h)"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "janelas fixas de cinco minutos",
+   "why": "bin arredonda para o início do intervalo fixo. Agrupar pelo horário bruto separaria instantes que pertencem à mesma janela.",
+   "memo": "Use bin(TimeGenerated, 5m) para agrupar os eventos antes de contar por intervalo.",
+   "src": "https://learn.microsoft.com/en-us/kusto/query/bin-function"
+  },
+  {
+   "id": "D120",
+   "tema": "Instrumentação",
+   "exhibitSet": "Mirante • Observabilidade",
+   "text": "Durante manutenção, os alertas precisam continuar visíveis como disparados, mas nenhuma ação deve chamar o plantão nesse intervalo. Qual é a opção de menor impacto?",
+   "form": "single",
+   "rows": [
+    [
+     "",
+     [
+      "Apagar o grupo de ações e recriá-lo depois",
+      "Desabilitar as regras de alerta até o fim da janela",
+      "Regra de processamento com supressão agendada",
+      "Suspender a ingestão do workspace"
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   "clue": "continuar visíveis",
+   "why": "Uma regra de processamento pode suprimir ações em um intervalo sem desligar a avaliação das regras nem interromper a telemetria.",
+   "memo": "Uma regra de processamento pode suprimir ações durante a manutenção sem desativar a detecção.",
+   "src": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-processing-rules"
+  }
+ ]
+}
