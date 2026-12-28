@@ -74,20 +74,17 @@ input,select{display:block;margin:6px 0 20px;width:100%;height:46px;border-radiu
 
 
 .reward{position:relative;height:92px;display:grid;place-items:center;color:var(--star)}.reward svg{fill:currentColor;filter:drop-shadow(0 0 18px #ffb32170)}.reward i{position:absolute;background:var(--star);width:5px;height:8px;opacity:0}.reward i:nth-child(odd){background:var(--blue)}
-.comet{position:absolute;z-index:-1;left:102%;top:8%;width:170px;height:2px;transform:rotate(-30deg);background:linear-gradient(to right,#f1fbff,transparent);filter:drop-shadow(0 0 5px #619aff)}
 .sun u{position:absolute;inset:-9%;border-radius:50%;transform:rotate(-20deg) scaleY(.47)}.sun u:before{content:'';position:absolute;left:0;top:50%;background:#d3f8ff;box-shadow:0 0 9px 3px #5da6ff;width:5px;height:10px;border-radius:100%}
 @keyframes shine{to{opacity:.42;transform:scale(1.018)}}
 @keyframes flare{to{scale:1.04;filter:brightness(1.12)}}
 @keyframes sway{from{translate:-1px -4px}to{translate:2px 5px}}
 @keyframes drift{to{transform:rotate(-20deg) scaleY(.47) rotate(1turn)}}
-@keyframes streak{0%,77%{translate:0 0;opacity:0}80%{opacity:.9}92%,100%{translate:-850px 490px;opacity:0}}
 @keyframes beacon{0%{box-shadow:0 0 0 5px #a4d6ff9e}85%,100%{box-shadow:0 0 0 22px #5794fe00}}
 @keyframes spin{from{rotate:-6deg}to{rotate:6deg}}
 @keyframes arrive{from{opacity:0;transform:translateY(10px)}}
 @keyframes award{0%{transform:scale(.06) rotate(-90deg)}65%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1)}}
 @keyframes roll{to{stroke-dashoffset:-110}}
 :host([data-motion=on]) .sun u{animation:drift 19s linear infinite}
-:host([data-motion=on]) .comet{animation:streak 8s -5s ease-in infinite}
 :host([data-motion=on]) .stars{animation:shine 5s ease-in-out alternate infinite}
 :host([data-motion=on]) .sun img,:host([data-motion=on]) .starpoint{animation:flare 3s ease-in-out alternate infinite}
 :host([data-motion=on]) .body{animation:sway 3.8s ease-in-out alternate infinite}

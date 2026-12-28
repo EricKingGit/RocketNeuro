@@ -56,17 +56,18 @@ function activate(ev){
    const a=groups[t],qs=a.review.length?a.review:a.qs
    return modal(`<h2>${esc(a.name)}</h2><p>${a.hits} acertos em ${a.tries} tentativas · ${a.review.length} para revisar</p><div class="rnList">${qs.map(q=>`<button data-click="runQuestion ${cert.qs.indexOf(q)}">${esc(q.id)} · ${esc(q.text.slice(0,105))}</button>`).join('')}</div>`)
   }
-  case 'motion':
-   moving=!moving
-   if(flybys){
-    root.host.dataset.motion=moving?'on':'off'
-    flybys.sync()
-    button.outerHTML=pause()
-    $('[data-act="motion"]').focus({preventScroll:true})
-    return
-   }
-   break
-  case 'spin':if(!moving){moving=true;turning=true}else turning=!turning;break
+  case 'motion':case 'spin':{
+   if(action==='motion')moving=!moving
+   else if(!moving){moving=true;turning=true}
+   else turning=!turning
+   root.host.dataset.motion=moving?'on':'off'
+   flybys.sync()
+   $('[data-act="motion"]').outerHTML=pause()
+   const spin=$('[data-act="spin"]')
+   if(spin)spin.outerHTML=spinButton()
+   $(`[data-act="${action}"]`).focus({preventScroll:true})
+   return
+  }
   case 'galaxies':level=0;page=0;break
   case 'systems':case 'pathpick':level=1;page=Math.floor((chartType==="tests"?Math.max(0,allCodes(g).indexOf(cert.id)):s)/3);break
   case 'older':case 'newer':{

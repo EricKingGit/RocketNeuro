@@ -14,8 +14,9 @@ function system(){
  ${path()[1].map((c,i)=>btn('planet:'+i,`${globe(exam(c)[1],i===1)}<span class="skyname">${c}<small>${nstar(c)}/${skills(c).length} ${ic('Star',12)}${planetAward(c)}</small></span>`,'planetnode n'+i+(e===i?' chosen':''),'Explorar '+c+' · '+exam(c)[0])).join('')}</div>
  <div class="orbitHelp">${btn('info',ic('CircleHelp'),'glass square','Como funciona')}</div>${routeStrip()}</section>`
 }
+const spinButton=()=>btn('spin',ic(moving&&turning?'Pause':'Play',16)+'<span>'+(moving&&turning?'Pausar rotação':'Girar planeta')+'</span>','glass','Alternar rotação do planeta')
 function closeup(){
- return `<section class="sky surface">${sky()}<div class="planethead">${btn('backspace',ic('ArrowLeft')+' Sistema','glass')}<div class="rotateGroup">${btn('spin',ic(moving&&turning?'Pause':'Play',16)+'<span>'+(moving&&turning?'Pausar rotação':'Girar planeta')+'</span>','glass','Alternar rotação do planeta')}${btn('info',ic('CircleHelp'),'glass square','Como funciona')}</div></div>
+ return `<section class="sky surface">${sky()}<div class="planethead">${btn('backspace',ic('ArrowLeft')+' Sistema','glass')}<div class="rotateGroup">${spinButton()}${btn('info',ic('CircleHelp'),'glass square','Como funciona')}</div></div>
  <div class="surfacezone">${terrain()}</div>
  <div class="selectPlace">${btn('prev',ic('ChevronLeft',19),'glass square','Competência anterior')}<div class="placetitle"><small>CONTINENTE ${String(t+1).padStart(2,'0')}</small><strong>${skills()[t][0]}</strong></div>${btn('forward',ic('ChevronRight',19),'glass square','Próxima competência')}</div>
  ${routeStrip()}</section>`

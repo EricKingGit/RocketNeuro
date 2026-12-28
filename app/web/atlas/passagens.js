@@ -1,5 +1,39 @@
-// Coordenadas relativas à área do mapa. A inclinação também orienta o rastro.
+// Na superfície, o arco acompanha o globo real. As pontas se estendem até
+// as bordas mesmo quando o painel é muito mais largo que o planeta.
+function gravityPoint(s,ob,q){
+ const {w,h,kind,globe}=s
+ const f=ob.side<0?1-q:q,u=2*f-1
+ if(ob.type==='comet'){
+  const y=.69-(.48+ob.bend)*q
+  return [w*f,h*((ob.ascending?y:1-y)+ob.shift)]
+ }
+ const rock=ob.type==='rock'
+ if(globe){
+  const {cx,cy,r}=globe,a=(f-.5)*Math.PI*1.10
+  const clearance=Math.min(w,h)*(.045+ob.shift*.32)
+  const rx=r+clearance,ry=r+clearance*.8
+  const reach=Math.max(0,w/2+12-rx*Math.sin(.55*Math.PI))
+  return [cx+rx*Math.sin(a)+reach*u**5,cy+(rock?1:-1)*ry*Math.cos(a)]
+ }
+ const y=(kind==='sector' ? .225+.45*u*u : .31+.46*u*u)+ob.bend*(1-u*u)
+ return [f*w,((rock?1.04-y:y)+ob.shift)*h]
+}
+
+function parallaxPoint(s,ob,q){
+ // Ao se aproximar, o objeto cresce e ganha velocidade aparente.
+ const t=q+(ob.towards?-1:1)*.34*q*(1-q)
+ const x=ob.side<0?1-t:t
+ let y
+ if(ob.type==='comet')y=ob.ascending ? .8-.62*t : .18+.62*t
+ else if(ob.type==='rock')y=.47-.23*x
+ else if(s.kind==='surface')y=.86-.29*x
+ else y=s.kind==='sector' ? .93-.155*x : .88-.26*x
+ return [x*s.w,(y+ob.shift)*s.h]
+}
+
+// O mesmo cálculo orienta a nave, o rastro e a seleção de rotas.
 function flybyPoint(s,ob,q){
+ if(s.kind!=='galaxies')return ob.depth?parallaxPoint(s,ob,q):gravityPoint(s,ob,q)
  const {w,h}=s,m=w<=560
  let y
  if(ob.type==='pilot'){
@@ -12,6 +46,12 @@ function flybyPoint(s,ob,q){
  if(ob.type==='rock'&&!ob.depth&&!ob.ascending)y+=.1
  const x=(ob.side<0?1-q:q)*w
  return [x,(y+ob.shift)*h]
+}
+
+function flybyZoom(s,ob,q){
+ if(s.kind==='galaxies')return ob.depth ? .8+.42*(ob.towards?q:1-q) : 1
+ if(ob.depth)return .68+.70*(ob.towards?q:1-q)
+ return ob.type==='comet'?1:.82+.26*Math.sin(q*Math.PI)
 }
 
 function flybySchedule(){
@@ -54,14 +94,15 @@ function flybySchedule(){
   for(let i=0;i<group.length;i++){
    const a=group[i], [x,y]=centers[i]
    const t=a.q*a.span
-   if(y<s.h*.225||y>s.h*.85)score-=60
+   if(y<s.h*(s.globe ? .04 : .225)||y>s.h*(s.globe ? .96 : .85))score-=60
+   if(s.globe&&!a.depth&&Math.hypot(x-s.globe.cx,y-s.globe.cy)<s.globe.r)score-=80
    for(const {cx,cy,left,top,width,height} of s.labels){
     if(x>left-8&&x<left+width+8&&y>top-8&&y<top+height+8)score-=65
     if(Math.hypot(x-cx,(y-cy)*1.6)<.106*s.w)score-=15
    }
    for(let j=0;j<i;j++){
     const b=group[j]
-    if(Math.abs(t-b.q*b.span)<1.55)score-=100
+    if(Math.abs(t-b.q*b.span)<1.55)return -Infinity
     const [px,py]=centers[j]
     score+=Math.min(.36,Math.hypot(x-px,y-py)/s.w)*6
     if(Math.hypot(x-px,y-py)<s.w*.27)score-=18
@@ -90,8 +131,14 @@ function flybySchedule(){
     return ob
    })
    const weight=quality(s,candidate)
-   if(weight>best){best=weight;group=candidate}
+   if(!group.length||weight>best){best=weight;group=candidate}
    if(weight>=count-1)break
+  }
+  // Se nenhuma tentativa espaçou as entradas, coloque os mais rápidos
+  // por último. Mesmo dois cometas ainda compartilham um trecho da cena.
+  if(best===-Infinity){
+   group.sort((a,b)=>a.span-b.span)
+   group.forEach((ob,i)=>ob.q=(.8+1.6*i)/ob.span)
   }
   // À abertura, a cena já está em andamento. Os próximos grupos entram pela borda.
   if(!initial){
@@ -103,11 +150,10 @@ function flybySchedule(){
 }
 
 let flybys=null
-function startFlybys(canvas){
+function startFlybys(canvas,kind){
  const ship=new Image()
  const two=Math.PI*2,clamp=x=>Math.min(1,Math.max(0,x))
  const rng=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- const mix=(a,b,t)=>a+(b-a)*t
  const vertical=(id,colors)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>'
  const wing='<path d="M1 -9C-6 -23 -27 -34 -43 -29L-34 -20L-30 -10Z" fill="url(#fin)" stroke="#9fe4ff"/><path d="M-43 -29Q-24 -35 -3 -14Q-28 -30 -43 -29" fill="#73caff"/><path d="M-36 -25L-23 -22L-7 -13L-28 -16Z" fill="#163f98"/>'
  ship.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="-49 -35 105 70"><defs>'+
@@ -208,14 +254,18 @@ function startFlybys(canvas){
   c.scale(1.4,1);dot(c,0,0,r,'#fbfeff');c.restore()
  }
 
- const s={canvas,c:canvas.getContext('2d'),labels:[]}
+ const area=canvas.parentElement,terrain=area.querySelector('.terrain')
+ const s={kind,labels:[]}
+ const nursery=kind==='sector'?createNursery(area.querySelector('.nursery'),s,{rng,glow,dot,fit}):null
+ const back=canvas.getContext('2d')
+ let front=null
  const nextGroup=flybySchedule()
  let currentTime=0,last=0,passes=[],gap=0,frame=0,visible=false
- function renderPass(s,ob){
-  const {w,c}=s,{type,q,depth}=ob
+ function renderPass(c,ob){
+  const {w}=s,{type,q,depth}=ob
   const [x,y]=flybyPoint(s,ob,q),[xx,yy]=flybyPoint(s,ob,q+.0001)
   const dir=Math.atan2(yy-y,xx-x)
-  const z=depth?mix(.8,1.22,clamp(ob.towards?q:1-q)):1
+  const z=flybyZoom(s,ob,clamp(q))
   const scale=ob.scale*z*Math.min(1.15,w/650+.13)
   const t=currentTime
   c.save()
@@ -231,14 +281,32 @@ function startFlybys(canvas){
   }
   c.restore()
  }
+ function fit(c){
+  c.canvas.width=Math.round(s.w*s.d);c.canvas.height=Math.round(s.h*s.d)
+  c.setTransform(s.d,0,0,s.d,0,0)
+ }
  function paint(){
-  const {c,w,h,d}=s
-  c.setTransform(d,0,0,d,0,0)
-  c.clearRect(0,0,w,h)
-  for(const ob of passes)if(ob.q>-.06)renderPass(s,ob)
+  back.clearRect(0,0,s.w,s.h)
+  if(front)front.clearRect(0,0,s.w,s.h)
+  for(const ob of passes){
+   if(ob.q<=-.06)continue
+   const near=ob.depth&&(kind==='system'||kind==='surface')
+   if(near&&!front){
+    const layer=canvas.cloneNode(false)
+    layer.className='parallax'
+    area.append(layer)
+    front=layer.getContext('2d')
+    fit(front)
+   }
+   renderPass(near?front:back,ob)
+  }
+  if(front&&!passes.some(o=>o.depth)){
+   front.canvas.remove();front=null
+  }
  }
  function advance(dt){
   currentTime+=dt
+  nursery?.paint(currentTime)
   if(!passes.length){
    gap-=dt
    if(gap>0)return
@@ -253,21 +321,26 @@ function startFlybys(canvas){
   s.w=canvas.clientWidth;s.h=canvas.clientHeight
   if(!s.w||!s.h)return
   s.d=Math.min(2,devicePixelRatio||1)
-  canvas.width=Math.round(s.w*s.d);canvas.height=Math.round(s.h*s.d)
-  // Os centros vêm do mapa atual, inclusive quando há uma quarta galáxia pessoal.
-  const chart=canvas.parentNode.querySelector('.chart')
-  s.labels=Array.from(chart.querySelectorAll('.gal'),gal=>{
-   const label=gal.querySelector('.gtitle')
-   const cx=chart.offsetLeft+gal.offsetLeft,cy=chart.offsetTop+gal.offsetTop
-   return {cx,cy,left:cx-gal.offsetWidth/2+label.offsetLeft,top:cy-gal.offsetHeight/2+label.offsetTop,
+  fit(back)
+  if(front)fit(front)
+  // Medidas de layout para ignorar o zoom temporário de entrada no Atlas.
+  if(terrain){
+   const zone=terrain.offsetParent,r=terrain.offsetWidth/2
+   s.globe={cx:zone.offsetLeft+terrain.offsetLeft+r,cy:zone.offsetTop+terrain.offsetTop+r,r}
+  }
+  s.labels=Array.from(area.querySelectorAll('.gal,.node,.planetnode'),node=>{
+   const label=node.querySelector('.gtitle,.coord,.skyname'),field=node.offsetParent
+   const cx=field.offsetLeft+node.offsetLeft,cy=field.offsetTop+node.offsetTop
+   return {cx,cy,left:cx-node.offsetWidth/2+label.offsetLeft,top:cy-node.offsetHeight/2+label.offsetTop,
     width:label.offsetWidth,height:label.offsetHeight}
   })
   if(!currentTime&&!passes.length&&moving)passes=nextGroup(s,true)
+  nursery?.resize(currentTime)
   paint()
  }
  function animate(now){
   const dt=Math.min(.08,(now-last)/1000)
-  if(dt>=.014){
+  if(dt>=(nursery ? .031 : .014)){
    last=now
    if(!dialog.open&&s.w&&s.h)advance(dt)
   }
@@ -283,6 +356,7 @@ function startFlybys(canvas){
  const size=new ResizeObserver(resize)
  const view=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()})
  size.observe(canvas);view.observe(canvas)
+ if(terrain)size.observe(terrain)
  document.addEventListener('visibilitychange',sync)
  return {sync,stop(){
   visible=false

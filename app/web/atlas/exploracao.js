@@ -82,7 +82,7 @@ function atlasContinue(){
 
 const disks=__DISKS__,disk=j=>disks[j%4]
 const spiralHome=j=>`<span class="tiltedDisk"><img alt="" src="${disk(j)}"></span>`
-const pause=()=>btn('motion',ic(moving?'Pause':'Play',18),'ico glass',moving?'Pausar animações':'Ativar animações')
+const pause=()=>btn('motion',ic(moving?'Pause':'Play',level===0?18:16),level===0?'ico glass':'square',moving?'Pausar animações':'Ativar animações')
 function labels(j){
  const a=galaxyData(j)
  return `<span class="gtitle">${ic(gs[j].icon,23)}<span class="stack"><strong>${gs[j].name}</strong><small>${word(a.length,'prova','provas')}</small></span>${ic('ChevronRight',16)}</span>`
@@ -104,18 +104,14 @@ function galaxyMap(){
  const total=Math.ceil(tiles.length/3)
  page=Math.min(page,total-1)
  const items=tiles.slice(page*3,page*3+3)
- const spots=items.length===1?[[50,48]]:byTest?
- [[[27,35],[71,31],[48,63]],[[22,49],[54,27],[77,57]],[[48,25],[27,54],[69,51]]][page%3]:
- [[[22,44],[72,26],[66,60]],[[32,26],[76,49],[33,62]],[[50,25],[23,52],[73,59]]][page%3]
  const markers=items.map((o,j)=>{
-  const [x,y]=spots[j]
-  return `<button data-act="${o.act}" class="node ${o.chosen?'lit':''}" style="left:${x}%;top:${y}%;--delay:${j*80}ms" aria-label="${esc(o.title+' '+o.desc)}"><i class="beacon"></i><span class="coord">${o.title}${o.short?`<small>${o.short}</small>`:''}</span></button>`
+  return `<button data-act="${o.act}" class="node ${o.chosen?'lit':''}" style="--delay:${j*80}ms" aria-label="${esc(o.title+' '+o.desc)}"><i class="beacon"></i><span class="coord">${o.title}${o.short?`<small>${o.short}</small>`:''}</span></button>`
  }).join('')
  const arrows=total>1?`<div class="sectorBar">${btn('older',ic('ChevronLeft',20),'roundBtn','Setor anterior')}<div class="sectors"><span aria-live="polite">Setor ${page+1} de ${total}</span>${total<=7?`<div class="dots">${Array.from({length:total},(_,j)=>`<i class="${page===j?'active':''}"></i>`).join('')}</div>`:''}</div>${btn('newer',ic('ChevronRight',20),'roundBtn','Próximo setor')}</div>`:`<div class="sectorName">${ic('Crosshair',16)}${byTest?'Escolha uma prova':'Escolha o sistema'}</div>`
  const change=btn('map:systems',ic('Orbit',16)+'Sistemas','','',`aria-pressed="${!byTest}"`)+btn('map:tests',ic('Globe',16)+'Provas','','',`aria-pressed="${byTest}"`)
- return `<div class="split"><section class="sky macro sector">${sky()}<div class="arm"><img alt="" src="${disk(g)}"></div>
- <div class="skyhead">${label(a.icon,'Galáxia')}<h1>${esc(a.name)}</h1></div><nav aria-label="Explorar por" class="skyTabs">${change}</nav>
- <div class="skyfield ${byTest?'fast':''}">${markers}</div>${arrows}</section>
+ return `<div class="split"><section class="sky macro sector">${sky('nursery')}
+ <div class="skyhead" style="--blue:${nurseryThemes[g].tint}">${label(a.icon,'Galáxia')}<h1>${esc(a.name)}</h1></div><nav aria-label="Explorar por" class="skyTabs">${change}</nav>
+ <div class="skyfield ${byTest?'fast':''} ${page%2?'mirror':''}">${markers}</div>${arrows}</section>
  <aside class="detail pane routes">${label(byTest?'Globe':'Orbit',byTest?'Provas':'Sistemas')}<h2>${byTest?'Escolha uma prova':'Seus objetivos'}</h2>
  <p>${byTest?'Abra um planeta para resolver questões ou praticar em laboratório.':'Escolha uma estrela para ver as provas que fazem parte desse objetivo.'}</p>
  <div class="line"><span class="range">${page*3+1}–${page*3+items.length} de ${tiles.length}</span>${btn('all',ic('Search',16)+'Buscar prova','plain')}</div>
@@ -171,18 +167,17 @@ function draw(){
  flybys?.stop();flybys=null
  root.host.dataset.motion=moving?'on':'off'
  if(level===0){
-  app.innerHTML='<div class="homeShell"><div class="field darkbg galaxies"><div class="dust"></div>'+starfield+'<canvas class="flybys" aria-hidden="true"></canvas>'+galaxies()+'</div>'+atlasContinue()+'</div>'
-  stars();startGlobe()
-  flybys=startFlybys($('.flybys'))
-  return
- }
+  app.innerHTML='<div class="homeShell"><div class="field darkbg galaxies"><div class="dust"></div>'+sky()+galaxies()+'</div>'+atlasContinue()+'</div>'
+ }else{
   const crumbsUI=`<div class="crumbs">${btn('galaxies',ic('Galaxy',20)+'Galáxias','homecrumb')}${ic('ChevronRight',14)}${btn('systems',ic(gs[g].icon,16)+gs[g].name,'middle')}${level===2?ic('ChevronRight',14)+btn('pathpick',esc(path()[0])+ic('ChevronRight',14),'lastcrumb'):''}</div>`
-  const controls=`<div class="tools">${level===1?btn('all','Todas as provas','outline'):btn('change',ic('Route',17)+'Trocar rota','outline')}${btn('motion',ic(moving?'Pause':'Play',16),'square',moving?'Pausar animações':'Ativar animações')}</div>`
+  const controls=`<div class="tools">${level===1?btn('all','Todas as provas','outline'):btn('change',ic('Route',17)+'Trocar rota','outline')}${pause()}</div>`
   const levels=level===2?`<nav aria-label="Exibição">${btn('backspace',ic('Orbit',17)+'Sistema','','',`aria-pressed="${!surface}"`)}${btn('landing',ic('Globe',17)+'Planeta','','',`aria-pressed="${surface}"`)}</nav>`:''
   const content=level===1?galaxyMap()+'<div class="homeShell">'+atlasContinue()+'</div>':`<div class="split">${surface?closeup():system()}${detail()}</div>`
   app.innerHTML=`<div class="context">${crumbsUI}<div class="actionbar">${levels}${controls}</div></div>${content}`
-  stars();startGlobe()
   syncScope()
+ }
+ stars();startGlobe()
+ flybys=startFlybys($('.flybys'),level===0?'galaxies':level===1?'sector':surface?'surface':'system')
 }
 function updatePanel(){
    if(!surface)return

@@ -54,7 +54,8 @@ def render(dataset):
     notices=[ROOT/'LICENSE',assets/'Manrope-OFL.txt',assets/'Lucide-LICENSE.txt',APP/'vendor/pdfjs/LICENSE']
     source=source.replace('__NOTICES__','\n'.join(read(p) for p in notices))
     atlas=web/'atlas'
-    atlas_js='const atlasUI=(()=>{\n'+'\n'.join(read(atlas/x) for x in ('catalogo.js','planeta.js','passagens.js','telas.js','exploracao.js','navegacao.js'))+'\n})();'
+    atlas_js='const atlasUI=(()=>{\n'+'\n'.join(read(atlas/x) for x in ('catalogo.js','planeta.js','bercario.js','passagens.js','telas.js','exploracao.js','navegacao.js'))+'\n})();'
+    atlas_js=atlas_js.replace('__NEBULAS__',dumps(['data:image/webp;base64,'+base64.b64encode((atlas/f'bercario-{n}.webp').read_bytes()).decode('ascii') for n in range(4)]))
     atlas_js=atlas_js.replace('__DISKS__',dumps(['data:image/webp;base64,'+base64.b64encode((atlas/f'disk-{n}.webp').read_bytes()).decode('ascii') for n in range(4)]))
     for token,pattern,prefix in [('__COAST__','land-{}.bin',''),('__SKINS__','atlas-{}.webp','data:image/webp;base64,')]:
         atlas_js=atlas_js.replace(token,dumps({n:prefix+base64.b64encode((atlas/pattern.format(n)).read_bytes()).decode('ascii') for n in range(1,8)}))

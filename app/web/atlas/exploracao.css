@@ -43,17 +43,22 @@
 }
 
 
-.sector.macro .skyfield{inset:11% 0 13%;height:76%}
-.sky.sector{background:linear-gradient(160deg,#060e24dc,#0a132c77 67%,#051028ef),var(--space) center/cover}
-.sector .skyhead{top:5%;left:4%;pointer-events:none}
+.sky.sector{background:#03091c;container-type:inline-size}
+.nursery{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.sector .skyhead{top:5%;left:4%;max-width:43%;pointer-events:none;text-shadow:0 2px 8px #02081c}
 .sector .skyhead h1{font-size:clamp(22px,2.2vw,36px)}
-.sector .arm{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%) rotate(-21deg) scaleY(.57);width:115%;pointer-events:none;filter:saturate(1.12)}
-.arm img{width:100%}
 .skyTabs{position:absolute;top:5%;right:3%;background:#07142ccf;border-color:#35527a;z-index:2;backdrop-filter:blur(12px)}
-.skyTabs button{color:#c7daf4;font-size:13px;min-height:44px;padding:0 13px}
+.skyTabs button{color:#c7daf4;font-size:13px;min-height:44px;padding:0 13px;white-space:nowrap}
 .skyTabs button[aria-pressed=true]{color:white;background:#194e91;box-shadow:0 0 0 1px #578ed5}
 .skyTabs button:hover:not([aria-pressed=true]){background:#23375a!important;color:white!important}
-.node{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;padding:0;justify-content:center}
+.node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:48px;height:48px;padding:0;justify-content:center}
+.mirror .node{left:calc(100% - var(--x))}
+.node:nth-child(1){--x:19.3%;--y:40%}
+.node:nth-child(2){--x:52.2%;--y:27.8%}
+.node:nth-child(3){--x:79.5%;--y:50.9%}
+.node:first-child:nth-last-child(2){--x:26%;--y:37%}
+.node:nth-child(2):last-child{--x:74%;--y:49%}
+.sector .node:only-child{--x:50%;--y:45%}
 :host([data-motion=on]) .node{animation:reveal .42s var(--delay) both}
 @keyframes reveal{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 .beacon{display:block;width:15px;height:15px;background:#fff6d2;box-shadow:0 0 9px 3px #ffce85,0 0 24px 9px #ff9b48bd;border-radius:50%;position:relative}
@@ -84,18 +89,38 @@
 .fullPlanet .selectPlace button{display:none}
 @media(max-width:1100px){.practice{padding:16px}.node .coord{font-size:13px;max-width:17vw}.practice .toggle button{padding:0 4px}.skyTabs button{padding:0 9px}}
 @media(max-width:965px){.skyTabs{width:auto}.skyTabs button{font-size:12px;gap:4px;padding:0 9px}.skyTabs svg{display:none}.node .coord{max-width:17vw}.practice h2{font-size:20px}.practice .skills{grid-template-columns:1fr}.practice .toggle button{min-width:0;padding:0 4px}.practice .activity button svg{width:16px}}
-@media(max-width:820px){.sector .arm{width:127%}.node .coord{max-width:34vw}.practice p.helper{min-height:0}.sector .skyhead{top:4%}.skyTabs{top:4%}.practice .skills{grid-template-columns:100%}}
+@media(max-width:820px){.node .coord{max-width:34vw}.practice p.helper{min-height:0}.sector .skyhead{top:4%}.skyTabs{top:4%}.practice .skills{grid-template-columns:100%}}
 @media(max-width:620px){
  .sky.macro.sector{height:clamp(425px,112vw,525px)}.sector .skyhead h1{font-size:20px}.skyTabs{padding:3px;top:3%;right:3%}.skyTabs button{font-size:11px;padding:0 7px;min-width:50px}
- .sector .skyhead .kicker{font-size:10px}.sector .arm{width:156%;transform:translate(-50%,-50%) rotate(-28deg) scaleY(.72)}
+ .sector .skyhead .kicker{font-size:10px}
  .node .coord{font-size:11.5px;max-width:39vw;padding:7px 8px;top:100%;border-radius:10px}.node .coord small{font-size:10px}
- .sector .skyfield{top:12%;height:73%}.sectorBar{bottom:3.5%}.practice .activity button{gap:5px;font-size:13px}.sky.macro .kicker{gap:4px}
- .sector .skyhead{max-width:43%}.sector .skyhead h1{font-size:18px}.practice .skillsHead h3{font-size:14px}
+ .sectorBar{bottom:3.5%}.practice .activity button{gap:5px;font-size:13px}.sky.macro .kicker{gap:4px}
+ .sector .skyhead h1{font-size:18px}.practice .skillsHead h3{font-size:14px}
 }
 @media(max-width:360px){.practice .activity button{font-size:12px}.practice .toggle button{font-size:12px}.node .coord{font-size:11px}.sector .skyhead h1{font-size:16px}.sector .skyhead{left:3%}}
 
 
 .homeShell{--paper:var(--card);--text:var(--fg);--mid:var(--muted);--blue:var(--sea);--pane:var(--field);--hover:var(--tint);--focus:#7ac8ff;--line:var(--border);--tint:var(--on)}
+.flybys,.parallax{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(transparent 12%,#000 23%,#000 85%,transparent 94%)}
+.sector .coord{max-width:min(32cqw,218px);overflow-wrap:anywhere;font-weight:800;background:linear-gradient(145deg,#0e213e,#07142b)}
+.sector .node:is(.lit,:hover,:focus-visible) .coord{background:linear-gradient(150deg,#184279,#0e2753);border-color:#8cc8ff}
+.sector .coord:before{content:'';position:absolute;top:-9px;width:1px;height:8px;background:linear-gradient(transparent,#a3c7f88f)}
+@container (max-width:555px){
+ .node:nth-child(1){--x:23%;--y:30.5%}
+ .node:nth-child(2){--x:77%;--y:37.4%}
+ .node:nth-child(3){--x:44.2%;--y:61.2%}
+ .sector .coord{max-width:42cqw;font-size:11.5px;padding:7px 8px;top:100%;border-radius:11px}
+ .sector .coord small{font-size:10.5px}
+}
+@container (max-width:360px){
+ .sector .coord{font-size:11px;padding:7px 5px}
+}
+.system :is(.flybys,.parallax){height:calc(100% - var(--lane));mask-image:linear-gradient(transparent 15%,#000 28%,#000 93%,transparent)}
+.surface :is(.flybys,.parallax){height:calc(100% - var(--base) + 12px);mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+.surface .parallax{z-index:1}
+.surface .selectPlace{z-index:2}
+:host([data-motion=off]) .sky *{animation-play-state:paused!important}
+
 @scope (.homeShell){
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:none;padding:0 12px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;font-weight:700;line-height:1.32;text-align:center;transition:color .2s,background-color .2s,border-color .2s,box-shadow .2s}
@@ -113,9 +138,6 @@ strong{font-weight:790}small{font-size:12px;font-weight:630;color:var(--mid)}.ro
 .field:after{content:'';background:linear-gradient(165deg,#071128d6 3%,transparent 38%),linear-gradient(0deg,#050c20a8,transparent 25%);z-index:-1}
 .dust{background:radial-gradient(ellipse 36% 51% at 24% 62%,#1747966e,transparent),radial-gradient(ellipse 33% 50% at 76% 48%,#4a217a5c,transparent)}
 .stars{opacity:.76;animation:gleam 5s ease-in-out infinite alternate}
-.flybys{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(transparent 12%,#000 23%,#000 85%,transparent 94%)}
-.comet{position:absolute;width:110px;height:1px;background:linear-gradient(90deg,transparent,#9fd6ff);opacity:0;left:70%;top:12%;rotate:148deg;z-index:-1;animation:meteor 13s 1.7s infinite}.comet:after{content:'';float:right;width:4px;height:2px;border-radius:60%;background:white;box-shadow:0 0 6px 1px #93dfff}
-@keyframes meteor{0%{opacity:0;translate:0}3%{opacity:.75}13%,100%{opacity:0;translate:-420px 262px}}
 @keyframes gleam{to{opacity:.43}}
 .maphead{display:flex;align-items:flex-start;gap:12px;position:relative;z-index:3;padding:clamp(22px,2.4vw,38px) 3.2% 0;pointer-events:none}.maphead button,.maphead .controls{pointer-events:auto}.maphead h1{margin-top:7px;color:white}.maphead .label{font-size:12px;letter-spacing:.15em;gap:9px}.maphead .label span{opacity:.6}.controls{display:flex;gap:10px;align-items:center}.glass{background:#09182dbd;border:1px solid #9dc2ff42;backdrop-filter:blur(9px);color:#dfecff}.glass:hover{background:#203a62}.controls .glass{border-radius:12px}.softback{padding:0 10px;margin:-9px 0 -5px -9px;color:var(--blue)}.softback:hover{background:#0d2352cf}.chart{position:absolute;inset:10% 0 7%;animation:arrive .7s cubic-bezier(.16,.72,.31,1)}
 @keyframes arrive{0%{opacity:.25;scale:.94}100%{opacity:1;scale:1}}
@@ -181,7 +203,6 @@ strong{font-weight:790}small{font-size:12px;font-weight:630;color:var(--mid)}.ro
 .next button.planetBubble{min-height:44px}
 @media(max-width:680px){.tiltedDisk{max-width:325px}.field{min-height:clamp(445px,calc(100dvh - 235px),675px)}}
 }
-.arm{mix-blend-mode:screen}
 :host([data-motion=off]) .homeShell *{animation:none!important;transition:none!important}
 
 .sky .planetFlag svg{fill:none;color:#bed1e8}
