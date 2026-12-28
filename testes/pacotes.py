@@ -26,7 +26,7 @@ def check():
     if '--zip' in sys.argv:
         with zipfile.ZipFile(OUT/'RocketNeuro-web.zip') as site:
             assert site.namelist()==['index.html','.htaccess'] and site.testzip() is None
-            assert all(entry.external_attr>>16==0o100644 for entry in site.infolist())
+            assert all(entry.create_system==3 and entry.external_attr>>16==0o100644 for entry in site.infolist())
             assert site.read('.htaccess')==read(BASE/'app/hosting/hostgator.htaccess').encode('utf8')
             assert site.read('index.html')==(OUT/'web/index.html').read_bytes()
         with zipfile.ZipFile(package) as z:

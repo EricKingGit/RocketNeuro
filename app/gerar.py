@@ -108,12 +108,23 @@ def hostgator(html):
         raise ValueError('Confira o redirecionamento HTTPS do aplicativo em app/hosting/hostgator.htaccess.')
     # Lista explícita e permissões de leitura para extração no cPanel.
     site=OUT/'RocketNeuro-web.zip'
-    with ZipFile(site,'w',ZIP_DEFLATED,compresslevel=8) as z:
-        for name,content in [('index.html',html),('.htaccess',rules.encode('utf8'))]:
+    temp=site.with_suffix('.tmp')
+    files={'index.html':html,'.htaccess':rules.encode('utf8')}
+    with ZipFile(temp,'w',ZIP_DEFLATED,compresslevel=8) as z:
+        for name,content in files.items():
             entry=ZipInfo(name,localtime()[:6])
             entry.create_system=3
             entry.external_attr=0o100644<<16
             z.writestr(entry,content,compress_type=ZIP_DEFLATED,compresslevel=8)
+    with ZipFile(temp) as z:
+        if z.namelist()!=list(files):
+            raise ValueError('Lista de arquivos inválida no ZIP web.')
+        for entry in z.infolist():
+            if entry.create_system!=3 or entry.external_attr>>16!=0o100644:
+                raise ValueError(f'{entry.filename}: esperado arquivo Unix regular 0644.')
+            if z.read(entry)!=files[entry.filename]:
+                raise ValueError(f'Conteúdo diferente no ZIP web: {entry.filename}')
+    temp.replace(site)
     print(site,sha(site),site.stat().st_size)
 
 def create(html_only=False,make_zip=False,web_zip=False):
